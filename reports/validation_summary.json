@@ -1,0 +1,99 @@
+{
+  "sqlite_integrity_check": [
+    "ok"
+  ],
+  "sqlite_foreign_key_errors": 0,
+  "missing_required_tables": [],
+  "table_counts": {
+    "datasets": 186,
+    "sources": 25,
+    "licenses": 10,
+    "files": 79,
+    "dataset_sources": 22,
+    "dataset_files": 80,
+    "indicators": 357,
+    "observations": 28824,
+    "geographies": 474,
+    "administrative_units": 432,
+    "time_dimensions": 719,
+    "survey_metadata": 6,
+    "data_quality_checks": 186,
+    "provenance": 22,
+    "dataset_versions": 186,
+    "processing_runs": 1,
+    "spatial_layer_metadata": 4,
+    "ai_dataset_readiness": 186,
+    "orphan_audit_log": 49
+  },
+  "missing_disk_files": 0,
+  "domain_coverage": [
+    {
+      "section_id": "AFG-01",
+      "total": 22,
+      "raw_available": 5,
+      "processed_available": 4
+    },
+    {
+      "section_id": "AFG-02",
+      "total": 40,
+      "raw_available": 5,
+      "processed_available": 3
+    },
+    {
+      "section_id": "AFG-03",
+      "total": 34,
+      "raw_available": 4,
+      "processed_available": 4
+    },
+    {
+      "section_id": "AFG-04",
+      "total": 26,
+      "raw_available": 3,
+      "processed_available": 3
+    },
+    {
+      "section_id": "AFG-05",
+      "total": 19,
+      "raw_available": 2,
+      "processed_available": 2
+    },
+    {
+      "section_id": "AFG-06",
+      "total": 45,
+      "raw_available": 3,
+      "processed_available": 35
+    }
+  ],
+  "observations_by_status": [
+    {
+      "status": "modelled",
+      "is_derived": 0,
+      "count": 19440
+    },
+    {
+      "status": "reported",
+      "is_derived": 0,
+      "count": 6787
+    },
+    {
+      "status": "projection",
+      "is_derived": 0,
+      "count": 943
+    },
+    {
+      "status": "actual",
+      "is_derived": 0,
+      "count": 937
+    },
+    {
+      "status": "estimate",
+      "is_derived": 0,
+      "count": 717
+    }
+  ],
+  "duckdb_verified": true,
+  "duckdb_tables": 20,
+  "duckdb_observations": 28824,
+  "errors": [],
+  "passed": true
+}

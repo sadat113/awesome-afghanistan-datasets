@@ -1,0 +1,222 @@
+[
+  {
+    "provenance_id": 1,
+    "dataset_id": "AFG-OURAIRPORTS-COUNTRY-SUBSET",
+    "source_id": "SRC-V3-OURAIRPORTS",
+    "extraction_method": "Direct Download",
+    "retrieval_url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 2,
+    "dataset_id": "AFG-GEONAMES-COUNTRY-EXTRACT",
+    "source_id": "SRC-V3-GEONAMES",
+    "extraction_method": "Direct Download",
+    "retrieval_url": "https://download.geonames.org/export/dump/AF.zip",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 3,
+    "dataset_id": "AFG-COD-AB-2019-2025-V03-401",
+    "source_id": "SRC-V3-OCHA-CODAB",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-afg",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 4,
+    "dataset_id": "AFG-01-GEOBOUNDARIES-ADM1",
+    "source_id": "SRC-V3-GEOBOUNDARIES",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://www.geoboundaries.org/api/current/gbOpen/AFG/ADM1/",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 5,
+    "dataset_id": "AFG-01-GEOBOUNDARIES-ADM2",
+    "source_id": "SRC-V3-GEOBOUNDARIES",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://www.geoboundaries.org/api/current/gbOpen/AFG/ADM2/",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 6,
+    "dataset_id": "AFG-02-WB-HEALTH-WASH",
+    "source_id": "SRC-V3-WB-WDI-API",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://api.worldbank.org/v2/country/AFG/",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 7,
+    "dataset_id": "AFG-02-WB-EDUCATION",
+    "source_id": "SRC-V3-WB-WDI-API",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://api.worldbank.org/v2/country/AFG/",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 8,
+    "dataset_id": "AFG-02-UNHCR-POP",
+    "source_id": "SRC-V3-UNHCR-API",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://api.unhcr.org/population/v1/population/?coo=AFG",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 9,
+    "dataset_id": "HLT-007",
+    "source_id": "SRC-V3-HOTOSM",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://data.humdata.org/api/3/action/package_show?id=hotosm_afg_health_facilities",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 10,
+    "dataset_id": "EDU-014",
+    "source_id": "SRC-V3-HOTOSM",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://data.humdata.org/api/3/action/package_show?id=hotosm_afg_education_facilities",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 11,
+    "dataset_id": "AFG-03-WB-AGRI-ENV",
+    "source_id": "SRC-V3-WB-WDI-API",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://api.worldbank.org/v2/country/AFG/",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 12,
+    "dataset_id": "AFG03-AIR-001",
+    "source_id": "SRC-V3-NASA-POWER",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://power.larc.nasa.gov/api/temporal/monthly/point",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 13,
+    "dataset_id": "AFG-03-WFP-FOOD-PRICES",
+    "source_id": "SRC-V3-WFP-HDX",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-afghanistan",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 14,
+    "dataset_id": "AFG-03-GBIF-OCCURRENCES",
+    "source_id": "SRC-V3-GBIF",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://api.gbif.org/v1/occurrence/search?country=AF&hasCoordinate=true&limit=300",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 15,
+    "dataset_id": "AFG-04-WIKI-PASHTO",
+    "source_id": "SRC-V3-WIKIMEDIA",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://ps.wikipedia.org/w/api.php",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 16,
+    "dataset_id": "AFG-04-WIKI-DARI-FA",
+    "source_id": "SRC-V3-WIKIMEDIA",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://fa.wikipedia.org/w/api.php",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 17,
+    "dataset_id": "AFG-04-WIKTIONARY-PASHTO",
+    "source_id": "SRC-V3-WIKIMEDIA",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://en.wiktionary.org/w/api.php",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 18,
+    "dataset_id": "AFG05-KG-015",
+    "source_id": "SRC-V3-WIKIDATA",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://query.wikidata.org/sparql",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 19,
+    "dataset_id": "AFG05-SPT-001",
+    "source_id": "SRC-V3-WIKIDATA",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://query.wikidata.org/sparql",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 20,
+    "dataset_id": "AFG-06-WDI-001",
+    "source_id": "SRC-V3-WB-WDI-API",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://api.worldbank.org/v2/country/AFG/",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 21,
+    "dataset_id": "AFG-06-IMF-WEO-OCT2026",
+    "source_id": "SRC-V3-IMF-WEO",
+    "extraction_method": "Public API",
+    "retrieval_url": "https://www.imf.org/external/datamapper/api/v1/",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  },
+  {
+    "provenance_id": 22,
+    "dataset_id": "AFG-06-WPP24-001",
+    "source_id": "SRC-V3-UN-WPP2024",
+    "extraction_method": "Direct Download",
+    "retrieval_url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+    "retrieved_at_utc": "2026-12-20T23:07:37Z",
+    "transformation_notes": "Downloaded and validated in v3.0 pipeline",
+    "lineage_parent_dataset_id": null
+  }
+]

@@ -1,0 +1,19 @@
+﻿dataset_id,flow,partner_rank,partner_country,year,share_percent,source_marker,trade_scope,source_id
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,2,India,2015,33.1,,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,2,India,2020,28.1,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,1,India,2024,38.5,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,1,Pakistan,2015,39.7,,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,1,Pakistan,2020,28.4,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,2,Pakistan,2024,38.1,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,3,Uzbekistan,2015,0.0,~0.0,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,3,Uzbekistan,2020,0.1,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,exports,3,Uzbekistan,2024,3.3,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,3,United Arab Emirates,2015,4.2,,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,1,United Arab Emirates,2020,19.1,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,1,United Arab Emirates,2024,22.0,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,2,China,2015,13.5,,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,3,China,2020,5.7,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,2,China,2024,17.9,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,1,Pakistan,2015,17.4,,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,2,Pakistan,2020,10.0,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025
+AFG-06-P2-UNSD-TRADE-PARTNERS,imports,3,Pakistan,2024,17.6,*,international merchandise trade; source table definition,SRC-UNSD-TRADING-PARTNERS-2025

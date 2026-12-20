@@ -1,0 +1,1601 @@
+{
+  "administrative_units": [
+    {
+      "table": "administrative_units",
+      "column": "admin_unit_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "administrative_units",
+      "column": "geography_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "admin_level",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "pcode",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "parent_pcode",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "name_en",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "name_fa",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "name_ps",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "cod_version",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "area_sqkm",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "centroid_lat",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "centroid_lon",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "administrative_units",
+      "column": "source_dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "ai_dataset_readiness": [
+    {
+      "table": "ai_dataset_readiness",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "modality",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "training_suitable",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "evaluation_suitable",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "retrieval_suitable",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "statistical_analysis_suitable",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "not_suitable_for_ml",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "language_codes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "dialect_provenance",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "text_encoding",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "deduplication_status",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "contamination_risk",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "privacy_review_status",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "consent_status",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "ai_dataset_readiness",
+      "column": "notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "data_quality_checks": [
+    {
+      "table": "data_quality_checks",
+      "column": "check_id",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "check_timestamp_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "completeness_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "accuracy_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "consistency_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "validity_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "uniqueness_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "timeliness_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "geographic_coverage_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "temporal_coverage_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "licensing_clarity_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "provenance_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "overall_score",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "passed",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "data_quality_checks",
+      "column": "check_notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "dataset_files": [
+    {
+      "table": "dataset_files",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 1
+    },
+    {
+      "table": "dataset_files",
+      "column": "file_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 2
+    },
+    {
+      "table": "dataset_files",
+      "column": "file_role",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "dataset_files",
+      "column": "is_primary",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
+  "dataset_sources": [
+    {
+      "table": "dataset_sources",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 1
+    },
+    {
+      "table": "dataset_sources",
+      "column": "source_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 2
+    },
+    {
+      "table": "dataset_sources",
+      "column": "relationship_role",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 3
+    }
+  ],
+  "dataset_versions": [
+    {
+      "table": "dataset_versions",
+      "column": "version_id",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "dataset_versions",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "dataset_versions",
+      "column": "version_label",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "dataset_versions",
+      "column": "release_date",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "dataset_versions",
+      "column": "change_summary",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "dataset_versions",
+      "column": "is_current",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
+  "datasets": [
+    {
+      "table": "datasets",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "datasets",
+      "column": "section_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "section_name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "title",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "description",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "category",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "subcategory",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "publisher",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "source_url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "download_url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "access_method",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "file_format",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "file_size_bytes",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "record_count",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "column_count",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "language",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "country_iso3",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "geographic_coverage",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "temporal_coverage_start",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "temporal_coverage_end",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "publication_date",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "last_updated",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "access_date",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "license_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "license",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "redistribution_allowed",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "raw_file_available",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "processed_file_available",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "source_verified",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "download_verified",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "technical_validation",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "provenance",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "extraction_method",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "sha256",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "limitations",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "quality_score",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "verification_status",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "is_derived",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "parent_dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "raw_file_paths",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "datasets",
+      "column": "processed_file_paths",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "files": [
+    {
+      "table": "files",
+      "column": "file_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "files",
+      "column": "relative_path",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "filename",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "file_role",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "file_format",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "file_size_bytes",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "sha256",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "record_count",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "column_count",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "encoding",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "is_derived",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "files",
+      "column": "created_at_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
+  "geographies": [
+    {
+      "table": "geographies",
+      "column": "geography_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "geographies",
+      "column": "geography_level",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "geographies",
+      "column": "name_en",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "geographies",
+      "column": "name_local",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "geographies",
+      "column": "country_iso3",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "geographies",
+      "column": "pcode",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "geographies",
+      "column": "parent_geography_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "geographies",
+      "column": "latitude",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "geographies",
+      "column": "longitude",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "geographies",
+      "column": "crs",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "indicators": [
+    {
+      "table": "indicators",
+      "column": "indicator_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "indicators",
+      "column": "indicator_code",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "indicators",
+      "column": "indicator_name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "indicators",
+      "column": "domain",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "indicators",
+      "column": "category",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "indicators",
+      "column": "unit",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "indicators",
+      "column": "methodology_note",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "indicators",
+      "column": "source_definition_url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "licenses": [
+    {
+      "table": "licenses",
+      "column": "license_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "licenses",
+      "column": "license_name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "licenses",
+      "column": "spdx_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "licenses",
+      "column": "license_status",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "licenses",
+      "column": "redistribution_allowed",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "licenses",
+      "column": "attribution_required",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "licenses",
+      "column": "share_alike",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "licenses",
+      "column": "commercial_use_allowed",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "licenses",
+      "column": "license_url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "licenses",
+      "column": "notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "observations": [
+    {
+      "table": "observations",
+      "column": "observation_id",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "observations",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "source_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "indicator_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "geography_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "time_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "disaggregation_dimension",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "disaggregation_value",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "value_numeric",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "value_text",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "unit",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "observation_status",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "is_derived",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "source_table",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "source_page",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "observations",
+      "column": "notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "orphan_audit_log": [
+    {
+      "table": "orphan_audit_log",
+      "column": "audit_id",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "orphan_audit_log",
+      "column": "entity_type",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "orphan_audit_log",
+      "column": "legacy_orphan_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "orphan_audit_log",
+      "column": "source_table",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "orphan_audit_log",
+      "column": "resolution_action",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "orphan_audit_log",
+      "column": "resolved_parent_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "orphan_audit_log",
+      "column": "notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "processing_runs": [
+    {
+      "table": "processing_runs",
+      "column": "run_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "processing_runs",
+      "column": "run_timestamp_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "processing_runs",
+      "column": "pipeline_stage",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "processing_runs",
+      "column": "status",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "processing_runs",
+      "column": "records_processed",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "processing_runs",
+      "column": "files_processed",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "processing_runs",
+      "column": "notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "provenance": [
+    {
+      "table": "provenance",
+      "column": "provenance_id",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "provenance",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "provenance",
+      "column": "source_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "provenance",
+      "column": "extraction_method",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "provenance",
+      "column": "retrieval_url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "provenance",
+      "column": "retrieved_at_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "provenance",
+      "column": "transformation_notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "provenance",
+      "column": "lineage_parent_dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "sources": [
+    {
+      "table": "sources",
+      "column": "source_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "sources",
+      "column": "title",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "sources",
+      "column": "publisher",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "sources",
+      "column": "source_type",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "sources",
+      "column": "publication_date",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "sources",
+      "column": "reference_period",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "sources",
+      "column": "url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "sources",
+      "column": "data_extracted",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "sources",
+      "column": "redistribution_status",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "sources",
+      "column": "quality_note",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "spatial_layer_metadata": [
+    {
+      "table": "spatial_layer_metadata",
+      "column": "layer_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "file_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "crs",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "feature_count",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "geometry_type",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "bbox_minx",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "bbox_miny",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "bbox_maxx",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "bbox_maxy",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "null_geometry_count",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "valid_geometry_rate",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "spatial_layer_metadata",
+      "column": "validation_notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "survey_metadata": [
+    {
+      "table": "survey_metadata",
+      "column": "survey_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "survey_metadata",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "survey_name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "survey_period",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "producer",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "geography_coverage",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "sample_size",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "sampling_frame",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "sampling_method",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "population_weight_available",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "confidence_interval_note",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "standard_error_note",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "questionnaire_version",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "microdata_access_status",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "survey_metadata",
+      "column": "limitations",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "time_dimensions": [
+    {
+      "table": "time_dimensions",
+      "column": "time_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "time_dimensions",
+      "column": "period_label",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "time_dimensions",
+      "column": "period_type",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "time_dimensions",
+      "column": "year",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "time_dimensions",
+      "column": "month",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "time_dimensions",
+      "column": "quarter",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "time_dimensions",
+      "column": "start_date",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "time_dimensions",
+      "column": "end_date",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "time_dimensions",
+      "column": "calendar_system",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ]
+}

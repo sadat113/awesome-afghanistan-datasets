@@ -1,0 +1,9 @@
+﻿dataset_id,group,year,monthly_expenditure_per_capita,unit,source_note,source_id
+AFG-06-P2-UNDP-HH-EXPENDITURE-PC,Male-headed household,2024,1556,AFN/person/month,MSNA 2024; groups overlap and should not be summed.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-EXPENDITURE-PC,Female-headed household,2024,1500,AFN/person/month,MSNA 2024; groups overlap and should not be summed.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-EXPENDITURE-PC,Urban,2024,1780,AFN/person/month,MSNA 2024; groups overlap and should not be summed.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-EXPENDITURE-PC,Rural,2024,1482,AFN/person/month,MSNA 2024; groups overlap and should not be summed.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-EXPENDITURE-PC,Host,2024,1558,AFN/person/month,MSNA 2024; groups overlap and should not be summed.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-EXPENDITURE-PC,Internally displaced person (IDP),2024,1486,AFN/person/month,MSNA 2024; groups overlap and should not be summed.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-EXPENDITURE-PC,Returnee,2024,1587,AFN/person/month,MSNA 2024; groups overlap and should not be summed.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-EXPENDITURE-PC,National reference,2024,1555,AFN/person/month,MSNA 2024; groups overlap and should not be summed.,SRC-UNDP-ASER-2025

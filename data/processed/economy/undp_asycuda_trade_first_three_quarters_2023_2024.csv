@@ -1,0 +1,7 @@
+﻿dataset_id,metric,period,value,unit,source_note,source_id
+AFG-06-P2-UNDP-TRADE-Q1Q3,Exports,2023_Q1-Q3,1283,million US$,"Trade in goods; first three quarters only; source data cut-off September 2024, based on ASYCUDA.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-TRADE-Q1Q3,Exports,2024_Q1-Q3,1120,million US$,"Trade in goods; first three quarters only; source data cut-off September 2024, based on ASYCUDA.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-TRADE-Q1Q3,Imports,2023_Q1-Q3,6215,million US$,"Trade in goods; first three quarters only; source data cut-off September 2024, based on ASYCUDA.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-TRADE-Q1Q3,Imports,2024_Q1-Q3,7809,million US$,"Trade in goods; first three quarters only; source data cut-off September 2024, based on ASYCUDA.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-TRADE-Q1Q3,Trade deficit,2023_Q1-Q3,-4931,million US$,"Trade in goods; first three quarters only; source data cut-off September 2024, based on ASYCUDA.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-TRADE-Q1Q3,Trade deficit,2024_Q1-Q3,-6689,million US$,"Trade in goods; first three quarters only; source data cut-off September 2024, based on ASYCUDA.",SRC-UNDP-ASER-2025

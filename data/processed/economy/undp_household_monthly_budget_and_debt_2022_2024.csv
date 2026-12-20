@@ -1,0 +1,13 @@
+﻿dataset_id,metric,year,value,unit,source_note,source_id
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household income,2022,6489,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household income,2023,10671,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household income,2024,8980,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household expenditure,2022,10706,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household expenditure,2023,12874,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household expenditure,2024,11117,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household net income,2022,-4217,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household net income,2023,-2202,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Monthly household net income,2024,-2137,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Accumulated household debt,2022,59196,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Accumulated household debt,2023,48532,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-BUDGET,Accumulated household debt,2024,38234,AFN,Monthly budget values and accumulated debt from UNDP figure 26; household survey/MSNA source; not national accounts.,SRC-UNDP-ASER-2025

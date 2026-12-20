@@ -1,0 +1,9 @@
+﻿dataset_id,group,year,monthly_income_per_capita,unit,source_note,source_id
+AFG-06-P2-UNDP-HH-INCOME-PC,Male-headed household,2024,1261,AFN/person/month,"MSNA 2024; group definitions overlap (gender, location and displacement status) and should not be summed.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-INCOME-PC,Female-headed household,2024,971,AFN/person/month,"MSNA 2024; group definitions overlap (gender, location and displacement status) and should not be summed.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-INCOME-PC,Urban,2024,1576,AFN/person/month,"MSNA 2024; group definitions overlap (gender, location and displacement status) and should not be summed.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-INCOME-PC,Rural,2024,1152,AFN/person/month,"MSNA 2024; group definitions overlap (gender, location and displacement status) and should not be summed.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-INCOME-PC,Host,2024,1260,AFN/person/month,"MSNA 2024; group definitions overlap (gender, location and displacement status) and should not be summed.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-INCOME-PC,Internally displaced person (IDP),2024,1182,AFN/person/month,"MSNA 2024; group definitions overlap (gender, location and displacement status) and should not be summed.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-INCOME-PC,Returnee,2024,1288,AFN/person/month,"MSNA 2024; group definitions overlap (gender, location and displacement status) and should not be summed.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-HH-INCOME-PC,National reference,2024,1256,AFN/person/month,"MSNA 2024; group definitions overlap (gender, location and displacement status) and should not be summed.",SRC-UNDP-ASER-2025

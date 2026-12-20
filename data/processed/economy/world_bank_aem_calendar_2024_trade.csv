@@ -1,0 +1,7 @@
+﻿dataset_id,metric,period,value,unit,yoy_change_percent,source_note,source_id
+AFG-06-P2-WB-AEM-2024-TRADE,Exports,calendar_year_2024,1.9,billion US$,-12,"Exports fell 12% in 2024; report says food exports grew 4% to US$1.31bn, coal exports fell 64% to US$92m.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-TRADE,Imports,calendar_year_2024,10.8,billion US$,40,Imports rose 40% from US$7.8bn in 2023.,SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-TRADE,Trade deficit,calendar_year_2024,8.9,billion US$,59,Equivalent to 44% of GDP; was US$5.6bn / 32% of GDP in 2023. Deficit stored as positive magnitude per source wording.,SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-TRADE,Coal exports,calendar_year_2024,92,million US$,-64,World Bank monitor reports 64% reduction in coal exports.,SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-TRADE,Textile exports,calendar_year_2024,242,million US$,-14,World Bank monitor reports 14% reduction.,SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-TRADE,Food exports,calendar_year_2024,1310,million US$,4,"World Bank monitor reports food exports at US$1.31bn, +4%.",SRC-WB-AEM-2025-02

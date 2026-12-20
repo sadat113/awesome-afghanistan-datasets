@@ -1,0 +1,11 @@
+license_id,license_name,spdx_id,license_status,redistribution_allowed,attribution_required,share_alike,commercial_use_allowed,license_url,notes
+CC0-1.0,Creative Commons Zero v1.0 Universal / Public Domain,CC0-1.0,open_redistributable,1,0,0,1,https://creativecommons.org/publicdomain/zero/1.0/,Unrestricted open reuse
+CC-BY-4.0,Creative Commons Attribution 4.0 International,CC-BY-4.0,open_redistributable,1,1,0,1,https://creativecommons.org/licenses/by/4.0/,Attribution required
+CC-BY-SA-4.0,Creative Commons Attribution-ShareAlike 4.0 International,CC-BY-SA-4.0,open_redistributable,1,1,1,1,https://creativecommons.org/licenses/by-sa/4.0/,Attribution and ShareAlike required
+CC-BY-IGO,Creative Commons Attribution 3.0 IGO (HDX / OCHA / WFP),CC-BY-3.0-IGO,open_redistributable,1,1,0,1,https://creativecommons.org/licenses/by/3.0/igo/,Intergovernmental open license
+CC-BY-3.0-IGO,Creative Commons Attribution 3.0 IGO (UN DESA WPP 2024),CC-BY-3.0-IGO,open_redistributable,1,1,0,1,https://creativecommons.org/licenses/by/3.0/igo/,UN DESA Population Division license
+ODbL-1.0,Open Database License 1.0 (OpenStreetMap / HOTOSM),ODbL-1.0,open_redistributable,1,1,1,1,https://opendatacommons.org/licenses/odbl/1-0/,OSM attribution & ShareAlike required
+IMF-TERMS,IMF Copyright and Usage Terms (Public DataMapper API),,attribution_and_terms_apply,1,1,0,0,https://www.imf.org/external/terms.htm,Non-commercial research reuse with IMF attribution
+Apache-2.0,Apache License 2.0,Apache-2.0,open_redistributable,1,1,0,1,https://www.apache.org/licenses/LICENSE-2.0,Permissive open license
+MIT,MIT License,MIT,open_redistributable,1,1,0,1,https://opensource.org/licenses/MIT,Permissive open license
+REVIEW-REQUIRED,Source Terms / Permission Review Required,,review_required,0,1,0,,,Verify publisher terms before third-party redistribution

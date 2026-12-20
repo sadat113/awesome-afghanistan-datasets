@@ -1,0 +1,82 @@
+id,ident,type,name,latitude_deg,longitude_deg,elevation_ft,continent,iso_country,iso_region,municipality,scheduled_service,icao_code,iata_code,gps_code,local_code,home_link,wikipedia_link,keywords
+35352,AF-0001,small_airport,Ajrestan Airport,33.485298,67.144096,8324,AS,AF,AF-URU,Ajrestan,no,,,,,,,
+35353,AF-0002,small_airport,Dehdadi Airport,36.646099,67.032303,1378,AS,AF,AF-BAL,Dehdadi,no,,,,,,,Camp Shaheen
+35354,AF-0003,small_airport,Charikar Airport,35.142523,69.304742,5569,AS,AF,AF-KAP,Golbahar,no,,,,,,,
+35355,AF-0004,closed,Dostmohammadkhan Kalay Airport,31.043942,64.153919,2333,AS,AF,AF-HEL,Dostmohammadkhan Kalay,no,,,,,,,
+341243,AF-0006,small_airport,Mohammad Agha Wuluswali Airport,34.171971,69.035309,,AS,AF,AF-LOG,Mohammad Agha,no,,,,,,,
+341247,AF-0007,heliport,Forward Operating Base Bostick Heliport,35.208583,71.523219,,AS,AF,AF-KNR,Naray,no,,,,,,,
+341248,AF-0008,heliport,Camp Qargha North Heliport,34.548535,69.06869,,AS,AF,AF-KAB,Kabul,no,,,,,,,Camp Phoenix
+341249,AF-0009,heliport,Camp Qargha South Heliport,34.539752,69.071963,,AS,AF,AF-KAB,Kabul,no,,,,,,,Camp Phoenix
+341250,AF-0010,heliport,Camp Warehouse Heliport,34.54016,69.30969,,AS,AF,AF-KAB,Kabul,no,,,,,,,
+341251,AF-0011,small_airport,Forward Operating Base Arian Airfield,33.50443,68.414262,7106,AS,AF,AF-GHA,Ghazni,no,,,,,,,
+341252,AF-0012,heliport,UNOCA Heliport,34.54526,69.27494,,AS,AF,AF-KAB,Kabul,no,,,,,,,
+341254,AF-0013,small_airport,Samangan Airstrip,36.282828,68.020254,,AS,AF,AF-SAM,Samangan,no,,,,,,,
+349343,AF-0014,small_airport,Salerno North Field,33.375169,69.96954,3757,AS,AF,AF-KHO,Khost,no,,,,,,,
+349344,AF-0015,small_airport,Qarghayi Airport,34.49927,70.11921,2316,AS,AF,AF-LAG,Qarghayi,no,,,,,,,
+35373,AF-0016,closed,Former Ghazni Airfield,33.5312,68.412903,7150,AS,AF,AF-GHA,Ghazni,no,,,,,,,OAGN
+31750,AF-0017,small_airport,Salerno South Airport,33.333401,69.952003,3756,AS,AF,AF-KHO,Khost,yes,,,,,,,
+35366,AF-0018,closed,Sarhawdza Landing Zone Airport,33.159585,68.821332,7060,AS,AF,AF-PKA,Sharana,no,,,,,,,AF12
+35370,AF-0019,heliport,Toorghodi Heliport,35.222198,62.2906,2600,AS,AF,AF-HER,Kara Tapa,no,OATD,,,,,,
+35371,AF-0020,small_airport,Andkhoy Airport,36.942659,65.206746,900,AS,AF,AF-FYB,Andkhoy,no,OAAK,,OAAK,,,,Andkhoi
+35375,AF-0021,small_airport,Logar Airport,33.9865,69.023102,6333,AS,AF,AF-LOG,,no,OALG,,OALG,,,,
+35376,AF-0022,small_airport,Lal (Sarjangal) Airport,34.506716,66.298068,9220,AS,AF,AF-GHO,Lal,no,,,OALL,,,,
+35377,AF-0023,small_airport,Muqur Airport,32.879601,67.848602,6600,AS,AF,AF-GHA,Muqur,no,OAMK,,OAMK,,,,
+35380,AF-0024,small_airport,Panjab Airport,34.391726,67.020445,8800,AS,AF,AF-BAM,Panjab,no,OAPJ,,OAPJ,,,,"Panyab, Panjao, Pan Jao"
+35383,AF-0025,small_airport,Taywarah Airport,33.54309,64.42542,7370,AS,AF,AF-GHO,Taywarah,no,OATW,,OATW,,,https://en.wikipedia.org/wiki/Taywara_Airport,"Teh Wareh, Tewara, Taywara"
+35384,AF-0026,small_airport,Yakawlang (Yakolang) Airport,34.513302,66.303101,8700,AS,AF,AF-GHO,Yakawlang,no,,,OAYL,,,,یکاولنگ
+604770,AF-0027,small_airport,Camp Rhino Airstrip,30.493368,64.520363,3229,AS,AF,AF-HEL,Rigestan Desert,no,,,,,,https://en.wikipedia.org/wiki/Camp_Rhino,Rhino FOB
+35359,AF04,small_airport,Helmand Airport,30.303216,61.868904,,AS,AF,AF-NIM,Tofangca,no,,,,AF04,,,
+35360,AF06,small_airport,Khwaja Ghar North Airport,37.071098,69.495003,1645,AS,AF,AF-TAK,Khwaja Ghar,no,,,,,,,Khvej Ghar North
+35361,AF07,small_airport,Khwaja Ghar South Airport,37.061623,69.487765,1645,AS,AF,AF-TAK,Khwaja Ghar,no,,,,,,,Khvej Ghar South
+35362,AF08,small_airport,Kutub Khel Airport,34.192902,69.135696,6273,AS,AF,AF-LOG,Kutub Khel,no,,,,,,,Kotubkhel
+35363,AF09,small_airport,Nayak Airport,34.687099,66.893204,8650,AS,AF,AF-BAM,Yakawlang,no,,,,,,,
+35367,AF13,small_airport,Shebartu Landing Zone Airport,34.778601,67.489557,10490,AS,AF,AF-BAM,Bum-e Shebar,no,,,,,,,Sheber Too
+35368,AF14,small_airport,Tapa Airport,32.745098,62.598701,2622,AS,AF,AF-FRA,Farah Rud,no,,,,,,,
+35369,AF15,heliport,Qara Tepa Heliport,37.423302,69.430298,1437,AS,AF,AF-TAK,Qara Tepa,yes,,,,,,,
+35357,OA1A,heliport,Marnah Ghar Heliport,32.336899,68.940598,5558,AS,AF,AF-PKA,Gomal,no,,,,,,,Forward Operating Base Carlson
+30739,OABN,small_airport,Bamyan Airport,34.808916,67.816629,8367,AS,AF,AF-BAM,Bamyan,no,OABN,BIN,OABN,,,https://en.wikipedia.org/wiki/Bamyan_Airport,Bamiyan
+30795,OABT,small_airport,Bost Airport,31.5597,64.364998,2464,AS,AF,AF-HEL,Lashkar Gah,no,OABT,BST,OABT,,,https://en.wikipedia.org/wiki/Bost_Airport,
+30815,OACC,small_airport,Chaghcharan Airport,34.526465,65.27102,7383,AS,AF,AF-GHO,Chaghcharan,no,OACC,CCN,OACC,,,https://en.wikipedia.org/wiki/Chaghcharan_Airport,Chakcharan
+35372,OADS,small_airport,Sardeh Band Airport,33.3207015991,68.6364974976,6971,AS,AF,AF-GHA,Sardeh Band,no,OADS,SBF,OADS,,,https://en.wikipedia.org/wiki/Sardeh_Band_Airport,
+300672,OADY,small_airport,Dwyer Airport,31.091265,64.066053,2380,AS,AF,AF-HEL,Reg,no,OADY,DWR,OADY,,http://militarybases.com/overseas/afghanistan/camp-dwyer/,https://en.wikipedia.org/wiki/Camp_Dwyer,
+30877,OADZ,small_airport,Darwaz Airport,38.461798,70.881606,5250,AS,AF,AF-BDS,Darwaz,no,OADZ,DAZ,OADZ,,,https://en.wikipedia.org/wiki/Darwaz_Airport,
+333168,OAEM,small_airport,Ishkashim Airport,36.71272,71.61261,8420,AS,AF,AF-BDS,Ishkashim,no,OAEM,,OAEM,,,https://en.wikipedia.org/wiki/Eshkashem_Airport,"Eshkashem Airport, Sultan Ishkashim"
+31044,OAFR,small_airport,Farah Airport,32.366667,62.165347,3083,AS,AF,AF-FRA,Farah,no,OAFR,FAH,OAFR,,,https://en.wikipedia.org/wiki/Farah_Airport,
+31065,OAFZ,small_airport,Fayzabad Airport,37.122148,70.5201,3872,AS,AF,AF-BDS,Fayzabad,yes,OAFZ,FBD,OAFZ,,,https://en.wikipedia.org/wiki/Fayzabad_Airport,
+341235,OAGN,small_airport,Ghazni Airport,33.487853,68.525243,,AS,AF,AF-GHA,Ghazni,no,OAGN,GZI,OAGN,,,https://en.wikipedia.org/wiki/Ghazni_Airport,
+35374,OAGZ,small_airport,Gardez Airport,33.627366,69.237023,7790,AS,AF,AF-PIA,Gardez,no,OAGZ,GRG,OAGZ,,,https://en.wikipedia.org/wiki/Gardez_Airport,
+31787,OAHN,small_airport,Khwahan Airport,37.890021,70.20383,3593,AS,AF,AF-BDS,Khwahan,no,OAHN,KWH,OAHN,,,https://en.wikipedia.org/wiki/Khwahan_Airport,
+5069,OAHR,large_airport,Herat - Khwaja Abdullah Ansari International Airport,34.209999,62.228298,3206,AS,AF,AF-HER,Guzara,yes,OAHR,HEA,OAHR,,,https://en.wikipedia.org/wiki/Herat_International_Airport,
+5070,OAIX,medium_airport,Bagram Airfield,34.946098,69.264999,4895,AS,AF,AF-PAR,Bagram,no,OAIX,OAI,OAIX,,,https://en.wikipedia.org/wiki/Bagram_Airfield,Bagram Air Base
+333170,OAJG,small_airport,Joghari Airport,33.158323,67.546136,8248,AS,AF,AF-GHA,Joghari,no,,,OAJG,,,,"Jaghuri, Jaghori, Jaghowri"
+5071,OAJL,medium_airport,Jalalabad Airport,34.399799,70.498596,1814,AS,AF,AF-NAN,Jalalabad,no,OAJL,JAA,OAJL,,,https://en.wikipedia.org/wiki/Jalalabad_Airport,
+5072,OAKB,large_airport,Kabul International Airport,34.565899,69.212303,5877,AS,AF,AF-KAB,Kabul,yes,OAKB,KBL,OAKB,,,https://en.wikipedia.org/wiki/Kabul_International_Airport,"Hamid Karzai International Airport, Khwaja Rawash Airport"
+32079,OAKG,small_airport,Khoja-i-Ghar Airport,37.083,69.366997,1607,AS,AF,AF-TAK,Khoja-i-Ghar,no,,,OAKG,,,,Khojaghar
+5073,OAKN,large_airport,Ahmad Shah Baba International Airport,31.505769,65.847963,3337,AS,AF,AF-KAN,Kandahar,yes,OAKN,KDH,OAKN,,,https://en.wikipedia.org/wiki/Kandahar_International_Airport,"Kandahar International Airport, Kandahar Airfield"
+332240,OAKS,medium_airport,Khost International Airport,33.284605,69.80734,4204,AS,AF,AF-KHO,Khost,yes,OAKS,KHT,OAKS,,,https://en.wikipedia.org/wiki/Khost_International_Airport,FOB Chapman
+353642,OALP,small_airport,Little Pamir Airport,37.244444,74.251944,13340,AS,AF,AF-BDS,Erghail,no,,,OALP,,,,
+5074,OAMN,medium_airport,Maymana Zahiraddin Faryabi Airport,35.930801,64.760902,2743,AS,AF,AF-FYB,Maymana,no,OAMN,MMZ,OAMN,,,https://en.wikipedia.org/wiki/Maymana_Airport,Maimana
+5075,OAMS,large_airport,Mazar-i-Sharif International Airport,36.70412,67.210459,1284,AS,AF,AF-BAL,Mazar-i-Sharif,yes,OAMS,MZR,OAMS,,,https://en.wikipedia.org/wiki/Mazar-i-Sharif_International_Airport,Mazari Sharif
+35378,OANL,small_airport,Nili Airport,33.739456,66.157408,,AS,AF,AF-DAY,Nili,no,OANL,,OANL,,,https://en.wikipedia.org/wiki/Nili_Airport,Nillli
+525033,OANZ,small_airport,Nimroz Airport,30.963333,62.060833,1581,AS,AF,AF-NIM,Ziarat-e Amiran Saseb,no,OANZ,,OANZ,,,,IMZ
+35379,OAOG,small_airport,Urgun Airport,32.931135,69.153167,7300,AS,AF,AF-PKA,Urgun,no,OAOG,URN,OAOG,,,,"Urgoon, Camp Harriman FOB"
+355707,OAQA,small_airport,Qalat Airport,32.133839,66.898917,5383,AS,AF,AF-ZAB,Qalat,no,OAQA,,OAQA,,,https://en.wikipedia.org/wiki/Qalat_Airport,
+32080,OAQM,small_airport,Koran va Monjan  Airport,36.01707,70.76085,8420,AS,AF,AF-BDS,Koran va Monjan,no,OAQM,,OAQM,,,,Kron Monjan
+31849,OAQN,small_airport,Qala-i-Naw Airport,34.985472,63.117404,2999,AS,AF,AF-BDG,Qala-i-Naw,no,OAQN,LQN,OAQN,,,https://en.wikipedia.org/wiki/Qala_i_Naw_Airport,
+35364,OARG,small_airport,Orūzgān Airport,32.9029998779,66.630897522,6725,AS,AF,AF-URU,Orūzgān,no,OARG,URZ,OARG,,,,"Uruzgan, Urozgan"
+35381,OART,small_airport,Rostaq Airport,37.10681,69.848892,4543,AS,AF,AF-TAK,Rostaq,no,OART,,OART,,,,Rustag
+35382,OARZ,small_airport,Razer Airport,36.029893,70.714159,,AS,AF,AF-BDS,Skazar,no,OARZ,KUR,OARZ,,,https://en.wikipedia.org/wiki/Razer_Airport,
+32081,OASA,small_airport,Sharana Airstrip,33.12575,68.838517,7340,AS,AF,AF-PKA,Sharana,no,OASA,OAS,OASA,,,https://en.wikipedia.org/wiki/Sharana_Airstrip,Sharana Air Base
+5076,OASD,small_airport,Shindand Air Base,33.3913,62.261002,3773,AS,AF,AF-FRA,Shindand,no,OASD,OAH,OASD,,,https://en.wikipedia.org/wiki/Shindand_Air_Base,
+5077,OASG,small_airport,Sheberghan Airport,36.751076,65.913038,1053,AS,AF,AF-JOW,Sheberghan,no,OASG,,OASG,,,https://en.wikipedia.org/wiki/Sheberghan_Airfield,
+301188,OASH,small_airport,Shank Air Base,33.922217,69.07794,6890,AS,AF,AF-LOG,Baraki Barak,no,OASH,OAA,OASH,,,https://en.wikipedia.org/wiki/Forward_Operating_Base_Shank,"Camp Dahlke, Camp Maiwand"
+35365,OASL,small_airport,Salerno Airport,33.3638,69.9561,3780,AS,AF,AF-KHO,Khost,no,OASL,OLR,OASL,,,https://en.wikipedia.org/wiki/FOB_Salerno,FOB Salerno
+32288,OASN,small_airport,Sheghnan Airport,37.497642,71.508484,6700,AS,AF,AF-BDS,Shiveh,no,OASN,SGA,OASN,,,https://en.wikipedia.org/wiki/Sheghnan_Airport,
+32449,OATN,small_airport,Tarinkot Airport,32.604198,65.865799,4429,AS,AF,AF-URU,Tarinkot,no,OATN,TII,OATN,,,https://en.wikipedia.org/wiki/Tarinkot_Airport,Tarin Kowt
+35323,OATQ,small_airport,Taleqan Airport,36.770699,69.531998,2606,AS,AF,AF-TAK,Taleqan,no,OATQ,TQN,OATQ,,,https://en.wikipedia.org/wiki/Taloqan_Airport,"Taluqan, Taloqan"
+5078,OAUZ,medium_airport,Kunduz Airport,36.6651,68.910797,1457,AS,AF,AF-KDZ,Kunduz,no,OAUZ,UND,OAUZ,,,https://en.wikipedia.org/wiki/Kunduz_Airport,Konduz
+35385,OAYQ,small_airport,Yangi Qaleh Airport,37.459,69.646599,1600,AS,AF,AF-TAK,Yangi Qaleh,no,OAYQ,,OAYQ,,,https://en.wikipedia.org/wiki/Yangi_Qaleh_Airport,Yangi Qala
+35386,OAYW,small_airport,Yawan Airport,37.563636,70.444496,5645,AS,AF,AF-BDS,Yawan,no,OAYW,,OAYW,,,https://en.wikipedia.org/wiki/Yawan_Airport,
+35387,OAZI,small_airport,Camp Shorabak Airfield,31.848735,64.223175,2943,AS,AF,AF-HEL,Lashkar Gah,no,OAZI,OAZ,OAZI,,,https://en.wikipedia.org/wiki/Camp_Shorabak,"Camp Bastion, Camp Leatherneck"
+32739,OAZJ,closed,Zaranj Airport,30.972222,61.865833,1572,AS,AF,AF-NIM,Zaranj,no,,,,,,https://en.wikipedia.org/wiki/Zaranj_Airport,"OAZJ, ZAJ"
+610229,TR-0331,closed,Delete this,-70.719342,-35.654297,,AS,AF,AF-U-A,,no,,,,,,,

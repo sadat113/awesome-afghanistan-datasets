@@ -1,0 +1,191 @@
+dataset_id,country_iso3,indicator_code,indicator_name,year,value,unit,observation_status,source_url,retrieved_at_utc
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2003,8.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2004,0.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2005,11.8,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2006,5.4,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2007,13.3,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2008,3.9,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2009,20.6,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2010,8.4,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2011,6.5,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2012,14,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2013,5.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2014,2.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2015,1,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2016,2.2,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2017,2.6,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2018,1.2,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2019,3.9,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2020,-2.4,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2021,-14.5,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2022,-6.2,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2023,2.3,percent,actual,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2024,1.9,percent,estimate,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDP_RPCH,Real GDP growth (Annual percent change),2025,1.5,percent,estimate,https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/AFG,2026-12-20T23:00:13Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2003,35.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2004,16.4,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2005,10.6,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2006,6.8,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2007,8.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2008,26.4,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2009,-6.8,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2010,2.2,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2011,11.8,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2012,6.4,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2013,7.4,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2014,4.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2015,-0.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2016,4.4,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2017,5,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2018,0.6,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2019,2.3,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2020,5.6,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2021,7.8,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2022,10.6,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2023,-7.7,percent,actual,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2024,-4.3,percent,estimate,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,PCPIPCH,"Inflation rate, average consumer prices (Annual percent change)",2025,3.6,percent,estimate,https://www.imf.org/external/datamapper/api/v1/PCPIPCH/AFG,2026-12-20T23:00:14Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2002,4.367,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2003,4.553,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2004,5.146,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2005,6.167,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2006,6.925,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2007,8.556,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2008,10.297,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2009,12.066,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2010,15.325,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2011,17.89,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2012,20.293,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2013,20.17,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2014,20.616,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2015,20.057,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2016,18.02,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2017,18.883,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2018,18.336,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2019,18.876,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2020,20.136,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2021,14.278,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2022,14.501,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2023,17.248,billions USD,actual,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2024,17.817,billions USD,estimate,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPD,"GDP, current prices (Billions of U.S. dollars)",2025,19.711,billions USD,estimate,https://www.imf.org/external/datamapper/api/v1/NGDPD/AFG,2026-12-20T23:00:20Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2002,207.946,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2003,201.051,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2004,218.461,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2005,252.618,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2006,272.189,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2007,330.295,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2008,389.63,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2009,440.607,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2010,543.652,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2011,611.642,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2012,666.089,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2013,639.473,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2014,630.136,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2015,594.213,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2016,520.267,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2017,529.773,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2018,499.799,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2019,499.762,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2020,516.664,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2021,356.063,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2022,357.347,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2023,416.066,USD per capita,actual,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2024,417.767,USD per capita,estimate,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,NGDPDPC,"GDP per capita, current prices (U.S. dollars per capita)",2025,449.56,USD per capita,estimate,https://www.imf.org/external/datamapper/api/v1/NGDPDPC/AFG,2026-12-20T23:00:21Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2002,-0.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2003,-2.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2004,-2.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2005,-0.9,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2006,0.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2007,-2.5,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2008,-3.9,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2009,-1.8,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2010,0.9,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2011,-0.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2012,0.2,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2013,-0.6,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2014,-1.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2015,-1.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2016,0.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2017,-0.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2018,1.6,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2019,-1.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2020,-2.2,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2021,-0.5,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2022,-1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2023,-1.3,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2024,-0.5,percent of GDP,estimate,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXCNL_NGDP,General government net lending/borrowing (% of GDP),2025,-0.5,percent of GDP,estimate,https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/AFG,2026-12-20T23:00:22Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2002,346,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2003,270.6,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2004,245,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2005,206.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2006,23,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2007,20.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2008,19.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2009,16.2,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2010,7.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2011,7.5,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2012,6.8,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2013,6.9,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2014,8.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2015,9.2,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2016,8.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2017,8,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2018,7.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2019,6.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2020,7.3,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2021,11.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2022,10.6,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2023,8.3,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2024,8.9,percent of GDP,estimate,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,GGXWDG_NGDP,General government gross debt (% of GDP),2025,7.6,percent of GDP,estimate,https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/AFG,2026-12-20T23:00:23Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2002,33.9,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2003,29.6,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2004,37.2,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2005,30.2,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2006,20.8,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2007,63.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2008,33.8,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2009,41.6,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2010,29.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2011,26.6,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2012,10.9,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2013,1.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2014,6.5,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2015,3.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2016,9,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2017,7.6,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2018,12.1,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2019,11.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2020,14,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2021,-0.3,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2022,-18.7,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2023,-20.4,percent of GDP,actual,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2024,-36.7,percent of GDP,estimate,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,BCA_NGDPD,Current account balance (% of GDP),2025,-37.9,percent of GDP,estimate,https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/AFG,2026-12-20T23:00:24Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2002,21,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2003,22.645,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2004,23.554,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2005,24.411,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2006,25.443,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2007,25.903,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2008,26.427,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2009,27.385,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2010,28.19,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2011,29.249,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2012,30.466,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2013,31.541,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2014,32.716,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2015,33.753,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2016,34.636,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2017,35.643,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2018,36.687,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2019,37.769,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2020,38.972,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2021,40.099,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2022,40.579,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2023,41.455,millions,actual,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2024,42.647,millions,estimate,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z
+AFG-06-IMF-WEO-OCT2026,AFG,LP,Population (Millions of people),2025,43.844,millions,estimate,https://www.imf.org/external/datamapper/api/v1/LP/AFG,2026-12-20T23:00:25Z

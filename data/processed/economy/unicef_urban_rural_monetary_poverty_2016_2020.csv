@@ -1,0 +1,5 @@
+﻿dataset_id,location,year,poverty_rate_percent,source_note,source_id
+AFG-06-P2-UNICEF-POVERTY-URBAN-RURAL,Urban,2016,41.6,UNICEF 2021 text based on ALCS 2016/17 and IE-LFS 2019/20; report rounds the latest national figure differently in two sections.,SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-POVERTY-URBAN-RURAL,Urban,2020,47.0,UNICEF 2021 text based on ALCS 2016/17 and IE-LFS 2019/20; report rounds the latest national figure differently in two sections.,SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-POVERTY-URBAN-RURAL,Rural,2016,58.2,UNICEF 2021 text based on ALCS 2016/17 and IE-LFS 2019/20; report rounds the latest national figure differently in two sections.,SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-POVERTY-URBAN-RURAL,Rural,2020,46.7,UNICEF 2021 text based on ALCS 2016/17 and IE-LFS 2019/20; report rounds the latest national figure differently in two sections.,SRC-UNICEF-SITAN-2021

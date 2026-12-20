@@ -1,0 +1,6 @@
+﻿dataset_id,group,year,gini_index,scale,source_note,source_id
+AFG-06-P2-UNICEF-GINI,National,2012,0.33,0=perfect equality; 1=perfect inequality,"UNICEF 2021 report quoting the 2011/12, 2016/17 and 2019/20 surveys; 2020 is the survey period label.",SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-GINI,National,2016,0.31,0=perfect equality; 1=perfect inequality,"UNICEF 2021 report quoting the 2011/12, 2016/17 and 2019/20 surveys; 2020 is the survey period label.",SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-GINI,National,2020,0.3,0=perfect equality; 1=perfect inequality,"UNICEF 2021 report quoting the 2011/12, 2016/17 and 2019/20 surveys; 2020 is the survey period label.",SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-GINI,Urban,2020,0.32,0=perfect equality; 1=perfect inequality,"UNICEF 2021 report quoting the 2011/12, 2016/17 and 2019/20 surveys; 2020 is the survey period label.",SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-GINI,Rural,2020,0.26,0=perfect equality; 1=perfect inequality,"UNICEF 2021 report quoting the 2011/12, 2016/17 and 2019/20 surveys; 2020 is the survey period label.",SRC-UNICEF-SITAN-2021

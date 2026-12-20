@@ -1,0 +1,10 @@
+﻿dataset_id,metric,year,value_percent,unit,source_note,source_id
+AFG-06-P2-UNDP-SII-TIME,SII headcount ratio,2022,85,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-TIME,SII headcount ratio,2023,69,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-TIME,SII headcount ratio,2024,75,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-TIME,SII intensity,2022,54,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-TIME,SII intensity,2023,51,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-TIME,SII intensity,2024,52,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-TIME,SII index,2022,46,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-TIME,SII index,2023,35,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-TIME,SII index,2024,39,percent,"UNDP Subsistence Insecurity Index calculated from MSNA; multidimensional subsistence insecurity, not monetary poverty rate.",SRC-UNDP-ASER-2025

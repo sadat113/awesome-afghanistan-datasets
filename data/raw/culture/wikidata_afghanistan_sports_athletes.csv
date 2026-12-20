@@ -1,0 +1,4100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sparql xmlns='http://www.w3.org/2005/sparql-results#'>
+	<head>
+		<variable name='person'/>
+		<variable name='personLabel'/>
+		<variable name='sportLabel'/>
+		<variable name='birth'/>
+	</head>
+	<results>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35779401</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-12-25T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Yousuf Zazai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35779454</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Shawkat Zaman</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35779501</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-10-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Asadullah Matani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35779634</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-07-25T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rahim Mangal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35780586</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-03-28T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mujeeb Ur Rahman</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35780635</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rashid Zadran</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35781680</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Javid Rahimi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35781720</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-12-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nijat Masood</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35782759</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-09-26T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ghamai Zadran</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35782805</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-11-13T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Kabir Alikhail</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35782848</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-03-24T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Azmatullah Omarzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35782889</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-01-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fitratullah Khawari</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35782932</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-09-22T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Sardar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35783936</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-09-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zahir Shehzad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35783985</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-01-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Muslim Musa</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35784037</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-02-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Munir Ahmad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35789106</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-05-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sayed Nasratullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35951790</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rokhan Zarmalwal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35952969</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-12-12T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ibrahim Zadran</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35953048</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-02-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Wafadar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35953123</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-12-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Waqarullah Ishaq</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q35954263</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Riaz</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q36288110</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-12-12T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Darwish Rasooli</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q36288194</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-12-13T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Tariq Stanikzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q36298909</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamayun Omar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q36445662</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sadiq Farhad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q36778512</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Bakhtarullah Atal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q36778597</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-11-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ehsan Mangal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q36778683</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-05-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ihsanullah Mandozai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39073554</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-06-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Arif Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39073555</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-09-07T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Tahir Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39073609</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zia-ul-Haq</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39073690</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ajmal Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39073794</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-10-17T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ziaur Rahman</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39359932</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-11-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Juma Gul</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39369120</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-03-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nasir Totakhil</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39369167</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-05-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Batin Shah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39471997</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-01-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Qasim OryaKhail</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39721989</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-09-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ikram Alikhil</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39723057</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Samim Sultani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39741015</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-08-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fazal Zazai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q39996007</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-06-16T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sayed Abdullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q40010950</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nawab Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q40014238</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-11-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Imran Mohammadi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q40083664</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-05-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Haji Murad Muradi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q40090941</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Dawlat Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q40092625</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1993-09-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rahmatullah Sahaq</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q40100004</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-10-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Perwez Malikzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q40552246</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Javeed Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q40567185</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-01-13T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Omran Haydary</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42293085</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zahid Zakhail</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42293086</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-03-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Baheer Shah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42293147</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1993-06-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Shir Shirzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42293149</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2003-05-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Farhan Zakhil</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42293178</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Shakirullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42324247</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-03-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Bahar Shinwari</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42324315</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-01-04T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Nasir</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42324535</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Javid Zadran</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42324538</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Noorullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42324541</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-03-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Malik Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42324542</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-02-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khairullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42394827</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-04-08T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sadam Mangal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42522239</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-03-14T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Farmanullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42522250</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-05-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ahsanullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42522259</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-12-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Said Mutabar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42523078</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-01-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Zahir</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42523096</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-03-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khalid Zahidi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42886082</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-01-04T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Dastagir Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42886085</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-04-18T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Shah Zaib</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42886334</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2003-09-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Asif Musazai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q42886339</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-02-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Haqmal Arya</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43181870</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-09-22T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fazalhaq Farooqi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43305222</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-01-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Waqar Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43380274</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Dilawar Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43380480</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-03-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Alam</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43380485</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1993-06-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Wasim</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43380485</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-04-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Wasim</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43384559</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Baqi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43384685</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-09-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Imran</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43384711</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2003-03-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Jamshid Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43388430</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nazir Ahmad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43388443</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-10-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Samiullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43388560</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-05-22T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Tamim</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43388586</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Yahya Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43388601</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ziaulhaq</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43744862</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Kabir</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43968530</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2002-02-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal>Q43968530</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43968538</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-05-08T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Attaullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q43969211</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-05-08T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Wali Bahadur</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q44591684</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-12-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Janat Gul</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q44933660</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1978-06-08T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Izatullah Safi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q44958349</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-08-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Qais Ahmad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q45172201</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Afzal Zazai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q45183366</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-07-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Naqib Nangarhari</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q45811909</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Jawid Safi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q47782443</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-03-17T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Bismillah Jan Shinwari</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q48970385</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-06-26T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Inamullah Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q48970511</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-02-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ezatullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q48970513</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Rahman</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q50326893</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zahidullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q1953427</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1988-09-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Muqadar Qazizadah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q1955577</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-09-18T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mustafa Zhobel</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2038586</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-11-28T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nawroz Mangal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2092584</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1926-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Ahad Kharot</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2127410</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-05-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rahman Ali Nazari</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2210056</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1985-09-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Saboor Khalili</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2220835</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-02-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sandjar Ahmadi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2228517</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1980-02-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sayeed Tahir Shah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2281878</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-12-27T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sidiq Walizada</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2836101</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1985-09-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ali Amiri</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2851900</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-02-28T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Karim Sadiq</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q2886765</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1981-12-27T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Bashir Ahmad Saadat</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3066169</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1987-06-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Israfeel Kohistani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3131329</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1987-05-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zohib Islam Amiri</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3131329</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-02-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zohib Islam Amiri</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3318971</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1979-11-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Zaki</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3532274</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-08-07T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Shafiqullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3532282</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-02-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Shabir Noori</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3532293</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-05-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nasratullah Nasrat</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3532304</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1983-10-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ahmed Shah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3532340</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hasti Gul</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3535071</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-07-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Shahzad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3535079</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1988-07-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Noor Ali</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3535085</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-09-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Raees Ahmadzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3535091</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1988-06-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mirwais Ashraf</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q3565117</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-06-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Waheed Nadeem</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4665551</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1986-06-08T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Maroof Gullestani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4665710</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1981-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Salem Jamshid</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4690411</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-11-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Aftab Alam</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4695396</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1982-02-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ahmad Khesraw</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4695433</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1983-01-21T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ahmad Nasir Safi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4695444</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1972-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ahmad Rahil Fourmoli</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4696078</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1977-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ahmed Zia Azimi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4724568</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ali Ahmadi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4724740</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ali Danish</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4724913</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1977-02-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ali Jan Faizi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4725103</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1983-06-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ali Omari</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4725265</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1985-10-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ali Yarzada</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4803289</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Asadullah Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4832686</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1980-07-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Aziz Rohallah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q4867545</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1980-03-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Basir Kamrani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5242374</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1988-03-19T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Dawlat Zadran</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5368846</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1986-05-17T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Emal Gariwal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5389549</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1982-09-08T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Eris Muhandes</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5431082</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-10-22T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Faisal Sakhizada</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5557590</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ghulam Hazrat Niazi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5565512</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-12-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Masihullah Barakzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5644735</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1981-10-09T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamidullah Yousafzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5644735</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1981-12-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamidullah Yousafzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5646506</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-08-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamza Hotak</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5723597</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-11-21T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mujtaba Faiz</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5792444</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sayed Maqsood Hashemi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5907943</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1980-01-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Qais Khedri</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q5972398</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-05-12T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Raza Mahmoudi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6164440</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-07-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zakria Rezai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6393552</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1956-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Keramuddin Keram</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6399423</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1984-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khaleqdaad Noori</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6509369</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1950-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Ghafoor Assar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6874772</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mirwais Naziri</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6891948</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1980-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Fazel Bratyan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6892166</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1987-07-07T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Mashriqi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6892231</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1982-03-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Nader Aimi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6959990</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1979-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Najiballah Zarimi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q6983433</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1985-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nazib Nadvi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q7283504</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1993-07-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rahmat Shah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q7399878</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1957-05-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Said Azimshah Garibzada</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q7676727</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1975-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Taj Malik</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q8048060</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-07-25T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Yamin Ahmadzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q8065876</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-03-16T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zamir Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q9138107</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Ghafoor Yusufzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q9138112</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1923-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Hamid Tajik</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q9138121</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1923-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Shacour Azimi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q9383366</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1923-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Yar Mohammed Barakzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q10331489</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohamed Anwar Kharot</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q10331491</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Sarwar Yousafzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q10554064</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-06-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Faysal Shayesteh</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q10554064</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-06-21T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Faysal Shayesteh</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q10974746</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-05-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Izatullah Dawlatzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q11784661</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1926-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Anwal Afzal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q11784663</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Ibrahim Gharzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q12719856</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abul Djabar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q12982915</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-01-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Javed Ahmadi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q12985290</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-04-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Noor-ul-Haq</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q12987967</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1987-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mumtaz Habib</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q14454175</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-10-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Farshad Noor</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q14955870</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-07-24T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mustafa Azadzoy</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q15519098</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-02-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Javier Fernández Abruñedo</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q15841587</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-06-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Rafi Barekzay</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q15841587</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Rafi Barekzay</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q16068811</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-11-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Emran Barakzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q16728397</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1987-08-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zamir Daudi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q16908873</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-10-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hassan Amin</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q16908873</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-10-12T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hassan Amin</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q16910049</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-03-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Amredin Sharifi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q16910049</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-07-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Amredin Sharifi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q16914038</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-03-21T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Farzad Ataie</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q16914038</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-12-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Farzad Ataie</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q17198676</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-05-24T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamid Sadid</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q17403345</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-11-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Usman Ghani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q17496331</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-01-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sharafuddin Ashraf</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q17496549</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1993-12-21T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nasir Jamal</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q18129400</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1993-08-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Afsar Zazai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q18411512</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1978-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Elyas Manochehr</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q18411512</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Elyas Manochehr</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q18413269</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-03-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Kawash Haidari</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q18413288</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1985-07-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khoda Dad Zahir</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q18888464</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mir Ali Asghar Akbarzada</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q19517845</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-11-04T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hashmatullah Shahidi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q19661084</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sayed Ali Reza Aghazada Sadat</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q19959942</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1993-03-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khalid Ahmad Irfan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q20172825</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-06-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fardeen Kohistani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q20630457</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-02-07T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdullah Adil</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q20630461</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-08-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fareed Ahmad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q20716779</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-12-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Mujtaba</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q20972445</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-01-25T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Omid Popalzay</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21063651</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1988-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Shamila Kohestani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21063693</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-10-12T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohibullah Oryakhail</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21180926</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-08-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Norlla Amiri</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21620696</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-08-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Anwar Akbari</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21621685</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-09-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rashid Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21623048</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-02-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Najeeb Tarakai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21642254</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1987-02-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khaibar Amani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21642662</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rokhan Barakzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21834508</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-01-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ovays Azizi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21872478</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-11-27T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Anoush Dastgir</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q21978539</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-04-04T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Kanischka Taher</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q22004826</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-03-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sayed Mohammad Hashemi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q22005562</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-11-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Roholla Iqbalzadeh</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q22278587</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-12-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zahir Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q23664890</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-07-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zakiullah Zaki</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q23731776</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-11-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fareed Sadat</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q23771363</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-04-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Modjieb Jamali</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q23822742</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-09-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Naseer Jamali</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q24204647</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-05-26T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>David Najem</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q24263571</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1977-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ahmed Shah Pakteen</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q24565429</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-01-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fardin Hakimi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q24565429</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-09-05T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fardin Hakimi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q25915989</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-08-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Karim Janat</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q25915993</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-12-28T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ihsanullah Janat</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q26817999</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-11-04T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Milad Intezar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q26837392</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-02-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sabahoon Qaume</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q27049259</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-09-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Naveen-ul-Haq</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q27107129</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-09-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Maziar Kouhyar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q27469945</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-01-13T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Saber Azizi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28007060</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1975-05-16T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ahmed Shah Durrani</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28020300</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-03-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hazratullah Zazai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28534195</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-01-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khaibar Omar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28534237</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-01-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Waheedullah Shafaq</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28534240</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-11-16T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Younas Ahmadzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28534267</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-02-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Shahidullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28536843</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Imran Janat</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28536845</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-11-28T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rahmanullah Gurbaz</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28536847</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-12-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ziaurrahman Akbar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28549249</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-02-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fazal Niazai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28549875</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-12-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nasir Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28595340</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1995-10-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Nawaz Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28607759</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1998-12-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Ibrahim</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28674191</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-03-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Noor Husin</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28839965</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-05-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Edriss Hushmand</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28840127</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-08-23T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Noor Zadran</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28946657</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1988-11-25T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mustafa Afshar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28947882</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1989-11-08T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Asadullah Rezai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28951868</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-06-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamidullah Wakily</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28951868</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-06-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamidullah Wakily</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28967811</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1994-04-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Jabar Sharza</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q28967811</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1996-04-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Jabar Sharza</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q99156244</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1999-11-29T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Wahidullah Ali</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q99196832</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1980-10-10T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Jalat Khan</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q99274199</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1980-01-03T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Abdul Latif Ayoubi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q100291462</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Haseebullah</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q104839959</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2002-09-09T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Mohammad Saleem</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q105718945</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2006-06-11T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zinab Nawazi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q108412125</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2002-03-18T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal>Q108412125</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q108670986</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Azizullah Fazli</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q110062899</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Sahar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q110652549</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1997-11-15T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Farkhunda Muhtaj</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q112120864</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Roya Samim</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q113844011</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Rozma Ghafouri</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q114974258</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-03-13T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Seyed Hossein Mousavi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q115492092</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2002-01-14T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Fatima Yousufi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q115492349</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Manozh Noori</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q115733297</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2007-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Allah Mohammad Ghazanfar</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q121864067</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Yama Sherzad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q124416924</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2005-03-07T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Naveed Zadran</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q124800841</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2000-09-30T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamid Reza Hossaini</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q124880075</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2003-06-25T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ijaz Ahmad Ahmadzai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q130457535</uri>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Najib Taraky</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q131140332</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1976-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Allah Dad Noori</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q131631282</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2002-02-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ismat Alam</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q131747162</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2001-02-28T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khalil Gurbaz</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q131936289</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2004-12-21T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Khalil Ahmed</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>cricket</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q133459646</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>2003-05-24T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Elias Mohammad</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q219090</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-07-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zomhan Habibi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q227498</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1990-05-02T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Zubayr Amiri</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q264380</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1980-02-16T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Raza Razai</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q288008</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1957-01-01T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Ali Askar Lali</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q1518414</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1991-09-18T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Gholam Reza Yaqoubi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q1573404</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1992-02-06T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>Hamidullah Karimi</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q1585286</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1982-02-12T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>H. A. Habib</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+		<result>
+			<binding name='person'>
+				<uri>http://www.wikidata.org/entity/Q1585286</uri>
+			</binding>
+			<binding name='birth'>
+				<literal datatype='http://www.w3.org/2001/XMLSchema#dateTime'>1982-02-20T00:00:00Z</literal>
+			</binding>
+			<binding name='personLabel'>
+				<literal xml:lang='en'>H. A. Habib</literal>
+			</binding>
+			<binding name='sportLabel'>
+				<literal xml:lang='en'>association football</literal>
+			</binding>
+		</result>
+	</results>
+</sparql>

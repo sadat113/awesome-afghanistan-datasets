@@ -1,0 +1,19 @@
+﻿dataset_id,metric,location,year,value_percent,source_note,source_id
+AFG-06-P2-UNDP-SII-LOCATION,SII headcount ratio,Urban,2022,78,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII headcount ratio,Urban,2023,55,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII headcount ratio,Urban,2024,63,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII headcount ratio,Rural,2022,87,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII headcount ratio,Rural,2023,74,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII headcount ratio,Rural,2024,78,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII intensity,Urban,2022,51,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII intensity,Urban,2023,49,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII intensity,Urban,2024,50,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII intensity,Rural,2022,55,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII intensity,Rural,2023,51,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII intensity,Rural,2024,53,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII index,Urban,2022,39,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII index,Urban,2023,27,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII index,Urban,2024,31,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII index,Rural,2022,48,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII index,Rural,2023,38,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025
+AFG-06-P2-UNDP-SII-LOCATION,SII index,Rural,2024,41,UNDP figure 20; MSNA. Rural-urban estimates.,SRC-UNDP-ASER-2025

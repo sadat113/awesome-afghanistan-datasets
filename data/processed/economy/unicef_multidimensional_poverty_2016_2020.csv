@@ -1,0 +1,7 @@
+﻿dataset_id,group,year,mpi_poverty_rate_percent,source_note,source_id
+AFG-06-P2-UNICEF-MPI,National,2016,52.0,UNICEF 2021 report citing NSIA / IE-LFS and Afghanistan MPI. Slight variations due rounding/source definitions exist across the report; preserve cited section.,SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-MPI,National,2020,49.0,UNICEF 2021 report citing NSIA / IE-LFS and Afghanistan MPI. Slight variations due rounding/source definitions exist across the report; preserve cited section.,SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-MPI,Urban,2016,18.1,UNICEF 2021 report citing NSIA / IE-LFS and Afghanistan MPI. Slight variations due rounding/source definitions exist across the report; preserve cited section.,SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-MPI,Urban,2020,21.8,UNICEF 2021 report citing NSIA / IE-LFS and Afghanistan MPI. Slight variations due rounding/source definitions exist across the report; preserve cited section.,SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-MPI,Rural,2016,61.1,UNICEF 2021 report citing NSIA / IE-LFS and Afghanistan MPI. Slight variations due rounding/source definitions exist across the report; preserve cited section.,SRC-UNICEF-SITAN-2021
+AFG-06-P2-UNICEF-MPI,Rural,2020,56.4,UNICEF 2021 report citing NSIA / IE-LFS and Afghanistan MPI. Slight variations due rounding/source definitions exist across the report; preserve cited section.,SRC-UNICEF-SITAN-2021

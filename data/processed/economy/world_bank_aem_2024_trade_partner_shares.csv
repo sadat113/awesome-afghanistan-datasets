@@ -1,0 +1,10 @@
+﻿dataset_id,flow,rank,partner_country,share_percent,year,source_note,source_id
+AFG-06-P2-WB-AEM-2024-PARTNERS,exports,1,Pakistan,45,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-PARTNERS,exports,2,India,34,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-PARTNERS,exports,3,Iran,3,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-PARTNERS,exports,4,Kazakhstan,3,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-PARTNERS,exports,5,Uzbekistan,3,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-PARTNERS,imports,1,Iran,30,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-PARTNERS,imports,2,United Arab Emirates,19,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-PARTNERS,imports,3,Pakistan,16,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
+AFG-06-P2-WB-AEM-2024-PARTNERS,imports,4,China,7,2024,"Approximate percent share as stated in World Bank Afghanistan Economic Monitor, February 2025.",SRC-WB-AEM-2025-02
