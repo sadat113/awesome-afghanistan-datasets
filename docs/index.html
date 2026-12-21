@@ -78,8 +78,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
   <style>
     :root {
@@ -353,18 +353,35 @@
                   <h2 class="font-display text-lg font-bold text-white" data-i18n="map_title">34-Province Interactive Intelligence Map</h2>
                   <p class="text-xs text-slate-400" data-i18n="map_sub">Click any province to inspect full Dari/Pashto profile, facilities, seismic risk &amp; climate warming</p>
                 </div>
-                <select id="choropleth-metric" class="bg-[#080a0f] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
-                  <option value="education_facilities">Choropleth: Schools &amp; Universities</option>
-                  <option value="health_facilities">Choropleth: Health Facilities</option>
-                  <option value="earthquakes_total">Choropleth: Earthquakes (1900-2026)</option>
-                </select>
+                <div class="flex flex-wrap gap-2">
+                  <select id="map-basemap" class="bg-[#080a0f] border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-xs text-[#f3d46b]">
+                    <option value="carto">Base: Dark Matter</option>
+                    <option value="satellite">Base: Satellite Imagery</option>
+                    <option value="osm">Base: OpenStreetMap</option>
+                    <option value="vector">Base: Pure Vector Dark (Zero-Tile)</option>
+                  </select>
+                  <select id="choropleth-metric" class="bg-[#080a0f] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
+                    <option value="education_facilities">Color: Schools &amp; Universities</option>
+                    <option value="health_facilities">Color: Health Facilities</option>
+                    <option value="earthquakes_total">Color: Earthquakes (1900-2026)</option>
+                    <option value="warming_delta_c">Color: 45y Climate Warming (°C)</option>
+                  </select>
+                  <select id="map-province-jump" class="bg-[#080a0f] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-emerald-300">
+                    <option value="">Fly to Province...</option>
+                  </select>
+                </div>
               </div>
-              <div class="flex flex-wrap gap-3 text-xs">
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-eq" checked class="accent-[#ef4444]" /> Major Earthquakes (M≥5.5)</label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-airports" checked class="accent-[#d4af37]" /> 81 Airports</label>
+              <div class="flex flex-wrap gap-2.5 text-xs">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-eq" checked class="accent-[#ef4444]" /> Earthquakes M≥5.5</label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-heritage" checked class="accent-[#d4af37]" /> UNESCO &amp; Heritage</label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-airports" checked class="accent-[#38bdf8]" /> 81 Airports</label>
                 <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-health" class="accent-[#10b981]" /> 641 Health Facilities</label>
+                <button onclick="resetMapView()" class="ms-auto px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">Reset View</button>
               </div>
-              <div id="map"></div>
+              <div class="relative">
+                <div id="map"></div>
+                <div id="map-legend" class="absolute bottom-3 start-3 z-[400] px-3 py-2 rounded-xl bg-[#07080b]/90 border border-white/15 text-[11px] text-slate-200 backdrop-blur pointer-events-none"></div>
+              </div>
             </div>
 
             <!-- Province Profile Side Panel -->
@@ -644,7 +661,10 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     let charts = {};
     let mapInstance = null;
     let adm1GeoLayer = null;
-    let layers = { eq: null, airports: null, health: null };
+    let layers = { eq: null, airports: null, health: null, heritage: null };
+    let activeBaseLayer = null;
+    let baseLayers = {};
+    let mapReadyPromise = null;
     let sqlDb = null;
     let lastSqlResult = null;
     let activeCultureSub = 'heritage';
@@ -811,69 +831,167 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     function getChoroplethColor(val, metric) {
       if (metric === 'earthquakes_total') return val > 500 ? '#dc2626' : val > 150 ? '#ef4444' : val > 40 ? '#b91c1c' : val > 10 ? '#7f1d1d' : '#1e293b';
       if (metric === 'health_facilities') return val > 40 ? '#10b981' : val > 20 ? '#059669' : val > 10 ? '#047857' : val > 3 ? '#065f46' : '#1e293b';
+      if (metric === 'warming_delta_c') return val >= 1.25 ? '#dc2626' : val >= 1.1 ? '#f59e0b' : val >= 0.95 ? '#d4af37' : '#059669';
       return val > 250 ? '#d4af37' : val > 120 ? '#10b981' : val > 50 ? '#059669' : val > 15 ? '#065f46' : '#1e293b';
     }
 
-    async function initMap() {
-      if (mapInstance) { setTimeout(() => mapInstance.invalidateSize(), 120); return; }
-      mapInstance = L.map('map').setView([33.9391, 67.71], 6);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(mapInstance);
-      const gj = await (await fetch('data/afg_adm1.geojson')).json();
-      const provMap = Object.fromEntries(DATA.provinces.map(p => [p.province_en.toLowerCase(), p]));
-
-      const styleFeature = (f) => {
-        const metric = document.getElementById('choropleth-metric').value;
-        const p = provMap[(f.properties?.shapeName || '').toLowerCase()];
-        const val = p ? (p[metric] || 0) : 0;
-        return { color: '#ffffff', weight: 1, opacity: 0.35, fillColor: getChoroplethColor(val, metric), fillOpacity: 0.45 };
+    function updateMapLegend(metric) {
+      const el = document.getElementById('map-legend');
+      if (!el) return;
+      const legends = {
+        education_facilities: '<b>Schools:</b> <span style="color:#d4af37">■ >250</span> · <span style="color:#10b981">■ 120-250</span> · <span style="color:#059669">■ 50-120</span> · <span style="color:#065f46">■ 15-50</span>',
+        health_facilities: '<b>Hospitals:</b> <span style="color:#10b981">■ >40</span> · <span style="color:#059669">■ 20-40</span> · <span style="color:#047857">■ 10-20</span> · <span style="color:#065f46">■ 3-10</span>',
+        earthquakes_total: '<b>Earthquakes:</b> <span style="color:#dc2626">■ >500</span> · <span style="color:#ef4444">■ 150-500</span> · <span style="color:#b91c1c">■ 40-150</span> · <span style="color:#7f1d1d">■ 10-40</span>',
+        warming_delta_c: '<b>45y Warming:</b> <span style="color:#dc2626">■ ≥1.25°C</span> · <span style="color:#f59e0b">■ 1.1°C</span> · <span style="color:#d4af37">■ 0.95°C</span> · <span style="color:#059669">■ &lt;0.95°C</span>',
       };
+      el.innerHTML = legends[metric] || '';
+    }
 
-      adm1GeoLayer = L.geoJSON(gj, {
-        style: styleFeature,
-        onEachFeature: (f, layer) => {
-          const name = f.properties?.shapeName || 'Province';
-          const p = provMap[name.toLowerCase()];
-          layer.bindTooltip(`<b>${name}</b> ${p?.province_fa ? '(' + p.province_fa + ')' : ''}<br/>Hospitals: ${p?.health_facilities ?? 0} | Schools: ${p?.education_facilities ?? 0} | Earthquakes: ${p?.earthquakes_total ?? 0}`);
-          layer.on('click', () => { if (p) selectProvince(p); });
-          layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: '#d4af37', fillOpacity: 0.7 }));
-          layer.on('mouseout', () => adm1GeoLayer.resetStyle(layer));
+    function resetMapView() {
+      if (mapInstance && adm1GeoLayer) {
+        mapInstance.fitBounds(adm1GeoLayer.getBounds(), { padding: [18, 18] });
+      } else if (mapInstance) {
+        mapInstance.setView([33.9391, 67.71], 6);
+      }
+    }
+
+    async function initMap() {
+      if (mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 180);
+        return;
+      }
+      if (mapReadyPromise) return mapReadyPromise;
+      mapReadyPromise = (async () => {
+        try {
+          if (typeof L === 'undefined') {
+            document.getElementById('map').innerHTML = '<div class="p-6 text-center text-red-400 text-sm">Leaflet library failed to load from CDN. Please refresh the page.</div>';
+            return;
+          }
+          if (!DATA) {
+            const r = await fetch('data/dashboard_data.json');
+            DATA = await r.json();
+          }
+
+          // Populate province jump dropdown
+          const jumpSel = document.getElementById('map-province-jump');
+          if (jumpSel && jumpSel.options.length <= 1) {
+            DATA.provinces.forEach(p => {
+              const opt = document.createElement('option');
+              opt.value = p.province_en;
+              opt.textContent = `${p.province_en}${p.province_fa ? ' (' + p.province_fa + ')' : ''}`;
+              jumpSel.appendChild(opt);
+            });
+            jumpSel.addEventListener('change', () => {
+              const p = DATA.provinces.find(x => x.province_en === jumpSel.value);
+              if (p) {
+                selectProvince(p);
+                if (p.centroid_lat && p.centroid_lon) mapInstance.flyTo([p.centroid_lat, p.centroid_lon], 8, { duration: 0.9 });
+              }
+            });
+          }
+
+          mapInstance = L.map('map', { zoomControl: true, preferCanvas: true }).setView([33.9391, 67.71], 6);
+
+          baseLayers = {
+            carto: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO', maxZoom: 18 }),
+            satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri World Imagery', maxZoom: 18 }),
+            osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }),
+            vector: null,
+          };
+          activeBaseLayer = baseLayers.carto;
+          activeBaseLayer.addTo(mapInstance);
+
+          document.getElementById('map-basemap').addEventListener('change', (e) => {
+            if (activeBaseLayer) mapInstance.removeLayer(activeBaseLayer);
+            activeBaseLayer = baseLayers[e.target.value];
+            if (activeBaseLayer) activeBaseLayer.addTo(mapInstance);
+          });
+
+          const gj = await (await fetch('data/afg_adm1.geojson')).json();
+          const provMap = Object.fromEntries(DATA.provinces.map(p => [(p.province_en || '').toLowerCase(), p]));
+
+          const styleFeature = (f) => {
+            const metric = document.getElementById('choropleth-metric').value;
+            const p = provMap[(f.properties?.shapeName || '').toLowerCase()];
+            const val = p ? (Number(p[metric]) || 0) : 0;
+            return { color: '#e2e8f0', weight: 1.2, opacity: 0.55, fillColor: getChoroplethColor(val, metric), fillOpacity: 0.5 };
+          };
+
+          adm1GeoLayer = L.geoJSON(gj, {
+            style: styleFeature,
+            onEachFeature: (f, layer) => {
+              const name = f.properties?.shapeName || 'Province';
+              const p = provMap[name.toLowerCase()];
+              layer.bindTooltip(`<div style="font-family:Inter,Vazirmatn,sans-serif;font-size:12px"><b>${name}</b> ${p?.province_fa ? '(' + p.province_fa + ')' : ''}<br/>Hospitals: <b>${p?.health_facilities ?? 0}</b> · Schools: <b>${p?.education_facilities ?? 0}</b><br/>Earthquakes: <b>${p?.earthquakes_total ?? 0}</b> · Warming: <b>+${p?.warming_delta_c ?? '—'}°C</b></div>`, { sticky: true });
+              layer.on('click', () => {
+                if (p) selectProvince(p);
+                mapInstance.fitBounds(layer.getBounds(), { padding: [30, 30], maxZoom: 8 });
+              });
+              layer.on('mouseover', () => layer.setStyle({ weight: 2.6, color: '#d4af37', fillOpacity: 0.72 }));
+              layer.on('mouseout', () => adm1GeoLayer.resetStyle(layer));
+            }
+          }).addTo(mapInstance);
+
+          updateMapLegend(document.getElementById('choropleth-metric').value);
+          document.getElementById('choropleth-metric').addEventListener('change', (e) => {
+            adm1GeoLayer.setStyle(styleFeature);
+            updateMapLegend(e.target.value);
+          });
+
+          // 1. Major Earthquakes Layer (M >= 5.5)
+          layers.eq = L.layerGroup();
+          (DATA.major_earthquakes || []).forEach(e => {
+            L.circleMarker([e.lat, e.lon], { radius: Math.max(3.5, (e.magnitude - 4.8) * 3.4), color: '#fca5a5', fillColor: '#dc2626', fillOpacity: 0.65, weight: 1 })
+              .bindPopup(`<b>M${e.magnitude} Earthquake (${e.year})</b><br/>${e.place || ''}<br/>Province: ${e.province_en || 'Border'} · Depth: ${e.depth_km ?? '?'} km`)
+              .addTo(layers.eq);
+          });
+          layers.eq.addTo(mapInstance);
+
+          // 2. UNESCO & Cultural Heritage Sites Layer (Gold Markers)
+          layers.heritage = L.layerGroup();
+          (DATA.heritage || []).forEach(h => {
+            if (!h.latitude || !h.longitude) return;
+            L.circleMarker([h.latitude, h.longitude], { radius: 6.5, color: '#ffffff', fillColor: '#d4af37', fillOpacity: 0.95, weight: 1.5 })
+              .bindPopup(`<b>${h.name}</b><br/>${h.name_fa || ''}<br/><span style="color:#059669">${h.unesco_status || ''}</span><br/><a href="${h.wikidata_uri}" target="_blank">Wikidata Source ↗</a>`)
+              .addTo(layers.heritage);
+          });
+          layers.heritage.addTo(mapInstance);
+
+          // 3. Airports Layer (81)
+          layers.airports = L.layerGroup();
+          (DATA.airports || []).forEach(a => {
+            L.circleMarker([a.lat, a.lon], { radius: 4, color: '#bae6fd', fillColor: '#0284c7', fillOpacity: 0.9, weight: 1 })
+              .bindPopup(`<b>${a.name}</b><br/>Type: ${a.type} · Province: ${a.province_en || ''}`)
+              .addTo(layers.airports);
+          });
+          layers.airports.addTo(mapInstance);
+
+          // 4. Health Facilities Layer (641)
+          layers.health = L.layerGroup();
+          (DATA.health_points || []).forEach(h => {
+            L.circleMarker([h.lat, h.lon], { radius: 3, color: '#6ee7b7', fillColor: '#059669', fillOpacity: 0.8, weight: 0.5 })
+              .bindPopup(`<b>${h.name}</b><br/>Type: ${h.amenity || 'health'} · Province: ${h.province_en || ''}`)
+              .addTo(layers.health);
+          });
+
+          [['toggle-eq', 'eq'], ['toggle-heritage', 'heritage'], ['toggle-airports', 'airports'], ['toggle-health', 'health']].forEach(([id, key]) => {
+            document.getElementById(id).addEventListener('change', e => {
+              if (e.target.checked) layers[key].addTo(mapInstance);
+              else mapInstance.removeLayer(layers[key]);
+            });
+          });
+
+          // Force proper layout & fit to Afghanistan borders after unhide!
+          setTimeout(() => {
+            mapInstance.invalidateSize();
+            mapInstance.fitBounds(adm1GeoLayer.getBounds(), { padding: [16, 16] });
+          }, 220);
+        } catch (err) {
+          console.error('Map init error:', err);
+          document.getElementById('map').innerHTML = `<div class="p-6 text-center text-red-400 text-sm">Map error: ${err.message}</div>`;
         }
-      }).addTo(mapInstance);
-
-      document.getElementById('choropleth-metric').addEventListener('change', () => adm1GeoLayer.setStyle(styleFeature));
-
-      // Major Earthquakes Layer (M >= 5.5)
-      layers.eq = L.layerGroup();
-      DATA.major_earthquakes.forEach(e => {
-        L.circleMarker([e.lat, e.lon], { radius: Math.max(3, (e.magnitude - 4.8) * 3.2), color: '#ef4444', fillColor: '#dc2626', fillOpacity: 0.6, weight: 1 })
-          .bindPopup(`<b>M${e.magnitude} Earthquake (${e.year})</b><br/>${e.place || ''}<br/>Province: ${e.province_en || 'Border'} | Depth: ${e.depth_km ?? '?'} km`)
-          .addTo(layers.eq);
-      });
-      layers.eq.addTo(mapInstance);
-
-      // Airports Layer
-      layers.airports = L.layerGroup();
-      DATA.airports.forEach(a => {
-        L.circleMarker([a.lat, a.lon], { radius: 4, color: '#d4af37', fillColor: '#f59e0b', fillOpacity: 0.9, weight: 1 })
-          .bindPopup(`<b>${a.name}</b><br/>Type: ${a.type} | Province: ${a.province_en || ''}`)
-          .addTo(layers.airports);
-      });
-      layers.airports.addTo(mapInstance);
-
-      // Health Facilities Layer (off by default to keep map clean)
-      layers.health = L.layerGroup();
-      DATA.health_points.forEach(h => {
-        L.circleMarker([h.lat, h.lon], { radius: 2.8, color: '#10b981', fillColor: '#10b981', fillOpacity: 0.75, weight: 0.5 })
-          .bindPopup(`<b>${h.name}</b><br/>Type: ${h.amenity || 'health'} | Province: ${h.province_en || ''}`)
-          .addTo(layers.health);
-      });
-
-      [['toggle-eq', 'eq'], ['toggle-airports', 'airports'], ['toggle-health', 'health']].forEach(([id, key]) => {
-        document.getElementById(id).addEventListener('change', e => {
-          if (e.target.checked) layers[key].addTo(mapInstance);
-          else mapInstance.removeLayer(layers[key]);
-        });
-      });
+      })();
+      return mapReadyPromise;
     }
 
     function initMacroTab() {
@@ -1056,14 +1174,16 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 text-xs text-slate-300">${r.doc_type}</td><td class="p-3 font-mono text-emerald-400">${r.language}</td><td class="p-3 font-medium text-white"><a href="${r.source_url}" target="_blank" class="hover:text-emerald-400">${r.title_or_lemma}</a></td><td class="p-3 text-xs text-slate-300">${r.dialect_provenance}</td><td class="p-3 text-xs text-[#f3d46b]">${r.license}</td></tr>`).join('') + `</tbody></table></div>`;
       }
     }
-    function focusOnMap(lat, lon, label) {
+    async function focusOnMap(lat, lon, label) {
       switchTab('geo');
+      await initMap();
       setTimeout(() => {
         if (mapInstance) {
-          mapInstance.setView([lat, lon], 9, { animate: true });
+          mapInstance.invalidateSize();
+          mapInstance.flyTo([lat, lon], 9, { duration: 0.9 });
           L.popup().setLatLng([lat, lon]).setContent(`<b>${label}</b><br/>${lat.toFixed(4)}, ${lon.toFixed(4)}`).openOn(mapInstance);
         }
-      }, 350);
+      }, 300);
     }
 
     document.querySelectorAll('.cul-sub').forEach(b => b.addEventListener('click', () => {
