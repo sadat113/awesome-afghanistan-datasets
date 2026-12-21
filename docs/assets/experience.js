@@ -7,7 +7,7 @@
   const faDigits = n => Number(n||0).toLocaleString('fa-IR');
   const domainFa = {'AFG-01':'جغرافیا و زیرساخت','AFG-02':'سلامت، آموزش و امور بشردوستانه','AFG-03':'کشاورزی، محیط‌زیست و اقلیم','AFG-04':'زبان‌ها و هوش مصنوعی','AFG-05':'فرهنگ، میراث و ورزش','AFG-06':'اقتصاد و جمعیت'};
   const catFa = {'Geography':'جغرافیا','Natural hazards':'مخاطرات طبیعی','Health':'سلامت','Education':'آموزش','Climate':'اقلیم','Agriculture':'کشاورزی','Economy':'اقتصاد','Demographics':'جمعیت','Culture':'فرهنگ','Language':'زبان','Research':'پژوهش'};
-  let page=1, pageSize=20, sortMode='default', availability='all', lastRows=[];
+  let page=1, pageSize=20, sortMode='default', availability='all';
   let detailRoot, pager, extraFilter;
   const isFa = () => document.documentElement.lang === 'fa';
   const label = (en,fa) => isFa()?fa:en;
@@ -61,8 +61,8 @@
     $('#cat-page-size').addEventListener('change',e=>{pageSize=Number(e.target.value)||20;page=1;enhanceRows()});
   }
   function enhanceRows(){
-    const table=$('#cat-table');if(!table||!window.DATA?.catalogue)return;
-    const data=window.DATA.catalogue;
+    const table=$('#cat-table');if(!table||typeof DATA==='undefined'||!DATA?.catalogue)return;
+    const data=DATA.catalogue;
     const q=($('#cat-search')?.value||'').trim().toLowerCase();
     const domain=$('#cat-domain')?.value||'ALL';
     const rawOnly=$('#cat-raw-only')?.checked||false;
@@ -100,15 +100,32 @@
   }
   function observeCatalogue(){
     ensureCatalogueTools();
-    const table=$('#cat-table');if(!table)return;
-    const observer=new MutationObserver(()=>{enhanceRows()});
-    observer.observe(table,{childList:true,subtree:true});
-    ['cat-search','cat-domain','cat-raw-only'].forEach(id=>$('#'+id)?.addEventListener('input',()=>{page=1;enhanceRows()}));
-    ['cat-domain','cat-raw-only'].forEach(id=>$('#'+id)?.addEventListener('change',()=>{page=1;enhanceRows()}));
-    enhanceRows();
+    ['cat-search','cat-domain','cat-raw-only'].forEach(id=>{
+      const el=$('#'+id); if(!el||el.dataset.enhancedListener)return;
+      el.dataset.enhancedListener='1';
+      el.addEventListener('input',()=>{page=1;enhanceRows()});
+      el.addEventListener('change',()=>{page=1;enhanceRows()});
+    });
+    window.addEventListener('afg:data-ready',()=>{page=1;enhanceRows()});
+  }
+  function refreshChartLocale(){
+    if(typeof DATA==='undefined'||!DATA||typeof charts==='undefined')return;
+    const statusFa={modelled:'مدل‌سازی‌شده',reported:'گزارش‌شده',projection:'پیش‌بینی',actual:'واقعی',estimate:'برآورد'};
+    if(charts.domains){
+      charts.domains.data.labels=DATA.domains.map(d=>isFa()?domainFa[d.section_id]||d.section_id:d.section_id+' · '+d.section_name);
+      charts.domains.data.datasets[0].label=label('Catalogued','ثبت‌شده در کاتالوگ');
+      charts.domains.data.datasets[1].label=label('Processed files','فایل پردازش‌شده');
+      charts.domains.data.datasets[2].label=label('Raw bundled','فایل خام موجود');
+      charts.domains.options.plugins.legend.labels.color='#cbd5e1';
+      charts.domains.update();
+    }
+    if(charts.status){
+      charts.status.data.labels=DATA.obs_status.map(s=>isFa()?statusFa[s.status]||s.status:s.status);
+      charts.status.update();
+    }
   }
   function observeLanguage(){
-    const langObserver=new MutationObserver(()=>{if($('#cat-sort')){const values=[['Original order','ترتیب اصلی'],['Most records first','بیشترین رکورد'],['Fewest records first','کمترین رکورد'],['Name A–Z','نام الف تا ی']];$$('#cat-sort option').forEach((o,i)=>o.textContent=label(...values[i]));const opts=[['All entries','همه موارد'],['Raw files bundled','فایل خام موجود'],['Processed files','فایل پردازش‌شده'],['Catalogue only','فقط کاتالوگ']];$$('#cat-availability option').forEach((o,i)=>o.textContent=label(...opts[i]));enhanceRows()}}});
+    const langObserver=new MutationObserver(()=>{if($('#cat-sort')){const values=[['Original order','ترتیب اصلی'],['Most records first','بیشترین رکورد'],['Fewest records first','کمترین رکورد'],['Name A–Z','نام الف تا ی']];$$('#cat-sort option').forEach((o,i)=>o.textContent=label(...values[i]));const opts=[['All entries','همه موارد'],['Raw files bundled','فایل خام موجود'],['Processed files','فایل پردازش‌شده'],['Catalogue only','فقط کاتالوگ']];$$('#cat-availability option').forEach((o,i)=>o.textContent=label(...opts[i]));enhanceRows();refreshChartLocale()}}});
     langObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }
   function start(){
