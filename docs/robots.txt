@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sadat113.github.io/awesome-afghanistan-datasets/sitemap.xml
