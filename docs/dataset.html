@@ -80,6 +80,7 @@
         <article class="metric-card"><span class="metric-icon blue"><i class="fa-solid fa-database"></i></span><div><small data-en="Normalized observations" data-fa="مشاهدات نرمال‌شده">Normalized observations</small><strong id="metric-observations">—</strong><em data-en="Rows in the central observations table" data-fa="ردیف‌های جدول مرکزی مشاهدات">Rows in the central observations table</em></div></article>
         <article class="metric-card"><span class="metric-icon gold"><i class="fa-solid fa-chart-line"></i></span><div><small data-en="Indicators" data-fa="شاخص‌ها">Indicators</small><strong id="metric-indicators">—</strong><em data-en="Distinct indicator definitions" data-fa="تعریف‌های متمایز شاخص">Distinct indicator definitions</em></div></article>
         <article class="metric-card"><span class="metric-icon violet"><i class="fa-solid fa-location-dot"></i></span><div><small data-en="Geographic units" data-fa="واحدهای جغرافیایی">Geographic units</small><strong id="metric-geographies">—</strong><em data-en="Distinct linked geography records" data-fa="رکوردهای جغرافیایی متمایز">Distinct linked geography records</em></div></article>
+        <article class="metric-card"><span class="metric-icon mint"><i class="fa-solid fa-table-list"></i></span><div><small data-en="Dedicated table rows" data-fa="ردیف‌های جداول تخصصی">Dedicated table rows</small><strong id="metric-entity-records">—</strong><em data-en="Separate from normalized observations" data-fa="جدا از مشاهدات نرمال‌شده">Separate from normalized observations</em></div></article>
       </section>
 
       <section class="section-grid charts-grid">
@@ -127,6 +128,13 @@
           <div class="section-heading"><div><span class="section-kicker" data-en="AI & ML READINESS" data-fa="آمادگی هوش مصنوعی">AI & ML READINESS</span><h3 data-en="Machine-learning suitability" data-fa="مناسب‌بودن برای یادگیری ماشین">Machine-learning suitability</h3><p data-en="Declared readiness metadata only; this is not a benchmark of model performance." data-fa="صرفاً فراداده آمادگی ثبت‌شده است و معیار عملکرد مدل نیست.">Declared readiness metadata only; this is not a benchmark of model performance.</p></div></div>
           <div id="ai-content"></div>
         </article>
+      </section>
+
+      <section class="panel entity-panel">
+        <div class="section-heading"><div><span class="section-kicker" data-en="DEDICATED DATA TABLES" data-fa="جداول داده تخصصی">DEDICATED DATA TABLES</span><h3 data-en="Linked source records" data-fa="رکوردهای منبع متصل‌شده">Linked source records</h3><p data-en="Records stored in dedicated entity tables, using an explicit dataset_id link or a documented source-to-table mapping. These counts are separate from the normalized observations above." data-fa="رکوردهای ذخیره‌شده در جداول تخصصی؛ بر پایه پیوند صریح dataset_id یا نگاشت مستند منبع به جدول. این اعداد جدا از مشاهدات نرمال‌شده بالا هستند.">Records stored in dedicated entity tables, using an explicit dataset_id link or a documented source-to-table mapping. These counts are separate from the normalized observations above.</p></div><span class="chart-badge" id="entity-table-count">—</span></div>
+        <div class="chart-wrap entity-chart-wrap"><canvas id="entity-chart" aria-label="Dedicated source table row counts"></canvas></div>
+        <div id="entity-list" class="entity-list"></div>
+        <div id="entity-empty" class="empty-note" hidden data-en="No dedicated entity table is explicitly linked to this dataset in the current database." data-fa="در پایگاه فعلی هیچ جدول تخصصی با پیوند صریح به این دیتاست ثبت نشده است.">No dedicated entity table is explicitly linked to this dataset in the current database.</div>
       </section>
 
       <section class="panel sample-panel">
