@@ -321,23 +321,116 @@ def collect_director_telemetry(conn: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
-def call_local_ollama(prompt: str, model: str, host: str = "http://127.0.0.1:11434") -> str | None:
-    try:
-        r = requests.post(
-            f"{host}/api/generate",
-            json={"model": model, "prompt": prompt, "stream": False, "options": {"temperature": 0.25, "num_predict": 1100}},
-            timeout=360,
+def get_ollama_model_info(model: str, host: str) -> dict[str, Any]:
+    """Return the exact locally-installed Ollama model metadata, including its content digest."""
+    response = requests.get(f"{host.rstrip('/')}/api/tags", timeout=(5, 25))
+    response.raise_for_status()
+    payload = response.json()
+    models = payload.get("models") or []
+    match = next(
+        (
+            item for item in models
+            if item.get("name") == model or item.get("model") == model
+        ),
+        None,
+    )
+    if match is None:
+        installed = sorted({item.get("name") or item.get("model") or "unknown" for item in models})
+        raise RuntimeError(
+            f"Requested Ollama model '{model}' is not installed. "
+            f"Installed models: {installed or 'none'}"
         )
-        r.raise_for_status()
-        return (r.json().get("response") or "").strip()
-    except Exception as exc:
-        print(f"[WARN] Ollama call failed ({model}): {exc}")
-        return None
+
+    digest = str(match.get("digest") or "").strip()
+    if not digest:
+        raise RuntimeError(f"Ollama returned no digest for model '{model}'.")
+
+    details = match.get("details") or {}
+    return {
+        "requested_model": model,
+        "installed_model": match.get("name") or match.get("model") or model,
+        "digest": digest,
+        "size_bytes": match.get("size"),
+        "modified_at": match.get("modified_at"),
+        "family": details.get("family"),
+        "parameter_size": details.get("parameter_size"),
+        "quantization_level": details.get("quantization_level"),
+    }
+
+
+def call_local_ollama(
+    prompt: str,
+    model: str,
+    host: str | None = None,
+    status: dict[str, Any] | None = None,
+) -> str | None:
+    """Call the local runner's Ollama API with model verification and bounded retries."""
+    host = (host or os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")).rstrip("/")
+    run_status = status if status is not None else {}
+    run_status.update({
+        "model": model,
+        "ollama_host": host,
+        "status": "running",
+        "started_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    })
+
+    last_error = None
+    for attempt in range(1, 3):
+        try:
+            model_info = get_ollama_model_info(model, host)
+            run_status["model_info"] = model_info
+
+            response = requests.post(
+                f"{host}/api/generate",
+                json={
+                    "model": model,
+                    "prompt": prompt,
+                    "stream": False,
+                    "keep_alive": "30m",
+                    "options": {"temperature": 0.2, "num_predict": 1500},
+                },
+                timeout=(10, 900),
+            )
+            response.raise_for_status()
+            payload = response.json()
+            output = (payload.get("response") or "").strip()
+            if not output:
+                raise RuntimeError("Ollama returned an empty response.")
+
+            run_status.update({
+                "status": "success",
+                "attempt": attempt,
+                "completed_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                "response_model": payload.get("model"),
+                "prompt_eval_count": payload.get("prompt_eval_count"),
+                "eval_count": payload.get("eval_count"),
+                "total_duration_ns": payload.get("total_duration"),
+                "load_duration_ns": payload.get("load_duration"),
+                "response_characters": len(output),
+            })
+            return output
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            print(f"[WARN] Ollama attempt {attempt}/2 failed ({model}): {last_error}")
+            if attempt < 2:
+                time.sleep(3 * attempt)
+
+    run_status.update({
+        "status": "failed",
+        "completed_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "error": last_error,
+    })
+    return None
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Autonomous Chief Data Director Worker v5.0")
     ap.add_argument("--model", default=os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"))
+    ap.add_argument(
+        "--ollama-host",
+        default=os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434"),
+        help="Ollama API host used by this runner",
+    )
     ap.add_argument("--skip-download", action="store_true", help="Skip core v4 API refresh")
     ap.add_argument("--skip-llm", action="store_true", help="Skip LLM generation")
     args = ap.parse_args()
@@ -375,23 +468,63 @@ def main() -> None:
     conn.close()
     telem_json = json.dumps(telemetry, indent=2, ensure_ascii=False)
 
+    ollama_status: dict[str, Any] = {
+        "status": "skipped" if args.skip_llm else "pending",
+        "model": args.model,
+        "ollama_host": args.ollama_host,
+        "generated_at_utc": UTC_NOW,
+    }
     if not args.skip_llm:
         director_prompt = f"""You are the Autonomous Chief Data Director (مدیر کل هوشمند پروژه) of 'Awesome Afghanistan Datasets'.
-Your mission is to supervise database quality AND identify high-value commercial, trade, financial, and enterprise datasets that make this platform commercially valuable for businesses, startups, NGOs, and researchers.
-STRICT RULE: Cite ONLY verified figures from the JSON below. Never fabricate statistics.
+Your role is to write a cautious, evidence-grounded review of the database telemetry and suggest research priorities.
+STRICT RULES:
+- Use ONLY figures explicitly present in the JSON below. Never invent statistics, sources, licenses, or dataset updates.
+- Distinguish reported, observed, estimated, modelled, and projected data whenever the telemetry exposes that distinction.
+- Exchange-rate values are snapshots from the named provider, not an official Afghan market rate.
+- Do not provide financial or investment advice.
+- Do not describe any province as the "best" or "safest" investment destination.
+- The existing infrastructure_score is a heuristic based on manually selected weights, not a validated commercial-attractiveness model. If mentioned, label it experimental and explain that its weights are not empirically validated. Prefer reporting the underlying counts separately.
+- Treat discovered HDX packages as candidates requiring source, license, and content review; discovery does not mean approval or permission to redistribute.
 
 LIVE SQL TELEMETRY:
 {telem_json}
 
-Write an authoritative, bilingual Markdown report with THREE sections:
-1. **Executive Commercial & Market Intelligence Brief (English)**: Summarize live AFN FX rates, telecom/energy/trade/FDI KPIs, top 5 commercial provinces by infrastructure score, and newly discovered HDX economic datasets.
-2. **گزارش مدیریتی و هوش تجاری به فارسی / دری**: ترجمه و تحلیل دقیق همان شاخص‌های تجاری، نرخ ارز افغانی، بهترین ولایت‌ها برای سرمایه‌گذاری/لجستیک و دیتاست‌های جدید کشف‌شده.
-3. **Commercial Data Monetization & Expansion Directives (Next Sprint)**: Propose 5 high-value B2B/enterprise datasets or API products (e.g., trade corridors, customs, telecom/fintech, agri-commodities, real-time FX history) that can legally be added next."""
-        out = call_local_ollama(director_prompt, args.model)
-        if out:
-            header = f"# Autonomous Chief Data Director — Supervision & Commercial Intelligence Report\n\n- **Generated UTC:** `{UTC_NOW}`\n- **Director Model:** `{args.model}` (Local Cached Ollama)\n- **Grounding:** 100% Live SQLite Telemetry (FX + Trade + Telecom + Energy + HDX Discovery)\n\n---\n\n"
-            (REPORTS / "ai_director_supervision.md").write_text(header + out + "\n", encoding="utf-8")
+Write a bilingual Markdown report with these three sections:
+1. **Executive Data & Market Intelligence Brief (English)**: Summarize the available AFN exchange-rate snapshot, the latest available telecom/energy/trade/FDI indicators, relevant underlying provincial infrastructure counts, and newly discovered HDX candidate datasets. State data dates and important limitations.
+2. **گزارش مدیریتی و هوش داده به فارسی / دری**: Translate and carefully explain the same verified indicators, their dates, and their limitations. Do not make unsupported investment claims.
+3. **Next-Sprint Data Directives**: Propose five specific datasets or API improvements to investigate next. For each, state why it is useful and what source/licensing verification would be required. Do not claim that a candidate has already been acquired."""
+        out = call_local_ollama(director_prompt, args.model, host=args.ollama_host, status=ollama_status)
+        if out and len(out) >= 500:
+            REPORTS.mkdir(parents=True, exist_ok=True)
+            report_path = REPORTS / "ai_director_supervision.md"
+            header = (
+                f"# Autonomous Chief Data Director — Supervision & Commercial Intelligence Report\n\n"
+                f"- **Generated UTC:** `{UTC_NOW}`\n"
+                f"- **Director Model:** `{args.model}` (local Ollama runner)\n"
+                f"- **Model digest:** `{(ollama_status.get('model_info') or {}).get('digest', 'unavailable')}`\n"
+                f"- **Grounding:** Live SQLite telemetry; see the attached machine-readable status record.\n\n---\n\n"
+            )
+            report_text = header + out.rstrip() + "\n"
+            report_path.write_text(report_text, encoding="utf-8")
+            ollama_status["report"] = {
+                "path": report_path.relative_to(ROOT).as_posix(),
+                "characters": len(report_text),
+                "sha256": hashlib.sha256(report_text.encode("utf-8")).hexdigest(),
+            }
             print("Wrote reports/ai_director_supervision.md")
+        else:
+            ollama_status["status"] = "failed"
+            if out:
+                ollama_status["error"] = "Model response was too short to publish safely."
+            elif not ollama_status.get("error"):
+                ollama_status["error"] = "Model did not return a publishable report."
+            print(f"[WARN] AI report not updated: {ollama_status.get('error')}")
+
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    (REPORTS / "ollama_model_status.json").write_text(
+        json.dumps(ollama_status, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
     # Phase 4: Strict Automated Quality Gate
     from verify_checksums import regenerate_checksums
