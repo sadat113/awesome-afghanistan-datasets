@@ -92,7 +92,7 @@
     }
   ],
   "duckdb_verified": true,
-  "duckdb_tables": 34,
+  "duckdb_tables": 35,
   "duckdb_observations": 64839,
   "errors": [],
   "passed": true

@@ -367,19 +367,18 @@
           </div>
         </section>
 
-        <!-- TAB 5: Culture, Heritage & NLP -->
+        <!-- TAB 5: Culture, Heritage, History & NLP -->
         <section id="tab-culture" class="tab-panel panel-anim hidden space-y-5">
           <div class="card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap gap-2">
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary" data-sub="notables">Writers, Poets &amp; Athletes (8,391)</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200" data-sub="heritage">Cultural Heritage Sites (374)</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200" data-sub="nlp">Dari &amp; Pashto NLP Corpus (1,036)</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary" data-sub="heritage">UNESCO &amp; Heritage Landmarks</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200" data-sub="timeline">5,000-Year Historical Timeline</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200" data-sub="notables">Poets, Scholars &amp; Athletes</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200" data-sub="nlp">Dari &amp; Pashto NLP Corpus</button>
             </div>
-            <input id="cul-search" type="text" placeholder="Filter records..." class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white min-w-[200px]" />
+            <input id="cul-search" type="text" placeholder="Search landmarks, poets, eras, lemmas..." class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white min-w-[220px]" />
           </div>
-          <div class="card rounded-2xl overflow-x-auto max-h-[560px]">
-            <table class="w-full text-start text-xs md:text-sm" id="culture-table"></table>
-          </div>
+          <div id="culture-rich-view" class="space-y-4"></div>
         </section>
 
         <!-- TAB 6: Catalogue -->
@@ -541,7 +540,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     let layers = { eq: null, airports: null, health: null };
     let sqlDb = null;
     let lastSqlResult = null;
-    let activeCultureSub = 'notables';
+    let activeCultureSub = 'heritage';
 
     Chart.defaults.color = '#94a3b8';
     Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
@@ -556,6 +555,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       const btnText = lang === 'en' ? 'دری / فا' : 'English';
       document.getElementById('lang-toggle').textContent = btnText;
       document.getElementById('lang-toggle-mob').textContent = btnText;
+      if (DATA) renderCultureTable();
     }
     ['lang-toggle', 'lang-toggle-mob'].forEach(id => {
       document.getElementById(id).addEventListener('click', () => { lang = lang === 'en' ? 'fa' : 'en'; applyLang(); });
@@ -841,19 +841,80 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
 
     function renderCultureTable() {
       const q = document.getElementById('cul-search').value.trim().toLowerCase();
-      const tbl = document.getElementById('culture-table');
-      if (activeCultureSub === 'notables') {
-        const rows = DATA.notables.filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.occupation_or_sport || '').toLowerCase().includes(q));
-        tbl.innerHTML = `<thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Name</th><th class="p-3">Category</th><th class="p-3">Occupation / Sport</th><th class="p-3">Birth</th></tr></thead><tbody>` +
-          rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 font-medium text-white"><a href="${r.wikidata_uri}" target="_blank" class="hover:text-emerald-400">${r.name}</a></td><td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] ${r.role_category === 'writer_poet' ? 'bg-[#d4af37]/15 text-[#f3d46b]' : 'bg-emerald-500/15 text-emerald-300'}">${r.role_category}</span></td><td class="p-3 text-slate-300">${r.occupation_or_sport || '—'}</td><td class="p-3 font-mono text-slate-400">${r.birth_date || '—'}</td></tr>`).join('') + `</tbody>`;
-      } else if (activeCultureSub === 'heritage') {
-        const rows = DATA.heritage.filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.province_en || '').toLowerCase().includes(q));
-        tbl.innerHTML = `<thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Heritage Site</th><th class="p-3">Designation</th><th class="p-3">Province</th></tr></thead><tbody>` +
-          rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 font-medium text-white"><a href="${r.wikidata_uri}" target="_blank" class="hover:text-emerald-400">${r.name}</a></td><td class="p-3 text-[#f3d46b]">${r.heritage_designation || '—'}</td><td class="p-3 text-slate-300">${r.province_en || '—'}</td></tr>`).join('') + `</tbody>`;
+      const box = document.getElementById('culture-rich-view');
+      if (!box || !DATA) return;
+
+      if (activeCultureSub === 'heritage') {
+        const items = (DATA.heritage || []).filter(h => !q || (h.name || '').toLowerCase().includes(q) || (h.name_fa || '').includes(q) || (h.province_en || '').toLowerCase().includes(q) || (h.historical_era || '').toLowerCase().includes(q));
+        const featured = items.filter(h => h.description_en);
+        const others = items.filter(h => !h.description_en);
+        const cardsHtml = featured.map(h => {
+          const isWH = (h.unesco_status || '').includes('World Heritage');
+          const badgeCls = isWH ? 'bg-[#d4af37]/20 text-[#f3d46b] border-[#d4af37]/40' : ((h.unesco_status || '').includes('Tentative') ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-[#d92626]/15 text-red-300 border-[#d92626]/30');
+          const desc = (lang === 'fa' && h.description_fa) ? h.description_fa : (h.description_en || '');
+          return `
+            <div class="card rounded-2xl p-5 flex flex-col justify-between space-y-3 border-t-2 ${isWH ? 'border-t-[#d4af37]' : 'border-t-[#059669]'}">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeCls}">${h.unesco_status || 'Monument'}</span>
+                  <span class="text-[11px] font-mono text-slate-400">${h.province_en || 'Afghanistan'}</span>
+                </div>
+                <h3 class="font-display text-base font-bold text-white leading-snug">
+                  <a href="${h.wikidata_uri}" target="_blank" class="hover:text-emerald-400 transition">${h.name}</a>
+                </h3>
+                ${h.name_fa ? `<div class="text-sm text-[#f3d46b] font-medium">${h.name_fa}${h.name_ps && h.name_ps !== h.name_fa ? ' · ' + h.name_ps : ''}</div>` : ''}
+                <p class="text-xs text-slate-300 leading-relaxed">${desc}</p>
+              </div>
+              <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                <span>${h.historical_era || 'Historical Site'}</span>
+                <a href="${h.wikidata_uri}" target="_blank" class="text-emerald-400 hover:underline font-mono">Wikidata →</a>
+              </div>
+            </div>`;
+        }).join('');
+        const extraHtml = others.length ? `
+          <div class="card rounded-2xl p-5 overflow-x-auto">
+            <h4 class="font-display text-sm font-bold text-white mb-3">Additional Deduplicated Wikidata Heritage Sites (${others.length})</h4>
+            <table class="w-full text-start text-xs"><thead class="text-slate-400 bg-white/[0.03]"><tr><th class="p-2.5">Site Name</th><th class="p-2.5">Designation</th><th class="p-2.5">Coordinates</th></tr></thead><tbody>
+            ${others.map(o => `<tr class="border-t border-white/[0.06]"><td class="p-2.5 text-white"><a href="${o.wikidata_uri}" target="_blank" class="hover:text-emerald-400">${o.name}</a></td><td class="p-2.5 text-[#f3d46b]">${o.unesco_status || '—'}</td><td class="p-2.5 font-mono text-slate-400">${o.latitude ? o.latitude.toFixed(3) + ', ' + o.longitude.toFixed(3) : '—'}</td></tr>`).join('')}
+            </tbody></table>
+          </div>` : '';
+        box.innerHTML = `<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">${cardsHtml}</div>${extraHtml}`;
+      } else if (activeCultureSub === 'timeline') {
+        const eras = (DATA.timeline || []).filter(t => !q || (t.era_name_en || '').toLowerCase().includes(q) || (t.era_name_fa || '').includes(q) || (t.significance_en || '').toLowerCase().includes(q));
+        const fmtYr = y => y < 0 ? `${Math.abs(y)} BCE` : `${y} CE`;
+        box.innerHTML = `<div class="relative border-s-2 border-[#d4af37]/40 ms-3 ps-6 space-y-4">` + eras.map(e => `
+          <div class="card rounded-2xl p-5 relative">
+            <span class="w-3 h-3 rounded-full bg-gradient-to-r from-[#d92626] to-[#10b981] border-2 border-[#07080b] absolute -start-[31px] top-6"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/30 text-[#f3d46b] font-mono text-xs font-semibold">${fmtYr(e.year_start)} — ${fmtYr(e.year_end)}</span>
+              <span class="text-xs text-emerald-400 font-medium">${e.capital_or_center || ''}</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-white">${e.era_name_en}</h3>
+            <div class="text-sm text-[#f3d46b] font-medium mt-0.5">${e.era_name_fa}</div>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${e.significance_en}</p>
+          </div>`).join('') + `</div>`;
+      } else if (activeCultureSub === 'notables') {
+        const items = (DATA.notables || []).filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.name_fa || '').includes(q) || (x.occupation_or_sport || '').toLowerCase().includes(q));
+        const featured = items.filter(x => x.is_featured);
+        const rest = items.filter(x => !x.is_featured);
+        const featCards = featured.length ? `<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">` + featured.map(n => `
+          <div class="card rounded-2xl p-4 space-y-1.5 border-t-2 ${n.role_category === 'athlete' ? 'border-t-[#10b981]' : 'border-t-[#d4af37]'}">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="px-2 py-0.5 rounded-full bg-white/5 text-[#f3d46b] font-mono">${n.era_century || ''}</span>
+              <span class="text-slate-400">${n.birthplace || ''}</span>
+            </div>
+            <div class="font-display font-bold text-sm text-white"><a href="${n.wikidata_uri}" target="_blank" class="hover:text-emerald-400">${n.name}</a></div>
+            <div class="text-xs text-emerald-300 font-medium">${n.name_fa || ''}</div>
+            <div class="text-[11px] text-slate-300 leading-snug">${n.occupation_or_sport || ''}</div>
+            <div class="text-[10px] font-mono text-slate-500 pt-1">${n.birth_date || ''}${n.death_date ? ' – ' + n.death_date : ''}</div>
+          </div>`).join('') + `</div>` : '';
+        const tblHtml = `<div class="card rounded-2xl overflow-x-auto max-h-[440px]"><table class="w-full text-start text-xs md:text-sm"><thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Name</th><th class="p-3">Category</th><th class="p-3">Occupation / Sport</th><th class="p-3">Birth</th></tr></thead><tbody>` +
+          rest.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 font-medium text-white"><a href="${r.wikidata_uri}" target="_blank" class="hover:text-emerald-400">${r.name}</a></td><td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] ${r.role_category === 'writer_poet' ? 'bg-[#d4af37]/15 text-[#f3d46b]' : 'bg-emerald-500/15 text-emerald-300'}">${r.role_category}</span></td><td class="p-3 text-slate-300">${r.occupation_or_sport || '—'}</td><td class="p-3 font-mono text-slate-400">${r.birth_date || '—'}</td></tr>`).join('') + `</tbody></table></div>`;
+        box.innerHTML = featCards + tblHtml;
       } else {
-        const rows = DATA.nlp.filter(x => !q || (x.title_or_lemma || '').toLowerCase().includes(q) || (x.dialect_provenance || '').toLowerCase().includes(q));
-        tbl.innerHTML = `<thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Type</th><th class="p-3">Lang</th><th class="p-3">Title / Lemma</th><th class="p-3">Dialect Provenance</th><th class="p-3">License</th></tr></thead><tbody>` +
-          rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 text-xs text-slate-300">${r.doc_type}</td><td class="p-3 font-mono text-emerald-400">${r.language}</td><td class="p-3 font-medium text-white"><a href="${r.source_url}" target="_blank" class="hover:text-emerald-400">${r.title_or_lemma}</a></td><td class="p-3 text-xs text-slate-300">${r.dialect_provenance}</td><td class="p-3 text-xs text-[#f3d46b]">${r.license}</td></tr>`).join('') + `</tbody>`;
+        const rows = (DATA.nlp || []).filter(x => !q || (x.title_or_lemma || '').toLowerCase().includes(q) || (x.dialect_provenance || '').toLowerCase().includes(q));
+        box.innerHTML = `<div class="card rounded-2xl overflow-x-auto max-h-[540px]"><table class="w-full text-start text-xs md:text-sm"><thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Type</th><th class="p-3">Lang</th><th class="p-3">Title / Lemma</th><th class="p-3">Dialect Provenance</th><th class="p-3">License</th></tr></thead><tbody>` +
+          rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 text-xs text-slate-300">${r.doc_type}</td><td class="p-3 font-mono text-emerald-400">${r.language}</td><td class="p-3 font-medium text-white"><a href="${r.source_url}" target="_blank" class="hover:text-emerald-400">${r.title_or_lemma}</a></td><td class="p-3 text-xs text-slate-300">${r.dialect_provenance}</td><td class="p-3 text-xs text-[#f3d46b]">${r.license}</td></tr>`).join('') + `</tbody></table></div>`;
       }
     }
     document.querySelectorAll('.cul-sub').forEach(b => b.addEventListener('click', () => {

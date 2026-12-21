@@ -180,19 +180,28 @@ def main() -> None:
         """).fetchall()
     ]
 
-    # Culture, Heritage & NLP showcase slices
+    # Culture, Heritage, Timeline & NLP showcase slices (rich bilingual v4.2!)
     heritage_sample = [
         dict(r)
-        for r in cur.execute("SELECT name, heritage_designation, province_en, wikidata_uri FROM cultural_heritage LIMIT 120").fetchall()
+        for r in cur.execute("""
+            SELECT heritage_id, name, name_fa, name_ps, unesco_status, historical_era,
+                   province_en, latitude, longitude, description_en, description_fa, wikidata_uri
+            FROM cultural_heritage
+            ORDER BY CASE WHEN description_en IS NOT NULL THEN 0 ELSE 1 END, heritage_id
+        """).fetchall()
+    ]
+    timeline_rows = [
+        dict(r)
+        for r in cur.execute("SELECT * FROM historical_timeline ORDER BY year_start").fetchall()
     ]
     notables_sample = [
         dict(r)
         for r in cur.execute("""
-            SELECT name, role_category, occupation_or_sport, birth_date, wikidata_uri
+            SELECT name, name_fa, name_ps, role_category, occupation_or_sport,
+                   birth_date, death_date, era_century, birthplace, is_featured, wikidata_uri
             FROM afghan_notables
-            WHERE name NOT LIKE 'Q%'
-            ORDER BY role_category, name
-            LIMIT 250
+            ORDER BY is_featured DESC, role_category, name
+            LIMIT 300
         """).fetchall()
     ]
     nlp_sample = [
@@ -232,6 +241,7 @@ def main() -> None:
         "major_earthquakes": major_earthquakes,
         "health_points": health_points,
         "heritage": heritage_sample,
+        "timeline": timeline_rows,
         "notables": notables_sample,
         "nlp": nlp_sample,
         "catalogue": catalogue,
