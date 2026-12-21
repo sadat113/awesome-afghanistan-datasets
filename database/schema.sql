@@ -320,3 +320,247 @@ CREATE INDEX IF NOT EXISTS idx_obs_derived ON observations(is_derived);
 CREATE INDEX IF NOT EXISTS idx_admin_pcode ON administrative_units(pcode);
 CREATE INDEX IF NOT EXISTS idx_admin_level ON administrative_units(admin_level);
 CREATE INDEX IF NOT EXISTS idx_geo_level ON geographies(geography_level);
+
+-- ============================================================================
+-- VERSION 4.0 EXPANSION: 9 DEDICATED ENTITY TABLES + 5 ANALYTICAL SQL VIEWS
+-- ============================================================================
+
+-- 20. Historical Earthquakes (USGS Public Domain, 1900-2026, M>=4.0)
+CREATE TABLE IF NOT EXISTS earthquakes (
+    event_id TEXT PRIMARY KEY,
+    time_utc TEXT NOT NULL,
+    year INTEGER NOT NULL,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    depth_km REAL,
+    magnitude REAL NOT NULL,
+    mag_type TEXT,
+    place TEXT,
+    province_en TEXT,
+    province_pcode TEXT,
+    status TEXT,
+    usgs_url TEXT
+);
+
+-- 21. Health Facilities (HOTOSM / OpenStreetMap, 641 facilities)
+CREATE TABLE IF NOT EXISTS facilities_health (
+    facility_id TEXT PRIMARY KEY,
+    name TEXT,
+    amenity TEXT,
+    healthcare TEXT,
+    operator TEXT,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    province_en TEXT,
+    province_pcode TEXT,
+    dataset_id TEXT REFERENCES datasets(dataset_id)
+);
+
+-- 22. Education Facilities (HOTOSM / OpenStreetMap, 3,456 facilities)
+CREATE TABLE IF NOT EXISTS facilities_education (
+    facility_id TEXT PRIMARY KEY,
+    name TEXT,
+    amenity TEXT,
+    operator TEXT,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    province_en TEXT,
+    province_pcode TEXT,
+    dataset_id TEXT REFERENCES datasets(dataset_id)
+);
+
+-- 23. Airports & Airfields (OurAirports Public Domain, 81 facilities)
+CREATE TABLE IF NOT EXISTS airports (
+    airport_id TEXT PRIMARY KEY,
+    ident TEXT,
+    type TEXT,
+    name TEXT NOT NULL,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    elevation_ft INTEGER,
+    municipality TEXT,
+    iata_code TEXT,
+    province_en TEXT,
+    province_pcode TEXT,
+    dataset_id TEXT REFERENCES datasets(dataset_id)
+);
+
+-- 24. GeoNames Gazetteer Places (47,050+ populated places, mountains, rivers, admin)
+CREATE TABLE IF NOT EXISTS gazetteer_places (
+    geoname_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    asciiname TEXT,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    feature_class TEXT,
+    feature_code TEXT,
+    admin1_code TEXT,
+    population INTEGER,
+    elevation_m INTEGER,
+    dem_m INTEGER
+);
+
+-- 25. Cultural Heritage Sites (Wikidata SPARQL CC0)
+CREATE TABLE IF NOT EXISTS cultural_heritage (
+    heritage_id TEXT PRIMARY KEY,
+    wikidata_uri TEXT NOT NULL,
+    name TEXT NOT NULL,
+    heritage_designation TEXT,
+    latitude REAL,
+    longitude REAL,
+    province_en TEXT
+);
+
+-- 26. Afghan Notables: Writers, Poets & Athletes (Wikidata SPARQL CC0)
+CREATE TABLE IF NOT EXISTS afghan_notables (
+    notable_id TEXT PRIMARY KEY,
+    wikidata_uri TEXT NOT NULL,
+    name TEXT NOT NULL,
+    role_category TEXT NOT NULL,
+    occupation_or_sport TEXT,
+    birth_date TEXT,
+    death_date TEXT
+);
+
+-- 27. Biodiversity Occurrences (GBIF CC0 / CC-BY-4.0)
+CREATE TABLE IF NOT EXISTS biodiversity_occurrences (
+    gbif_id TEXT PRIMARY KEY,
+    scientific_name TEXT NOT NULL,
+    kingdom TEXT,
+    phylum TEXT,
+    tax_class TEXT,
+    tax_order TEXT,
+    family TEXT,
+    species TEXT,
+    latitude REAL,
+    longitude REAL,
+    year INTEGER,
+    basis_of_record TEXT,
+    license TEXT
+);
+
+-- 28. NLP Corpus & Lexicon Documents (Dari/Persian & Pashto, CC-BY-SA-4.0)
+CREATE TABLE IF NOT EXISTS nlp_corpus_documents (
+    doc_id TEXT PRIMARY KEY,
+    dataset_id TEXT REFERENCES datasets(dataset_id),
+    doc_type TEXT NOT NULL CHECK (doc_type IN ('article', 'lemma', 'sentence')),
+    language TEXT NOT NULL,
+    dialect_provenance TEXT NOT NULL,
+    title_or_lemma TEXT NOT NULL,
+    text_content TEXT,
+    char_count INTEGER,
+    source_url TEXT,
+    license TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_eq_year ON earthquakes(year);
+CREATE INDEX IF NOT EXISTS idx_eq_mag ON earthquakes(magnitude);
+CREATE INDEX IF NOT EXISTS idx_eq_prov ON earthquakes(province_en);
+CREATE INDEX IF NOT EXISTS idx_fh_prov ON facilities_health(province_en);
+CREATE INDEX IF NOT EXISTS idx_fe_prov ON facilities_education(province_en);
+CREATE INDEX IF NOT EXISTS idx_ap_prov ON airports(province_en);
+CREATE INDEX IF NOT EXISTS idx_gaz_class ON gazetteer_places(feature_class);
+CREATE INDEX IF NOT EXISTS idx_notables_role ON afghan_notables(role_category);
+CREATE INDEX IF NOT EXISTS idx_nlp_lang ON nlp_corpus_documents(language);
+
+-- ============================================================================
+-- ANALYTICAL SQL VIEWS (Ready-to-Use Research & Dashboard Views)
+-- ============================================================================
+
+-- View 1: Comprehensive 34-Province Profile
+CREATE VIEW IF NOT EXISTS v_province_profile AS
+SELECT
+    a.pcode,
+    a.name_en AS province_en,
+    a.name_fa AS province_fa,
+    a.name_ps AS province_ps,
+    a.centroid_lat,
+    a.centroid_lon,
+    (SELECT COUNT(*) FROM facilities_health fh WHERE fh.province_en = a.name_en) AS health_facilities,
+    (SELECT COUNT(*) FROM facilities_education fe WHERE fe.province_en = a.name_en) AS education_facilities,
+    (SELECT COUNT(*) FROM airports ap WHERE ap.province_en = a.name_en) AS airports_count,
+    (SELECT COUNT(*) FROM earthquakes eq WHERE eq.province_en = a.name_en) AS earthquakes_total,
+    (SELECT ROUND(MAX(eq.magnitude), 1) FROM earthquakes eq WHERE eq.province_en = a.name_en) AS max_earthquake_mag
+FROM administrative_units a
+WHERE a.admin_level = 1
+ORDER BY a.name_en;
+
+-- View 2: Earthquake Summary by Province
+CREATE VIEW IF NOT EXISTS v_earthquake_summary_by_province AS
+SELECT
+    COALESCE(province_en, 'Border / Surrounding') AS province_en,
+    COUNT(*) AS total_events,
+    SUM(CASE WHEN magnitude >= 5.0 THEN 1 ELSE 0 END) AS events_m5_plus,
+    SUM(CASE WHEN magnitude >= 6.0 THEN 1 ELSE 0 END) AS events_m6_plus,
+    ROUND(MAX(magnitude), 1) AS max_magnitude,
+    ROUND(AVG(depth_km), 1) AS avg_depth_km,
+    MIN(year) AS first_year,
+    MAX(year) AS latest_year
+FROM earthquakes
+GROUP BY COALESCE(province_en, 'Border / Surrounding')
+ORDER BY total_events DESC;
+
+-- View 3: Climate Warming Delta (1981-1995 vs 2011-2025) by Province
+CREATE VIEW IF NOT EXISTS v_climate_warming_by_province AS
+WITH city_yr AS (
+    SELECT g.name_en AS city, t.year, AVG(o.value_numeric) AS avg_t2m
+    FROM observations o
+    JOIN indicators i ON o.indicator_id = i.indicator_id
+    JOIN geographies g ON o.geography_id = g.geography_id
+    JOIN time_dimensions t ON o.time_id = t.time_id
+    WHERE o.dataset_id = 'AFG03-AIR-001' AND i.indicator_code = 'T2M'
+    GROUP BY g.name_en, t.year
+)
+SELECT
+    city,
+    ROUND(AVG(CASE WHEN year BETWEEN 1981 AND 1995 THEN avg_t2m END), 2) AS mean_temp_1981_1995,
+    ROUND(AVG(CASE WHEN year BETWEEN 2011 AND 2025 THEN avg_t2m END), 2) AS mean_temp_2011_2025,
+    ROUND(
+        AVG(CASE WHEN year BETWEEN 2011 AND 2025 THEN avg_t2m END) -
+        AVG(CASE WHEN year BETWEEN 1981 AND 1995 THEN avg_t2m END),
+        2
+    ) AS warming_delta_c
+FROM city_yr
+GROUP BY city
+ORDER BY warming_delta_c DESC;
+
+-- View 4: Latest Macroeconomic Snapshot (ANSI SQL compatible with SQLite & DuckDB)
+CREATE VIEW IF NOT EXISTS v_macro_latest AS
+WITH ranked AS (
+    SELECT
+        o.dataset_id,
+        i.indicator_code,
+        i.indicator_name,
+        t.year AS latest_year,
+        o.value_numeric,
+        o.unit,
+        o.observation_status,
+        ROW_NUMBER() OVER (PARTITION BY o.dataset_id, i.indicator_code ORDER BY t.year DESC) AS rn
+    FROM observations o
+    JOIN indicators i ON o.indicator_id = i.indicator_id
+    JOIN time_dimensions t ON o.time_id = t.time_id
+    WHERE o.dataset_id IN ('AFG-06-IMF-WEO-OCT2026', 'AFG-06-WDI-001', 'AFG-06-WPP24-001')
+      AND o.observation_status IN ('actual', 'estimate', 'reported')
+)
+SELECT dataset_id, indicator_code, indicator_name, latest_year, value_numeric, unit, observation_status
+FROM ranked
+WHERE rn = 1
+ORDER BY dataset_id, indicator_code;
+
+-- View 5: WFP Annual Food Price Trends
+CREATE VIEW IF NOT EXISTS v_wfp_food_price_trends AS
+SELECT
+    i.indicator_name AS commodity,
+    t.year,
+    COUNT(*) AS provinces_reporting,
+    ROUND(AVG(o.value_numeric), 2) AS avg_price_afn,
+    ROUND(MIN(o.value_numeric), 2) AS min_price_afn,
+    ROUND(MAX(o.value_numeric), 2) AS max_price_afn,
+    MAX(o.unit) AS unit
+FROM observations o
+JOIN indicators i ON o.indicator_id = i.indicator_id
+JOIN time_dimensions t ON o.time_id = t.time_id
+WHERE o.dataset_id = 'AFG-03-WFP-FOOD-PRICES'
+GROUP BY i.indicator_name, t.year
+ORDER BY i.indicator_name, t.year;
+

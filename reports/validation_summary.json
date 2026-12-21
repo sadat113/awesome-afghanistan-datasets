@@ -5,38 +5,38 @@
   "sqlite_foreign_key_errors": 0,
   "missing_required_tables": [],
   "table_counts": {
-    "datasets": 186,
-    "sources": 25,
+    "datasets": 189,
+    "sources": 27,
     "licenses": 10,
-    "files": 79,
-    "dataset_sources": 22,
-    "dataset_files": 80,
-    "indicators": 357,
-    "observations": 28824,
-    "geographies": 474,
+    "files": 83,
+    "dataset_sources": 25,
+    "dataset_files": 84,
+    "indicators": 363,
+    "observations": 64839,
+    "geographies": 480,
     "administrative_units": 432,
     "time_dimensions": 719,
     "survey_metadata": 6,
     "data_quality_checks": 186,
     "provenance": 22,
-    "dataset_versions": 186,
-    "processing_runs": 1,
+    "dataset_versions": 189,
+    "processing_runs": 2,
     "spatial_layer_metadata": 4,
-    "ai_dataset_readiness": 186,
+    "ai_dataset_readiness": 189,
     "orphan_audit_log": 49
   },
   "missing_disk_files": 0,
   "domain_coverage": [
     {
       "section_id": "AFG-01",
-      "total": 22,
-      "raw_available": 5,
+      "total": 23,
+      "raw_available": 6,
       "processed_available": 4
     },
     {
       "section_id": "AFG-02",
-      "total": 40,
-      "raw_available": 5,
+      "total": 41,
+      "raw_available": 6,
       "processed_available": 3
     },
     {
@@ -47,8 +47,8 @@
     },
     {
       "section_id": "AFG-04",
-      "total": 26,
-      "raw_available": 3,
+      "total": 27,
+      "raw_available": 4,
       "processed_available": 3
     },
     {
@@ -68,12 +68,12 @@
     {
       "status": "modelled",
       "is_derived": 0,
-      "count": 19440
+      "count": 55080
     },
     {
       "status": "reported",
       "is_derived": 0,
-      "count": 6787
+      "count": 7162
     },
     {
       "status": "projection",
@@ -92,8 +92,8 @@
     }
   ],
   "duckdb_verified": true,
-  "duckdb_tables": 20,
-  "duckdb_observations": 28824,
+  "duckdb_tables": 34,
+  "duckdb_observations": 64839,
   "errors": [],
   "passed": true
 }

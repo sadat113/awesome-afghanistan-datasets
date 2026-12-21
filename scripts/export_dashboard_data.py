@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export compact JSON & GeoJSON assets for the GitHub Pages interactive dashboard (docs/)."""
+"""Export compact v4.0 JSON & GeoJSON assets for the GitHub Pages interactive dashboard (docs/)."""
 from __future__ import annotations
 
 import csv
@@ -26,7 +26,14 @@ def main() -> None:
         "total_observations": cur.execute("SELECT COUNT(*) FROM observations").fetchone()[0],
         "admin_units": cur.execute("SELECT COUNT(*) FROM administrative_units").fetchone()[0],
         "orphans_resolved": cur.execute("SELECT COUNT(*) FROM orphan_audit_log").fetchone()[0],
-        "tables_count": 19,
+        "tables_count": 28,
+        "views_count": 5,
+        "earthquakes_total": cur.execute("SELECT COUNT(*) FROM earthquakes").fetchone()[0],
+        "health_facilities": cur.execute("SELECT COUNT(*) FROM facilities_health").fetchone()[0],
+        "education_facilities": cur.execute("SELECT COUNT(*) FROM facilities_education").fetchone()[0],
+        "gazetteer_places": cur.execute("SELECT COUNT(*) FROM gazetteer_places").fetchone()[0],
+        "notables_count": cur.execute("SELECT COUNT(*) FROM afghan_notables").fetchone()[0],
+        "nlp_docs": cur.execute("SELECT COUNT(*) FROM nlp_corpus_documents").fetchone()[0],
     }
 
     domains = [
@@ -50,6 +57,25 @@ def main() -> None:
             ORDER BY count DESC
         """).fetchall()
     ]
+
+    # 34-Province comprehensive profiles (with Dari/Pashto names, facilities, earthquakes & warming delta!)
+    warming_map = {
+        r["city"].lower(): dict(r)
+        for r in cur.execute("SELECT * FROM v_climate_warming_by_province").fetchall()
+    }
+    provinces = []
+    for r in cur.execute("SELECT * FROM v_province_profile").fetchall():
+        d = dict(r)
+        w = warming_map.get((d["province_en"] or "").lower())
+        if not w:
+            for k, v in warming_map.items():
+                if k[:5] == (d["province_en"] or "").lower()[:5]:
+                    w = v
+                    break
+        d["mean_temp_1981_1995"] = w["mean_temp_1981_1995"] if w else None
+        d["mean_temp_2011_2025"] = w["mean_temp_2011_2025"] if w else None
+        d["warming_delta_c"] = w["warming_delta_c"] if w else None
+        provinces.append(d)
 
     # UN WPP 2024 population (1950-2100)
     wpp = [
@@ -81,7 +107,7 @@ def main() -> None:
             imf[c] = {"name": r["name"], "unit": r["unit"], "series": []}
         imf[c]["series"].append({"year": r["year"], "status": r["status"], "value": r["val"]})
 
-    # NASA POWER annual mean T2M & PRECTOTCORR by city
+    # NASA POWER annual mean T2M & PRECTOTCORR across ALL 34 provinces
     clim_rows = cur.execute("""
         SELECT g.name_en AS city, i.indicator_code AS param, t.year, ROUND(AVG(o.value_numeric), 2) AS val
         FROM observations o
@@ -125,26 +151,61 @@ def main() -> None:
     # Spatial layers
     spatial = [dict(r) for r in cur.execute("SELECT * FROM spatial_layer_metadata ORDER BY layer_id").fetchall()]
 
-    # Airports
-    airports = []
-    ap_csv = ROOT / "data" / "processed" / "geography" / "ourairports_afghanistan.csv"
-    if ap_csv.exists():
-        with open(ap_csv, encoding="utf-8", newline="") as f:
-            for r in csv.DictReader(f):
-                try:
-                    lat = float(r["latitude_deg"])
-                    lon = float(r["longitude_deg"])
-                except (ValueError, TypeError, KeyError):
-                    continue
-                airports.append({
-                    "name": r.get("name"),
-                    "type": r.get("type"),
-                    "municipality": r.get("municipality") or "",
-                    "lat": round(lat, 5),
-                    "lon": round(lon, 5),
-                })
+    # Airports (81)
+    airports = [
+        dict(r)
+        for r in cur.execute("SELECT name, type, municipality, province_en, latitude AS lat, longitude AS lon FROM airports").fetchall()
+    ]
 
-    # Catalogue (186 datasets)
+    # Major Historical Earthquakes (M >= 5.5 for clean fast map visualization; all 10,393 in SQLite!)
+    major_earthquakes = [
+        dict(r)
+        for r in cur.execute("""
+            SELECT time_utc, year, magnitude, depth_km, place, province_en,
+                   ROUND(latitude, 4) AS lat, ROUND(longitude, 4) AS lon
+            FROM earthquakes
+            WHERE magnitude >= 5.5
+            ORDER BY magnitude DESC
+            LIMIT 500
+        """).fetchall()
+    ]
+
+    # Health Facilities sample (all 641 with coordinates)
+    health_points = [
+        dict(r)
+        for r in cur.execute("""
+            SELECT COALESCE(name, amenity, 'Health Facility') AS name, amenity, province_en,
+                   ROUND(latitude, 4) AS lat, ROUND(longitude, 4) AS lon
+            FROM facilities_health
+        """).fetchall()
+    ]
+
+    # Culture, Heritage & NLP showcase slices
+    heritage_sample = [
+        dict(r)
+        for r in cur.execute("SELECT name, heritage_designation, province_en, wikidata_uri FROM cultural_heritage LIMIT 120").fetchall()
+    ]
+    notables_sample = [
+        dict(r)
+        for r in cur.execute("""
+            SELECT name, role_category, occupation_or_sport, birth_date, wikidata_uri
+            FROM afghan_notables
+            WHERE name NOT LIKE 'Q%'
+            ORDER BY role_category, name
+            LIMIT 250
+        """).fetchall()
+    ]
+    nlp_sample = [
+        dict(r)
+        for r in cur.execute("""
+            SELECT doc_type, language, title_or_lemma, dialect_provenance, license, source_url
+            FROM nlp_corpus_documents
+            ORDER BY doc_type, language
+            LIMIT 150
+        """).fetchall()
+    ]
+
+    # Catalogue (189 datasets)
     catalogue = [
         dict(r)
         for r in cur.execute("""
@@ -161,24 +222,29 @@ def main() -> None:
         "kpis": kpis,
         "domains": domains,
         "obs_status": obs_status,
+        "provinces": provinces,
         "wpp": wpp,
         "imf": imf,
         "climate": climate,
         "wfp": wfp,
         "spatial": spatial,
         "airports": airports,
+        "major_earthquakes": major_earthquakes,
+        "health_points": health_points,
+        "heritage": heritage_sample,
+        "notables": notables_sample,
+        "nlp": nlp_sample,
         "catalogue": catalogue,
     }
     out_json = DOCS_DATA / "dashboard_data.json"
     out_json.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
-    # Copy ADM1 34 provinces GeoJSON for Leaflet map
     adm1_src = ROOT / "data" / "raw" / "geography" / "geoboundaries_AFG_ADM1_simplified.geojson"
     if adm1_src.exists():
         shutil.copy2(adm1_src, DOCS_DATA / "afg_adm1.geojson")
 
     conn.close()
-    print(f"Exported {out_json.name} ({out_json.stat().st_size / 1024:.1f} KB) + afg_adm1.geojson")
+    print(f"Exported v4.0 {out_json.name} ({out_json.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":
