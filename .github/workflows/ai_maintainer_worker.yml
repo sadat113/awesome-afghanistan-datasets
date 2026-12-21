@@ -17,7 +17,7 @@ on:
           - qwen2.5-coder:7b
 
 concurrency:
-  group: ollama-ai-maintainer-${ github.ref }}
+  group: ollama-ai-maintainer-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -29,9 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      OLLAMA_MODEL: ${ inputs.model || 'qwen2.5:7b' }}
-      OLLAMA_HOST: http://127.0.0.1:11434
-      OLLAMA_API_LISTEN: 127.0.0.1:11434
+      OLLAMA_MODEL: ${{ inputs.model || 'qwen2.5:7b' }}
+      OLLAMA_API_URL: http://127.0.0.1:11434
+      OLLAMA_SERVER_HOST: 127.0.0.1:11434
 
     steps:
       - name: Checkout repository
@@ -62,9 +62,9 @@ jobs:
           path: ~/.ollama/models
           # Bootstrap key intentionally never matches; restore-keys selects the
           # latest saved digest for this model, if one exists.
-          key: ollama-model-${ runner.os }}-${ steps.model-cache.outputs.slug }}-bootstrap
+          key: ollama-model-${{ runner.os }}-${{ steps.model-cache.outputs.slug }}-bootstrap
           restore-keys: |
-            ollama-model-${ runner.os }}-${ steps.model-cache.outputs.slug }}-
+            ollama-model-${{ runner.os }}-${{ steps.model-cache.outputs.slug }}-
 
       - name: Install Ollama and wait for API readiness
         shell: bash
@@ -79,7 +79,7 @@ jobs:
 
           ready=0
           for attempt in $(seq 1 60); do
-            if curl --silent --show-error --fail "$OLLAMA_HOST/api/version" > /tmp/ollama-version.json; then
+            if curl --silent --show-error --fail "$OLLAMA_API_URL/api/version" > /tmp/ollama-version.json; then
               ready=1
               break
             fi
@@ -102,7 +102,7 @@ jobs:
           set -euo pipefail
           # Pull is deliberately run after cache restore. Ollama verifies the
           # selected tag against the registry and fetches missing/changed layers.
-          ollama pull "$OLLAMA_MODEL"
+          OLLAMA_HOST="$OLLAMA_SERVER_HOST" ollama pull "$OLLAMA_MODEL"
 
       - name: Verify installed model and capture its immutable digest
         id: ollama-model
@@ -115,7 +115,7 @@ jobs:
           import sys
           import urllib.request
 
-          host = os.environ["OLLAMA_HOST"].rstrip("/")
+          host = os.environ["OLLAMA_API_URL"].rstrip("/")
           requested = os.environ["OLLAMA_MODEL"]
           with urllib.request.urlopen(f"{host}/api/tags", timeout=20) as response:
               payload = json.load(response)
@@ -156,17 +156,17 @@ jobs:
           path: ~/.ollama/models
           # Each changed model digest gets a new immutable cache key. Unchanged
           # digests reuse the existing cache and do not upload another copy.
-          key: ollama-model-${ runner.os }}-${ steps.ollama-model.outputs.slug }}-${ steps.ollama-model.outputs.digest }}
+          key: ollama-model-${{ runner.os }}-${{ steps.ollama-model.outputs.slug }}-${{ steps.ollama-model.outputs.digest }}
 
       - name: Run data refresh, local AI supervision and quality gates
         run: |
-          python scripts/ai_maintainer_worker.py --model "$OLLAMA_MODEL" --ollama-host "$OLLAMA_HOST"
+          python scripts/ai_maintainer_worker.py --model "$OLLAMA_MODEL" --ollama-host "$OLLAMA_API_URL"
 
       - name: Upload Ollama diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ollama-worker-diagnostics-${ github.run_id }}
+          name: ollama-worker-diagnostics-${{ github.run_id }}
           path: |
             reports/ollama_model_status.json
             /tmp/ollama-version.json
@@ -185,8 +185,8 @@ jobs:
             ## Autonomous AI Maintainer run
 
             - **Execution environment:** ephemeral GitHub-hosted Ubuntu runner (not a developer's local PC).
-            - **Local Ollama model:** `${ env.OLLAMA_MODEL }}`
-            - **Model content digest:** `${ steps.ollama-model.outputs.digest }}`
+            - **Local Ollama model:** `${{ env.OLLAMA_MODEL }}`
+            - **Model content digest:** `${{ steps.ollama-model.outputs.digest }}`
             - **Model cache:** restored by model namespace and saved by immutable content digest.
             - **AI report:** `reports/ai_director_supervision.md`
             - **Machine-readable model status:** `reports/ollama_model_status.json`
