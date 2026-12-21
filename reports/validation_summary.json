@@ -20,7 +20,7 @@
     "data_quality_checks": 186,
     "provenance": 22,
     "dataset_versions": 189,
-    "processing_runs": 3,
+    "processing_runs": 2,
     "spatial_layer_metadata": 4,
     "ai_dataset_readiness": 189,
     "orphan_audit_log": 49
@@ -92,7 +92,7 @@
     }
   ],
   "duckdb_verified": true,
-  "duckdb_tables": 39,
+  "duckdb_tables": 41,
   "duckdb_observations": 64839,
   "errors": [],
   "passed": true

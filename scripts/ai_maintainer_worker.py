@@ -346,7 +346,7 @@ def main() -> None:
         run_step([sys.executable, "scripts/upgrade_v4_database.py"], "Rebuild SQLite & DuckDB Core")
         run_step([sys.executable, "scripts/upgrade_culture_heritage.py"], "Refresh Culture & Heritage Tables")
 
-    # Phase 2: High-Value Commercial, FX & Trade Intelligence Expansion
+    # Phase 2: High-Value Commercial, FX, Meta RWI, Legal RSS & Trade Intelligence Expansion
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
     ensure_commercial_tables(conn)
@@ -354,12 +354,18 @@ def main() -> None:
     fetch_commercial_wdi(conn)
     discover_new_hdx_commercial_datasets(conn)
     export_commercial_api_and_duckdb(conn)
+    conn.close()
+
+    # Ingest Meta Data for Good RWI + Legal Afghanistan News/Market RSS Metadata Pulse
+    run_step([sys.executable, "scripts/ingest_meta_wealth_and_rss.py"], "Ingest Meta RWI & Legal RSS News Pulse", allow_fail=True)
 
     # Refresh dashboard & static APIs
     run_step([sys.executable, "scripts/export_dashboard_data.py"], "Export Dashboard JSON")
     run_step([sys.executable, "scripts/build_static_api.py"], "Rebuild Static REST API v1")
 
     # Phase 3: Chief Data Director AI Supervision (strictly grounded in live SQL telemetry)
+    conn = sqlite3.connect(DB)
+    conn.row_factory = sqlite3.Row
     telemetry = collect_director_telemetry(conn)
     conn.close()
     telem_json = json.dumps(telemetry, indent=2, ensure_ascii=False)
