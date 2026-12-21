@@ -2,16 +2,7 @@ name: Build Dataset Intelligence Profiles
 
 on:
   push:
-    paths:
-      - ".github/workflows/dataset_intelligence.yml"
-      - "scripts/export_dataset_intelligence.py"
-      - "docs/data/dataset_translations.json"
-      - "docs/dataset.html"
-      - "docs/assets/*.js"
-      - "docs/assets/*.css"
-      - "docs/index.html"
-      - "database/afghanistan_datasets.sqlite"
-      - "database/schema.sql"
+    branches: [ main, master ]
   workflow_dispatch:
 
 permissions:
