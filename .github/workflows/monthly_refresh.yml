@@ -53,10 +53,11 @@ jobs:
       - name: Enforce v5.0.0 compliance, provenance, dedup & clean DuckDB mirror
         run: python scripts/upgrade_v5_remediation.py
 
-      - name: Rebuild Static REST API v1 & dashboard JSON
+      - name: Rebuild Static REST API v1, dashboard JSON & dataset intelligence
         run: |
           python scripts/export_dashboard_data.py
           python scripts/build_static_api.py
+          python scripts/export_dataset_intelligence.py
 
       - name: Update SHA-256 checksums
         run: python scripts/verify_checksums.py --update
