@@ -39,11 +39,11 @@ def main() -> None:
     domains = [
         dict(r)
         for r in cur.execute("""
-            SELECT section_id, section_name, COUNT(*) AS total,
+            SELECT section_id, MAX(section_name) AS section_name, COUNT(*) AS total,
                    SUM(raw_file_available) AS raw_files,
                    SUM(processed_file_available) AS processed_files
             FROM datasets
-            GROUP BY section_id, section_name
+            GROUP BY section_id
             ORDER BY section_id
         """).fetchall()
     ]
@@ -190,10 +190,35 @@ def main() -> None:
             ORDER BY CASE WHEN description_en IS NOT NULL THEN 0 ELSE 1 END, heritage_id
         """).fetchall()
     ]
-    timeline_rows = [
-        dict(r)
-        for r in cur.execute("SELECT * FROM historical_timeline ORDER BY year_start").fetchall()
-    ]
+    # Verified historical reference URLs & Persian descriptions for all 13 timeline eras
+    tl_meta = {
+        "HIST-01": ("https://en.wikipedia.org/wiki/Bactria%E2%80%93Margiana_Archaeological_Complex", "نخستین سکونتگاه‌های شهری و تجارت لاجورد بدخشان به بین‌النهرین و مصر باستان."),
+        "HIST-02": ("https://en.wikipedia.org/wiki/Bactria", "ادغام در امپراتوری هخامنشی و شکوفایی چهارراه جاده ابریشم در بلخ و هرات."),
+        "HIST-03": ("https://en.wikipedia.org/wiki/Greco-Bactrian_Kingdom", "ترکیب کم‌نظیر هنر و معماری یونانی و آسیای مرکزی در شهر باستانی آی‌خانم و باختر."),
+        "HIST-04": ("https://en.wikipedia.org/wiki/Kushan_Empire", "عصر طلایی تجارت جاده ابریشم، هنر گندهارا، مجسمه‌های بامیان و کتیبه سرخ‌کوتل."),
+        "HIST-05": ("https://en.wikipedia.org/wiki/Samanid_Empire", "احیای زبان و ادبیات فارسی/دری و شکوفایی علم با چهره‌هایی چون رابعه بلخی و ابن‌سینا."),
+        "HIST-06": ("https://en.wikipedia.org/wiki/Ghaznavids", "تبدیل غزنی به یکی از مهم‌ترین مراکز علم، نجوم (ابوریحان بیرونی)، معماری و شعر."),
+        "HIST-07": ("https://en.wikipedia.org/wiki/Ghurid_dynasty", "ساخت شاهکار جهانی منار جام (ثبت یونسکو) و توسعه معماری برجسته اسلامی."),
+        "HIST-08": ("https://en.wikipedia.org/wiki/Timurid_Renaissance", "اوج نقاشی مینیاتور (بهزاد)، ادبیات (جامی و نوایی) و معماری مصلای گوهرشاد در هرات."),
+        "HIST-09": ("https://en.wikipedia.org/wiki/Hotak_dynasty", "پایه‌گذاری حکومت مستقل در قندهار توسط میرویس هوتک و زمینه‌سازی دولت مدرن افغانستان."),
+        "HIST-10": ("https://en.wikipedia.org/wiki/Durrani_Empire", "انتخاب احمدشاه درانی در لویه جرگه ۱۷۴۷ و بنیان‌گذاری دولت متحد افغانستان معاصر."),
+        "HIST-11": ("https://en.wikipedia.org/wiki/Anglo-Afghan_Treaty_of_1919", "احیای استقلال کامل سیاسی (۱۹۱۹)، تصویب نخستین قانون اساسی (۱۹۲۳) و نوسازی آموزشی."),
+        "HIST-12": ("https://en.wikipedia.org/wiki/1964_Constitution_of_Afghanistan", "دهه قانون اساسی ۱۹۶۴، توسعه پارلمان، آزادی مطبوعات و گسترش دانشگاه‌ها."),
+        "HIST-13": ("https://en.wikipedia.org/wiki/Afghanistan", "رشد جمعیت به بیش از ۴۰ میلیون نفر، ثبت آثار در یونسکو، صعود کریکت به سطح جهانی و حرکت به سوی داده‌های باز."),
+    }
+    timeline_rows = []
+    for r in cur.execute("SELECT * FROM historical_timeline ORDER BY year_start").fetchall():
+        d = dict(r)
+        ref_url, sig_fa = tl_meta.get(d["era_id"], ("https://en.wikipedia.org/wiki/History_of_Afghanistan", d["significance_en"]))
+        d["reference_url"] = ref_url
+        d["significance_fa"] = sig_fa
+        timeline_rows.append(d)
+
+    # Brown University Impact Afghanistan (top 150 recent), Afghan Biographies (200), Live AFN FX, News Pulse
+    brown_pubs = [dict(r) for r in cur.execute("SELECT pub_id, title, author, date_of_pub, type_of_pub, topics, doi_or_link, reference_url FROM academic_publications_brown ORDER BY COALESCE(pub_year,0) DESC LIMIT 150").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='academic_publications_brown'").fetchone() else []
+    afghan_bios = [dict(r) for r in cur.execute("SELECT entry_id, name, role_function, short_note, last_modified, profile_url FROM afghan_bios_directory_index ORDER BY last_modified DESC LIMIT 200").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='afghan_bios_directory_index'").fetchone() else []
+    fx_rates = [dict(r) for r in cur.execute("SELECT rate_date, currency_code, afn_per_unit FROM exchange_rates_afn WHERE rate_date=(SELECT MAX(rate_date) FROM exchange_rates_afn) ORDER BY currency_code").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='exchange_rates_afn'").fetchone() else []
+    news_pulse = [dict(r) for r in cur.execute("SELECT source_name, language, title, published_at, topic_tag, article_url FROM afghan_news_pulse ORDER BY retrieved_at_utc DESC LIMIT 80").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='afghan_news_pulse'").fetchone() else []
     notables_sample = [
         dict(r)
         for r in cur.execute("""
@@ -243,6 +268,10 @@ def main() -> None:
         "heritage": heritage_sample,
         "timeline": timeline_rows,
         "notables": notables_sample,
+        "brown_pubs": brown_pubs,
+        "afghan_bios": afghan_bios,
+        "fx_rates": fx_rates,
+        "news_pulse": news_pulse,
         "nlp": nlp_sample,
         "catalogue": catalogue,
     }

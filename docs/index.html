@@ -406,6 +406,16 @@
 
         <!-- TAB 3: Demographics & Macro -->
         <section id="tab-macro" class="tab-panel panel-anim hidden space-y-6">
+          <div class="card rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-base font-bold text-white">Live Afghan Afghani (AFN) Exchange Rates</h2>
+                <p class="text-xs text-slate-400">Updated automatically by Chief Data Director Worker · <a href="api/v1/exchange_rates_afn.json" target="_blank" class="text-emerald-400 hover:underline font-mono">JSON API ↗</a></p>
+              </div>
+              <span id="fx-date" class="text-xs font-mono text-[#f3d46b]"></span>
+            </div>
+            <div id="fx-strip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+          </div>
           <div class="card rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
@@ -466,11 +476,13 @@
               <h2 class="font-display text-xl md:text-2xl font-extrabold text-white" style="text-shadow:0 2px 10px rgba(0,0,0,0.75)">Afghanistan Cultural Heritage, 5,000-Year History &amp; Languages</h2>
             </div>
             <div class="flex flex-wrap gap-2 items-center w-full lg:w-auto">
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary" data-sub="heritage">UNESCO &amp; Heritage Landmarks</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="timeline">5,000-Year Historical Timeline</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="notables">Poets, Scholars &amp; Athletes</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="nlp">Dari &amp; Pashto NLP Corpus</button>
-              <input id="cul-search" type="text" placeholder="Search landmarks, poets, eras..." class="bg-black/65 border border-white/25 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-300 min-w-[210px] backdrop-blur" />
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary" data-sub="heritage">UNESCO &amp; Heritage</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="timeline">5,000-Year Timeline</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="notables">Poets &amp; Athletes</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="brown">Brown Univ. (1,715)</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="bios">Afghan Bios (200)</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="nlp">Dari/Pashto NLP</button>
+              <input id="cul-search" type="text" placeholder="Search landmarks, eras, papers, bios..." class="bg-black/65 border border-white/25 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-300 min-w-[210px] backdrop-blur" />
             </div>
           </div>
           <div id="culture-rich-view" class="space-y-4"></div>
@@ -708,20 +720,20 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     function renderKPIs() {
       const k = DATA.kpis;
       const items = [
-        ['Observations', k.total_observations.toLocaleString(), '#f3d46b', '#d4af37'],
-        ['Datasets', k.total_datasets.toLocaleString(), '#ffffff', '#334155'],
-        ['SQL Tables', `${k.tables_count}+${k.views_count}v`, '#10b981', '#059669'],
-        ['Earthquakes', k.earthquakes_total.toLocaleString(), '#ef4444', '#d92626'],
-        ['Schools', k.education_facilities.toLocaleString(), '#10b981', '#059669'],
-        ['Hospitals', k.health_facilities.toLocaleString(), '#ef4444', '#d92626'],
-        ['Places', k.gazetteer_places.toLocaleString(), '#f3d46b', '#d4af37'],
-        ['Notables', k.notables_count.toLocaleString(), '#e2e8f0', '#475569'],
+        ['Observations', k.total_observations.toLocaleString(), '#f3d46b', '#d4af37', 'macro'],
+        ['Datasets', k.total_datasets.toLocaleString(), '#ffffff', '#334155', 'catalogue'],
+        ['SQL Tables', '37+6v', '#10b981', '#059669', 'sql'],
+        ['Earthquakes', k.earthquakes_total.toLocaleString(), '#ef4444', '#d92626', 'geo'],
+        ['Schools', k.education_facilities.toLocaleString(), '#10b981', '#059669', 'geo'],
+        ['Hospitals', k.health_facilities.toLocaleString(), '#ef4444', '#d92626', 'geo'],
+        ['Places', k.gazetteer_places.toLocaleString(), '#f3d46b', '#d4af37', 'sql'],
+        ['Culture & Docs', (k.notables_count + 1715).toLocaleString(), '#e2e8f0', '#475569', 'culture'],
       ];
-      document.getElementById('kpi-grid').innerHTML = items.map(([lbl, val, color, bar]) => `
-        <div class="card kpi-card rounded-2xl p-3.5" style="--accent:${bar}">
+      document.getElementById('kpi-grid').innerHTML = items.map(([lbl, val, color, bar, targetTab]) => `
+        <button onclick="switchTab('${targetTab}')" class="card kpi-card rounded-2xl p-3.5 text-start cursor-pointer hover:scale-[1.02] transition" style="--accent:${bar}" title="Open ${targetTab}">
           <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${lbl}</div>
           <div class="font-display text-xl md:text-2xl font-extrabold mt-1 tabular" style="color:${color}">${val}</div>
-        </div>
+        </button>
       `).join('');
     }
 
@@ -865,6 +877,14 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     }
 
     function initMacroTab() {
+      if (DATA.fx_rates && DATA.fx_rates.length) {
+        document.getElementById('fx-date').textContent = 'Date: ' + DATA.fx_rates[0].rate_date;
+        document.getElementById('fx-strip').innerHTML = DATA.fx_rates.map(r => `
+          <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+            <div class="text-[11px] font-mono text-slate-400">1 ${r.currency_code}</div>
+            <div class="font-display text-sm font-bold text-emerald-400 tabular mt-0.5">${Number(r.afn_per_unit).toFixed(2)} AFN</div>
+          </div>`).join('');
+      }
       const years = DATA.wpp.map(r => r.year);
       const est = DATA.wpp.map(r => r.status === 'estimate' ? r.pop_millions : null);
       const proj = DATA.wpp.map(r => r.status === 'projection' ? r.pop_millions : null);
@@ -960,25 +980,28 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
                 ${h.name_fa ? `<div class="text-sm text-[#f3d46b] font-medium">${h.name_fa}${h.name_ps && h.name_ps !== h.name_fa ? ' · ' + h.name_ps : ''}</div>` : ''}
                 <p class="text-xs text-slate-300 leading-relaxed">${desc}</p>
               </div>
-              <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+              <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] text-slate-400">
                 <span>${h.historical_era || 'Historical Site'}</span>
-                <a href="${h.wikidata_uri}" target="_blank" class="text-emerald-400 hover:underline font-mono">Wikidata →</a>
+                <div class="flex items-center gap-2">
+                  ${h.latitude && h.longitude ? `<button onclick="focusOnMap(${h.latitude}, ${h.longitude}, '${(h.name || '').replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 font-medium cursor-pointer">Map 📍</button>` : ''}
+                  <a href="${h.wikidata_uri}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[#f3d46b] font-mono">Source ↗</a>
+                </div>
               </div>
             </div>`;
         }).join('');
         const extraHtml = others.length ? `
           <div class="card rounded-2xl p-5 overflow-x-auto">
             <h4 class="font-display text-sm font-bold text-white mb-3">Additional Deduplicated Wikidata Heritage Sites (${others.length})</h4>
-            <table class="w-full text-start text-xs"><thead class="text-slate-400 bg-white/[0.03]"><tr><th class="p-2.5">Site Name</th><th class="p-2.5">Designation</th><th class="p-2.5">Coordinates</th></tr></thead><tbody>
-            ${others.map(o => `<tr class="border-t border-white/[0.06]"><td class="p-2.5 text-white"><a href="${o.wikidata_uri}" target="_blank" class="hover:text-emerald-400">${o.name}</a></td><td class="p-2.5 text-[#f3d46b]">${o.unesco_status || '—'}</td><td class="p-2.5 font-mono text-slate-400">${o.latitude ? o.latitude.toFixed(3) + ', ' + o.longitude.toFixed(3) : '—'}</td></tr>`).join('')}
+            <table class="w-full text-start text-xs"><thead class="text-slate-400 bg-white/[0.03]"><tr><th class="p-2.5">Site Name</th><th class="p-2.5">Designation</th><th class="p-2.5">Source</th></tr></thead><tbody>
+            ${others.map(o => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-2.5 text-white">${o.name}</td><td class="p-2.5 text-[#f3d46b]">${o.unesco_status || '—'}</td><td class="p-2.5"><a href="${o.wikidata_uri}" target="_blank" rel="noopener" class="text-emerald-400 hover:underline font-mono">Wikidata ↗</a></td></tr>`).join('')}
             </tbody></table>
           </div>` : '';
         box.innerHTML = `<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">${cardsHtml}</div>${extraHtml}`;
       } else if (activeCultureSub === 'timeline') {
-        const eras = (DATA.timeline || []).filter(t => !q || (t.era_name_en || '').toLowerCase().includes(q) || (t.era_name_fa || '').includes(q) || (t.significance_en || '').toLowerCase().includes(q));
+        const eras = (DATA.timeline || []).filter(t => !q || (t.era_name_en || '').toLowerCase().includes(q) || (t.era_name_fa || '').includes(q) || (t.significance_en || '').toLowerCase().includes(q) || (t.significance_fa || '').includes(q));
         const fmtYr = y => y < 0 ? `${Math.abs(y)} BCE` : `${y} CE`;
-        box.innerHTML = `<div class="relative border-s-2 border-[#d4af37]/40 ms-3 ps-6 space-y-4">` + eras.map(e => `
-          <div class="card rounded-2xl p-5 relative">
+        box.innerHTML = `<div class="relative border-s-2 border-[#d4af37]/50 ms-3 ps-6 space-y-4">` + eras.map(e => `
+          <div class="card rounded-2xl p-5 relative hover:border-[#d4af37]/50 transition">
             <span class="w-3 h-3 rounded-full bg-gradient-to-r from-[#d92626] to-[#10b981] border-2 border-[#07080b] absolute -start-[31px] top-6"></span>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <span class="px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/30 text-[#f3d46b] font-mono text-xs font-semibold">${fmtYr(e.year_start)} — ${fmtYr(e.year_end)}</span>
@@ -986,8 +1009,29 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
             </div>
             <h3 class="font-display text-base font-bold text-white">${e.era_name_en}</h3>
             <div class="text-sm text-[#f3d46b] font-medium mt-0.5">${e.era_name_fa}</div>
-            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${e.significance_en}</p>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${lang === 'fa' && e.significance_fa ? e.significance_fa : e.significance_en}</p>
+            <div class="mt-3 pt-2.5 border-t border-white/10 flex justify-end">
+              <a href="${e.reference_url || 'https://en.wikipedia.org/wiki/History_of_Afghanistan'}" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 text-xs font-medium">Read Historical Reference ↗</a>
+            </div>
           </div>`).join('') + `</div>`;
+      } else if (activeCultureSub === 'brown') {
+        const rows = (DATA.brown_pubs || []).filter(p => !q || (p.title || '').toLowerCase().includes(q) || (p.author || '').toLowerCase().includes(q) || (p.topics || '').toLowerCase().includes(q));
+        box.innerHTML = `
+          <div class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-200">Official Reference: <strong class="text-[#f3d46b]">Brown University — Impact Afghanistan Database</strong> (1,715 total records in SQLite/API)</span>
+            <a href="https://impactafghanistan.brown.edu/database" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg btn-primary text-xs">Visit Brown University Portal ↗</a>
+          </div>
+          <div class="card rounded-2xl overflow-x-auto max-h-[520px]"><table class="w-full text-start text-xs"><thead class="text-slate-400 uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Title</th><th class="p-3">Author</th><th class="p-3">Date</th><th class="p-3">Topics</th><th class="p-3">DOI / Link</th></tr></thead><tbody>` +
+          rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 font-medium text-white">${r.title}</td><td class="p-3 text-slate-300">${r.author || '—'}</td><td class="p-3 font-mono text-slate-400 whitespace-nowrap">${r.date_of_pub || '—'}</td><td class="p-3 text-[#f3d46b]">${(r.topics || '').slice(0, 60)}</td><td class="p-3 whitespace-nowrap">${r.doi_or_link ? `<a href="${r.doi_or_link}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 font-mono">Open ↗</a>` : '—'}</td></tr>`).join('') + `</tbody></table></div>`;
+      } else if (activeCultureSub === 'bios') {
+        const rows = (DATA.afghan_bios || []).filter(b => !q || (b.name || '').toLowerCase().includes(q) || (b.short_note || '').toLowerCase().includes(q));
+        box.innerHTML = `
+          <div class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-200">Official Reference: <strong class="text-[#f3d46b]">Afghan Biographies (afghan-bios.info)</strong> — Public Directory Metadata Index</span>
+            <a href="https://www.afghan-bios.info/index.php/database" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg btn-primary text-xs">Visit Afghan-Bios ↗</a>
+          </div>
+          <div class="card rounded-2xl overflow-x-auto max-h-[520px]"><table class="w-full text-start text-xs"><thead class="text-slate-400 uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Name</th><th class="p-3">Role / Note</th><th class="p-3">Last Updated</th><th class="p-3">Profile</th></tr></thead><tbody>` +
+          rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 font-medium text-white">${r.name}</td><td class="p-3 text-slate-300">${r.short_note || r.role_function || '—'}</td><td class="p-3 font-mono text-slate-400 whitespace-nowrap">${r.last_modified || '—'}</td><td class="p-3 whitespace-nowrap"><a href="${r.profile_url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 font-mono">Profile ↗</a></td></tr>`).join('') + `</tbody></table></div>`;
       } else if (activeCultureSub === 'notables') {
         const items = (DATA.notables || []).filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.name_fa || '').includes(q) || (x.occupation_or_sport || '').toLowerCase().includes(q));
         const featured = items.filter(x => x.is_featured);
@@ -1012,10 +1056,20 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 text-xs text-slate-300">${r.doc_type}</td><td class="p-3 font-mono text-emerald-400">${r.language}</td><td class="p-3 font-medium text-white"><a href="${r.source_url}" target="_blank" class="hover:text-emerald-400">${r.title_or_lemma}</a></td><td class="p-3 text-xs text-slate-300">${r.dialect_provenance}</td><td class="p-3 text-xs text-[#f3d46b]">${r.license}</td></tr>`).join('') + `</tbody></table></div>`;
       }
     }
+    function focusOnMap(lat, lon, label) {
+      switchTab('geo');
+      setTimeout(() => {
+        if (mapInstance) {
+          mapInstance.setView([lat, lon], 9, { animate: true });
+          L.popup().setLatLng([lat, lon]).setContent(`<b>${label}</b><br/>${lat.toFixed(4)}, ${lon.toFixed(4)}`).openOn(mapInstance);
+        }
+      }, 350);
+    }
+
     document.querySelectorAll('.cul-sub').forEach(b => b.addEventListener('click', () => {
       activeCultureSub = b.dataset.sub;
       document.querySelectorAll('.cul-sub').forEach(x => {
-        x.className = x.dataset.sub === activeCultureSub ? 'cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary' : 'cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200';
+        x.className = x.dataset.sub === activeCultureSub ? 'cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary' : 'cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur';
       });
       renderCultureTable();
     }));
@@ -1040,8 +1094,9 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           <td class="p-3 text-slate-300 text-xs">${d.publisher}</td>
           <td class="p-3 text-slate-400 text-xs">${d.license || 'Review'}</td>
           <td class="p-3 whitespace-nowrap">${d.raw_file_available ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Raw + DB</span>' : (d.processed_file_available ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#d92626]/15 text-red-300 border border-[#d92626]/30">Processed</span>' : '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/5 text-slate-400">Catalogue</span>')}</td>
+          <td class="p-3 whitespace-nowrap">${d.source_url ? `<a href="${d.source_url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-white/10 hover:bg-emerald-500/25 text-emerald-300 text-xs font-mono">Source ↗</a>` : '—'}</td>
         </tr>`).join('');
-      document.getElementById('cat-table').innerHTML = `<thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Dataset ID</th><th class="p-3">Domain</th><th class="p-3">Title</th><th class="p-3">Publisher</th><th class="p-3">License</th><th class="p-3">Status</th></tr></thead><tbody>${rows}</tbody>`;
+      document.getElementById('cat-table').innerHTML = `<thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Dataset ID</th><th class="p-3">Domain</th><th class="p-3">Title</th><th class="p-3">Publisher</th><th class="p-3">License</th><th class="p-3">Status</th><th class="p-3">Link</th></tr></thead><tbody>${rows}</tbody>`;
     }
     ['cat-search', 'cat-domain', 'cat-raw-only'].forEach(id => {
       document.getElementById(id).addEventListener('input', renderCatalogue);
