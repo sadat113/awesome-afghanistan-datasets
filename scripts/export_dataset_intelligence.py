@@ -160,6 +160,77 @@ def main() -> None:
         ORDER BY dataset_id, year DESC, observation_id DESC
     """)
 
+    # Dedicated entity tables can contain useful records even when they are not
+    # represented in the central observations fact table. Only explicit FK columns
+    # or the small, documented one-to-one mappings below are used.
+    excluded_dataset_link_tables = {
+        "datasets", "dataset_sources", "dataset_files", "provenance",
+        "data_quality_checks", "dataset_versions", "ai_dataset_readiness",
+        "spatial_layer_metadata", "survey_metadata", "observations"
+    }
+    entity_counts: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    entity_table_names = {
+        row[0] for row in cur.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+        ).fetchall()
+    }
+    for table_name in sorted(entity_table_names - excluded_dataset_link_tables):
+        columns = {
+            row[1] for row in cur.execute(
+                f'PRAGMA table_info("{table_name.replace(chr(34), chr(34)*2)}")'
+            ).fetchall()
+        }
+        if "dataset_id" not in columns:
+            continue
+        quoted = '"' + table_name.replace('"', '""') + '"'
+        for row in cur.execute(
+            f"SELECT dataset_id, COUNT(*) AS record_count FROM {quoted} "
+            "WHERE dataset_id IS NOT NULL GROUP BY dataset_id"
+        ).fetchall():
+            if row["dataset_id"] in ids and int(row["record_count"] or 0) > 0:
+                entity_counts[row["dataset_id"]].append({
+                    "table": table_name,
+                    "record_count": int(row["record_count"]),
+                    "linkage_basis": "dataset_id foreign-key column"
+                })
+
+    # Tables without a dataset_id column are associated only where the repository's
+    # source inventory defines a single, unambiguous dataset/table relationship.
+    explicit_entity_links = {
+        "earthquakes": {"AFG-01-USGS-EARTHQUAKES"},
+        "gazetteer_places": {"AFG-GEONAMES-COUNTRY-EXTRACT"},
+        "biodiversity_occurrences": {"AFG-03-GBIF-OCCURRENCES"},
+        "cultural_heritage": {"AFG05-KG-015"},
+        "afghan_notables": {"AFG05-KG-015"},
+        "academic_publications_brown": {"AFG-05-BROWN-IMPACT-DB"}
+    }
+    for table_name, dataset_ids in explicit_entity_links.items():
+        if table_name not in entity_table_names:
+            continue
+        columns = {
+            row[1] for row in cur.execute(
+                f'PRAGMA table_info("{table_name.replace(chr(34), chr(34)*2)}")'
+            ).fetchall()
+        }
+        if "dataset_id" in columns:
+            continue
+        quoted = '"' + table_name.replace('"', '""') + '"'
+        count = int(cur.execute(f"SELECT COUNT(*) FROM {quoted}").fetchone()[0] or 0)
+        if count <= 0:
+            continue
+        for did in dataset_ids:
+            if did in ids:
+                entity_counts[did].append({
+                    "table": table_name,
+                    "record_count": count,
+                    "linkage_basis": "explicit repository source-to-table mapping"
+                })
+
+    for did in list(entity_counts):
+        entity_counts[did].sort(
+            key=lambda item: (-item["record_count"], item["table"])
+        )
+
     by_prov = grouped(provenance, "dataset_id")
     by_source = grouped(sources, "dataset_id")
     by_quality = {x["dataset_id"]: x for x in quality}
@@ -224,6 +295,8 @@ def main() -> None:
             "versions": by_versions.get(did, []),
             "files": downloadable_files,
             "ai_readiness": by_ai.get(did),
+            "entity_table_counts": entity_counts.get(did, []),
+            "entity_record_count": sum(x["record_count"] for x in entity_counts.get(did, [])),
             "spatial_layers": by_spatial.get(did, []),
             "surveys": by_survey.get(did, []),
             "observation_summary": summary or {
