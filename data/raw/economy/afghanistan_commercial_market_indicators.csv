@@ -1,0 +1,338 @@
+indicator_code,indicator_name,sector,year,value_numeric,unit,source_url
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2020,3.09659808966059,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2019,3.22995723026215,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2018,3.51231703339133,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2017,3.84188120492596,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2016,3.88832174612488,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2015,3.98149379462535,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2014,3.94105709996345,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2013,4.3216854169302,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2012,4.47210362973721,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2011,4.95918037606027,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2010,11.5750442390122,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2009,10.58413068423,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2008,9.38832772083979,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2007,6.83998223656721,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+FS.AST.PRVT.GD.ZS,Domestic credit to private sector (% of GDP),Banking & Finance,2006,4.84285686566253,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/FS.AST.PRVT.GD.ZS?format=json&per_page=100
+NY.GNS.ICTR.ZS,Gross savings (% of GDP),Banking & Finance,2020,-2.73776944122657,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/NY.GNS.ICTR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2024,97.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2023,96.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2022,95.9,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2021,99.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2020,99.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2019,99.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2018,98.8,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2017,99.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2016,99.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2015,92.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2014,98.7,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2013,92.2,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2012,95.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2011,86.6,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2010,82.8,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2009,85.9,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2008,89.9,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2007,83.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2006,81.6,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2005,74.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2004,78.8,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2003,77.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2002,76.1,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2001,74.8,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.UR.ZS,"Access to electricity, urban (% of urban population)",Energy & Utilities,2000,73.4,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.UR.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2024,87.8,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2023,85.3,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2022,85.3,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2021,97.7,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2020,97.7,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2019,97.7,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2018,93.4,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2017,97.7,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2016,97.7,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2015,71.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2014,89.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2013,68.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2012,69.1,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2011,43.2,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2010,42.7,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2009,48.3,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2008,42.4,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2007,38.4,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2006,33.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2005,28.7,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2004,23.8,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2003,19.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2002,14.1,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2001,9.3,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+EG.ELC.ACCS.ZS,Access to electricity (% of population),Energy & Utilities,2000,4.4,percent,https://api.worldbank.org/v2/country/AFG/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2025,3381000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2024,3350000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2023,3592000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2022,3699000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2021,5160000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2020,6538000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2019,6777000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2018,7407000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2017,7065000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2016,6534000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2015,7723000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2014,7729000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2013,8554000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2012,9069000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2011,6515000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2010,5154000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2009,3336000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2008,3020000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2007,3022000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2006,2744000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2005,2471000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2004,2177000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2003,2101000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2002,2452000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2001,1696000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,2000,1176000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1999,1012000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1998,462000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1997,604000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1996,661000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1995,387000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1994,391000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1993,465000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1992,398000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1991,443000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1990,936000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1989,822000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1988,900000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1987,996000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1986,1404000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1985,1194000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1984,1390000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1983,1064000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1982,962000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1981,886000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1980,841000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1979,425000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1978,395000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1977,328000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1976,261000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1975,350000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1974,243000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1973,172000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1972,164000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1971,141000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1970,114000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1969,126000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1968,114000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1967,126000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1966,128000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1965,121000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1964,124000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1963,125000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1962,116000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1961,99000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TM.VAL.MRCH.CD.WT,Merchandise imports (current US$),International Trade,1960,87000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2025,699000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2024,497000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2023,427000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2022,421000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2021,770000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2020,777000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2019,864000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2018,875000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2017,723000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2016,596000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2015,571000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2014,570000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2013,515000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2012,429000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2011,376000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2010,388000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2009,403000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2008,540000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2007,454000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2006,416000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2005,384000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2004,305000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2003,144000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2002,100000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2001,68000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,2000,137000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1999,166000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1998,159000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1997,144000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1996,128000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1995,166000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1994,105000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1993,688000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1992,181000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1991,189000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1990,235000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1989,236000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1988,395000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1987,512000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1986,552000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1985,567000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1984,633000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1983,729000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1982,708000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1981,694000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1980,670000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1979,474000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1978,321000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1977,306000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1976,291000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1975,217000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1974,230000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1973,143000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1972,122000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1971,100000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1970,86000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1969,82000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1968,72000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1967,66000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1966,67000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1965,74000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1964,64000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1963,70000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1962,58000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1961,53000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+TX.VAL.MRCH.CD.WT,Merchandise exports (current US$),International Trade,1960,50000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2021,20600976.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2020,12970147.9832,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2019,23404553.647249,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2018,119435105.715177,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2017,51533896.765,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2016,93591315.3,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2015,169146608.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2014,42975262.5,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2013,48311346.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2012,56823660.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2011,52173421.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2010,190774431.98,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2009,56107246.5,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2008,46033740.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2007,188690000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2006,238000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2005,271000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2004,186900000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2003,57800000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2002,50000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2001,680000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,2000,170000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1999,6040000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1998,-10000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1997,-1460000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1996,690000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1995,-93327.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1994,20000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1993,-20000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1992,360000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1991,-280000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1990,10.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1989,0.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1988,0.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1987,400000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1986,0.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1985,0.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1984,0.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1983,0.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1982,100000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1981,180000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1980,9000000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1979,1200000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1977,-240000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1976,40000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1973,270000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1972,150000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1971,450000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+BX.KLT.DINV.CD.WD,"Foreign direct investment, net inflows (BoP, current US$)",Investment & FDI,1970,230000.0,current USD,https://api.worldbank.org/v2/country/AFG/indicator/BX.KLT.DINV.CD.WD?format=json&per_page=100
+NE.GDI.TOTL.ZS,Gross capital formation (% of GDP),Investment & FDI,2024,17.0868898068985,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/NE.GDI.TOTL.ZS?format=json&per_page=100
+NE.GDI.TOTL.ZS,Gross capital formation (% of GDP),Investment & FDI,2023,15.2924823859473,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/NE.GDI.TOTL.ZS?format=json&per_page=100
+NE.GDI.TOTL.ZS,Gross capital formation (% of GDP),Investment & FDI,2022,16.7,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/NE.GDI.TOTL.ZS?format=json&per_page=100
+NE.GDI.TOTL.ZS,Gross capital formation (% of GDP),Investment & FDI,2021,13.0,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/NE.GDI.TOTL.ZS?format=json&per_page=100
+NE.GDI.TOTL.ZS,Gross capital formation (% of GDP),Investment & FDI,2020,11.5,percent of GDP,https://api.worldbank.org/v2/country/AFG/indicator/NE.GDI.TOTL.ZS?format=json&per_page=100
+LP.LPI.OVRL.XQ,Logistics performance index: Overall (1=low to 5=high),Logistics & Supply Chain,2022,1.9,score 1-5,https://api.worldbank.org/v2/country/AFG/indicator/LP.LPI.OVRL.XQ?format=json&per_page=100
+LP.LPI.OVRL.XQ,Logistics performance index: Overall (1=low to 5=high),Logistics & Supply Chain,2018,1.95,score 1-5,https://api.worldbank.org/v2/country/AFG/indicator/LP.LPI.OVRL.XQ?format=json&per_page=100
+LP.LPI.OVRL.XQ,Logistics performance index: Overall (1=low to 5=high),Logistics & Supply Chain,2016,2.141282,score 1-5,https://api.worldbank.org/v2/country/AFG/indicator/LP.LPI.OVRL.XQ?format=json&per_page=100
+LP.LPI.OVRL.XQ,Logistics performance index: Overall (1=low to 5=high),Logistics & Supply Chain,2014,2.069573,score 1-5,https://api.worldbank.org/v2/country/AFG/indicator/LP.LPI.OVRL.XQ?format=json&per_page=100
+LP.LPI.OVRL.XQ,Logistics performance index: Overall (1=low to 5=high),Logistics & Supply Chain,2012,2.3,score 1-5,https://api.worldbank.org/v2/country/AFG/indicator/LP.LPI.OVRL.XQ?format=json&per_page=100
+LP.LPI.OVRL.XQ,Logistics performance index: Overall (1=low to 5=high),Logistics & Supply Chain,2010,2.24,score 1-5,https://api.worldbank.org/v2/country/AFG/indicator/LP.LPI.OVRL.XQ?format=json&per_page=100
+LP.LPI.OVRL.XQ,Logistics performance index: Overall (1=low to 5=high),Logistics & Supply Chain,2007,1.21,score 1-5,https://api.worldbank.org/v2/country/AFG/indicator/LP.LPI.OVRL.XQ?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2024,60.0990815591219,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2023,55.5474967036959,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2022,56.2655188632539,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2021,56.6944760468967,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2020,58.0461137722591,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2019,59.6470805870469,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2018,59.8109345283062,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2017,67.0507903920361,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2016,62.2553342863232,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2015,58.256016446556,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2014,56.1322103822265,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2013,53.1490159728276,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2012,50.1966555403702,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2011,47.0151842862822,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2010,36.1186814254474,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2009,38.2289426518893,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2008,29.8267633771309,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2007,18.0166833836025,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2006,9.91329720539894,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2005,4.91711244047067,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2004,2.54661861253936,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2003,0.879776399549396,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2002,0.116942011309976,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2001,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,2000,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1999,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1998,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1997,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1996,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1995,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1994,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1993,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1992,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1991,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1990,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1989,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1988,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1987,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1986,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1985,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1984,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1983,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1982,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1981,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1980,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1979,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1978,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1977,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1976,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1975,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1970,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1965,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.CEL.SETS.P2,Mobile cellular subscriptions (per 100 people),Telecom & Digital,1960,0.0,per 100 people,https://api.worldbank.org/v2/country/AFG/indicator/IT.CEL.SETS.P2?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2024,16.09499931,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2023,15.92840004,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2022,15.86629963,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2021,16.51429939,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2020,17.04850006,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2019,17.60000038,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2018,16.79999924,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2017,13.5,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2016,11.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2015,8.260000229,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2014,7.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2013,5.900000095,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2012,5.454500198,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2011,5.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2010,4.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2009,3.55,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2008,1.84,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2007,1.899999976,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2006,2.1071236455,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2005,1.2241480837,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2004,0.10580903,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2003,0.0878912529,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2002,0.0045613952,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,2001,0.0047225682,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
+IT.NET.USER.ZS,Individuals using the Internet (% of population),Telecom & Digital,1990,0.0,percent,https://api.worldbank.org/v2/country/AFG/indicator/IT.NET.USER.ZS?format=json&per_page=100
