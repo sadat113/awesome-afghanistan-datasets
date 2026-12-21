@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d14">
+  <meta name="description" content="Bilingual Afghanistan dataset profile with transparent provenance, quality checks, observations, sample records, licensing and downloads.">
+  <title>Dataset Intelligence | Awesome Afghanistan Datasets</title>
+  <link rel="canonical" href="https://sadat113.github.io/awesome-afghanistan-datasets/dataset.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/Chart.min.css">
+  <link rel="stylesheet" href="assets/dataset-intelligence.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="assets/dataset-intelligence.js" defer></script>
+</head>
+<body>
+  <div class="top-progress"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Afghanistan Data home">
+      <span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span>
+      <span><b>AFG DATA</b><small>DATA INTELLIGENCE</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="back-link" href="./"><i class="fa-solid fa-arrow-left"></i><span data-en="Dashboard" data-fa="بازگشت به داشبورد">Dashboard</span></a>
+      <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">فارسی</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-intro">
+      <div class="eyebrow"><span class="pulse"></span><span data-en="AFGHANISTAN OPEN DATA · DATASET PROFILE" data-fa="داده‌های باز افغانستان · پروفایل دیتاست">AFGHANISTAN OPEN DATA · DATASET PROFILE</span></div>
+      <div class="intro-row">
+        <div>
+          <div class="breadcrumbs"><a href="./" data-en="Home" data-fa="خانه">Home</a><i class="fa-solid fa-chevron-right"></i><span data-en="Dataset intelligence" data-fa="هوشمندی دیتاست">Dataset intelligence</span></div>
+          <h1 data-en="Dataset intelligence" data-fa="هوشمندی دیتاست">Dataset intelligence</h1>
+          <p data-en="A transparent, evidence-based profile of the dataset: origin, coverage, quality checks, observations and reuse conditions." data-fa="نمایی شفاف و مستند از دیتاست: منشأ، پوشش، بررسی کیفیت، مشاهدات و شرایط استفاده مجدد.">A transparent, evidence-based profile of the dataset: origin, coverage, quality checks, observations and reuse conditions.</p>
+        </div>
+        <div class="intro-actions">
+          <button id="copy-id" class="button subtle" type="button" disabled><i class="fa-regular fa-copy"></i><span data-en="Copy ID" data-fa="کپی شناسه">Copy ID</span></button>
+          <a id="github-file" class="button subtle" href="https://github.com/sadat113/awesome-afghanistan-datasets" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i><span data-en="Repository" data-fa="مخزن گیت‌هاب">Repository</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="loading-state" class="state-card">
+      <span class="loader"></span>
+      <div><b data-en="Building dataset profile" data-fa="در حال آماده‌سازی پروفایل دیتاست">Building dataset profile</b><p data-en="Loading metadata, provenance and analytical summaries from the published profile." data-fa="در حال بارگذاری فراداده، منشأ و خلاصه‌های تحلیلی از پروفایل منتشرشده.">Loading metadata, provenance and analytical summaries from the published profile.</p></div>
+    </section>
+    <section id="error-state" class="state-card error-state" hidden>
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <div><b data-en="Dataset profile unavailable" data-fa="پروفایل دیتاست در دسترس نیست">Dataset profile unavailable</b><p id="error-message"></p><a class="text-link" href="./" data-en="Return to catalogue" data-fa="بازگشت به کاتالوگ">Return to catalogue</a></div>
+    </section>
+
+    <div id="dataset-root" hidden>
+      <section class="dataset-hero panel">
+        <div class="hero-topline">
+          <span id="domain-chip" class="chip green">DOMAIN</span>
+          <span id="verification-chip" class="chip">VERIFICATION</span>
+          <span id="availability-chip" class="chip">AVAILABILITY</span>
+        </div>
+        <div class="title-block">
+          <div id="dataset-title-fa" class="localized-title" dir="rtl" hidden></div>
+          <h2 id="dataset-title">Dataset title</h2>
+          <div class="id-line"><code id="dataset-id"></code><span class="dot"></span><span id="dataset-publisher"></span></div>
+          <p id="dataset-description" class="description"></p>
+          <p id="dataset-use" class="use-note" hidden></p>
+          <div id="translation-note" class="translation-note" hidden></div>
+        </div>
+        <div class="hero-foot">
+          <div class="tag-row" id="category-tags"></div>
+          <div class="hero-date"><i class="fa-regular fa-clock"></i><span id="freshness-label"></span></div>
+        </div>
+      </section>
+
+      <section class="metric-grid" aria-label="Dataset summary">
+        <article class="metric-card"><span class="metric-icon mint"><i class="fa-solid fa-list-ol"></i></span><div><small data-en="Catalogue records" data-fa="رکورد کاتالوگ">Catalogue records</small><strong id="metric-records">—</strong><em data-en="Source metadata count" data-fa="تعداد ثبت‌شده در فراداده">Source metadata count</em></div></article>
+        <article class="metric-card"><span class="metric-icon blue"><i class="fa-solid fa-database"></i></span><div><small data-en="Normalized observations" data-fa="مشاهدات نرمال‌شده">Normalized observations</small><strong id="metric-observations">—</strong><em data-en="Rows in the central observations table" data-fa="ردیف‌های جدول مرکزی مشاهدات">Rows in the central observations table</em></div></article>
+        <article class="metric-card"><span class="metric-icon gold"><i class="fa-solid fa-chart-line"></i></span><div><small data-en="Indicators" data-fa="شاخص‌ها">Indicators</small><strong id="metric-indicators">—</strong><em data-en="Distinct indicator definitions" data-fa="تعریف‌های متمایز شاخص">Distinct indicator definitions</em></div></article>
+        <article class="metric-card"><span class="metric-icon violet"><i class="fa-solid fa-location-dot"></i></span><div><small data-en="Geographic units" data-fa="واحدهای جغرافیایی">Geographic units</small><strong id="metric-geographies">—</strong><em data-en="Distinct linked geography records" data-fa="رکوردهای جغرافیایی متمایز">Distinct linked geography records</em></div></article>
+      </section>
+
+      <section class="section-grid charts-grid">
+        <article class="panel chart-panel wide">
+          <div class="section-heading"><div><span class="section-kicker" data-en="TEMPORAL COVERAGE" data-fa="پوشش زمانی">TEMPORAL COVERAGE</span><h3 data-en="Observation volume over time" data-fa="حجم مشاهدات در گذر زمان">Observation volume over time</h3><p data-en="Counts of normalized records by year and observation status. This is not a trend in the indicator's measured value." data-fa="تعداد رکوردهای نرمال‌شده بر اساس سال و وضعیت مشاهده؛ این نمودار روند مقدار خود شاخص را نشان نمی‌دهد.">Counts of normalized records by year and observation status. This is not a trend in the indicator's measured value.</p></div><span class="chart-badge" id="year-range">—</span></div>
+          <div class="chart-wrap"><canvas id="observation-chart" aria-label="Observation counts by year"></canvas></div>
+          <div id="time-empty" class="empty-note" hidden data-en="No year-indexed observations are available for this dataset." data-fa="برای این دیتاست مشاهده‌های دارای سال ثبت‌شده موجود نیست.">No year-indexed observations are available for this dataset.</div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="section-heading"><div><span class="section-kicker" data-en="INDICATOR MIX" data-fa="ترکیب شاخص‌ها">INDICATOR MIX</span><h3 data-en="Most represented indicators" data-fa="شاخص‌های دارای بیشترین رکورد">Most represented indicators</h3><p data-en="Record counts, not comparable measurement values." data-fa="تعداد رکوردهاست، نه مقادیر قابل‌مقایسه شاخص‌ها.">Record counts, not comparable measurement values.</p></div></div>
+          <div class="chart-wrap indicator-chart-wrap"><canvas id="indicator-chart" aria-label="Top indicators by record count"></canvas></div>
+          <div id="indicator-empty" class="empty-note" hidden data-en="No normalized indicator rows are linked to this dataset." data-fa="هیچ ردیف شاخص نرمال‌شده‌ای به این دیتاست متصل نیست.">No normalized indicator rows are linked to this dataset.</div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-heading"><div><span class="section-kicker" data-en="DATA PROFILE" data-fa="نمایه داده">DATA PROFILE</span><h3 data-en="Coverage & structure" data-fa="پوشش و ساختار">Coverage & structure</h3></div></div>
+          <div id="metadata-grid" class="metadata-grid"></div>
+        </article>
+        <article class="panel quality-panel">
+          <div class="section-heading"><div><span class="section-kicker" data-en="QUALITY & TRANSPARENCY" data-fa="کیفیت و شفافیت">QUALITY & TRANSPARENCY</span><h3 data-en="Recorded quality assessment" data-fa="ارزیابی کیفیت ثبت‌شده">Recorded quality assessment</h3></div></div>
+          <div id="quality-content"></div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-heading"><div><span class="section-kicker" data-en="PROVENANCE" data-fa="منشأ داده">PROVENANCE</span><h3 data-en="Origin & retrieval history" data-fa="منبع و تاریخچه دریافت">Origin & retrieval history</h3><p data-en="Source metadata and recorded extraction history. Retrieval time is not the same as the source's publication or update date." data-fa="فراداده منبع و تاریخچه دریافت ثبت‌شده؛ زمان دریافت با تاریخ انتشار یا به‌روزرسانی منبع یکسان نیست.">Source metadata and recorded extraction history. Retrieval time is not the same as the source's publication or update date.</p></div></div>
+          <div id="provenance-content" class="stack-list"></div>
+        </article>
+        <article class="panel">
+          <div class="section-heading"><div><span class="section-kicker" data-en="REUSE & ACCESS" data-fa="استفاده مجدد و دسترسی">REUSE & ACCESS</span><h3 data-en="Licence & available files" data-fa="مجوز و فایل‌های موجود">Licence & available files</h3></div></div>
+          <div id="licence-content"></div>
+          <div id="files-content" class="files-list"></div>
+        </article>
+      </section>
+
+      <section class="section-grid">
+        <article class="panel">
+          <div class="section-heading"><div><span class="section-kicker" data-en="GEOGRAPHIC DISTRIBUTION" data-fa="توزیع جغرافیایی">GEOGRAPHIC DISTRIBUTION</span><h3 data-en="Where observations are recorded" data-fa="مشاهدات در کدام مناطق ثبت شده‌اند">Where observations are recorded</h3><p data-en="Top linked geography entities in the normalized observations table." data-fa="بیشترین واحدهای جغرافیایی متصل به جدول مشاهدات نرمال‌شده.">Top linked geography entities in the normalized observations table.</p></div></div>
+          <div id="geography-content"></div>
+        </article>
+        <article class="panel">
+          <div class="section-heading"><div><span class="section-kicker" data-en="AI & ML READINESS" data-fa="آمادگی هوش مصنوعی">AI & ML READINESS</span><h3 data-en="Machine-learning suitability" data-fa="مناسب‌بودن برای یادگیری ماشین">Machine-learning suitability</h3><p data-en="Declared readiness metadata only; this is not a benchmark of model performance." data-fa="صرفاً فراداده آمادگی ثبت‌شده است و معیار عملکرد مدل نیست.">Declared readiness metadata only; this is not a benchmark of model performance.</p></div></div>
+          <div id="ai-content"></div>
+        </article>
+      </section>
+
+      <section class="panel sample-panel">
+        <div class="section-heading sample-heading"><div><span class="section-kicker" data-en="TRANSPARENT PREVIEW" data-fa="پیش‌نمایش شفاف">TRANSPARENT PREVIEW</span><h3 data-en="Sample normalized observations" data-fa="نمونه مشاهدات نرمال‌شده">Sample normalized observations</h3><p data-en="A small preview from the central observations table. Downloads here contain this sample only, not the complete source dataset." data-fa="پیش‌نمایش محدودی از جدول مرکزی مشاهدات است. خروجی‌های این بخش فقط همین نمونه را شامل می‌شوند، نه کل دیتاست منبع.">A small preview from the central observations table. Downloads here contain this sample only, not the complete source dataset.</p></div><div class="export-actions"><button id="download-sample-csv" class="button subtle" type="button"><i class="fa-solid fa-file-csv"></i><span data-en="Sample CSV" data-fa="نمونه CSV">Sample CSV</span></button><button id="download-sample-json" class="button primary" type="button"><i class="fa-solid fa-file-code"></i><span data-en="Sample JSON" data-fa="نمونه JSON">Sample JSON</span></button></div></div>
+        <div id="sample-count" class="sample-count"></div>
+        <div class="table-wrap"><table><thead id="sample-head"></thead><tbody id="sample-body"></tbody></table></div>
+        <div id="sample-empty" class="empty-note" hidden data-en="No normalized observation sample is available. See the upstream source and files section for access options." data-fa="نمونه‌ای از مشاهدات نرمال‌شده موجود نیست. برای دسترسی، منبع اصلی و بخش فایل‌ها را ببینید.">No normalized observation sample is available. See the upstream source and files section for access options.</div>
+      </section>
+
+      <section class="footnote-panel">
+        <i class="fa-solid fa-circle-info"></i>
+        <p id="methodology-note"></p>
+        <span id="generated-at"></span>
+      </section>
+    </div>
+
+    <footer class="footer"><span>AFG DATA INTELLIGENCE</span><span data-en="Evidence first · Open data with provenance" data-fa="اول شواهد · داده باز همراه با منشأ">Evidence first · Open data with provenance</span><a href="https://github.com/sadat113/awesome-afghanistan-datasets" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a></footer>
+  </main>
+</body>
+</html>
