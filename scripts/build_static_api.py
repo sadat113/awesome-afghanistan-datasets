@@ -139,9 +139,7 @@ def main() -> None:
     ds = [
         dict(r)
         for r in cur.execute("""
-            SELECT dataset_id, section_id, section_name, title, publisher, category,
-                   license, redistribution_allowed, record_count,
-                   raw_file_available, processed_file_available, verification_status, source_url
+            SELECT *
             FROM datasets ORDER BY section_id, dataset_id
         """).fetchall()
     ]
