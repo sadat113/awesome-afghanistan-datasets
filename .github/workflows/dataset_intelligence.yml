@@ -32,6 +32,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Rebuild expanded static REST dataset catalogue
+        run: python scripts/build_static_api.py
+
       - name: Build transparent dataset profiles
         run: python scripts/export_dataset_intelligence.py
 
