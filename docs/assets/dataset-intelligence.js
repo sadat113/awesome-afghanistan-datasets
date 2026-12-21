@@ -199,9 +199,17 @@
   }
   function renderGeography(p) {
     const items=p.geography_breakdown||[];
-    if(!items.length){$("#geography-content").innerHTML='<div class="empty-note">'+esc(t("No linked geography breakdown is available in normalized observations.","تفکیک جغرافیایی در جدول مشاهدات نرمال‌شده موجود نیست."))+'</div>';return}
+    if(!items.length){
+      $("#geography-content").innerHTML='<div class="empty-note">'+esc(t("No linked geography breakdown is available in normalized observations.","تفکیک جغرافیایی در جدول مشاهدات نرمال‌شده موجود نیست."))+'</div>';
+      return;
+    }
     const max=Math.max(...items.map(x=>Number(x.records)||0),1);
-    $("#geography-content").innerHTML='<div class="geo-list">'+items.slice(0,10).map(g=>'<div class="geo-row"><span class="geo-name">'+esc([g.name_local,g.name_en].filter(Boolean).join(" · ")||g.geography_level||"—")+' <small style="color:#8190a3">('+esc(g.geography_level||"")+")</small></span><b class="geo-count">"+esc(number(g.records))+'</b><div class="geo-track"><span style="width:'+(Number(g.records)/max*100)+'%"></span></div></div>').join("")+'</div>';
+    const rows=items.slice(0,10).map(g=>{
+      const name=[g.name_local,g.name_en].filter(Boolean).join(" · ")||g.geography_level||"—";
+      const width=Math.max(0,Math.min(100,(Number(g.records)||0)/max*100));
+      return '<div class="geo-row"><span class="geo-name">'+esc(name)+' <small style="color:#8190a3">('+esc(g.geography_level||"") +')</small></span><b class="geo-count">'+esc(number(g.records))+'</b><div class="geo-track"><span style="width:'+width+'%"></span></div></div>';
+    }).join("");
+    $("#geography-content").innerHTML='<div class="geo-list">'+rows+'</div>';
   }
   function renderAi(p) {
     const a=p.ai_readiness;
