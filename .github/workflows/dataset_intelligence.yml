@@ -6,6 +6,10 @@ on:
       - ".github/workflows/dataset_intelligence.yml"
       - "scripts/export_dataset_intelligence.py"
       - "docs/data/dataset_translations.json"
+      - "docs/dataset.html"
+      - "docs/assets/*.js"
+      - "docs/assets/*.css"
+      - "docs/index.html"
       - "database/afghanistan_datasets.sqlite"
       - "database/schema.sql"
   workflow_dispatch:
@@ -32,16 +36,18 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Synchronize with the latest main branch
+        run: git pull --rebase origin main
+
       - name: Validate browser JavaScript syntax
         run: |
           node --check docs/assets/dataset-intelligence.js
           node --check docs/assets/experience.js
 
-      - name: Rebuild expanded static REST dataset catalogue
-        run: python scripts/build_static_api.py
-
-      - name: Build transparent dataset profiles
-        run: python scripts/export_dataset_intelligence.py
+      - name: Generate expanded static API and dataset profiles
+        run: |
+          python scripts/build_static_api.py
+          python scripts/export_dataset_intelligence.py
 
       - name: Validate generated profile payload
         run: |
@@ -53,18 +59,22 @@ jobs:
           assert data["schema_version"] == "1.0.0"
           assert data["dataset_count"] == len(data["profiles"])
           assert len({x["dataset"]["dataset_id"] for x in data["profiles"]}) == data["dataset_count"]
+          assert all("quality_check" in x and "provenance" in x for x in data["profiles"])
           print(f"Validated {data['dataset_count']} unique dataset profiles.")
           PY
 
-      - name: Commit generated profiles when changed
+      - name: Refresh and verify repository checksums
         run: |
           python scripts/verify_checksums.py --update
           python scripts/verify_checksums.py
+
+      - name: Commit generated assets when changed
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f docs/data/dataset_intelligence.json checksums/SHA256SUMS.txt
+          git add -A docs/api/v1 docs/data/dataset_intelligence.json checksums/SHA256SUMS.txt
           if git diff --cached --quiet; then
-            echo "No generated changes to commit."
+            echo "Generated API and intelligence assets are already current."
             exit 0
           fi
           git commit -m "chore(data): publish dataset intelligence profiles"
