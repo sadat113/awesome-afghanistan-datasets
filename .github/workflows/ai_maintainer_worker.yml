@@ -1,20 +1,24 @@
-name: Autonomous AI Maintainer Worker (Ollama qwen2.5:7b)
+name: Autonomous AI Maintainer Worker (Ollama digest-aware refresh)
 
 on:
   schedule:
-    # Runs automatically every Monday at 03:00 UTC (keeps 10GB GitHub Cache warm!)
+    # Weekly refresh; Ollama checks the registry tag and downloads changed layers only.
     - cron: "0 3 * * 1"
   workflow_dispatch:
     inputs:
       model:
-        description: "Local ~4GB Ollama model (cached in GitHub Actions)"
-        required: false
+        description: "Ollama model to refresh and run locally on the GitHub-hosted runner"
+        required: true
         default: "qwen2.5:7b"
         type: choice
         options:
           - qwen2.5:7b
           - gemma3:4b
           - qwen2.5-coder:7b
+
+concurrency:
+  group: ollama-ai-maintainer-${ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -23,9 +27,11 @@ permissions:
 jobs:
   autonomous-upgrade:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
-      OLLAMA_MODEL: ${{ inputs.model || 'qwen2.5:7b' }}
+      OLLAMA_MODEL: ${ inputs.model || 'qwen2.5:7b' }}
+      OLLAMA_HOST: http://127.0.0.1:11434
+      OLLAMA_API_LISTEN: 127.0.0.1:11434
 
     steps:
       - name: Checkout repository
@@ -41,40 +47,150 @@ jobs:
           python -m pip install --upgrade pip
           pip install duckdb requests
 
-      - name: Restore cached Ollama ~4.7GB model weights (GitHub Actions Cache)
-        uses: actions/cache@v4
-        with:
-          path: ~/.ollama
-          key: ollama-model-${{ runner.os }}-${{ env.OLLAMA_MODEL }}-v1
-          restore-keys: |
-            ollama-model-${{ runner.os }}-${{ env.OLLAMA_MODEL }}-
-
-      - name: Install Ollama & ensure local model is ready
+      - name: Prepare model-specific cache key
+        id: model-cache
+        shell: bash
         run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-          ollama serve > /tmp/ollama.log 2>&1 &
-          sleep 5
-          if ! ollama list | grep -q "${OLLAMA_MODEL}"; then
-            echo "First run: downloading ${OLLAMA_MODEL} (~4.7GB) into ~/.ollama cache..."
-            ollama pull "${OLLAMA_MODEL}"
-          else
-            echo "Model ${OLLAMA_MODEL} restored from GitHub Actions Cache!"
+          slug="$(printf '%s' "$OLLAMA_MODEL" | tr ':/' '--')"
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          echo "Selected model: $OLLAMA_MODEL"
+          echo "Cache namespace: $slug"
+
+      - name: Restore the most recent cached weights for this model
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ollama/models
+          # Bootstrap key intentionally never matches; restore-keys selects the
+          # latest saved digest for this model, if one exists.
+          key: ollama-model-${ runner.os }}-${ steps.model-cache.outputs.slug }}-bootstrap
+          restore-keys: |
+            ollama-model-${ runner.os }}-${ steps.model-cache.outputs.slug }}-
+
+      - name: Install Ollama and wait for API readiness
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+
+          mkdir -p "$HOME/.ollama/models"
+          OLLAMA_HOST="$OLLAMA_API_LISTEN" ollama serve > /tmp/ollama.log 2>&1 &
+          echo $! > /tmp/ollama.pid
+
+          ready=0
+          for attempt in $(seq 1 60); do
+            if curl --silent --show-error --fail "$OLLAMA_HOST/api/version" > /tmp/ollama-version.json; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            echo "Ollama API did not become ready within 120 seconds."
+            cat /tmp/ollama.log || true
+            exit 1
           fi
 
-      - name: Run Autonomous AI Maintainer Worker (Data Refresh + LLM Analysis + QA Gate)
-        run: python scripts/ai_maintainer_worker.py --model "${OLLAMA_MODEL}"
+          echo "Ollama API ready:"
+          cat /tmp/ollama-version.json
+          echo
 
-      - name: Open Automated Pull Request with Verified Updates
+      - name: Refresh selected model from the Ollama registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Pull is deliberately run after cache restore. Ollama verifies the
+          # selected tag against the registry and fetches missing/changed layers.
+          ollama pull "$OLLAMA_MODEL"
+
+      - name: Verify installed model and capture its immutable digest
+        id: ollama-model
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.request
+
+          host = os.environ["OLLAMA_HOST"].rstrip("/")
+          requested = os.environ["OLLAMA_MODEL"]
+          with urllib.request.urlopen(f"{host}/api/tags", timeout=20) as response:
+              payload = json.load(response)
+
+          models = payload.get("models") or []
+          match = next(
+              (item for item in models
+               if item.get("name") == requested or item.get("model") == requested),
+              None,
+          )
+          if match is None:
+              print(f"ERROR: requested model is not installed: {requested}", file=sys.stderr)
+              print("Installed models:", [m.get("name") for m in models], file=sys.stderr)
+              raise SystemExit(1)
+
+          digest = (match.get("digest") or "").strip()
+          if not digest:
+              raise SystemExit("ERROR: Ollama did not return a digest for the selected model.")
+
+          slug = requested.replace(":", "-").replace("/", "-")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"digest={digest}\n")
+              output.write(f"slug={slug}\n")
+
+          details = match.get("details") or {}
+          print(f"Verified model: {match.get('name') or requested}")
+          print(f"Digest: {digest}")
+          print(f"Size bytes: {match.get('size')}")
+          print(f"Family: {details.get('family')}")
+          print(f"Parameters: {details.get('parameter_size')}")
+          print(f"Quantization: {details.get('quantization_level')}")
+          PY
+
+      - name: Save updated model weights under their content digest
+        if: steps.ollama-model.outputs.digest != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ollama/models
+          # Each changed model digest gets a new immutable cache key. Unchanged
+          # digests reuse the existing cache and do not upload another copy.
+          key: ollama-model-${ runner.os }}-${ steps.ollama-model.outputs.slug }}-${ steps.ollama-model.outputs.digest }}
+
+      - name: Run data refresh, local AI supervision and quality gates
+        run: |
+          python scripts/ai_maintainer_worker.py --model "$OLLAMA_MODEL" --ollama-host "$OLLAMA_HOST"
+
+      - name: Upload Ollama diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ollama-worker-diagnostics-${ github.run_id }}
+          path: |
+            reports/ollama_model_status.json
+            /tmp/ollama-version.json
+            /tmp/ollama.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Open automated Pull Request with refreshed data and AI report
         uses: peter-evans/create-pull-request@v7
         with:
-          commit-message: "chore(ai-worker): weekly open data refresh & AI intelligence brief (${{ env.OLLAMA_MODEL }})"
+          commit-message: "chore(ai-worker): weekly data refresh and local Ollama report"
           branch: ai-maintainer/weekly-upgrade
           delete-branch: true
-          title: "🤖 Autonomous AI Maintainer: Weekly Data Refresh & Upgrade Brief"
+          title: "🤖 AI Maintainer: verified data refresh and local-model report"
           body: |
-            ## Autonomous AI Maintainer Worker Run
-            - **Local Cached Model:** `${{ env.OLLAMA_MODEL }}` (stored in GitHub Actions Cache, zero API keys required)
-            - **Data Refresh:** Live USGS Earthquakes, WHO GHO, NASA POWER, SQLite + DuckDB + Static REST API v1
-            - **AI Outputs:** `reports/ai_maintainer_brief.md` (Bilingual EN/Dari) & `reports/ai_upgrade_roadmap.md`
-            - **Quality Gate:** `validate.py`, `unittest` (7/7), and `SHA256SUMS.txt` all **PASSED** before opening this PR.
+            ## Autonomous AI Maintainer run
+
+            - **Execution environment:** ephemeral GitHub-hosted Ubuntu runner (not a developer's local PC).
+            - **Local Ollama model:** `${ env.OLLAMA_MODEL }}`
+            - **Model content digest:** `${ steps.ollama-model.outputs.digest }}`
+            - **Model cache:** restored by model namespace and saved by immutable content digest.
+            - **AI report:** `reports/ai_director_supervision.md`
+            - **Machine-readable model status:** `reports/ollama_model_status.json`
+            - **Quality gates:** the worker runs database validation, unit tests and checksum verification before this PR step.
+
+            Please review generated data changes, source/license evidence, and AI-authored narrative before merging. The AI report is an aid to review, not an authoritative source of data.
           labels: automated, ai-worker
