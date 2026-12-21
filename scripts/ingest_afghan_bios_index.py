@@ -51,10 +51,10 @@ def fetch_index_pages(max_pages: int = 4) -> list[dict[str, Any]]:
             r = requests.get(url, headers=UA, timeout=25)
             if r.status_code != 200:
                 break
-            trs = re.findall(r"<tr[^>]*>(.*?)</tr>", r.text, re.S)
+            blocks = re.split(r"<div\s+class=['\"]tr\s+(?:odd|even)['\"][^>]*>", r.text)[1:]
             page_found = 0
-            for tr in trs:
-                m_link = re.search(r'href="(/index\.php/database/(\d+)-[^"]+)"[^>]*>(.*?)</a>', tr, re.S)
+            for blk in blocks:
+                m_link = re.search(r'href="(/index\.php/database/(\d+)-[^"]+)"[^>]*>(.*?)</a>', blk, re.S)
                 if not m_link:
                     continue
                 rel_href, eid_str, raw_name = m_link.group(1), m_link.group(2), m_link.group(3)
@@ -62,7 +62,7 @@ def fetch_index_pages(max_pages: int = 4) -> list[dict[str, Any]]:
                 if eid in seen:
                     continue
                 seen.add(eid)
-                tds = [strip_tags(td) for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+                tds = [strip_tags(td) for td in re.findall(r"<div\s+class=['\"]td['\"][^>]*>(.*?)</div>", blk, re.S)]
                 name = strip_tags(raw_name)
                 func = tds[2] if len(tds) > 2 else ""
                 note = tds[3] if len(tds) > 3 else ""
