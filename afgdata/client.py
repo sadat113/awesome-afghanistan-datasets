@@ -289,6 +289,34 @@ class AFGDatabase:
             to_dataframe=to_dataframe,
         )
 
+    def brown_publications(
+        self,
+        query: str | None = None,
+        topic: str | None = None,
+        year_from: int | None = None,
+        limit: int = 50,
+        to_dataframe: bool = False,
+    ) -> Any:
+        """Query 1,715 curated academic publications from Brown University Impact Afghanistan (with DOIs & references)."""
+        clauses = ["1=1"]
+        params: list[Any] = []
+        if query:
+            like = f"%{query.strip()}%"
+            clauses.append("(title LIKE ? OR author LIKE ? OR summary LIKE ?)")
+            params.extend([like, like, like])
+        if topic:
+            clauses.append("topics LIKE ?")
+            params.append(f"%{topic.strip()}%")
+        if year_from is not None:
+            clauses.append("pub_year >= ?")
+            params.append(year_from)
+        params.append(limit)
+        return self._rows(
+            f"SELECT * FROM academic_publications_brown WHERE {' AND '.join(clauses)} ORDER BY COALESCE(pub_year,0) DESC LIMIT ?",
+            tuple(params),
+            to_dataframe=to_dataframe,
+        )
+
     def query(self, sql: str, params: tuple[Any, ...] = (), to_dataframe: bool = False) -> Any:
         """Execute a safe read-only SELECT / WITH SQL query."""
         cleaned = sql.strip().lower()

@@ -5,12 +5,12 @@
   "sqlite_foreign_key_errors": 0,
   "missing_required_tables": [],
   "table_counts": {
-    "datasets": 189,
-    "sources": 27,
+    "datasets": 190,
+    "sources": 28,
     "licenses": 10,
-    "files": 83,
-    "dataset_sources": 25,
-    "dataset_files": 84,
+    "files": 85,
+    "dataset_sources": 26,
+    "dataset_files": 86,
     "indicators": 363,
     "observations": 64839,
     "geographies": 480,
@@ -18,11 +18,11 @@
     "time_dimensions": 719,
     "survey_metadata": 6,
     "data_quality_checks": 186,
-    "provenance": 22,
-    "dataset_versions": 189,
+    "provenance": 23,
+    "dataset_versions": 190,
     "processing_runs": 2,
     "spatial_layer_metadata": 4,
-    "ai_dataset_readiness": 189,
+    "ai_dataset_readiness": 190,
     "orphan_audit_log": 49
   },
   "missing_disk_files": 0,
@@ -53,9 +53,9 @@
     },
     {
       "section_id": "AFG-05",
-      "total": 19,
-      "raw_available": 2,
-      "processed_available": 2
+      "total": 20,
+      "raw_available": 3,
+      "processed_available": 3
     },
     {
       "section_id": "AFG-06",
@@ -92,7 +92,7 @@
     }
   ],
   "duckdb_verified": true,
-  "duckdb_tables": 41,
+  "duckdb_tables": 42,
   "duckdb_observations": 64839,
   "errors": [],
   "passed": true
