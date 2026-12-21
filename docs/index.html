@@ -701,6 +701,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       initClimateTab();
       renderCultureTable();
       renderCatalogue();
+      window.dispatchEvent(new Event('afg:data-ready'));
       initDevHub();
     }
 
