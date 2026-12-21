@@ -11,7 +11,7 @@
     if (Number.isNaN(d.getTime())) return String(value);
     return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB",{dateStyle:"medium",timeZone:"UTC"}).format(d);
   };
-  let lang = "en", profile = null, observationChart = null, indicatorChart = null;
+  let lang = "en", profile = null, observationChart = null, indicatorChart = null, entityChart = null;
   const t = (en,fa) => lang === "fa" ? fa : en;
   const domainLabels = {
     "AFG-01": ["Geography & Infrastructure","جغرافیا و زیرساخت"],
@@ -119,7 +119,8 @@
     setText("metric-observations",number(summary.normalized_observation_count||0));
     setText("metric-indicators",number(summary.indicator_count||0));
     setText("metric-geographies",number(summary.geography_count||0));
-    renderMetadata(d);renderQuality(p);renderProvenance(p);renderLicence(p);renderGeography(p);renderAi(p);renderSamples(p);renderCharts(p);
+    setText("metric-entity-records",number(p.entity_record_count||0));
+    renderMetadata(d);renderQuality(p);renderProvenance(p);renderLicence(p);renderGeography(p);renderAi(p);renderEntityInventory(p);renderSamples(p);renderCharts(p);
     const basis=$("#methodology-note");
     basis.textContent=lang==="fa"
       ? "تعداد رکورد کاتالوگ از فراداده منبع می‌آید؛ تعداد مشاهدات نرمال‌شده فقط ردیف‌های جدول observations را می‌شمارد. این دو عدد ممکن است متفاوت باشند. درصد کامل‌بودن فراداده فقط میزان تکمیل مستندات است و جایگزین امتیاز کیفیت داده نمی‌شود. نمونه پایین صفحه، کل دیتاست نیست."
@@ -210,6 +211,77 @@
       return '<div class="geo-row"><span class="geo-name">'+esc(name)+' <small style="color:#8190a3">('+esc(g.geography_level||"") +')</small></span><b class="geo-count">'+esc(number(g.records))+'</b><div class="geo-track"><span style="width:'+width+'%"></span></div></div>';
     }).join("");
     $("#geography-content").innerHTML='<div class="geo-list">'+rows+'</div>';
+  }
+  function renderEntityInventory(p) {
+    const items = (p.entity_table_counts || [])
+      .filter(item => Number(item.record_count) > 0)
+      .slice()
+      .sort((a,b) => Number(b.record_count) - Number(a.record_count));
+    const total = Number(p.entity_record_count || 0);
+    setText("entity-table-count", t(items.length + " linked tables", items.length.toLocaleString("fa-IR") + " جدول متصل"));
+    const canvas = $("#entity-chart");
+    const empty = $("#entity-empty");
+    const list = $("#entity-list");
+    if (entityChart) {
+      entityChart.destroy();
+      entityChart = null;
+    }
+    if (!items.length) {
+      canvas.hidden = true;
+      empty.hidden = false;
+      list.replaceChildren();
+      return;
+    }
+    canvas.hidden = false;
+    empty.hidden = true;
+    if (window.Chart) {
+      const shown = items.slice(0, 10).reverse();
+      entityChart = new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: shown.map(item => item.table),
+          datasets: [{
+            label: t("Dedicated table rows","ردیف‌های جداول تخصصی"),
+            data: shown.map(item => Number(item.record_count) || 0),
+            backgroundColor: "rgba(96,165,250,.72)",
+            borderColor: "#60a5fa",
+            borderWidth: 1,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: c => number(c.parsed.x) + " " + t("records","رکورد") } }
+          },
+          scales: {
+            x: { beginAtZero: true, ticks: { color: "#93a4b8", precision: 0 }, grid: { color: "rgba(255,255,255,.06)" } },
+            y: { ticks: { color: "#c1cedc", font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+    list.replaceChildren();
+    items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "entity-item";
+      const left = document.createElement("div");
+      const name = document.createElement("b");
+      name.textContent = item.table;
+      const note = document.createElement("small");
+      note.textContent = item.linkage_basis === "dataset_id foreign-key column"
+        ? t("Linked through the dataset_id field","پیوند از طریق فیلد dataset_id")
+        : t("Explicit repository source-to-table mapping","نگاشت صریح منبع به جدول در مخزن");
+      left.append(name,note);
+      const count = document.createElement("strong");
+      count.textContent = number(item.record_count);
+      row.append(left,count);
+      list.append(row);
+    });
+    if (total > 0 && !items.length) empty.hidden = false;
   }
   function renderAi(p) {
     const a=p.ai_readiness;
