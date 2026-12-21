@@ -136,6 +136,10 @@
             <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
             <span data-i18n="nav_sql">SQLite WASM Playground</span>
           </button>
+          <button class="nav-item" data-tab="dev">
+            <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+            <span data-i18n="nav_dev">Developers &amp; API Hub</span>
+          </button>
         </nav>
       </div>
 
@@ -176,6 +180,7 @@
           <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="culture">Culture &amp; NLP</button>
           <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="catalogue">Catalogue</button>
           <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="sql">SQL</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="dev">API &amp; SDK</button>
         </div>
       </header>
 
@@ -433,6 +438,63 @@
           </div>
         </section>
 
+        <!-- TAB 8: Developers & API Hub -->
+        <section id="tab-dev" class="tab-panel panel-anim hidden space-y-6">
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="card rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-display text-lg font-bold text-white">Live Zero-Auth Static REST API (v1)</h2>
+                  <p class="text-xs text-slate-400 mt-0.5">CORS-enabled JSON endpoints hosted on GitHub Pages CDN — ready for React, Flutter, Android &amp; Node.js</p>
+                </div>
+                <a href="api/v1/openapi.json" target="_blank" class="px-2.5 py-1 rounded-lg bg-[#d4af37]/15 border border-[#d4af37]/30 text-[#f3d46b] text-xs font-mono">OpenAPI 3.1</a>
+              </div>
+              <div class="space-y-2 max-h-[360px] overflow-y-auto" id="api-endpoints-list"></div>
+              <div class="flex gap-2 pt-2 border-t border-white/10 text-xs">
+                <a href="api/v1/index.json" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-300 font-mono">index.json</a>
+                <a href="api/v1/afgdata.d.ts" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sky-300 font-mono">afgdata.d.ts (TypeScript)</a>
+              </div>
+            </div>
+
+            <div class="card rounded-2xl p-6 space-y-3 flex flex-col">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-base font-bold text-white">Live API Response Preview</h3>
+                <span id="api-preview-meta" class="text-xs font-mono text-emerald-400">Click any endpoint ←</span>
+              </div>
+              <pre id="api-preview-box" dir="ltr" class="flex-1 bg-[#06070a] border border-white/10 rounded-xl p-4 font-mono text-[11px] text-emerald-300 overflow-auto max-h-[380px]">// Click "Test" on any endpoint to inspect the live JSON response envelope.</pre>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="card rounded-2xl p-5 space-y-2.5">
+              <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Python SDK &amp; CLI (afgdata)</div>
+              <pre dir="ltr" class="bg-[#06070a] border border-white/10 rounded-xl p-3 font-mono text-[11px] text-slate-200 overflow-x-auto">pip install git+https://github.com/sadat113/awesome-afghanistan-datasets.git
+
+from afgdata import AFGDatabase
+with AFGDatabase() as db:
+    print(db.provinces(search="کابل"))
+    print(db.nearest_facilities(34.55, 69.20, "health", 5))</pre>
+            </div>
+            <div class="card rounded-2xl p-5 space-y-2.5">
+              <div class="text-xs font-semibold text-[#f3d46b] uppercase tracking-wider">JavaScript / React / Flutter</div>
+              <pre dir="ltr" class="bg-[#06070a] border border-white/10 rounded-xl p-3 font-mono text-[11px] text-slate-200 overflow-x-auto">const res = await fetch(
+  "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/provinces.json"
+);
+const { count, data } = await res.json();
+console.log(count, data[0].province_fa);</pre>
+            </div>
+            <div class="card rounded-2xl p-5 space-y-2.5">
+              <div class="text-xs font-semibold text-red-400 uppercase tracking-wider">Enterprise FastAPI + Docker</div>
+              <pre dir="ltr" class="bg-[#06070a] border border-white/10 rounded-xl p-3 font-mono text-[11px] text-slate-200 overflow-x-auto">docker build -t afgdata-api .
+docker run -p 8000:8000 afgdata-api
+
+# Swagger UI: http://localhost:8000/docs
+# Nearest hospitals:
+curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"</pre>
+            </div>
+          </div>
+        </section>
+
         <footer class="pt-6 pb-4 text-center text-xs text-slate-500 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <span>Awesome Afghanistan Datasets v4.0.0 · Engineered by <strong class="text-slate-300">Syed Hadi Mosavi</strong></span>
           <span>MIT Code License · Upstream Open Data Licenses Preserved</span>
@@ -446,7 +508,7 @@
       en: {
         brand: "Afghanistan Data", nav_overview: "Executive Overview", nav_geo: "34-Province Map & Risk",
         nav_macro: "Demographics & Macro", nav_climate: "34-Province Climate & WFP", nav_culture: "Culture, Heritage & NLP",
-        nav_catalogue: "Dataset Catalogue", nav_sql: "SQLite WASM Playground", status_ok: "28 Tables + 5 SQL Views",
+        nav_catalogue: "Dataset Catalogue", nav_sql: "SQLite WASM Playground", nav_dev: "Developers & API Hub", status_ok: "28 Tables + 5 SQL Views",
         hero_badge: "ISO3: AFG · National & Subnational Open Data Platform",
         hero_title: "Awesome Afghanistan Datasets",
         hero_desc: "28 normalized SQL tables & 5 analytical views uniting 64,839 observations, 10,393 USGS earthquakes, 47,050 gazetteer places, 4,097 health & education facilities, 8,391 cultural figures & 34-province climate series.",
@@ -459,7 +521,7 @@
       fa: {
         brand: "دیتابیس ملی افغانستان", nav_overview: "نمای کلی اجرایی", nav_geo: "نقشه ۳۴ ولایت و زلزله",
         nav_macro: "جمعیت و اقتصاد کلان", nav_climate: "اقلیم ۳۴ ولایت و قیمت غذا", nav_culture: "فرهنگ، میراث و NLP",
-        nav_catalogue: "کاتالوگ دیتاست‌ها", nav_sql: "محیط کوئری SQL زنده", status_ok: "۲۸ جدول + ۵ ویو تحلیلی",
+        nav_catalogue: "کاتالوگ دیتاست‌ها", nav_sql: "محیط کوئری SQL زنده", nav_dev: "مستندات API و SDK", status_ok: "۲۸ جدول + ۵ ویو تحلیلی",
         hero_badge: "ISO3: AFG · مرجع ملی و ولایتی داده‌های باز افغانستان",
         hero_title: "پایگاه داده جامع افغانستان",
         hero_desc: "۲۸ جدول نرمال‌سازی‌شده و ۵ ویو SQL شامل ۶۴٬۸۳۹ مشاهده آماری، ۱۰٬۳۹۳ زلزله تاریخی USGS، ۴۷٬۰۵۰ مکان جغرافیایی، ۴٬۰۹۷ مرکز درمانی و آموزشی، ۸٬۳۹۱ چهره فرهنگی و سری اقلیمی هر ۳۴ ولایت.",
@@ -511,6 +573,41 @@
       initClimateTab();
       renderCultureTable();
       renderCatalogue();
+      initDevHub();
+    }
+
+    async function initDevHub() {
+      try {
+        const idx = await (await fetch('api/v1/index.json')).json();
+        const box = document.getElementById('api-endpoints-list');
+        box.innerHTML = idx.endpoints.map(ep => {
+          const fname = ep.path.split('/').pop();
+          return `
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-mono text-xs text-emerald-400 truncate">GET /api/v1/${fname}</div>
+                <div class="text-[11px] text-slate-400 truncate mt-0.5">${ep.description}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[10px] font-mono text-[#f3d46b]">${ep.record_count} rows</span>
+                <button onclick="testStaticEndpoint('${fname}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Test</button>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (e) {}
+    }
+
+    async function testStaticEndpoint(fname) {
+      const pre = document.getElementById('api-preview-box');
+      const meta = document.getElementById('api-preview-meta');
+      meta.textContent = `Fetching api/v1/${fname}...`;
+      const t0 = performance.now();
+      const res = await fetch(`api/v1/${fname}`);
+      const json = await res.json();
+      const ms = Math.round(performance.now() - t0);
+      meta.textContent = `200 OK · ${json.count} records · ${ms} ms`;
+      const sample = { ...json, data: Array.isArray(json.data) ? json.data.slice(0, 3) : json.data };
+      pre.textContent = JSON.stringify(sample, null, 2) + (Array.isArray(json.data) && json.data.length > 3 ? `\n// ... +${json.data.length - 3} more records` : '');
     }
 
     function renderKPIs() {

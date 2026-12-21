@@ -1,0 +1,189 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Awesome Afghanistan Datasets — Public Open Data API",
+    "version": "1.0.0",
+    "description": "Zero-auth, CORS-enabled Static REST JSON API for Afghanistan open data (34 provinces, 398 districts, health/education facilities, airports, USGS earthquakes, IMF/WDI/WPP macroeconomics, NASA climate & WFP food prices).",
+    "license": {
+      "name": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1",
+      "description": "GitHub Pages Global CDN"
+    }
+  ],
+  "paths": {
+    "/provinces.json": {
+      "get": {
+        "summary": "All 34 Afghanistan provinces with EN/Dari/Pashto names, P-codes, facilities, earthquakes & climate warming",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/districts.json": {
+      "get": {
+        "summary": "All 398 Afghanistan districts (ADM2) with geoBoundaries P-codes",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/airports.json": {
+      "get": {
+        "summary": "All 81 Afghanistan airports & airfields with coordinates, elevation & province join",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health_facilities.json": {
+      "get": {
+        "summary": "All 641 HOTOSM/OSM Afghanistan health facilities with coordinates & province join",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/education_facilities.json": {
+      "get": {
+        "summary": "All 3,456 HOTOSM/OSM Afghanistan schools & universities with coordinates & province join",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/earthquakes_major.json": {
+      "get": {
+        "summary": "All USGS historical Afghanistan earthquakes with magnitude >= 5.0 (1900-2026)",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/macro_latest.json": {
+      "get": {
+        "summary": "Latest actual/estimate macroeconomic & demographic indicators (IMF WEO, World Bank WDI, UN WPP 2024)",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/climate_warming.json": {
+      "get": {
+        "summary": "45-year NASA POWER temperature warming delta (1981-1995 vs 2011-2025) across all 34 provinces",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/food_prices_trends.json": {
+      "get": {
+        "summary": "WFP annual Afghanistan market food price trends (AFN)",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/datasets.json": {
+      "get": {
+        "summary": "Complete 189-dataset metadata catalogue with licensing & verification statuses",
+        "responses": {
+          "200": {
+            "description": "Successful JSON response envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
