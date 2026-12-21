@@ -340,38 +340,8 @@ def main() -> None:
         cur.executemany("INSERT OR IGNORE INTO gazetteer_places VALUES (?,?,?,?,?,?,?,?,?,?,?)", batch)
         print(f"Loaded {len(batch)} GeoNames gazetteer places!")
 
-    # 8. Populate Table 25: cultural_heritage (Wikidata SPARQL CC0)
-    her_csv = PROC / "culture" / "wikidata_afghanistan_heritage_sites.csv"
-    if her_csv.exists():
-        cur.execute("DELETE FROM cultural_heritage")
-        batch = []
-        with open(her_csv, encoding="utf-8", newline="") as f:
-            for idx, r in enumerate(csv.DictReader(f), 1):
-                coord = r.get("coord") or ""
-                lat, lon = None, None
-                m = re.search(r"Point\(([-\d.]+)\s+([-\d.]+)\)", coord)
-                if m:
-                    lon, lat = float(m.group(1)), float(m.group(2))
-                pname, _ = locate_province(lat, lon, polys)
-                batch.append((f"HER-{idx:04d}", r.get("item") or "", r.get("itemLabel") or "Unknown", r.get("heritageLabel"), lat, lon, pname))
-        cur.executemany("INSERT OR IGNORE INTO cultural_heritage VALUES (?,?,?,?,?,?,?)", batch)
-        print(f"Loaded {len(batch)} cultural heritage sites!")
-
-    # 9. Populate Table 26: afghan_notables (Writers/Poets + Athletes)
-    cur.execute("DELETE FROM afghan_notables")
-    notables_batch = []
-    w_csv = PROC / "culture" / "wikidata_afghanistan_writers_poets.csv"
-    if w_csv.exists():
-        with open(w_csv, encoding="utf-8", newline="") as f:
-            for idx, r in enumerate(csv.DictReader(f), 1):
-                notables_batch.append((f"WRT-{idx:05d}", r.get("person") or "", r.get("personLabel") or "Unknown", "writer_poet", r.get("occupationLabel"), (r.get("birth") or "")[:10], (r.get("death") or "")[:10]))
-    s_csv = PROC / "culture" / "wikidata_afghanistan_sports_athletes.csv"
-    if s_csv.exists():
-        with open(s_csv, encoding="utf-8", newline="") as f:
-            for idx, r in enumerate(csv.DictReader(f), 1):
-                notables_batch.append((f"ATH-{idx:05d}", r.get("person") or "", r.get("personLabel") or "Unknown", "athlete", r.get("sportLabel"), (r.get("birth") or "")[:10], None))
-    cur.executemany("INSERT OR IGNORE INTO afghan_notables VALUES (?,?,?,?,?,?,?)", notables_batch)
-    print(f"Loaded {len(notables_batch)} Afghan notables (writers, poets & athletes)!")
+    # 8 & 9. cultural_heritage, afghan_notables & historical_timeline are managed by scripts/upgrade_culture_heritage.py
+    print("Delegated cultural_heritage & afghan_notables to upgrade_culture_heritage.py.")
 
     # 10. Populate Table 27: biodiversity_occurrences (GBIF)
     gbif_csv = PROC / "agriculture" / "gbif_afghanistan_biodiversity_sample.csv"
