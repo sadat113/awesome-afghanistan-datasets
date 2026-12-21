@@ -1,0 +1,65 @@
+name: Build Dataset Intelligence Profiles
+
+on:
+  push:
+    paths:
+      - ".github/workflows/dataset_intelligence.yml"
+      - "scripts/export_dataset_intelligence.py"
+      - "docs/data/dataset_translations.json"
+      - "database/afghanistan_datasets.sqlite"
+      - "database/schema.sql"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset-intelligence-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build transparent dataset profiles
+        run: python scripts/export_dataset_intelligence.py
+
+      - name: Validate generated profile payload
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("docs/data/dataset_intelligence.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          assert data["schema_version"] == "1.0.0"
+          assert data["dataset_count"] == len(data["profiles"])
+          assert len({x["dataset"]["dataset_id"] for x in data["profiles"]}) == data["dataset_count"]
+          print(f"Validated {data['dataset_count']} unique dataset profiles.")
+          PY
+
+      - name: Commit generated profiles when changed
+        run: |
+          if [ -f docs/data/dataset_intelligence.json ] && git diff --quiet -- docs/data/dataset_intelligence.json; then
+            echo "Dataset intelligence payload is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/dataset_intelligence.json
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): publish dataset intelligence profiles"
+          git push
