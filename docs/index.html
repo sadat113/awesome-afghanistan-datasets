@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Afghanistan Datasets v3.0 — Open Data Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <style>
+    body { background: #0b1120; color: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.14); backdrop-filter: blur(10px); }
+    .tab-btn.active { background: #10b981; color: #022c22; font-weight: 600; }
+    #map { height: 480px; border-radius: 0.75rem; z-index: 1; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-950/80 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v3.0.0 Production</span>
+          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">SQLite + DuckDB 2.0</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold text-white mt-1">Awesome Afghanistan Datasets — Open Data Explorer</h1>
+        <p class="text-xs md:text-sm text-slate-400">Normalized 19-table relational database across 6 domains with verified provenance, licensing &amp; SHA-256 checksums</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/sadat113/awesome-afghanistan-datasets" target="_blank" class="px-3.5 py-2 text-sm rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">GitHub Repo</a>
+        <a href="https://github.com/sadat113/awesome-afghanistan-datasets/releases/tag/v3.0.0" target="_blank" class="px-3.5 py-2 text-sm rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold transition">Download v3.0 ZIP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- KPI Cards -->
+    <section id="kpi-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
+      <button class="tab-btn active px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="overview">Overview</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="macro">Demographics &amp; Macro</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="climate">Climate &amp; Food Prices</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="geo">Geospatial Map</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="catalogue">Catalogue (186)</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="sql">SQL Playground</button>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass rounded-xl p-5">
+          <h2 class="text-base font-semibold text-white mb-3">Coverage Across All 6 Domains</h2>
+          <canvas id="chart-domains" height="220"></canvas>
+        </div>
+        <div class="glass rounded-xl p-5">
+          <h2 class="text-base font-semibold text-white mb-3">Observations by Verification Status</h2>
+          <canvas id="chart-status" height="220"></canvas>
+        </div>
+      </div>
+      <div class="glass rounded-xl p-5">
+        <h2 class="text-base font-semibold text-white mb-3">P0 Remediation &amp; Engineering Highlights</h2>
+        <div class="grid md:grid-cols-3 gap-4 text-sm text-slate-300">
+          <div class="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
+            <div class="font-semibold text-emerald-400 mb-1">UN WPP 2024 &amp; IMF WEO Fixed</div>
+            Decoupled mislinked World Bank files and acquired official UN DESA WPP 2024 (1950–2100) &amp; IMF DataMapper WEO series with explicit status separation.
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
+            <div class="font-semibold text-sky-400 mb-1">Zero Foreign Key Errors</div>
+            Resolved 48 orphan <code>dataset_id</code>s and 1 orphan <code>source_id</code> to their true parents, logged in <code>orphan_audit_log</code>.
+          </div>
+          <div class="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
+            <div class="font-semibold text-amber-400 mb-1">Deduplicated &amp; AI-Ready</div>
+            Flagged derived aggregates (<code>is_derived=1</code>), separated Dari/Persian dialect provenance, and verified 100% SHA-256 checksums.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Demographics & Macro -->
+    <section id="tab-macro" class="tab-panel hidden space-y-6">
+      <div class="glass rounded-xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">UN DESA World Population Prospects 2024 (1950–2100)</h2>
+            <p class="text-xs text-slate-400">Solid emerald = Historical Estimates (1950–2023) | Dashed amber = Medium Variant Projections (2024–2100)</p>
+          </div>
+        </div>
+        <canvas id="chart-wpp" height="110"></canvas>
+      </div>
+      <div class="glass rounded-xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">IMF World Economic Outlook (WEO) Explorer</h2>
+            <p class="text-xs text-slate-400" id="imf-subtitle"></p>
+          </div>
+          <select id="imf-select" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white"></select>
+        </div>
+        <canvas id="chart-imf" height="110"></canvas>
+      </div>
+    </section>
+
+    <!-- TAB 3: Climate & Food Prices -->
+    <section id="tab-climate" class="tab-panel hidden space-y-6">
+      <div class="glass rounded-xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">NASA POWER Modelled Climate Trends (1981–2025)</h2>
+            <p class="text-xs text-slate-400">Annual mean point reanalysis across 12 Afghan provincial capitals (observation_status = modelled)</p>
+          </div>
+          <div class="flex gap-2">
+            <select id="clim-city" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white"></select>
+            <select id="clim-param" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white">
+              <option value="T2M">Temperature (°C)</option>
+              <option value="PRECTOTCORR">Precipitation (mm/day)</option>
+            </select>
+          </div>
+        </div>
+        <canvas id="chart-climate" height="110"></canvas>
+      </div>
+      <div class="glass rounded-xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">WFP Market Food Prices (Annual Average, AFN)</h2>
+            <p class="text-xs text-slate-400">Aggregated from 46,209 real WFP market observations across Afghanistan</p>
+          </div>
+          <select id="wfp-select" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white"></select>
+        </div>
+        <canvas id="chart-wfp" height="110"></canvas>
+      </div>
+    </section>
+
+    <!-- TAB 4: Geospatial Map -->
+    <section id="tab-geo" class="tab-panel hidden space-y-6">
+      <div class="glass rounded-xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">Interactive Map: 34 Provinces (ADM1 GeoJSON) &amp; 81 Airports</h2>
+            <p class="text-xs text-slate-400">Hover any province to inspect its name &amp; ISO code; click green markers for airport details</p>
+          </div>
+          <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+            <input type="checkbox" id="toggle-airports" checked class="accent-emerald-500" />
+            Show 81 Airports
+          </label>
+        </div>
+        <div id="map"></div>
+      </div>
+      <div class="glass rounded-xl p-5 overflow-x-auto">
+        <h2 class="text-base font-semibold text-white mb-3">Validated Spatial Layers (<code>spatial_layer_metadata</code>)</h2>
+        <table class="w-full text-left text-xs md:text-sm" id="spatial-table"></table>
+      </div>
+    </section>
+
+    <!-- TAB 5: Catalogue -->
+    <section id="tab-catalogue" class="tab-panel hidden space-y-4">
+      <div class="glass rounded-xl p-4 flex flex-wrap gap-3 items-center">
+        <input id="cat-search" type="text" placeholder="Search 186 datasets by title, publisher, or category..." class="flex-1 min-w-[220px] bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+        <select id="cat-domain" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
+          <option value="ALL">All 6 Domains</option>
+          <option value="AFG-01">AFG-01 Geography</option>
+          <option value="AFG-02">AFG-02 Health &amp; Education</option>
+          <option value="AFG-03">AFG-03 Agriculture &amp; Climate</option>
+          <option value="AFG-04">AFG-04 Languages &amp; AI</option>
+          <option value="AFG-05">AFG-05 Culture &amp; Sports</option>
+          <option value="AFG-06">AFG-06 Economy &amp; Demographics</option>
+        </select>
+        <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+          <input type="checkbox" id="cat-raw-only" class="accent-emerald-500" />
+          Bundled raw files only
+        </label>
+        <span id="cat-count" class="text-xs text-slate-400"></span>
+      </div>
+      <div class="glass rounded-xl overflow-x-auto max-h-[580px]">
+        <table class="w-full text-left text-xs md:text-sm" id="cat-table"></table>
+      </div>
+    </section>
+
+    <!-- TAB 6: Live SQLite WASM Playground -->
+    <section id="tab-sql" class="tab-panel hidden space-y-4">
+      <div class="glass rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-white">In-Browser SQLite Playground (WebAssembly)</h2>
+            <p class="text-xs text-slate-400">Loads <code>database/afghanistan_datasets.sqlite</code> directly in your browser — zero server needed!</p>
+          </div>
+          <button id="btn-load-db" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">Load SQLite DB (9.3 MB)</button>
+        </div>
+        <div id="sql-status" class="text-xs text-amber-300">Click "Load SQLite DB" to initialize WebAssembly SQLite engine.</div>
+        <div class="flex flex-wrap gap-2">
+          <button class="sql-preset px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" data-q="SELECT section_id, section_name, COUNT(*) AS datasets, SUM(raw_file_available) AS raw_files FROM datasets GROUP BY 1,2 ORDER BY 1;">Domain Coverage</button>
+          <button class="sql-preset px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" data-q="SELECT t.year, o.observation_status, ROUND(o.value_numeric,1) AS pop_thousands FROM observations o JOIN indicators i ON o.indicator_id=i.indicator_id JOIN time_dimensions t ON o.time_id=t.time_id WHERE o.dataset_id='AFG-06-WPP24-001' AND i.indicator_code='TPopulation1July' AND t.year IN (1960,1980,2000,2023,2030,2050,2100) ORDER BY t.year;">UN WPP 2024 Milestones</button>
+          <button class="sql-preset px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" data-q="SELECT entity_type, legacy_orphan_id, resolved_parent_id, resolution_action FROM orphan_audit_log LIMIT 20;">Orphan Audit Log</button>
+          <button class="sql-preset px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" data-q="SELECT modality, COUNT(*) AS datasets, SUM(training_suitable) AS train_ok, SUM(retrieval_suitable) AS rag_ok FROM ai_dataset_readiness GROUP BY modality;">AI Readiness</button>
+        </div>
+        <textarea id="sql-input" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 font-mono text-xs text-emerald-300">SELECT section_id, section_name, COUNT(*) AS datasets, SUM(raw_file_available) AS raw_files FROM datasets GROUP BY 1,2 ORDER BY 1;</textarea>
+        <button id="btn-run-sql" disabled class="px-4 py-2 rounded-lg bg-sky-500 disabled:opacity-40 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">Run SQL Query</button>
+        <div class="overflow-x-auto max-h-[380px]">
+          <table id="sql-results" class="w-full text-left text-xs"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-800/70 mt-10">
+    Awesome Afghanistan Datasets v3.0.0 — Maintained by Syed Hadi Mosavi | Code MIT, Upstream Open Data Licenses Preserved
+  </footer>
+
+  <script>
+    let DATA = null;
+    let charts = {};
+    let mapInstance = null;
+    let airportLayer = null;
+    let sqlDb = null;
+
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.borderColor = 'rgba(148,163,184,0.12)';
+
+    async function init() {
+      const res = await fetch('data/dashboard_data.json');
+      DATA = await res.json();
+      renderKPIs();
+      renderOverviewCharts();
+      initMacroTab();
+      initClimateTab();
+      renderCatalogue();
+      renderSpatialTable();
+    }
+
+    function renderKPIs() {
+      const k = DATA.kpis;
+      const items = [
+        ['Datasets', k.total_datasets.toLocaleString(), 'text-white'],
+        ['Raw Bundled', k.raw_datasets.toLocaleString(), 'text-emerald-400'],
+        ['Observations', k.total_observations.toLocaleString(), 'text-sky-400'],
+        ['SQLite Tables', k.tables_count, 'text-violet-400'],
+        ['Admin Units', k.admin_units.toLocaleString(), 'text-amber-400'],
+        ['P0 Orphans Fixed', k.orphans_resolved, 'text-rose-400'],
+      ];
+      document.getElementById('kpi-grid').innerHTML = items.map(([lbl, val, cls]) => `
+        <div class="glass rounded-xl p-4">
+          <div class="text-xs text-slate-400">${lbl}</div>
+          <div class="text-2xl font-bold mt-1 ${cls}">${val}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderOverviewCharts() {
+      charts.domains = new Chart(document.getElementById('chart-domains'), {
+        type: 'bar',
+        data: {
+          labels: DATA.domains.map(d => d.section_id),
+          datasets: [
+            { label: 'Total Catalogued', data: DATA.domains.map(d => d.total), backgroundColor: 'rgba(148,163,184,0.35)' },
+            { label: 'Processed Files', data: DATA.domains.map(d => d.processed_files), backgroundColor: '#38bdf8' },
+            { label: 'Raw Files', data: DATA.domains.map(d => d.raw_files), backgroundColor: '#10b981' },
+          ]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      charts.status = new Chart(document.getElementById('chart-status'), {
+        type: 'doughnut',
+        data: {
+          labels: DATA.obs_status.map(s => s.status),
+          datasets: [{ data: DATA.obs_status.map(s => s.count), backgroundColor: ['#10b981', '#38bdf8', '#f59e0b', '#a78bfa', '#fb7185'] }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    function initMacroTab() {
+      const years = DATA.wpp.map(r => r.year);
+      const est = DATA.wpp.map(r => r.status === 'estimate' ? r.pop_millions : null);
+      const proj = DATA.wpp.map(r => r.status === 'projection' ? r.pop_millions : null);
+      charts.wpp = new Chart(document.getElementById('chart-wpp'), {
+        type: 'line',
+        data: {
+          labels: years,
+          datasets: [
+            { label: 'Estimate (Millions)', data: est, borderColor: '#10b981', tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
+            { label: 'Medium Projection (Millions)', data: proj, borderColor: '#f59e0b', borderDash: [6, 4], tension: 0.25, pointRadius: 0, borderWidth: 2.5 }
+          ]
+        },
+        options: { responsive: true, interaction: { mode: 'index', intersect: false } }
+      });
+
+      const sel = document.getElementById('imf-select');
+      Object.entries(DATA.imf).forEach(([code, obj]) => {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = `${code} — ${obj.name}`;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', () => drawIMF(sel.value));
+      drawIMF(sel.value);
+    }
+
+    function drawIMF(code) {
+      const obj = DATA.imf[code];
+      document.getElementById('imf-subtitle').textContent = `Unit: ${obj.unit} | Actual, Estimate & Projection separated`;
+      if (charts.imf) charts.imf.destroy();
+      charts.imf = new Chart(document.getElementById('chart-imf'), {
+        type: 'bar',
+        data: {
+          labels: obj.series.map(s => s.year),
+          datasets: [{
+            label: `${code} (${obj.unit})`,
+            data: obj.series.map(s => s.value),
+            backgroundColor: obj.series.map(s => s.status === 'actual' ? '#38bdf8' : (s.status === 'estimate' ? '#10b981' : '#f59e0b'))
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+    }
+
+    function initClimateTab() {
+      const csel = document.getElementById('clim-city');
+      const psel = document.getElementById('clim-param');
+      Object.keys(DATA.climate).sort().forEach(city => {
+        const opt = document.createElement('option');
+        opt.value = city; opt.textContent = city;
+        csel.appendChild(opt);
+      });
+      csel.value = 'Kabul';
+      const redrawClim = () => {
+        const series = DATA.climate[csel.value][psel.value] || [];
+        if (charts.climate) charts.climate.destroy();
+        charts.climate = new Chart(document.getElementById('chart-climate'), {
+          type: 'line',
+          data: {
+            labels: series.map(s => s.year),
+            datasets: [{ label: `${csel.value} — ${psel.value}`, data: series.map(s => s.value), borderColor: psel.value === 'T2M' ? '#fb7185' : '#38bdf8', tension: 0.25, pointRadius: 1.5 }]
+          },
+          options: { responsive: true }
+        });
+      };
+      csel.addEventListener('change', redrawClim);
+      psel.addEventListener('change', redrawClim);
+      redrawClim();
+
+      const wsel = document.getElementById('wfp-select');
+      Object.keys(DATA.wfp).forEach(comm => {
+        const opt = document.createElement('option');
+        opt.value = comm; opt.textContent = comm;
+        wsel.appendChild(opt);
+      });
+      const redrawWfp = () => {
+        const series = DATA.wfp[wsel.value] || [];
+        if (charts.wfp) charts.wfp.destroy();
+        charts.wfp = new Chart(document.getElementById('chart-wfp'), {
+          type: 'line',
+          data: {
+            labels: series.map(s => s.year),
+            datasets: [{ label: `${wsel.value} (${series[0]?.unit || 'AFN'})`, data: series.map(s => s.avg_afn), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.15)', fill: true, tension: 0.25 }]
+          },
+          options: { responsive: true }
+        });
+      };
+      wsel.addEventListener('change', redrawWfp);
+      redrawWfp();
+    }
+
+    async function initMap() {
+      if (mapInstance) { setTimeout(() => mapInstance.invalidateSize(), 120); return; }
+      mapInstance = L.map('map').setView([33.9391, 67.71], 6);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(mapInstance);
+      const gj = await (await fetch('data/afg_adm1.geojson')).json();
+      L.geoJSON(gj, {
+        style: { color: '#38bdf8', weight: 1.4, fillColor: '#0ea5e9', fillOpacity: 0.16 },
+        onEachFeature: (f, layer) => {
+          const p = f.properties || {};
+          layer.bindTooltip(`<b>${p.shapeName || 'Province'}</b><br/>${p.shapeISO || ''}`);
+          layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.4 }));
+          layer.on('mouseout', () => layer.setStyle({ fillOpacity: 0.16 }));
+        }
+      }).addTo(mapInstance);
+
+      airportLayer = L.layerGroup();
+      DATA.airports.forEach(a => {
+        L.circleMarker([a.lat, a.lon], { radius: 4, color: '#10b981', fillColor: '#10b981', fillOpacity: 0.85 })
+          .bindPopup(`<b>${a.name}</b><br/>Type: ${a.type}<br/>${a.municipality}`)
+          .addTo(airportLayer);
+      });
+      airportLayer.addTo(mapInstance);
+      document.getElementById('toggle-airports').addEventListener('change', (e) => {
+        if (e.target.checked) airportLayer.addTo(mapInstance);
+        else mapInstance.removeLayer(airportLayer);
+      });
+    }
+
+    function renderSpatialTable() {
+      const rows = DATA.spatial.map(s => `
+        <tr class="border-t border-slate-800 hover:bg-slate-800/40">
+          <td class="p-2.5 font-mono text-emerald-300">${s.layer_id}</td>
+          <td class="p-2.5">${s.dataset_id}</td>
+          <td class="p-2.5">${s.crs}</td>
+          <td class="p-2.5 font-semibold">${s.feature_count.toLocaleString()}</td>
+          <td class="p-2.5">${s.geometry_type}</td>
+          <td class="p-2.5">${(s.valid_geometry_rate * 100).toFixed(1)}%</td>
+        </tr>`).join('');
+      document.getElementById('spatial-table').innerHTML = `
+        <thead class="text-slate-400 bg-slate-900/70"><tr>
+          <th class="p-2.5">Layer</th><th class="p-2.5">Dataset ID</th><th class="p-2.5">CRS</th>
+          <th class="p-2.5">Features</th><th class="p-2.5">Geometry</th><th class="p-2.5">Valid Rate</th>
+        </tr></thead><tbody>${rows}</tbody>`;
+    }
+
+    function renderCatalogue() {
+      const q = document.getElementById('cat-search').value.trim().toLowerCase();
+      const dom = document.getElementById('cat-domain').value;
+      const rawOnly = document.getElementById('cat-raw-only').checked;
+      const filtered = DATA.catalogue.filter(d => {
+        if (dom !== 'ALL' && d.section_id !== dom) return false;
+        if (rawOnly && !d.raw_file_available) return false;
+        if (q && !(d.title || '').toLowerCase().includes(q) && !(d.publisher || '').toLowerCase().includes(q) && !(d.category || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('cat-count').textContent = `Showing ${filtered.length} / ${DATA.catalogue.length}`;
+      const rows = filtered.map(d => `
+        <tr class="border-t border-slate-800/80 hover:bg-slate-800/40">
+          <td class="p-2.5 font-mono text-sky-300 whitespace-nowrap">${d.dataset_id}</td>
+          <td class="p-2.5">${d.section_id}</td>
+          <td class="p-2.5 font-medium text-white">${d.source_url ? `<a href="${d.source_url}" target="_blank" class="hover:underline text-emerald-300">${d.title}</a>` : d.title}</td>
+          <td class="p-2.5 text-slate-300">${d.publisher}</td>
+          <td class="p-2.5 text-slate-400">${d.license || 'Review'}</td>
+          <td class="p-2.5">${d.raw_file_available ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Raw + DB</span>' : (d.processed_file_available ? '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Processed</span>' : '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400">Catalogue</span>')}</td>
+        </tr>`).join('');
+      document.getElementById('cat-table').innerHTML = `
+        <thead class="text-slate-400 bg-slate-900/90 sticky top-0"><tr>
+          <th class="p-2.5">Dataset ID</th><th class="p-2.5">Domain</th><th class="p-2.5">Title</th>
+          <th class="p-2.5">Publisher</th><th class="p-2.5">License</th><th class="p-2.5">Payload</th>
+        </tr></thead><tbody>${rows}</tbody>`;
+    }
+
+    ['cat-search', 'cat-domain', 'cat-raw-only'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderCatalogue);
+      document.getElementById(id).addEventListener('change', renderCatalogue);
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+        if (btn.dataset.tab === 'geo') initMap();
+      });
+    });
+
+    // SQLite WASM Playground
+    document.querySelectorAll('.sql-preset').forEach(b => {
+      b.addEventListener('click', () => { document.getElementById('sql-input').value = b.dataset.q; });
+    });
+    document.getElementById('btn-load-db').addEventListener('click', async () => {
+      const status = document.getElementById('sql-status');
+      status.textContent = 'Downloading afghanistan_datasets.sqlite (9.3 MB) into browser WASM...';
+      try {
+        const SQL = await initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}` });
+        const dbUrl = 'https://raw.githubusercontent.com/sadat113/awesome-afghanistan-datasets/main/database/afghanistan_datasets.sqlite';
+        const buf = await (await fetch(dbUrl)).arrayBuffer();
+        sqlDb = new SQL.Database(new Uint8Array(buf));
+        status.textContent = 'SQLite database loaded in browser! Run any SELECT query below.';
+        status.className = 'text-xs text-emerald-400';
+        document.getElementById('btn-run-sql').disabled = false;
+      } catch (e) {
+        status.textContent = 'Failed to load SQLite DB: ' + e.message;
+        status.className = 'text-xs text-rose-400';
+      }
+    });
+    document.getElementById('btn-run-sql').addEventListener('click', () => {
+      const q = document.getElementById('sql-input').value.trim();
+      const tbl = document.getElementById('sql-results');
+      if (!q.toLowerCase().startsWith('select') && !q.toLowerCase().startsWith('with')) {
+        tbl.innerHTML = '<tr><td class="p-2 text-amber-300">Read-only SELECT / WITH queries only.</td></tr>';
+        return;
+      }
+      try {
+        const res = sqlDb.exec(q);
+        if (!res.length) { tbl.innerHTML = '<tr><td class="p-2 text-slate-400">0 rows returned.</td></tr>'; return; }
+        const { columns, values } = res[0];
+        const head = columns.map(c => `<th class="p-2 bg-slate-900 text-slate-300">${c}</th>`).join('');
+        const body = values.slice(0, 200).map(row => `<tr class="border-t border-slate-800">${row.map(v => `<td class="p-2 text-slate-200">${v ?? 'NULL'}</td>`).join('')}</tr>`).join('');
+        tbl.innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
+      } catch (e) {
+        tbl.innerHTML = `<tr><td class="p-2 text-rose-400">SQL Error: ${e.message}</td></tr>`;
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

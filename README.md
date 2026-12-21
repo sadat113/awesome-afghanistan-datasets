@@ -1,10 +1,13 @@
 # Awesome Afghanistan Datasets — Version 3.0
 
+[![Live Demo](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-10b981?style=flat-square)](https://sadat113.github.io/awesome-afghanistan-datasets/)
 ![Version](https://img.shields.io/badge/version-3.0.0-blue)
 ![Database](https://img.shields.io/badge/database-SQLite%20%2B%20DuckDB%202.0-green)
 ![Observations](https://img.shields.io/badge/observations-28%2C824%20typed-brightgreen)
 ![Domains](https://img.shields.io/badge/domains-6%2F6%20populated-success)
 ![License](https://img.shields.io/badge/code%20license-MIT-lightgrey)
+
+> **Live Interactive Explorer & SQLite Playground:** https://sadat113.github.io/awesome-afghanistan-datasets/
 
 A production-ready, normalized, multi-domain open-data platform and relational database (**SQLite + DuckDB 2.0**) for **Afghanistan (`ISO3: AFG`)**, built for academic research, statistical analysis, GIS/geospatial workflows, and AI/NLP engineering.
 
