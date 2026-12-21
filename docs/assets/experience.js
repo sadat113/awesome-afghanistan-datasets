@@ -125,8 +125,33 @@
     }
   }
   function observeLanguage(){
-    const langObserver=new MutationObserver(()=>{if($('#cat-sort')){const values=[['Original order','ترتیب اصلی'],['Most records first','بیشترین رکورد'],['Fewest records first','کمترین رکورد'],['Name A–Z','نام الف تا ی']];$$('#cat-sort option').forEach((o,i)=>o.textContent=label(...values[i]));const opts=[['All entries','همه موارد'],['Raw files bundled','فایل خام موجود'],['Processed files','فایل پردازش‌شده'],['Catalogue only','فقط کاتالوگ']];$$('#cat-availability option').forEach((o,i)=>o.textContent=label(...opts[i]));enhanceRows();refreshChartLocale()}}});
-    langObserver.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    const langObserver = new MutationObserver(() => {
+      if (!$('#cat-sort')) return;
+      const sortValues = [
+        ['Original order','ترتیب اصلی'],
+        ['Most records first','بیشترین رکورد'],
+        ['Fewest records first','کمترین رکورد'],
+        ['Name A–Z','نام الف تا ی']
+      ];
+      $$('#cat-sort option').forEach((option,index) => {
+        if (sortValues[index]) option.textContent = label(...sortValues[index]);
+      });
+      const availabilityValues = [
+        ['All entries','همه موارد'],
+        ['Raw files bundled','فایل خام موجود'],
+        ['Processed files','فایل پردازش‌شده'],
+        ['Catalogue only','فقط کاتالوگ']
+      ];
+      $$('#cat-availability option').forEach((option,index) => {
+        if (availabilityValues[index]) option.textContent = label(...availabilityValues[index]);
+      });
+      enhanceRows();
+      refreshChartLocale();
+    });
+    langObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
   }
   function start(){
     setupNavigation();setupDetail();observeCatalogue();observeLanguage();
