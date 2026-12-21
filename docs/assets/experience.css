@@ -1,0 +1,36 @@
+/* Afghanistan Data Platform — UX refinement layer */
+:root{--afg-surface:#0d121b;--afg-line:rgba(255,255,255,.1);--afg-muted:#aab7c8}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{line-height:1.55}
+button,a,input,select,textarea{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+:focus-visible{outline:2px solid #f3d46b!important;outline-offset:3px}
+::selection{background:rgba(16,185,129,.35);color:#fff}
+.tricolor-ribbon{height:3px}
+.card{border-color:var(--afg-line);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.card:hover{transform:translateY(-2px)}
+#tab-catalogue .catalogue-tools{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(140px,1fr));gap:.65rem;width:100%}
+#tab-catalogue .catalogue-tools label{display:flex;flex-direction:column;gap:.35rem;color:#aab7c8;font-size:.7rem}
+#tab-catalogue .catalogue-tools input,#tab-catalogue .catalogue-tools select{width:100%;min-width:0;background:#080a0f;border:1px solid rgba(255,255,255,.16);border-radius:.7rem;padding:.65rem .8rem;color:#f8fafc;font-size:.82rem}
+#tab-catalogue .catalogue-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#tab-catalogue .catalogue-pagination{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:1rem;flex-wrap:wrap}
+#tab-catalogue .catalogue-pagination button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e2e8f0;border-radius:.65rem;padding:.45rem .8rem;font-size:.75rem}
+#tab-catalogue .catalogue-pagination button[aria-current=page]{background:#059669;color:#031b13;border-color:#10b981;font-weight:800}
+#tab-catalogue .catalogue-pagination button:disabled{opacity:.35;cursor:not-allowed}
+.catalogue-detail-btn{border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.1);color:#6ee7b7;border-radius:.55rem;padding:.35rem .6rem;font-size:.7rem;white-space:nowrap}
+#dataset-detail-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem}
+#dataset-detail-backdrop.open{display:flex}
+#dataset-detail{width:min(720px,100%);max-height:min(86vh,850px);overflow:auto;background:#0b111b;border:1px solid rgba(212,175,55,.3);border-radius:1.2rem;box-shadow:0 30px 100px rgba(0,0,0,.6)}
+#dataset-detail .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+#dataset-detail .detail-cell{padding:.8rem;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);border-radius:.75rem;min-width:0}
+#dataset-detail .detail-label{font-size:.68rem;color:#9aa9bd;margin-bottom:.3rem}
+#dataset-detail .detail-value{font-size:.85rem;color:#f8fafc;overflow-wrap:anywhere}
+#dataset-detail .detail-description{color:#cbd5e1;font-size:.82rem;line-height:1.8}
+#afg-scroll-progress{position:fixed;z-index:80;top:3px;inset-inline-start:0;height:2px;width:0;background:linear-gradient(90deg,#d92626,#d4af37,#10b981);pointer-events:none}
+#afg-back-top{position:fixed;z-index:70;inset-inline-end:1.2rem;bottom:1.2rem;width:42px;height:42px;border-radius:50%;border:1px solid rgba(212,175,55,.4);background:rgba(8,10,15,.88);color:#f3d46b;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(8px)}
+#afg-back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+#tab-catalogue table th{position:sticky;top:0;z-index:2;background:#0b0e14}
+#tab-catalogue table tbody tr:hover{background:rgba(16,185,129,.055)}
+#tab-catalogue table td{vertical-align:middle}
+@media(max-width:850px){#tab-catalogue .catalogue-tools{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#tab-catalogue .catalogue-tools{grid-template-columns:1fr}#dataset-detail .detail-grid{grid-template-columns:1fr}#map{height:420px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
