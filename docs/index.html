@@ -3,212 +3,462 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awesome Afghanistan Datasets v3.0 — Open Data Explorer</title>
+  <title>Awesome Afghanistan Datasets v3.0 — National Open Data Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
   <style>
-    body { background: #0b1120; color: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; }
-    .glass { background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.14); backdrop-filter: blur(10px); }
-    .tab-btn.active { background: #10b981; color: #022c22; font-weight: 600; }
-    #map { height: 480px; border-radius: 0.75rem; z-index: 1; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    :root {
+      --afg-black: #07080b;
+      --afg-surface: #0e1117;
+      --afg-surface-2: #141923;
+      --afg-red: #d92626;
+      --afg-red-soft: rgba(217, 38, 38, 0.16);
+      --afg-green: #059669;
+      --afg-green-bright: #10b981;
+      --afg-green-soft: rgba(16, 185, 129, 0.16);
+      --afg-gold: #d4af37;
+      --afg-gold-soft: rgba(212, 175, 55, 0.16);
+      --afg-border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--afg-black);
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Afghanistan Flag Tricolor Ribbon */
+    .tricolor-ribbon {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg,
+        #111318 0%, #181b22 30%,
+        #d92626 33.33%, #ef4444 63%,
+        #d4af37 66.66%,
+        #059669 68%, #10b981 100%);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      box-shadow: 0 0 24px rgba(217, 38, 38, 0.35), 0 0 24px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Subtle Geometric Lattice + Ambient Tricolor Glow */
+    .bg-mesh {
+      background-image:
+        radial-gradient(ellipse 55% 45% at 15% 0%, rgba(217, 38, 38, 0.13), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 85% 0%, rgba(5, 150, 105, 0.14), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 50% 10%, rgba(212, 175, 55, 0.07), transparent 65%),
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(20, 25, 35, 0.88) 0%, rgba(12, 15, 22, 0.92) 100%);
+      border: 1px solid var(--afg-border);
+      backdrop-filter: blur(14px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .kpi-card { position: relative; overflow: hidden; }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent, #10b981);
+      opacity: 0.9;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.7rem 0.95rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #94a3b8;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .nav-item:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .nav-item.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(217, 38, 38, 0.16) 0%, rgba(16, 185, 129, 0.14) 100%);
+      border-color: rgba(212, 175, 55, 0.35);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #021a12;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(217, 38, 38, 0.28);
+      transition: all 0.2s ease;
+    }
+    .btn-crimson:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    #map { height: 520px; border-radius: 0.9rem; z-index: 1; border: 1px solid var(--afg-border); }
+    .leaflet-container { background: #07080b; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-anim { animation: fadeInUp 0.28s ease-out; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #07080b; }
+    ::-webkit-scrollbar-thumb { background: #262e3d; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b465c; }
   </style>
 </head>
-<body class="min-h-screen">
-  <!-- Header -->
-  <header class="border-b border-slate-800 bg-slate-950/80 sticky top-0 z-30 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v3.0.0 Production</span>
-          <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">SQLite + DuckDB 2.0</span>
-        </div>
-        <h1 class="text-xl md:text-2xl font-bold text-white mt-1">Awesome Afghanistan Datasets — Open Data Explorer</h1>
-        <p class="text-xs md:text-sm text-slate-400">Normalized 19-table relational database across 6 domains with verified provenance, licensing &amp; SHA-256 checksums</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="https://github.com/sadat113/awesome-afghanistan-datasets" target="_blank" class="px-3.5 py-2 text-sm rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">GitHub Repo</a>
-        <a href="https://github.com/sadat113/awesome-afghanistan-datasets/releases/tag/v3.0.0" target="_blank" class="px-3.5 py-2 text-sm rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold transition">Download v3.0 ZIP</a>
-      </div>
-    </div>
-  </header>
+<body class="bg-mesh min-h-screen pt-1">
+  <div class="tricolor-ribbon"></div>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-    <!-- KPI Cards -->
-    <section id="kpi-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></section>
-
-    <!-- Navigation Tabs -->
-    <nav class="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
-      <button class="tab-btn active px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="overview">Overview</button>
-      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="macro">Demographics &amp; Macro</button>
-      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="climate">Climate &amp; Food Prices</button>
-      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="geo">Geospatial Map</button>
-      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="catalogue">Catalogue (186)</button>
-      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-800/80 hover:bg-slate-700 transition" data-tab="sql">SQL Playground</button>
-    </nav>
-
-    <!-- TAB 1: Overview -->
-    <section id="tab-overview" class="tab-panel space-y-6">
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="glass rounded-xl p-5">
-          <h2 class="text-base font-semibold text-white mb-3">Coverage Across All 6 Domains</h2>
-          <canvas id="chart-domains" height="220"></canvas>
-        </div>
-        <div class="glass rounded-xl p-5">
-          <h2 class="text-base font-semibold text-white mb-3">Observations by Verification Status</h2>
-          <canvas id="chart-status" height="220"></canvas>
-        </div>
-      </div>
-      <div class="glass rounded-xl p-5">
-        <h2 class="text-base font-semibold text-white mb-3">P0 Remediation &amp; Engineering Highlights</h2>
-        <div class="grid md:grid-cols-3 gap-4 text-sm text-slate-300">
-          <div class="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
-            <div class="font-semibold text-emerald-400 mb-1">UN WPP 2024 &amp; IMF WEO Fixed</div>
-            Decoupled mislinked World Bank files and acquired official UN DESA WPP 2024 (1950–2100) &amp; IMF DataMapper WEO series with explicit status separation.
+  <div class="flex min-h-screen">
+    <!-- Left Sidebar (Desktop) -->
+    <aside class="hidden lg:flex lg:flex-col w-72 shrink-0 border-r border-white/10 bg-[#080a0f]/95 backdrop-blur-xl sticky top-1 h-[calc(100vh-4px)] p-5 justify-between">
+      <div class="space-y-6">
+        <!-- Brand with Afghan Tricolor Crest -->
+        <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+          <div class="w-11 h-11 rounded-xl overflow-hidden border border-[#d4af37]/50 shadow-lg flex shrink-0">
+            <div class="w-1/3 h-full bg-[#090a0d]"></div>
+            <div class="w-1/3 h-full bg-[#d92626] flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-[#d4af37] shadow"></div>
+            </div>
+            <div class="w-1/3 h-full bg-[#059669]"></div>
           </div>
-          <div class="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
-            <div class="font-semibold text-sky-400 mb-1">Zero Foreign Key Errors</div>
-            Resolved 48 orphan <code>dataset_id</code>s and 1 orphan <code>source_id</code> to their true parents, logged in <code>orphan_audit_log</code>.
-          </div>
-          <div class="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
-            <div class="font-semibold text-amber-400 mb-1">Deduplicated &amp; AI-Ready</div>
-            Flagged derived aggregates (<code>is_derived=1</code>), separated Dari/Persian dialect provenance, and verified 100% SHA-256 checksums.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: Demographics & Macro -->
-    <section id="tab-macro" class="tab-panel hidden space-y-6">
-      <div class="glass rounded-xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="text-base font-semibold text-white">UN DESA World Population Prospects 2024 (1950–2100)</h2>
-            <p class="text-xs text-slate-400">Solid emerald = Historical Estimates (1950–2023) | Dashed amber = Medium Variant Projections (2024–2100)</p>
+            <div class="font-display font-bold text-white text-base leading-tight">Afghanistan Data</div>
+            <div class="text-[11px] text-[#d4af37] font-medium tracking-wide uppercase mt-0.5">Open Platform v3.0</div>
           </div>
         </div>
-        <canvas id="chart-wpp" height="110"></canvas>
-      </div>
-      <div class="glass rounded-xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div>
-            <h2 class="text-base font-semibold text-white">IMF World Economic Outlook (WEO) Explorer</h2>
-            <p class="text-xs text-slate-400" id="imf-subtitle"></p>
-          </div>
-          <select id="imf-select" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white"></select>
-        </div>
-        <canvas id="chart-imf" height="110"></canvas>
-      </div>
-    </section>
 
-    <!-- TAB 3: Climate & Food Prices -->
-    <section id="tab-climate" class="tab-panel hidden space-y-6">
-      <div class="glass rounded-xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div>
-            <h2 class="text-base font-semibold text-white">NASA POWER Modelled Climate Trends (1981–2025)</h2>
-            <p class="text-xs text-slate-400">Annual mean point reanalysis across 12 Afghan provincial capitals (observation_status = modelled)</p>
+        <!-- Navigation -->
+        <nav class="space-y-1.5" id="sidebar-nav">
+          <button class="nav-item active" data-tab="overview">
+            <svg class="w-4 h-4 text-[#10b981]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            Executive Overview
+          </button>
+          <button class="nav-item" data-tab="macro">
+            <svg class="w-4 h-4 text-[#ef4444]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 5-6"/></svg>
+            Demographics &amp; Macro
+          </button>
+          <button class="nav-item" data-tab="climate">
+            <svg class="w-4 h-4 text-[#d4af37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
+            Climate &amp; Food Security
+          </button>
+          <button class="nav-item" data-tab="geo">
+            <svg class="w-4 h-4 text-[#10b981]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            Geospatial Map (34 Prov)
+          </button>
+          <button class="nav-item" data-tab="catalogue">
+            <svg class="w-4 h-4 text-[#ef4444]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Dataset Catalogue
+            <span class="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200 tabular">186</span>
+          </button>
+          <button class="nav-item" data-tab="sql">
+            <svg class="w-4 h-4 text-[#d4af37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            SQLite WASM Playground
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Status -->
+      <div class="space-y-3 pt-4 border-t border-white/10">
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+          <div class="flex items-center gap-2 text-xs font-medium text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Integrity Verified (0 FK Errors)
           </div>
-          <div class="flex gap-2">
-            <select id="clim-city" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white"></select>
-            <select id="clim-param" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white">
-              <option value="T2M">Temperature (°C)</option>
-              <option value="PRECTOTCORR">Precipitation (mm/day)</option>
+          <div class="text-[11px] text-slate-400">SQLite + DuckDB 2.0 · 19 Tables</div>
+          <div class="text-[11px] text-slate-400">123/123 SHA-256 Checksums OK</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="https://github.com/sadat113/awesome-afghanistan-datasets" target="_blank" class="text-center py-2 text-xs font-medium rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">GitHub</a>
+          <a href="https://github.com/sadat113/awesome-afghanistan-datasets/releases/tag/v3.0.0" target="_blank" class="text-center py-2 text-xs font-semibold rounded-lg btn-crimson">v3.0 ZIP</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Mobile Header -->
+      <header class="lg:hidden sticky top-1 z-30 bg-[#080a0f]/95 backdrop-blur-xl border-b border-white/10 px-4 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg overflow-hidden border border-[#d4af37]/50 flex">
+              <div class="w-1/3 bg-[#090a0d]"></div>
+              <div class="w-1/3 bg-[#d92626]"></div>
+              <div class="w-1/3 bg-[#059669]"></div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-sm text-white">Afghanistan Data v3.0</div>
+              <div class="text-[10px] text-[#d4af37]">SQLite + DuckDB Open Platform</div>
+            </div>
+          </div>
+          <a href="https://github.com/sadat113/awesome-afghanistan-datasets/releases/tag/v3.0.0" target="_blank" class="px-3 py-1.5 text-xs rounded-lg btn-crimson">ZIP v3.0</a>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto pt-3 pb-1" id="mobile-nav">
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-tab="overview">Overview</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="macro">Macro</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="climate">Climate &amp; WFP</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="geo">Map</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="catalogue">Catalogue</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="sql">SQL</button>
+        </div>
+      </header>
+
+      <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-8 space-y-7">
+        <!-- Hero Banner -->
+        <section class="card rounded-2xl p-6 md:p-8 relative overflow-hidden">
+          <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#059669]/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-[#d92626]/15 blur-3xl pointer-events-none"></div>
+          <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-[#d4af37]/30 text-xs font-medium text-[#f3d46b]">
+                <span class="inline-flex w-3 h-2 rounded-sm overflow-hidden"><i class="w-1 bg-black"></i><i class="w-1 bg-[#d92626]"></i><i class="w-1 bg-[#059669]"></i></span>
+                ISO3: AFG · National &amp; International Open Data Reference
+              </div>
+              <h1 class="font-display text-2xl md:text-4xl font-extrabold tracking-tight text-white">
+                Awesome Afghanistan Datasets <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ef4444] via-[#d4af37] to-[#10b981]">v3.0</span>
+              </h1>
+              <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                A production-grade, normalized <span class="text-white font-medium">19-table relational database</span> unifying <span class="text-emerald-400 font-semibold tabular">28,824</span> verified observations across Geography, Health, Education, Climate, Dari/Pashto NLP, Culture &amp; Macroeconomics.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button onclick="switchTab('sql')" class="px-4 py-2.5 rounded-xl text-sm btn-primary flex items-center gap-2">
+                <span>Open SQL Playground</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+              </button>
+              <button onclick="switchTab('geo')" class="px-4 py-2.5 rounded-xl text-sm bg-white/5 hover:bg-white/10 border border-white/15 text-white font-medium transition">
+                Explore 34 Provinces
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Bento Row -->
+        <section id="kpi-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5"></section>
+
+        <!-- TAB 1: Overview -->
+        <section id="tab-overview" class="tab-panel panel-anim space-y-6">
+          <div class="grid lg:grid-cols-5 gap-6">
+            <div class="card rounded-2xl p-6 lg:col-span-3">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="font-display text-base font-bold text-white">6-Domain Open Data Coverage</h2>
+                  <p class="text-xs text-slate-400 mt-0.5">Catalogued records vs. verified local raw &amp; processed payloads</p>
+                </div>
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-medium">6 / 6 Active</span>
+              </div>
+              <canvas id="chart-domains" height="190"></canvas>
+            </div>
+            <div class="card rounded-2xl p-6 lg:col-span-2">
+              <div class="mb-4">
+                <h2 class="font-display text-base font-bold text-white">Observation Provenance Split</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Strict separation of actuals, estimates, projections &amp; models</p>
+              </div>
+              <canvas id="chart-status" height="210"></canvas>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="card rounded-2xl p-5 border-t-2 border-t-[#111827] hover:border-[#d92626]/40">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-[#d92626]/15 border border-[#d92626]/30 flex items-center justify-center text-[#ef4444] font-bold text-xs">P0</span>
+                <h3 class="font-display font-bold text-white text-sm">UN WPP 2024 &amp; IMF WEO Remediated</h3>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">Decoupled mislinked World Bank files and integrated live official UN DESA WPP 2024 (1950–2100) and IMF DataMapper WEO series with explicit status tags.</p>
+            </div>
+            <div class="card rounded-2xl p-5 border-t-2 border-t-[#d4af37]/70">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center text-[#f3d46b] font-bold text-xs">FK</span>
+                <h3 class="font-display font-bold text-white text-sm">49 Orphan References Resolved</h3>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">Every orphan <code>dataset_id</code> (48) and <code>source_id</code> (1) mapped to its true parent and audited in <code>orphan_audit_log</code> with zero FK errors.</p>
+            </div>
+            <div class="card rounded-2xl p-5 border-t-2 border-t-[#059669]">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-8 h-8 rounded-lg bg-[#059669]/15 border border-[#059669]/30 flex items-center justify-center text-[#10b981] font-bold text-xs">AI</span>
+                <h3 class="font-display font-bold text-white text-sm">Deduplicated &amp; AI-Ready</h3>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">Derived aggregates flagged (<code>is_derived=1</code>), Dari/Persian dialect provenance explicitly preserved, and 100% of files verified by SHA-256.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Demographics & Macro -->
+        <section id="tab-macro" class="tab-panel panel-anim hidden space-y-6">
+          <div class="card rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">UN DESA World Population Prospects 2024 (1950–2100)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Emerald solid = Historical Estimates (1950–2023) · Crimson dashed = Medium Projections (2024–2100)</p>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full bg-[#059669]/15 text-emerald-300 border border-[#059669]/30 font-mono">AFG-06-WPP24-001</span>
+            </div>
+            <canvas id="chart-wpp" height="105"></canvas>
+          </div>
+          <div class="card rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">IMF World Economic Outlook (WEO) Explorer</h2>
+                <p class="text-xs text-slate-400 mt-0.5" id="imf-subtitle"></p>
+              </div>
+              <select id="imf-select" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-xs md:text-sm text-white focus:outline-none focus:border-[#d4af37]"></select>
+            </div>
+            <canvas id="chart-imf" height="105"></canvas>
+          </div>
+        </section>
+
+        <!-- TAB 3: Climate & Food Prices -->
+        <section id="tab-climate" class="tab-panel panel-anim hidden space-y-6">
+          <div class="card rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">NASA POWER 45-Year Climate Series (1981–2025)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Modelled monthly point reanalysis aggregated annually across 12 Afghan provincial capitals</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="clim-city" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white"></select>
+                <select id="clim-param" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white">
+                  <option value="T2M">Temperature (°C)</option>
+                  <option value="PRECTOTCORR">Precipitation (mm/day)</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="chart-climate" height="105"></canvas>
+          </div>
+          <div class="card rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">WFP Market Food Prices (Annual Average, AFN)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Computed from 46,209 verified World Food Programme market price records across Afghanistan</p>
+              </div>
+              <select id="wfp-select" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white"></select>
+            </div>
+            <canvas id="chart-wfp" height="105"></canvas>
+          </div>
+        </section>
+
+        <!-- TAB 4: Geospatial Map -->
+        <section id="tab-geo" class="tab-panel panel-anim hidden space-y-6">
+          <div class="card rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">Interactive Map: 34 Provinces (ADM1) &amp; 81 Airports</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Hover provinces for boundaries &amp; ISO codes · Click golden markers for OurAirports facility metadata</p>
+              </div>
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 cursor-pointer">
+                <input type="checkbox" id="toggle-airports" checked class="accent-[#d4af37]" />
+                Show 81 Airports
+              </label>
+            </div>
+            <div id="map"></div>
+          </div>
+          <div class="card rounded-2xl p-6 overflow-x-auto">
+            <h2 class="font-display text-base font-bold text-white mb-4">Validated Geospatial Layers (<code>spatial_layer_metadata</code>)</h2>
+            <table class="w-full text-left text-xs md:text-sm" id="spatial-table"></table>
+          </div>
+        </section>
+
+        <!-- TAB 5: Catalogue -->
+        <section id="tab-catalogue" class="tab-panel panel-anim hidden space-y-4">
+          <div class="card rounded-2xl p-4 flex flex-wrap gap-3 items-center">
+            <input id="cat-search" type="text" placeholder="Search 186 datasets by title, publisher, category, or ID..." class="flex-1 min-w-[240px] bg-[#080a0f] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981]" />
+            <select id="cat-domain" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
+              <option value="ALL">All 6 Domains</option>
+              <option value="AFG-01">AFG-01 Geography</option>
+              <option value="AFG-02">AFG-02 Health &amp; Education</option>
+              <option value="AFG-03">AFG-03 Agriculture &amp; Climate</option>
+              <option value="AFG-04">AFG-04 Languages &amp; AI</option>
+              <option value="AFG-05">AFG-05 Culture &amp; Sports</option>
+              <option value="AFG-06">AFG-06 Economy &amp; Demographics</option>
             </select>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 cursor-pointer">
+              <input type="checkbox" id="cat-raw-only" class="accent-[#10b981]" />
+              Bundled raw only
+            </label>
+            <span id="cat-count" class="text-xs font-mono text-[#d4af37] ml-auto"></span>
           </div>
-        </div>
-        <canvas id="chart-climate" height="110"></canvas>
-      </div>
-      <div class="glass rounded-xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div>
-            <h2 class="text-base font-semibold text-white">WFP Market Food Prices (Annual Average, AFN)</h2>
-            <p class="text-xs text-slate-400">Aggregated from 46,209 real WFP market observations across Afghanistan</p>
+          <div class="card rounded-2xl overflow-x-auto max-h-[600px]">
+            <table class="w-full text-left text-xs md:text-sm" id="cat-table"></table>
           </div>
-          <select id="wfp-select" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white"></select>
-        </div>
-        <canvas id="chart-wfp" height="110"></canvas>
-      </div>
-    </section>
+        </section>
 
-    <!-- TAB 4: Geospatial Map -->
-    <section id="tab-geo" class="tab-panel hidden space-y-6">
-      <div class="glass rounded-xl p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div>
-            <h2 class="text-base font-semibold text-white">Interactive Map: 34 Provinces (ADM1 GeoJSON) &amp; 81 Airports</h2>
-            <p class="text-xs text-slate-400">Hover any province to inspect its name &amp; ISO code; click green markers for airport details</p>
+        <!-- TAB 6: SQLite WASM Playground -->
+        <section id="tab-sql" class="tab-panel panel-anim hidden space-y-4">
+          <div class="card rounded-2xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">In-Browser SQLite Playground (WebAssembly)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Query the real 19-table <code>afghanistan_datasets.sqlite</code> directly in your browser — zero backend required</p>
+              </div>
+              <button id="btn-load-db" class="px-4 py-2.5 rounded-xl btn-primary text-sm">Load SQLite DB (9.3 MB)</button>
+            </div>
+            <div id="sql-status" class="text-xs px-3.5 py-2 rounded-lg bg-[#d4af37]/10 border border-[#d4af37]/25 text-[#f3d46b]">
+              Click "Load SQLite DB" to initialize the WebAssembly SQLite engine.
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition" data-q="SELECT section_id, section_name, COUNT(*) AS datasets, SUM(raw_file_available) AS raw_files FROM datasets GROUP BY 1,2 ORDER BY 1;">Domain Coverage</button>
+              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition" data-q="SELECT t.year, o.observation_status, ROUND(o.value_numeric,1) AS pop_thousands FROM observations o JOIN indicators i ON o.indicator_id=i.indicator_id JOIN time_dimensions t ON o.time_id=t.time_id WHERE o.dataset_id='AFG-06-WPP24-001' AND i.indicator_code='TPopulation1July' AND t.year IN (1960,1980,2000,2023,2030,2050,2100) ORDER BY t.year;">UN WPP 2024 Milestones</button>
+              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition" data-q="SELECT entity_type, legacy_orphan_id, resolved_parent_id, resolution_action FROM orphan_audit_log LIMIT 20;">P0 Orphan Audit Log</button>
+              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition" data-q="SELECT modality, COUNT(*) AS datasets, SUM(training_suitable) AS train_ok, SUM(retrieval_suitable) AS rag_ok FROM ai_dataset_readiness GROUP BY modality;">AI Readiness Matrix</button>
+            </div>
+            <textarea id="sql-input" rows="4" class="w-full bg-[#06070a] border border-white/15 rounded-xl p-4 font-mono text-xs text-emerald-300 focus:outline-none focus:border-[#10b981]">SELECT section_id, section_name, COUNT(*) AS datasets, SUM(raw_file_available) AS raw_files FROM datasets GROUP BY 1,2 ORDER BY 1;</textarea>
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="btn-run-sql" disabled class="px-4 py-2 rounded-xl btn-crimson disabled:opacity-40 text-sm">Run SQL Query</button>
+              <button id="btn-export-csv" disabled class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 disabled:opacity-40 border border-white/15 text-xs text-slate-200 transition">Export Result CSV</button>
+              <span id="sql-rowcount" class="text-xs text-slate-400 font-mono"></span>
+            </div>
+            <div class="overflow-x-auto max-h-[380px] rounded-xl border border-white/10">
+              <table id="sql-results" class="w-full text-left text-xs"></table>
+            </div>
           </div>
-          <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-            <input type="checkbox" id="toggle-airports" checked class="accent-emerald-500" />
-            Show 81 Airports
-          </label>
-        </div>
-        <div id="map"></div>
-      </div>
-      <div class="glass rounded-xl p-5 overflow-x-auto">
-        <h2 class="text-base font-semibold text-white mb-3">Validated Spatial Layers (<code>spatial_layer_metadata</code>)</h2>
-        <table class="w-full text-left text-xs md:text-sm" id="spatial-table"></table>
-      </div>
-    </section>
+        </section>
 
-    <!-- TAB 5: Catalogue -->
-    <section id="tab-catalogue" class="tab-panel hidden space-y-4">
-      <div class="glass rounded-xl p-4 flex flex-wrap gap-3 items-center">
-        <input id="cat-search" type="text" placeholder="Search 186 datasets by title, publisher, or category..." class="flex-1 min-w-[220px] bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
-        <select id="cat-domain" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white">
-          <option value="ALL">All 6 Domains</option>
-          <option value="AFG-01">AFG-01 Geography</option>
-          <option value="AFG-02">AFG-02 Health &amp; Education</option>
-          <option value="AFG-03">AFG-03 Agriculture &amp; Climate</option>
-          <option value="AFG-04">AFG-04 Languages &amp; AI</option>
-          <option value="AFG-05">AFG-05 Culture &amp; Sports</option>
-          <option value="AFG-06">AFG-06 Economy &amp; Demographics</option>
-        </select>
-        <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-          <input type="checkbox" id="cat-raw-only" class="accent-emerald-500" />
-          Bundled raw files only
-        </label>
-        <span id="cat-count" class="text-xs text-slate-400"></span>
-      </div>
-      <div class="glass rounded-xl overflow-x-auto max-h-[580px]">
-        <table class="w-full text-left text-xs md:text-sm" id="cat-table"></table>
-      </div>
-    </section>
-
-    <!-- TAB 6: Live SQLite WASM Playground -->
-    <section id="tab-sql" class="tab-panel hidden space-y-4">
-      <div class="glass rounded-xl p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-semibold text-white">In-Browser SQLite Playground (WebAssembly)</h2>
-            <p class="text-xs text-slate-400">Loads <code>database/afghanistan_datasets.sqlite</code> directly in your browser — zero server needed!</p>
-          </div>
-          <button id="btn-load-db" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">Load SQLite DB (9.3 MB)</button>
-        </div>
-        <div id="sql-status" class="text-xs text-amber-300">Click "Load SQLite DB" to initialize WebAssembly SQLite engine.</div>
-        <div class="flex flex-wrap gap-2">
-          <button class="sql-preset px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" data-q="SELECT section_id, section_name, COUNT(*) AS datasets, SUM(raw_file_available) AS raw_files FROM datasets GROUP BY 1,2 ORDER BY 1;">Domain Coverage</button>
-          <button class="sql-preset px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" data-q="SELECT t.year, o.observation_status, ROUND(o.value_numeric,1) AS pop_thousands FROM observations o JOIN indicators i ON o.indicator_id=i.indicator_id JOIN time_dimensions t ON o.time_id=t.time_id WHERE o.dataset_id='AFG-06-WPP24-001' AND i.indicator_code='TPopulation1July' AND t.year IN (1960,1980,2000,2023,2030,2050,2100) ORDER BY t.year;">UN WPP 2024 Milestones</button>
-          <button class="sql-preset px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" data-q="SELECT entity_type, legacy_orphan_id, resolved_parent_id, resolution_action FROM orphan_audit_log LIMIT 20;">Orphan Audit Log</button>
-          <button class="sql-preset px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 border border-slate-700" data-q="SELECT modality, COUNT(*) AS datasets, SUM(training_suitable) AS train_ok, SUM(retrieval_suitable) AS rag_ok FROM ai_dataset_readiness GROUP BY modality;">AI Readiness</button>
-        </div>
-        <textarea id="sql-input" rows="4" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 font-mono text-xs text-emerald-300">SELECT section_id, section_name, COUNT(*) AS datasets, SUM(raw_file_available) AS raw_files FROM datasets GROUP BY 1,2 ORDER BY 1;</textarea>
-        <button id="btn-run-sql" disabled class="px-4 py-2 rounded-lg bg-sky-500 disabled:opacity-40 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition">Run SQL Query</button>
-        <div class="overflow-x-auto max-h-[380px]">
-          <table id="sql-results" class="w-full text-left text-xs"></table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="max-w-7xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-800/70 mt-10">
-    Awesome Afghanistan Datasets v3.0.0 — Maintained by Syed Hadi Mosavi | Code MIT, Upstream Open Data Licenses Preserved
-  </footer>
+        <footer class="pt-6 pb-4 text-center text-xs text-slate-500 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <span>Awesome Afghanistan Datasets v3.0.0 · Engineered by <strong class="text-slate-300">Syed Hadi Mosavi</strong></span>
+          <span>MIT Code License · Upstream Open Data Licenses Preserved</span>
+        </footer>
+      </main>
+    </div>
+  </div>
 
   <script>
     let DATA = null;
@@ -216,9 +466,11 @@
     let mapInstance = null;
     let airportLayer = null;
     let sqlDb = null;
+    let lastSqlResult = null;
 
     Chart.defaults.color = '#94a3b8';
-    Chart.defaults.borderColor = 'rgba(148,163,184,0.12)';
+    Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
 
     async function init() {
       const res = await fetch('data/dashboard_data.json');
@@ -234,17 +486,17 @@
     function renderKPIs() {
       const k = DATA.kpis;
       const items = [
-        ['Datasets', k.total_datasets.toLocaleString(), 'text-white'],
-        ['Raw Bundled', k.raw_datasets.toLocaleString(), 'text-emerald-400'],
-        ['Observations', k.total_observations.toLocaleString(), 'text-sky-400'],
-        ['SQLite Tables', k.tables_count, 'text-violet-400'],
-        ['Admin Units', k.admin_units.toLocaleString(), 'text-amber-400'],
-        ['P0 Orphans Fixed', k.orphans_resolved, 'text-rose-400'],
+        ['Datasets', k.total_datasets.toLocaleString(), '#e2e8f0', '#334155'],
+        ['Raw Bundled', k.raw_datasets.toLocaleString(), '#10b981', '#059669'],
+        ['Observations', k.total_observations.toLocaleString(), '#f3d46b', '#d4af37'],
+        ['SQLite Tables', k.tables_count, '#ef4444', '#d92626'],
+        ['Admin Units', k.admin_units.toLocaleString(), '#10b981', '#059669'],
+        ['P0 Orphans Fixed', k.orphans_resolved, '#ef4444', '#d92626'],
       ];
-      document.getElementById('kpi-grid').innerHTML = items.map(([lbl, val, cls]) => `
-        <div class="glass rounded-xl p-4">
-          <div class="text-xs text-slate-400">${lbl}</div>
-          <div class="text-2xl font-bold mt-1 ${cls}">${val}</div>
+      document.getElementById('kpi-grid').innerHTML = items.map(([lbl, val, color, bar]) => `
+        <div class="card kpi-card rounded-2xl p-4" style="--accent:${bar}">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">${lbl}</div>
+          <div class="font-display text-2xl md:text-3xl font-extrabold mt-1.5 tabular" style="color:${color}">${val}</div>
         </div>
       `).join('');
     }
@@ -255,21 +507,34 @@
         data: {
           labels: DATA.domains.map(d => d.section_id),
           datasets: [
-            { label: 'Total Catalogued', data: DATA.domains.map(d => d.total), backgroundColor: 'rgba(148,163,184,0.35)' },
-            { label: 'Processed Files', data: DATA.domains.map(d => d.processed_files), backgroundColor: '#38bdf8' },
-            { label: 'Raw Files', data: DATA.domains.map(d => d.raw_files), backgroundColor: '#10b981' },
+            { label: 'Catalogued', data: DATA.domains.map(d => d.total), backgroundColor: 'rgba(148,163,184,0.22)', borderRadius: 6 },
+            { label: 'Processed', data: DATA.domains.map(d => d.processed_files), backgroundColor: '#d92626', borderRadius: 6 },
+            { label: 'Raw Bundled', data: DATA.domains.map(d => d.raw_files), backgroundColor: '#10b981', borderRadius: 6 },
           ]
         },
-        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 18 } } },
+          scales: { x: { grid: { display: false } }, y: { beginAtZero: true } }
+        }
       });
 
       charts.status = new Chart(document.getElementById('chart-status'), {
         type: 'doughnut',
         data: {
           labels: DATA.obs_status.map(s => s.status),
-          datasets: [{ data: DATA.obs_status.map(s => s.count), backgroundColor: ['#10b981', '#38bdf8', '#f59e0b', '#a78bfa', '#fb7185'] }]
+          datasets: [{
+            data: DATA.obs_status.map(s => s.count),
+            backgroundColor: ['#059669', '#d92626', '#d4af37', '#334155', '#10b981'],
+            borderColor: '#0e1117',
+            borderWidth: 3
+          }]
         },
-        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        options: {
+          responsive: true,
+          cutout: '66%',
+          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14 } } }
+        }
       });
     }
 
@@ -277,13 +542,18 @@
       const years = DATA.wpp.map(r => r.year);
       const est = DATA.wpp.map(r => r.status === 'estimate' ? r.pop_millions : null);
       const proj = DATA.wpp.map(r => r.status === 'projection' ? r.pop_millions : null);
-      charts.wpp = new Chart(document.getElementById('chart-wpp'), {
+      const ctx = document.getElementById('chart-wpp').getContext('2d');
+      const gGreen = ctx.createLinearGradient(0, 0, 0, 260);
+      gGreen.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+      gGreen.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+      charts.wpp = new Chart(ctx, {
         type: 'line',
         data: {
           labels: years,
           datasets: [
-            { label: 'Estimate (Millions)', data: est, borderColor: '#10b981', tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
-            { label: 'Medium Projection (Millions)', data: proj, borderColor: '#f59e0b', borderDash: [6, 4], tension: 0.25, pointRadius: 0, borderWidth: 2.5 }
+            { label: 'Estimate (Millions)', data: est, borderColor: '#10b981', backgroundColor: gGreen, fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
+            { label: 'Medium Projection (Millions)', data: proj, borderColor: '#ef4444', borderDash: [6, 4], tension: 0.25, pointRadius: 0, borderWidth: 2.5 }
           ]
         },
         options: { responsive: true, interaction: { mode: 'index', intersect: false } }
@@ -302,7 +572,7 @@
 
     function drawIMF(code) {
       const obj = DATA.imf[code];
-      document.getElementById('imf-subtitle').textContent = `Unit: ${obj.unit} | Actual, Estimate & Projection separated`;
+      document.getElementById('imf-subtitle').textContent = `Unit: ${obj.unit} · Green = Actual, Gold = Estimate, Crimson = Projection`;
       if (charts.imf) charts.imf.destroy();
       charts.imf = new Chart(document.getElementById('chart-imf'), {
         type: 'bar',
@@ -311,7 +581,8 @@
           datasets: [{
             label: `${code} (${obj.unit})`,
             data: obj.series.map(s => s.value),
-            backgroundColor: obj.series.map(s => s.status === 'actual' ? '#38bdf8' : (s.status === 'estimate' ? '#10b981' : '#f59e0b'))
+            borderRadius: 5,
+            backgroundColor: obj.series.map(s => s.status === 'actual' ? '#059669' : (s.status === 'estimate' ? '#d4af37' : '#d92626'))
           }]
         },
         options: { responsive: true, plugins: { legend: { display: false } } }
@@ -330,11 +601,18 @@
       const redrawClim = () => {
         const series = DATA.climate[csel.value][psel.value] || [];
         if (charts.climate) charts.climate.destroy();
+        const isTemp = psel.value === 'T2M';
         charts.climate = new Chart(document.getElementById('chart-climate'), {
           type: 'line',
           data: {
             labels: series.map(s => s.year),
-            datasets: [{ label: `${csel.value} — ${psel.value}`, data: series.map(s => s.value), borderColor: psel.value === 'T2M' ? '#fb7185' : '#38bdf8', tension: 0.25, pointRadius: 1.5 }]
+            datasets: [{
+              label: `${csel.value} — ${psel.value}`,
+              data: series.map(s => s.value),
+              borderColor: isTemp ? '#ef4444' : '#10b981',
+              backgroundColor: isTemp ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)',
+              fill: true, tension: 0.25, pointRadius: 1.5, borderWidth: 2
+            }]
           },
           options: { responsive: true }
         });
@@ -356,7 +634,13 @@
           type: 'line',
           data: {
             labels: series.map(s => s.year),
-            datasets: [{ label: `${wsel.value} (${series[0]?.unit || 'AFN'})`, data: series.map(s => s.avg_afn), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.15)', fill: true, tension: 0.25 }]
+            datasets: [{
+              label: `${wsel.value} (${series[0]?.unit || 'AFN'})`,
+              data: series.map(s => s.avg_afn),
+              borderColor: '#d4af37',
+              backgroundColor: 'rgba(212,175,55,0.15)',
+              fill: true, tension: 0.25, borderWidth: 2.2
+            }]
           },
           options: { responsive: true }
         });
@@ -371,18 +655,18 @@
       L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(mapInstance);
       const gj = await (await fetch('data/afg_adm1.geojson')).json();
       L.geoJSON(gj, {
-        style: { color: '#38bdf8', weight: 1.4, fillColor: '#0ea5e9', fillOpacity: 0.16 },
+        style: { color: '#10b981', weight: 1.5, fillColor: '#059669', fillOpacity: 0.16 },
         onEachFeature: (f, layer) => {
           const p = f.properties || {};
-          layer.bindTooltip(`<b>${p.shapeName || 'Province'}</b><br/>${p.shapeISO || ''}`);
-          layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.4 }));
-          layer.on('mouseout', () => layer.setStyle({ fillOpacity: 0.16 }));
+          layer.bindTooltip(`<div style="font-family:Inter,sans-serif"><b>${p.shapeName || 'Province'}</b><br/><span style="color:#059669">${p.shapeISO || ''}</span></div>`);
+          layer.on('mouseover', () => layer.setStyle({ color: '#ef4444', fillColor: '#d92626', fillOpacity: 0.34, weight: 2.2 }));
+          layer.on('mouseout', () => layer.setStyle({ color: '#10b981', fillColor: '#059669', fillOpacity: 0.16, weight: 1.5 }));
         }
       }).addTo(mapInstance);
 
       airportLayer = L.layerGroup();
       DATA.airports.forEach(a => {
-        L.circleMarker([a.lat, a.lon], { radius: 4, color: '#10b981', fillColor: '#10b981', fillOpacity: 0.85 })
+        L.circleMarker([a.lat, a.lon], { radius: 4.5, color: '#d4af37', fillColor: '#f59e0b', fillOpacity: 0.9, weight: 1 })
           .bindPopup(`<b>${a.name}</b><br/>Type: ${a.type}<br/>${a.municipality}`)
           .addTo(airportLayer);
       });
@@ -395,18 +679,18 @@
 
     function renderSpatialTable() {
       const rows = DATA.spatial.map(s => `
-        <tr class="border-t border-slate-800 hover:bg-slate-800/40">
-          <td class="p-2.5 font-mono text-emerald-300">${s.layer_id}</td>
-          <td class="p-2.5">${s.dataset_id}</td>
-          <td class="p-2.5">${s.crs}</td>
-          <td class="p-2.5 font-semibold">${s.feature_count.toLocaleString()}</td>
-          <td class="p-2.5">${s.geometry_type}</td>
-          <td class="p-2.5">${(s.valid_geometry_rate * 100).toFixed(1)}%</td>
+        <tr class="border-t border-white/10 hover:bg-white/[0.03]">
+          <td class="p-3 font-mono text-emerald-400 font-medium">${s.layer_id}</td>
+          <td class="p-3 text-slate-200">${s.dataset_id}</td>
+          <td class="p-3 text-slate-300">${s.crs}</td>
+          <td class="p-3 font-semibold text-[#f3d46b] tabular">${s.feature_count.toLocaleString()}</td>
+          <td class="p-3 text-slate-300">${s.geometry_type}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs">${(s.valid_geometry_rate * 100).toFixed(1)}%</span></td>
         </tr>`).join('');
       document.getElementById('spatial-table').innerHTML = `
-        <thead class="text-slate-400 bg-slate-900/70"><tr>
-          <th class="p-2.5">Layer</th><th class="p-2.5">Dataset ID</th><th class="p-2.5">CRS</th>
-          <th class="p-2.5">Features</th><th class="p-2.5">Geometry</th><th class="p-2.5">Valid Rate</th>
+        <thead class="text-slate-400 text-xs uppercase tracking-wider bg-white/[0.03]"><tr>
+          <th class="p-3">Layer</th><th class="p-3">Dataset ID</th><th class="p-3">CRS</th>
+          <th class="p-3">Features</th><th class="p-3">Geometry</th><th class="p-3">Valid Rate</th>
         </tr></thead><tbody>${rows}</tbody>`;
     }
 
@@ -417,23 +701,23 @@
       const filtered = DATA.catalogue.filter(d => {
         if (dom !== 'ALL' && d.section_id !== dom) return false;
         if (rawOnly && !d.raw_file_available) return false;
-        if (q && !(d.title || '').toLowerCase().includes(q) && !(d.publisher || '').toLowerCase().includes(q) && !(d.category || '').toLowerCase().includes(q)) return false;
+        if (q && !(d.title || '').toLowerCase().includes(q) && !(d.publisher || '').toLowerCase().includes(q) && !(d.category || '').toLowerCase().includes(q) && !(d.dataset_id || '').toLowerCase().includes(q)) return false;
         return true;
       });
-      document.getElementById('cat-count').textContent = `Showing ${filtered.length} / ${DATA.catalogue.length}`;
+      document.getElementById('cat-count').textContent = `${filtered.length} / ${DATA.catalogue.length} datasets`;
       const rows = filtered.map(d => `
-        <tr class="border-t border-slate-800/80 hover:bg-slate-800/40">
-          <td class="p-2.5 font-mono text-sky-300 whitespace-nowrap">${d.dataset_id}</td>
-          <td class="p-2.5">${d.section_id}</td>
-          <td class="p-2.5 font-medium text-white">${d.source_url ? `<a href="${d.source_url}" target="_blank" class="hover:underline text-emerald-300">${d.title}</a>` : d.title}</td>
-          <td class="p-2.5 text-slate-300">${d.publisher}</td>
-          <td class="p-2.5 text-slate-400">${d.license || 'Review'}</td>
-          <td class="p-2.5">${d.raw_file_available ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Raw + DB</span>' : (d.processed_file_available ? '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Processed</span>' : '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400">Catalogue</span>')}</td>
+        <tr class="border-t border-white/[0.06] hover:bg-white/[0.03] transition">
+          <td class="p-3 font-mono text-xs text-[#f3d46b] whitespace-nowrap">${d.dataset_id}</td>
+          <td class="p-3 text-xs text-slate-300">${d.section_id}</td>
+          <td class="p-3 font-medium text-white">${d.source_url ? `<a href="${d.source_url}" target="_blank" class="hover:text-emerald-400 transition">${d.title}</a>` : d.title}</td>
+          <td class="p-3 text-slate-300 text-xs">${d.publisher}</td>
+          <td class="p-3 text-slate-400 text-xs">${d.license || 'Review'}</td>
+          <td class="p-3 whitespace-nowrap">${d.raw_file_available ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Raw + DB</span>' : (d.processed_file_available ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#d92626]/15 text-red-300 border border-[#d92626]/30">Processed</span>' : '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/5 text-slate-400">Catalogue</span>')}</td>
         </tr>`).join('');
       document.getElementById('cat-table').innerHTML = `
-        <thead class="text-slate-400 bg-slate-900/90 sticky top-0"><tr>
-          <th class="p-2.5">Dataset ID</th><th class="p-2.5">Domain</th><th class="p-2.5">Title</th>
-          <th class="p-2.5">Publisher</th><th class="p-2.5">License</th><th class="p-2.5">Payload</th>
+        <thead class="text-slate-400 text-xs uppercase tracking-wider bg-[#0b0e14] sticky top-0 z-10"><tr>
+          <th class="p-3">Dataset ID</th><th class="p-3">Domain</th><th class="p-3">Title</th>
+          <th class="p-3">Publisher</th><th class="p-3">License</th><th class="p-3">Status</th>
         </tr></thead><tbody>${rows}</tbody>`;
     }
 
@@ -442,16 +726,18 @@
       document.getElementById(id).addEventListener('change', renderCatalogue);
     });
 
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
-        if (btn.dataset.tab === 'geo') initMap();
+    function switchTab(tabName) {
+      document.querySelectorAll('#sidebar-nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('#mobile-nav .mob-btn').forEach(b => {
+        const active = b.dataset.tab === tabName;
+        b.className = `mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium ${active ? 'bg-emerald-600 text-white' : 'bg-white/5 text-slate-300'}`;
       });
-    });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      if (tabName === 'geo') initMap();
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
     // SQLite WASM Playground
     document.querySelectorAll('.sql-preset').forEach(b => {
@@ -459,37 +745,59 @@
     });
     document.getElementById('btn-load-db').addEventListener('click', async () => {
       const status = document.getElementById('sql-status');
-      status.textContent = 'Downloading afghanistan_datasets.sqlite (9.3 MB) into browser WASM...';
+      status.textContent = 'Loading afghanistan_datasets.sqlite (9.3 MB) into browser WebAssembly...';
       try {
         const SQL = await initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}` });
         const dbUrl = 'https://raw.githubusercontent.com/sadat113/awesome-afghanistan-datasets/main/database/afghanistan_datasets.sqlite';
         const buf = await (await fetch(dbUrl)).arrayBuffer();
         sqlDb = new SQL.Database(new Uint8Array(buf));
-        status.textContent = 'SQLite database loaded in browser! Run any SELECT query below.';
-        status.className = 'text-xs text-emerald-400';
+        status.textContent = 'Connected! afghanistan_datasets.sqlite (19 tables, 28,824 observations) is live in your browser.';
+        status.className = 'text-xs px-3.5 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300';
         document.getElementById('btn-run-sql').disabled = false;
       } catch (e) {
         status.textContent = 'Failed to load SQLite DB: ' + e.message;
-        status.className = 'text-xs text-rose-400';
+        status.className = 'text-xs px-3.5 py-2 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300';
       }
     });
+
     document.getElementById('btn-run-sql').addEventListener('click', () => {
       const q = document.getElementById('sql-input').value.trim();
       const tbl = document.getElementById('sql-results');
+      const rc = document.getElementById('sql-rowcount');
       if (!q.toLowerCase().startsWith('select') && !q.toLowerCase().startsWith('with')) {
-        tbl.innerHTML = '<tr><td class="p-2 text-amber-300">Read-only SELECT / WITH queries only.</td></tr>';
+        tbl.innerHTML = '<tr><td class="p-3 text-[#f3d46b]">Read-only SELECT / WITH queries only.</td></tr>';
         return;
       }
       try {
         const res = sqlDb.exec(q);
-        if (!res.length) { tbl.innerHTML = '<tr><td class="p-2 text-slate-400">0 rows returned.</td></tr>'; return; }
+        if (!res.length) {
+          lastSqlResult = null;
+          document.getElementById('btn-export-csv').disabled = true;
+          rc.textContent = '0 rows';
+          tbl.innerHTML = '<tr><td class="p-3 text-slate-400">0 rows returned.</td></tr>';
+          return;
+        }
+        lastSqlResult = res[0];
+        document.getElementById('btn-export-csv').disabled = false;
         const { columns, values } = res[0];
-        const head = columns.map(c => `<th class="p-2 bg-slate-900 text-slate-300">${c}</th>`).join('');
-        const body = values.slice(0, 200).map(row => `<tr class="border-t border-slate-800">${row.map(v => `<td class="p-2 text-slate-200">${v ?? 'NULL'}</td>`).join('')}</tr>`).join('');
+        rc.textContent = `${values.length.toLocaleString()} rows returned`;
+        const head = columns.map(c => `<th class="p-2.5 bg-[#0b0e14] text-slate-300 font-semibold">${c}</th>`).join('');
+        const body = values.slice(0, 200).map(row => `<tr class="border-t border-white/10 hover:bg-white/[0.03]">${row.map(v => `<td class="p-2.5 text-slate-200 font-mono">${v ?? 'NULL'}</td>`).join('')}</tr>`).join('');
         tbl.innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
       } catch (e) {
-        tbl.innerHTML = `<tr><td class="p-2 text-rose-400">SQL Error: ${e.message}</td></tr>`;
+        tbl.innerHTML = `<tr><td class="p-3 text-red-400">SQL Error: ${e.message}</td></tr>`;
       }
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (!lastSqlResult) return;
+      const { columns, values } = lastSqlResult;
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = [columns.map(esc).join(','), ...values.map(r => r.map(esc).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'afghanistan_query_result.csv';
+      a.click();
     });
 
     init();
