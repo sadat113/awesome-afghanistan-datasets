@@ -74,7 +74,7 @@ jobs:
           sh /tmp/install-ollama.sh
 
           mkdir -p "$HOME/.ollama/models"
-          OLLAMA_HOST="$OLLAMA_API_LISTEN" ollama serve > /tmp/ollama.log 2>&1 &
+          OLLAMA_HOST="$OLLAMA_SERVER_HOST" ollama serve > /tmp/ollama.log 2>&1 &
           echo $! > /tmp/ollama.pid
 
           ready=0
