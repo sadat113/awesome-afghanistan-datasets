@@ -32,6 +32,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Validate browser JavaScript syntax
+        run: |
+          node --check docs/assets/dataset-intelligence.js
+          node --check docs/assets/experience.js
+
       - name: Rebuild expanded static REST dataset catalogue
         run: python scripts/build_static_api.py
 
