@@ -41,20 +41,42 @@
     }
     .bg-mesh {
       background-image:
-        radial-gradient(ellipse 55% 45% at 15% 0%, rgba(217,38,38,0.13), transparent 70%),
-        radial-gradient(ellipse 55% 45% at 85% 0%, rgba(5,150,105,0.14), transparent 70%),
-        radial-gradient(ellipse 40% 35% at 50% 10%, rgba(212,175,55,0.07), transparent 65%),
-        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        linear-gradient(180deg, rgba(7, 8, 12, 0.84) 0%, rgba(8, 10, 16, 0.88) 55%, rgba(7, 8, 12, 0.94) 100%),
+        url('assets/kabul-panorama.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+    }
+    .hero-kabul {
+      background-image:
+        linear-gradient(110deg, rgba(7, 8, 12, 0.86) 0%, rgba(16, 12, 16, 0.68) 52%, rgba(5, 38, 28, 0.72) 100%),
+        url('assets/kabul-skyline-snow.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.8);
+    }
+    .hero-kabul h1, .hero-kabul p {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+    }
+    .culture-banner {
+      background-image:
+        linear-gradient(95deg, rgba(7, 8, 12, 0.88) 0%, rgba(12, 15, 22, 0.72) 55%, rgba(6, 35, 25, 0.78) 100%),
+        url('assets/kabul-spring-towers.jpg');
+      background-size: cover;
+      background-position: center 45%;
+      border: 1px solid rgba(212, 175, 55, 0.28);
     }
     .card {
-      background: linear-gradient(180deg, rgba(20,25,35,0.88) 0%, rgba(12,15,22,0.94) 100%);
-      border: 1px solid var(--afg-border);
-      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(13, 17, 25, 0.86) 0%, rgba(9, 11, 17, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover { border-color: rgba(255,255,255,0.16); box-shadow: 0 14px 36px -12px rgba(0,0,0,0.65); }
+    .card:hover { border-color: rgba(212, 175, 55, 0.32); box-shadow: 0 16px 40px -12px rgba(0,0,0,0.75); }
+    .text-slate-400 { color: #cbd5e1 !important; }
+    .text-slate-300 { color: #e2e8f0 !important; }
     .kpi-card { position: relative; overflow: hidden; }
     .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent, #10b981); }
 
@@ -185,8 +207,8 @@
       </header>
 
       <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6">
-        <!-- Hero Banner -->
-        <section class="card rounded-2xl p-6 md:p-8 relative overflow-hidden">
+        <!-- Hero Banner (Kabul High-Rise Skyline & Snowy Mountains Backdrop) -->
+        <section class="hero-kabul rounded-2xl p-6 md:p-9 relative overflow-hidden">
           <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#059669]/15 blur-3xl pointer-events-none"></div>
           <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-[#d92626]/15 blur-3xl pointer-events-none"></div>
           <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -369,14 +391,18 @@
 
         <!-- TAB 5: Culture, Heritage, History & NLP -->
         <section id="tab-culture" class="tab-panel panel-anim hidden space-y-5">
-          <div class="card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2">
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary" data-sub="heritage">UNESCO &amp; Heritage Landmarks</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200" data-sub="timeline">5,000-Year Historical Timeline</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200" data-sub="notables">Poets, Scholars &amp; Athletes</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-slate-200" data-sub="nlp">Dari &amp; Pashto NLP Corpus</button>
+          <div class="culture-banner rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+            <div class="space-y-1">
+              <div class="text-[11px] uppercase tracking-wider text-[#f3d46b] font-semibold">Civilization · Heritage · Literature · NLP</div>
+              <h2 class="font-display text-xl md:text-2xl font-extrabold text-white" style="text-shadow:0 2px 10px rgba(0,0,0,0.75)">Afghanistan Cultural Heritage, 5,000-Year History &amp; Languages</h2>
             </div>
-            <input id="cul-search" type="text" placeholder="Search landmarks, poets, eras, lemmas..." class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white min-w-[220px]" />
+            <div class="flex flex-wrap gap-2 items-center w-full lg:w-auto">
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary" data-sub="heritage">UNESCO &amp; Heritage Landmarks</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="timeline">5,000-Year Historical Timeline</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="notables">Poets, Scholars &amp; Athletes</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="nlp">Dari &amp; Pashto NLP Corpus</button>
+              <input id="cul-search" type="text" placeholder="Search landmarks, poets, eras..." class="bg-black/65 border border-white/25 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-300 min-w-[210px] backdrop-blur" />
+            </div>
           </div>
           <div id="culture-rich-view" class="space-y-4"></div>
         </section>
