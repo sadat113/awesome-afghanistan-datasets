@@ -105,18 +105,8 @@ def call_local_ollama(prompt: str, model: str, host: str = "http://127.0.0.1:114
 
 
 def refresh_checksums() -> int:
-    sums = ROOT / "checksums" / "SHA256SUMS.txt"
-    lines = []
-    for f in sorted(ROOT.rglob("*")):
-        if not f.is_file() or f == sums or ".git" in f.parts:
-            continue
-        h = hashlib.sha256()
-        with open(f, "rb") as fp:
-            for ch in iter(lambda: fp.read(1024 * 1024), b""):
-                h.update(ch)
-        lines.append(f"{h.hexdigest()}  {f.relative_to(ROOT).as_posix()}")
-    sums.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return len(lines)
+    from verify_checksums import regenerate_checksums
+    return regenerate_checksums()
 
 
 def main() -> None:

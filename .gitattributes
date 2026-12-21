@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.sqlite binary
+*.duckdb binary
+*.xlsx binary
+*.zip binary
+*.png binary
+*.jpg binary
