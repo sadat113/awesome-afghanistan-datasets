@@ -10,10 +10,10 @@ Acts as an autonomous, strictly grounded Chief Data Director:
      - Live HDX Commercial/Trade/Market Dataset Discovery -> `discovered_datasets_queue`
      - Builds `v_provincial_commercial_index` ranking all 34 provinces for market/infrastructure readiness
   3. Rebuilds SQLite + DuckDB mirror, Static REST API v1 (including commercial_intelligence.json & exchange_rates_afn.json), and Dashboard JSON
-  4. Runs Local Cached Ollama (`qwen2.5:7b` ~4.7GB) as Chief Data Director to produce:
-     - reports/ai_director_supervision.md (Bilingual EN + Dari/Persian Executive Audit & Commercial Intelligence Brief)
-     - reports/ai_upgrade_roadmap.md      (Prioritized High-Value Commercial & Technical Expansion Plan)
-  5. Enforces 100% Quality Gate: validate.py + unittest + SHA-256 checksums
+  4. Runs Ollama locally on the ephemeral GitHub-hosted runner. Model weights are
+     restored by model namespace and saved under the exact Ollama model digest.
+     The worker records model metadata, generation metrics and report status.
+  5. Runs deterministic quality gates: validate.py + unittest + SHA-256 checksums
 """
 from __future__ import annotations
 
@@ -533,7 +533,7 @@ Write a bilingual Markdown report with these three sections:
     run_step([sys.executable, "scripts/validate.py"], "Validate SQLite & DuckDB Integrity")
     run_step([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], "Run SDK & Static API Unit Tests")
     run_step([sys.executable, "scripts/verify_checksums.py"], "Verify 100% SHA-256 Checksums")
-    print("\n=== CHIEF DATA DIRECTOR WORKER v5.0 COMPLETED SUCCESSFULLY ===")
+    print(f"\n=== DATA WORKER COMPLETED; AI REPORT STATUS: {ollama_status['status'].upper()} ===")
 
 
 if __name__ == "__main__":
