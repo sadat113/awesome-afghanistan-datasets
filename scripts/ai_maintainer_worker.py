@@ -316,6 +316,8 @@ def collect_director_telemetry(conn: sqlite3.Connection) -> dict[str, Any]:
         "top_commercial_provinces": [dict(r) for r in cur.execute("SELECT province_en, province_fa, airports_count, health_facilities, education_facilities, infrastructure_score FROM v_provincial_commercial_index LIMIT 8").fetchall()],
         "commercial_kpis": [dict(r) for r in cur.execute("WITH r AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY indicator_code ORDER BY year DESC) rn FROM commercial_market_indicators) SELECT sector, indicator_name, year, ROUND(value_numeric,2) AS val, unit FROM r WHERE rn=1").fetchall()],
         "newly_discovered_hdx": [dict(r) for r in cur.execute("SELECT title, organization, license_id, last_modified, hdx_url FROM discovered_datasets_queue ORDER BY last_modified DESC LIMIT 6").fetchall()],
+        "brown_university_publications_count": cur.execute("SELECT COUNT(*) FROM academic_publications_brown").fetchone()[0] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='academic_publications_brown'").fetchone() else 0,
+        "afghan_bios_recent_entries": [dict(r) for r in cur.execute("SELECT name, role_function, last_modified, profile_url FROM afghan_bios_directory_index ORDER BY last_modified DESC LIMIT 8").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='afghan_bios_directory_index'").fetchone() else [],
     }
 
 
@@ -358,6 +360,9 @@ def main() -> None:
 
     # Ingest Meta Data for Good RWI + Legal Afghanistan News/Market RSS Metadata Pulse
     run_step([sys.executable, "scripts/ingest_meta_wealth_and_rss.py"], "Ingest Meta RWI & Legal RSS News Pulse", allow_fail=True)
+    # Ingest Brown University Impact Afghanistan & Afghan Biographies Public Directory Metadata Index
+    run_step([sys.executable, "scripts/ingest_brown_impact_afg.py"], "Refresh Brown University Impact Afghanistan DB", allow_fail=True)
+    run_step([sys.executable, "scripts/ingest_afghan_bios_index.py"], "Refresh Afghan Biographies Directory Metadata Index", allow_fail=True)
 
     # Refresh dashboard & static APIs
     run_step([sys.executable, "scripts/export_dashboard_data.py"], "Export Dashboard JSON")
