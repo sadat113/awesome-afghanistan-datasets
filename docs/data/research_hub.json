@@ -32,6 +32,12 @@
         "عدالت",
         "قضایی",
         "محکمه"
+      ],
+      "dataset_ids": [],
+      "resource_ids": [
+        "moj-law-library",
+        "faolex-afg",
+        "ilo-natlex-afg"
       ]
     },
     {
@@ -59,6 +65,16 @@
         "سیاست",
         "انتخابات",
         "پارلمان"
+      ],
+      "dataset_ids": [
+        "AFG-05-BROWN-IMPACT-DB",
+        "AFG-06-P2-WB-PUBLIC-FINANCE",
+        "AFG-06-WDI-001",
+        "AFG-06-IMF-WEO-OCT2026"
+      ],
+      "resource_ids": [
+        "wgi-2026",
+        "vdem-v16"
       ]
     },
     {
@@ -90,7 +106,23 @@
         "زلزله",
         "سیلاب",
         "آب"
-      ]
+      ],
+      "dataset_ids": [
+        "AFG-01-GEOBOUNDARIES-ADM1",
+        "AFG-01-GEOBOUNDARIES-ADM2",
+        "AFG-01-USGS-EARTHQUAKES",
+        "AFG-COD-AB-2019-2025-V03-401",
+        "AFG-GEONAMES-COUNTRY-EXTRACT",
+        "AFG-OURAIRPORTS-COUNTRY-SUBSET",
+        "AFG-OSM-GEOFABRIK-DAILY",
+        "AFG-WB-ROAD-NETWORK-2004-2012",
+        "AFG-ESA-WORLDCOVER-2021-V200",
+        "AFG-GHSL-URBAN-BOUNDARIES-2020",
+        "AFG-WORLDPOP-BUILTUP-2015-2030",
+        "AFG03-CLI-003",
+        "AFG03-HAZ-002"
+      ],
+      "resource_ids": []
     },
     {
       "id": "health",
@@ -117,7 +149,15 @@
         "درمان",
         "تغذیه",
         "مرگ‌ومیر"
-      ]
+      ],
+      "dataset_ids": [
+        "AFG-02-WB-HEALTH-WASH",
+        "AFG-02-WHO-GHO",
+        "HLT-007",
+        "HLT-008",
+        "HLT-009"
+      ],
+      "resource_ids": []
     },
     {
       "id": "education",
@@ -144,6 +184,15 @@
         "دانشگاه",
         "سواد",
         "دانش‌آموز"
+      ],
+      "dataset_ids": [
+        "AFG-02-WB-EDUCATION",
+        "EDU-014",
+        "EDU-015",
+        "EDU-016"
+      ],
+      "resource_ids": [
+        "unesco-uis-sdg4"
       ]
     },
     {
@@ -178,6 +227,19 @@
         "قیمت",
         "فقر",
         "اشتغال"
+      ],
+      "dataset_ids": [
+        "AFG-06-WDI-001",
+        "AFG-06-IMF-WEO-OCT2026",
+        "AFG-06-COMTRADE-001",
+        "AFG-06-ILOEST-UNEMP-001",
+        "AFG-03-WFP-FOOD-PRICES",
+        "AFG-06-P2-WB-PUBLIC-FINANCE",
+        "AFG-06-P2-UNDP-HH-EMPLOYMENT",
+        "AFG-06-ADB-KIDB"
+      ],
+      "resource_ids": [
+        "ilostat-afg"
       ]
     },
     {
@@ -208,6 +270,22 @@
         "اقلیم",
         "بارندگی",
         "محیط زیست"
+      ],
+      "dataset_ids": [
+        "AFG-03-WB-AGRI-ENV",
+        "AFG03-CLI-001",
+        "AFG03-CLI-003",
+        "AFG03-CLI-004",
+        "AFG03-HAZ-001",
+        "AFG03-HAZ-002",
+        "AFG03-LAND-001",
+        "AFG03-LAND-003",
+        "AFG-HYDROBASINS-ASIA-V1",
+        "AFG-HYDRORIVERS-ASIA-V10",
+        "AFG-HYDROLAKES-V10"
+      ],
+      "resource_ids": [
+        "icimod-afghanistan-landcover"
       ]
     },
     {
@@ -238,7 +316,15 @@
         "دری",
         "پشتو",
         "برنامه‌نویسی"
-      ]
+      ],
+      "dataset_ids": [
+        "AFG-04-WIKI-DARI-FA",
+        "AFG-04-WIKI-PASHTO",
+        "AFG04-009",
+        "AFG04-010",
+        "AFG04-017"
+      ],
+      "resource_ids": []
     },
     {
       "id": "history",
@@ -267,7 +353,17 @@
         "زبان",
         "ادبیات",
         "تاریخی"
-      ]
+      ],
+      "dataset_ids": [
+        "AFG-05-BROWN-IMPACT-DB",
+        "AFG05-CULT-013",
+        "AFG05-HER-001",
+        "AFG05-HIST-002",
+        "AFG05-HIST-009",
+        "AFG05-HIST-011",
+        "AFG05-SPT-001"
+      ],
+      "resource_ids": []
     },
     {
       "id": "society",
@@ -299,7 +395,17 @@
         "خانوار",
         "جامعه",
         "فقر"
-      ]
+      ],
+      "dataset_ids": [
+        "AFG-02-UNHCR-POP",
+        "AFG-06-WPP24-001",
+        "AFG-06-IHSN-LCS-2016-17",
+        "AFG-06-P2-ALCS-SERIES",
+        "AFG-06-P2-AWMS",
+        "AFG-06-P2-IELFS-2019-20",
+        "AFG-06-WDI-001"
+      ],
+      "resource_ids": []
     },
     {
       "id": "transport",
@@ -327,7 +433,15 @@
         "فرودگاه",
         "انرژی",
         "برق"
-      ]
+      ],
+      "dataset_ids": [
+        "AFG-OSM-GEOFABRIK-DAILY",
+        "AFG-OURAIRPORTS-COUNTRY-SUBSET",
+        "AFG-WB-ROAD-NETWORK-2004-2012",
+        "AFG-06-WDI-001",
+        "AFG-06-ADB-KIDB"
+      ],
+      "resource_ids": []
     },
     {
       "id": "architecture",
@@ -355,7 +469,17 @@
         "شهر",
         "کاربری زمین",
         "مسکن"
-      ]
+      ],
+      "dataset_ids": [
+        "AFG-01-GEOBOUNDARIES-ADM1",
+        "AFG-01-GEOBOUNDARIES-ADM2",
+        "AFG-COD-AB-2019-2025-V03-401",
+        "AFG-ESA-WORLDCOVER-2021-V200",
+        "AFG-GHSL-URBAN-BOUNDARIES-2020",
+        "AFG-WORLDPOP-BUILTUP-2015-2030",
+        "AFG-OSM-GEOFABRIK-DAILY"
+      ],
+      "resource_ids": []
     }
   ],
   "project_blueprints": [
@@ -369,7 +493,17 @@
       "question_fa": "مناطق ساخته‌شده و الگوهای سکونت در طول زمان چگونه تغییر کرده‌اند؟",
       "method_en": "Combine dated satellite products, administrative boundaries and documented settlement layers. Record resolution, CRS and observation dates.",
       "method_fa": "محصولات ماهواره‌ای تاریخ‌دار، مرزهای اداری و لایه‌های مستند سکونتگاه را ترکیب کنید. وضوح مکانی، CRS و تاریخ مشاهده را ثبت کنید.",
-      "search": "urban settlement boundary geography"
+      "search": "urban settlement boundary geography",
+      "dataset_ids": [
+        "AFG-01-GEOBOUNDARIES-ADM1",
+        "AFG-01-GEOBOUNDARIES-ADM2",
+        "AFG-ESA-WORLDCOVER-2021-V200",
+        "AFG-GHSL-URBAN-BOUNDARIES-2020",
+        "AFG-WORLDPOP-BUILTUP-2015-2030"
+      ],
+      "resource_ids": [
+        "icimod-afghanistan-landcover"
+      ]
     },
     {
       "id": "law-timeline",
@@ -381,7 +515,13 @@
       "question_fa": "یک موضوع حقوقی منتخب در دوره‌های حقوقی منتشرشده چگونه تغییر کرده است؟",
       "method_en": "Collect public legal texts, preserve document dates and issuing bodies, then compare provisions with human-reviewed citations.",
       "method_fa": "متون حقوقی عمومی را گردآوری کنید، تاریخ و مرجع صدور را نگه دارید و مواد قانونی را با ارجاع و بازبینی انسانی مقایسه کنید.",
-      "search": "legal law constitution rights"
+      "search": "legal law constitution rights",
+      "dataset_ids": [],
+      "resource_ids": [
+        "moj-law-library",
+        "faolex-afg",
+        "ilo-natlex-afg"
+      ]
     },
     {
       "id": "health-access",
@@ -393,7 +533,14 @@
       "question_fa": "مراکز صحی ثبت‌شده در ولایت‌ها چگونه توزیع شده‌اند؟",
       "method_en": "Use facility point data and province polygons. Treat mapped counts as map coverage, not proof of operating status, capacity or service quality.",
       "method_fa": "از نقاط مراکز و پلیگون ولایت‌ها استفاده کنید. تعداد نقاط ثبت‌شده را پوشش نقشه بدانید، نه اثبات فعالیت، ظرفیت یا کیفیت خدمات.",
-      "search": "health facility province clinic"
+      "search": "health facility province clinic",
+      "dataset_ids": [
+        "HLT-007",
+        "AFG-02-WHO-GHO",
+        "AFG-02-WB-HEALTH-WASH",
+        "AFG-01-GEOBOUNDARIES-ADM1"
+      ],
+      "resource_ids": []
     },
     {
       "id": "education-gap",
@@ -405,7 +552,15 @@
       "question_fa": "کدام شاخص‌های منتشرشده آموزش در طول زمان بیشترین تغییر را نشان می‌دهند؟",
       "method_en": "Compare indicator definitions, units and status (actual, estimate or projection) before making charts.",
       "method_fa": "پیش از نمودارسازی، تعریف شاخص، واحد و وضعیت داده (واقعی، برآورد یا پیش‌بینی) را مقایسه کنید.",
-      "search": "education literacy school enrolment"
+      "search": "education literacy school enrolment",
+      "dataset_ids": [
+        "AFG-02-WB-EDUCATION",
+        "EDU-014",
+        "EDU-015"
+      ],
+      "resource_ids": [
+        "unesco-uis-sdg4"
+      ]
     },
     {
       "id": "prices-trade",
@@ -417,7 +572,16 @@
       "question_fa": "قیمت‌های ثبت‌شده بازار و شاخص‌های تجارت در سال‌های مختلف چه تغییری دارند؟",
       "method_en": "Check market, commodity, currency, unit, date and source methodology. Do not equate annual aggregates with live prices.",
       "method_fa": "بازار، کالا، ارز، واحد، تاریخ و روش منبع را بررسی کنید. میانگین سالانه را قیمت لحظه‌ای تلقی نکنید.",
-      "search": "food price trade export inflation"
+      "search": "food price trade export inflation",
+      "dataset_ids": [
+        "AFG-03-WFP-FOOD-PRICES",
+        "AFG-06-COMTRADE-001",
+        "AFG-06-WDI-001",
+        "AFG-06-IMF-WEO-OCT2026"
+      ],
+      "resource_ids": [
+        "ilostat-afg"
+      ]
     },
     {
       "id": "drought-risk",
@@ -429,7 +593,18 @@
       "question_fa": "شاخص‌های اقلیمی در چه مکان‌ها و زمان‌هایی احتمال مواجهه بیشتر با خشکسالی را نشان می‌دهند؟",
       "method_en": "Combine rainfall and temperature time series with agriculture indicators; document spatial resolution and avoid causal claims without supporting design.",
       "method_fa": "سری زمانی بارندگی و دما را با شاخص‌های کشاورزی ترکیب کنید؛ وضوح مکانی را مستند کنید و بدون طراحی پژوهشی مناسب ادعای علی مطرح نکنید.",
-      "search": "climate drought rainfall agriculture"
+      "search": "climate drought rainfall agriculture",
+      "dataset_ids": [
+        "AFG-03-WB-AGRI-ENV",
+        "AFG03-CLI-001",
+        "AFG03-CLI-003",
+        "AFG03-CLI-004",
+        "AFG-HYDROBASINS-ASIA-V1",
+        "AFG-HYDRORIVERS-ASIA-V10"
+      ],
+      "resource_ids": [
+        "icimod-afghanistan-landcover"
+      ]
     },
     {
       "id": "dari-pashto-nlp",
@@ -441,7 +616,14 @@
       "question_fa": "مدل‌های پایه روی یک وظیفه متنی مستند چه عملکردی دارند؟",
       "method_en": "Use only text with an explicit compatible license and suitable privacy basis. Deduplicate, document dialect coverage and create leakage-safe splits.",
       "method_fa": "فقط متنی را استفاده کنید که مجوز سازگار و مبنای حریم خصوصی مناسب دارد. تکرارها را حذف و پوشش گویشی را مستند کنید و بخش‌بندی بدون نشت داده بسازید.",
-      "search": "dari pashto nlp language text"
+      "search": "dari pashto nlp language text",
+      "dataset_ids": [
+        "AFG-04-WIKI-DARI-FA",
+        "AFG-04-WIKI-PASHTO",
+        "AFG04-009",
+        "AFG04-010"
+      ],
+      "resource_ids": []
     },
     {
       "id": "population-policy",
@@ -453,7 +635,319 @@
       "question_fa": "سری‌های منتشرشده جمعیت و جابه‌جایی در سال‌ها و منابع مختلف چه تفاوتی دارند؟",
       "method_en": "Keep estimates, projections, administrative counts and survey estimates distinct; record population universe and methodology.",
       "method_fa": "برآوردها، پیش‌بینی‌ها، آمار اداری و برآوردهای پیمایشی را جدا نگه دارید و جامعه آماری و روش‌شناسی را ثبت کنید.",
-      "search": "population displacement migration refugee"
+      "search": "population displacement migration refugee",
+      "dataset_ids": [
+        "AFG-02-UNHCR-POP",
+        "AFG-06-WPP24-001",
+        "AFG-06-IHSN-LCS-2016-17",
+        "AFG-06-P2-ALCS-SERIES",
+        "AFG-06-P2-AWMS",
+        "AFG-06-P2-IELFS-2019-20"
+      ],
+      "resource_ids": []
+    },
+    {
+      "id": "governance-trends",
+      "discipline": "politics",
+      "difficulty": "Advanced",
+      "title_en": "Compare governance and institutional indicators",
+      "title_fa": "مقایسه شاخص‌های حکمرانی و نهادها",
+      "question_en": "How do governance estimates and political-institution indicators vary across years and data providers?",
+      "question_fa": "برآوردهای حکمرانی و شاخص‌های نهادهای سیاسی در سال‌های مختلف و میان ارائه‌دهندگان داده چه تفاوتی دارند؟",
+      "method_en": "Compare WGI and V-Dem with fiscal and development indicators. Keep scales, uncertainty and methodology revisions separate; avoid causal conclusions from descriptive indices.",
+      "method_fa": "WGI و V-Dem را با شاخص‌های مالی و توسعه مقایسه کنید. مقیاس‌ها، عدم‌قطعیت و بازنگری روش‌شناسی را جدا نگه دارید و از شاخص‌های توصیفی نتیجه علی نگیرید.",
+      "search": "governance political public finance",
+      "dataset_ids": [
+        "AFG-05-BROWN-IMPACT-DB",
+        "AFG-06-P2-WB-PUBLIC-FINANCE",
+        "AFG-06-WDI-001"
+      ],
+      "resource_ids": [
+        "wgi-2026",
+        "vdem-v16"
+      ]
+    },
+    {
+      "id": "legal-source-audit",
+      "discipline": "law",
+      "difficulty": "Intermediate",
+      "title_en": "Create a legal-source and amendment register",
+      "title_fa": "ساخت رجیستر منابع حقوقی و اصلاحات قوانین",
+      "question_en": "Can a researcher trace a legal document to its issuing body, gazette, date, language and later amendments?",
+      "question_fa": "آیا پژوهشگر می‌تواند یک سند حقوقی را تا مرجع صادرکننده، جریده رسمی، تاریخ، زبان و اصلاحات بعدی ردیابی کند؟",
+      "method_en": "Start with Ministry of Justice, FAOLEX and ILO NATLEX indexes. Store bibliographic metadata and links; verify current validity and document rights before quoting full texts.",
+      "method_fa": "از نمایه‌های وزارت عدلیه، FAOLEX و ILO NATLEX آغاز کنید. فراداده و پیوند منبع را ذخیره کنید؛ پیش از نقل متن کامل، اعتبار و حقوق سند را بررسی کنید.",
+      "search": "legal legislation official gazette",
+      "dataset_ids": [],
+      "resource_ids": [
+        "moj-law-library",
+        "faolex-afg",
+        "ilo-natlex-afg"
+      ]
+    },
+    {
+      "id": "land-cover-change",
+      "discipline": "architecture",
+      "difficulty": "Advanced",
+      "title_en": "Measure land-cover and urban-edge change",
+      "title_fa": "اندازه‌گیری تغییر پوشش زمین و حاشیه شهرها",
+      "question_en": "How did land-cover classes and settlement edges change between ICIMOD 2000–2018 and later global products?",
+      "question_fa": "طبقات پوشش زمین و لبه سکونتگاه‌ها بین سری ICIMOD در ۲۰۰۰ تا ۲۰۱۸ و محصولات جهانی متأخر چگونه تغییر کرده‌اند؟",
+      "method_en": "Harmonise class legends, resolution, CRS and observation dates before comparing ICIMOD with ESA WorldCover or GHSL. Classification differences are not automatically real change.",
+      "method_fa": "پیش از مقایسه ICIMOD با ESA WorldCover یا GHSL، طبقات، وضوح مکانی، CRS و تاریخ مشاهده را هماهنگ کنید. تفاوت طبقه‌بندی لزوماً تغییر واقعی نیست.",
+      "search": "land cover urban settlements",
+      "dataset_ids": [
+        "AFG-ESA-WORLDCOVER-2021-V200",
+        "AFG-GHSL-URBAN-BOUNDARIES-2020",
+        "AFG-WORLDPOP-BUILTUP-2015-2030"
+      ],
+      "resource_ids": [
+        "icimod-afghanistan-landcover"
+      ]
+    },
+    {
+      "id": "school-access",
+      "discipline": "education",
+      "difficulty": "Intermediate",
+      "title_en": "Explore mapped access to education facilities",
+      "title_fa": "بررسی دسترسی مکانی به مراکز آموزشی",
+      "question_en": "How are mapped education facilities distributed in relation to province boundaries and published education indicators?",
+      "question_fa": "مراکز آموزشی ثبت‌شده نسبت به مرز ولایت‌ها و شاخص‌های منتشرشده آموزش چگونه توزیع شده‌اند؟",
+      "method_en": "Join HOTOSM facility points to a documented boundary version. Counts are mapped features, not an official census of active schools, enrolment or learning quality.",
+      "method_fa": "نقاط مراکز HOTOSM را به نسخه مستند مرزها متصل کنید. شمار نقاط ثبت‌شده سرشماری رسمی مکاتب فعال، ثبت‌نام یا کیفیت یادگیری نیست.",
+      "search": "education facilities schools province",
+      "dataset_ids": [
+        "EDU-014",
+        "AFG-02-WB-EDUCATION",
+        "AFG-01-GEOBOUNDARIES-ADM1"
+      ],
+      "resource_ids": [
+        "unesco-uis-sdg4"
+      ]
+    },
+    {
+      "id": "road-connectivity",
+      "discipline": "transport",
+      "difficulty": "Advanced",
+      "title_en": "Analyse public road-network connectivity",
+      "title_fa": "تحلیل پیوستگی شبکه عمومی راه‌ها",
+      "question_en": "What network patterns can be derived from documented OSM and World Bank road layers?",
+      "question_fa": "از لایه‌های مستند راه‌های OSM و بانک جهانی چه الگوهایی از اتصال شبکه راه‌ها می‌توان استخراج کرد؟",
+      "method_en": "Check ODbL attribution/share-alike requirements and data vintage. Do not treat a road dataset as real-time road status or safety assessment.",
+      "method_fa": "الزامات انتساب و اشتراک همسان ODbL و قدمت داده را بررسی کنید. دیتاست راه را وضعیت لحظه‌ای یا ارزیابی ایمنی تلقی نکنید.",
+      "search": "roads transport infrastructure network",
+      "dataset_ids": [
+        "AFG-OSM-GEOFABRIK-DAILY",
+        "AFG-WB-ROAD-NETWORK-2004-2012",
+        "AFG-OURAIRPORTS-COUNTRY-SUBSET"
+      ],
+      "resource_ids": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "wgi-2026",
+      "discipline": "politics",
+      "type": "comparative-indicator-dataset",
+      "title_en": "Worldwide Governance Indicators (WGI) 2026",
+      "title_fa": "شاخص‌های جهانی حکمرانی (WGI) نسخه ۲۰۲۶",
+      "organization": "World Bank Group",
+      "coverage_en": "Annual country-level indicators including Afghanistan; 2026 release covers 1996–2025.",
+      "coverage_fa": "شاخص‌های سالانه در سطح کشور، شامل افغانستان؛ انتشار ۲۰۲۶ دوره ۱۹۹۶ تا ۲۰۲۵ را پوشش می‌دهد.",
+      "contents_en": "Six broad governance dimensions; downloadable Excel and Stata packages and underlying source data are listed in the 2026 catalog.",
+      "contents_fa": "شش بُعد کلان حکمرانی؛ کاتالوگ ۲۰۲۶ فایل‌های Excel و Stata و داده‌های منبع را معرفی می‌کند.",
+      "license": "CC BY 4.0",
+      "license_status": "verified-at-publisher-indicator-pages",
+      "access_status": "external-download",
+      "access_en": "Download or query at the World Bank Data Catalog and filter Afghanistan.",
+      "access_fa": "از کاتالوگ بانک جهانی دانلود یا پرس‌وجو کنید و افغانستان را فیلتر کنید.",
+      "caveat_en": "Perception-based composite estimates, not direct measurements of government performance. Review methodology and uncertainty.",
+      "caveat_fa": "برآوردهای ترکیبی مبتنی بر ادراک‌اند، نه اندازه‌گیری مستقیم عملکرد حکومت. روش‌شناسی و عدم‌قطعیت را بررسی کنید.",
+      "source_url": "https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators",
+      "secondary_url": "https://data.worldbank.org/indicator/GOV_WGI_PV_SC?locations=AF",
+      "format": "XLSX · Stata · API",
+      "period": "1996–2025",
+      "linked_dataset_ids": [
+        "AFG-06-WDI-001"
+      ]
+    },
+    {
+      "id": "vdem-v16",
+      "discipline": "politics",
+      "type": "comparative-political-dataset",
+      "title_en": "Varieties of Democracy (V-Dem), version 16",
+      "title_fa": "پایگاه گونه‌های دموکراسی (V-Dem)، نسخه ۱۶",
+      "organization": "V-Dem Institute, University of Gothenburg",
+      "coverage_en": "Country-year and country-date comparative files; filter Afghanistan from multi-country records.",
+      "coverage_fa": "فایل‌های تطبیقی کشور-سال و کشور-تاریخ؛ افغانستان را از رکوردهای چندکشوری انتخاب کنید.",
+      "contents_en": "March 2026 release: 531 indicators, 251 indices and 62 indicators from other sources; CSV, Stata, R and SPSS formats.",
+      "contents_fa": "انتشار مارس ۲۰۲۶ شامل ۵۳۱ شاخص، ۲۵۱ نمایه و ۶۲ شاخص برگرفته از منابع دیگر؛ در قالب‌های CSV، Stata، R و SPSS.",
+      "license": "CC BY-SA 4.0",
+      "license_status": "verified-at-publisher",
+      "access_status": "external-download-form",
+      "access_en": "The publisher uses a download form. Review its privacy notice before submitting personal information; no copy is mirrored here.",
+      "access_fa": "ناشر از فرم دانلود استفاده می‌کند. پیش از ارائه اطلاعات شخصی، اطلاعیه حریم خصوصی را بخوانید؛ نسخه‌ای در این مخزن میزبانی نشده است.",
+      "caveat_en": "Expert-coded and model-based indicators have measurement uncertainty and methodology revisions. Read codebooks and cautionary notes.",
+      "caveat_fa": "شاخص‌های کدگذاری‌شده توسط متخصصان و برآوردهای مدل‌محور عدم‌قطعیت و بازنگری روش‌شناختی دارند. کدنامه و یادداشت‌های احتیاطی را بخوانید.",
+      "source_url": "https://www.v-dem.net/data/the-v-dem-dataset/",
+      "secondary_url": "https://www.v-dem.net/about/faq/",
+      "format": "CSV · Stata · R · SPSS",
+      "period": "Version 16 · March 2026",
+      "linked_dataset_ids": []
+    },
+    {
+      "id": "moj-law-library",
+      "discipline": "law",
+      "type": "official-legal-document-portal",
+      "title_en": "Ministry of Justice — Laws and Legislative Documents Database",
+      "title_fa": "وزارت عدلیه — بانک قوانین و اسناد تقنینی",
+      "organization": "Ministry of Justice, Afghanistan",
+      "coverage_en": "Official legal documents searchable online; the Ministry describes individual download workflows in Dari and Pashto.",
+      "coverage_fa": "اسناد حقوقی رسمی قابل جست‌وجو هستند؛ وزارت عدلیه روش دریافت جداگانه اسناد به دری و پشتو را توضیح می‌دهد.",
+      "contents_en": "Primary-source starting point for laws, decrees and legislative documents. Official Gazette is the formal publication channel for laws and principal public documents.",
+      "contents_fa": "نقطه شروع برای یافتن قوانین، فرامین و اسناد تقنینی از منبع اولیه. جریده رسمی مسیر رسمی انتشار قوانین و اسناد عمومی اصلی است.",
+      "license": "No blanket open-data licence identified; document-level rights apply",
+      "license_status": "document-level-review-required",
+      "access_status": "online-reference",
+      "access_en": "Search and download individual documents. Do not bulk-mirror documents unless reuse permission is confirmed.",
+      "access_fa": "اسناد را جست‌وجو و جداگانه دریافت کنید. تا روشن‌شدن مجوز بازنشر، اسناد را به‌صورت انبوه کپی نکنید.",
+      "caveat_en": "Public access is not an open redistribution licence. Record document number, issuing body, language, date, current/repealed status and gazette citation.",
+      "caveat_fa": "دسترسی عمومی به معنای مجوز بازنشر نیست. شماره سند، مرجع صادرکننده، زبان، تاریخ، وضعیت اعتبار/لغو و ارجاع جریده را ثبت کنید.",
+      "source_url": "https://www.moj.gov.af/en/instructions-access-legislative-documents-ministry-justice%E2%80%99s-database-laws",
+      "secondary_url": "https://moj.gov.af/en/official-gazette",
+      "format": "HTML · individual documents",
+      "period": "Historical and current documents",
+      "linked_dataset_ids": []
+    },
+    {
+      "id": "faolex-afg",
+      "discipline": "law",
+      "type": "legal-policy-document-repository",
+      "title_en": "FAOLEX — Afghanistan Laws, Policies and Agreements",
+      "title_fa": "FAOLEX — قوانین، سیاست‌ها و توافق‌نامه‌های افغانستان",
+      "organization": "Food and Agriculture Organization of the United Nations (FAO)",
+      "coverage_en": "Afghanistan profile lists 217 documents across legislation, policies and agreements, including natural resources, agriculture, water and environment.",
+      "coverage_fa": "پروفایل افغانستان ۲۱۷ سند در بخش قوانین، سیاست‌ها و توافق‌نامه‌ها معرفی می‌کند؛ از جمله منابع طبیعی، کشاورزی، آب و محیط زیست.",
+      "contents_en": "Searchable document records with dates, text types, subjects, languages and links to source documents.",
+      "contents_fa": "رکوردهای قابل جست‌وجو با تاریخ، نوع متن، موضوع، زبان و پیوند به سند منبع.",
+      "license": "No blanket licence for all underlying texts; verify each document",
+      "license_status": "document-level-review-required",
+      "access_status": "online-reference",
+      "access_en": "Use the country profile and individual document pages. Do not assume all full texts may be republished.",
+      "access_fa": "از پروفایل کشور و صفحه هر سند استفاده کنید. فرض نکنید همه متن‌ها قابل بازنشر هستند.",
+      "caveat_en": "An index is not a complete statement of current law. Verify validity, amendments, repeal and authoritative gazette text.",
+      "caveat_fa": "این نمایه بیان کامل قوانین نافذ نیست. اعتبار، اصلاحات، نسخ و متن مرجع جریده رسمی را بررسی کنید.",
+      "source_url": "https://faolex.fao.org/en/countries/AFG",
+      "secondary_url": "https://www.fao.org/faolex/en/",
+      "format": "HTML · individual documents",
+      "period": "Historical and current indexed documents",
+      "linked_dataset_ids": []
+    },
+    {
+      "id": "ilo-natlex-afg",
+      "discipline": "law",
+      "type": "labour-legislation-index",
+      "title_en": "ILO NATLEX — Afghanistan Legislation Finder",
+      "title_fa": "NATLEX سازمان بین‌المللی کار — جست‌وجوی قوانین افغانستان",
+      "organization": "International Labour Organization (ILO)",
+      "coverage_en": "Searchable Afghanistan legislation records, including labour and public-service topics.",
+      "coverage_fa": "رکوردهای قابل جست‌وجوی قوانین افغانستان، از جمله کار و خدمات ملکی.",
+      "contents_en": "Individual legal records include identifiers, titles and adoption or entry-into-force dates where recorded.",
+      "contents_fa": "رکوردهای اسناد در صورت ثبت، شناسه، عنوان، تاریخ تصویب یا لازم‌الاجراشدن را ارائه می‌کنند.",
+      "license": "Document-level terms; bulk reuse permission not established",
+      "license_status": "document-level-review-required",
+      "access_status": "online-reference",
+      "access_en": "Use the country-filtered legislation finder and follow each record to its source.",
+      "access_fa": "از جست‌وجوی قوانین با فیلتر کشور استفاده کنید و هر رکورد را تا منبع اصلی دنبال کنید.",
+      "caveat_en": "Coverage may not be exhaustive or fully current. Cross-check important texts against official gazettes and Ministry records.",
+      "caveat_fa": "پوشش ممکن است کامل یا کاملاً به‌روز نباشد. اسناد مهم را با جریده رسمی و سوابق وزارت تطبیق دهید.",
+      "source_url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/results?p2_country_filter=AFG",
+      "secondary_url": "https://www.ilo.org/dyn/natlex/natlex4.home?p_lang=en",
+      "format": "HTML · record links",
+      "period": "Indexed legal records",
+      "linked_dataset_ids": []
+    },
+    {
+      "id": "icimod-afghanistan-landcover",
+      "discipline": "agriculture",
+      "type": "geospatial-raster-dataset",
+      "title_en": "Afghanistan National Land Cover Monitoring System (NLCMS)",
+      "title_fa": "سامانه ملی پایش پوشش زمین افغانستان (NLCMS)",
+      "organization": "ICIMOD / SERVIR-HKH with Afghan partner institutions",
+      "coverage_en": "Annual Afghanistan land-cover maps for 2000–2018, produced from Landsat imagery with a consistent classification system.",
+      "coverage_fa": "نقشه‌های سالانه پوشش زمین افغانستان برای ۲۰۰۰ تا ۲۰۱۸، تولیدشده از تصاویر Landsat با نظام طبقه‌بندی هماهنگ.",
+      "contents_en": "National geospatial layer useful for land-cover change, agriculture, watershed context and urbanisation studies.",
+      "contents_fa": "لایه مکانی ملی برای پژوهش تغییر پوشش زمین، کشاورزی، حوضه آبریز و شهرنشینی.",
+      "license": "CC BY 4.0",
+      "license_status": "verified-at-publisher",
+      "access_status": "external-download",
+      "access_en": "ICIMOD metadata page provides download access and a recommended citation. Files are not mirrored here yet.",
+      "access_fa": "صفحه فراداده ICIMOD پیوند دریافت و ارجاع پیشنهادی را ارائه می‌کند. فایل‌ها هنوز در این مخزن میزبانی نشده‌اند.",
+      "caveat_en": "Coverage ends in 2018. Harmonise class legends, spatial resolution, CRS and observation dates before comparison.",
+      "caveat_fa": "پوشش در ۲۰۱۸ پایان می‌یابد. پیش از مقایسه، طبقات، وضوح مکانی، CRS و تاریخ مشاهده را هماهنگ کنید.",
+      "source_url": "https://rds.icimod.org/metadata/a2aa0488-b200-483f-8d4a-147f843cfa87",
+      "secondary_url": "https://doi.org/10.26066/RDS.1973187",
+      "format": "GIS raster / remote sensing",
+      "period": "2000–2018 annual",
+      "linked_dataset_ids": [
+        "AFG-03-WB-AGRI-ENV",
+        "AFG-ESA-WORLDCOVER-2021-V200",
+        "AFG03-LAND-003"
+      ]
+    },
+    {
+      "id": "unesco-uis-sdg4",
+      "discipline": "education",
+      "type": "education-indicator-database",
+      "title_en": "UNESCO Institute for Statistics — SDG 4 Education Indicators",
+      "title_fa": "مؤسسه آمار یونسکو — شاخص‌های آموزشی هدف توسعه پایدار ۴",
+      "organization": "UNESCO Institute for Statistics (UIS)",
+      "coverage_en": "International education indicators with country/year filters; select Afghanistan and inspect coverage per indicator.",
+      "coverage_fa": "شاخص‌های بین‌المللی آموزش با فیلتر کشور و سال؛ افغانستان را انتخاب و پوشش هر شاخص را بررسی کنید.",
+      "contents_en": "Education access, participation and SDG 4 monitoring indicators. The existing catalogue includes EDU-015 as a reference record.",
+      "contents_fa": "شاخص‌های دسترسی و مشارکت آموزشی و پایش هدف ۴ توسعه پایدار. رکورد EDU-015 در کاتالوگ فعلی به این منبع ارجاع می‌دهد.",
+      "license": "CC BY-SA 4.0 (catalogue-recorded; reconfirm at export)",
+      "license_status": "catalogue-recorded-reconfirm-before-redistribution",
+      "access_status": "external-download",
+      "access_en": "Use the UIS data portal and export an Afghanistan-filtered extract; it is not yet bundled here.",
+      "access_fa": "از درگاه UIS خروجی فیلترشده افغانستان بگیرید؛ این خروجی هنوز در مخزن بسته‌بندی نشده است.",
+      "caveat_en": "Indicator availability and reference years differ. Preserve indicator codes, definitions, units and missingness.",
+      "caveat_fa": "دسترس‌پذیری شاخص و سال مرجع متفاوت است. کد شاخص، تعریف، واحد و داده‌های مفقود را حفظ کنید.",
+      "source_url": "https://data.unesco.org/explore/dataset/uis001/export/?flg=en-us",
+      "secondary_url": "https://uis.unesco.org/",
+      "format": "CSV / portal export",
+      "period": "Indicator-specific",
+      "linked_dataset_ids": [
+        "EDU-015",
+        "AFG-02-WB-EDUCATION"
+      ]
+    },
+    {
+      "id": "ilostat-afg",
+      "discipline": "economics",
+      "type": "labour-statistics-database",
+      "title_en": "ILOSTAT — Labour Statistics Bulk Data",
+      "title_fa": "ILOSTAT — داده‌های آماری بازار کار",
+      "organization": "International Labour Organization (ILO)",
+      "coverage_en": "International labour series; filter Afghanistan and inspect whether series are observed, modelled or estimated.",
+      "coverage_fa": "سری‌های بین‌المللی بازار کار؛ افغانستان را فیلتر و مشخص کنید سری مشاهده‌شده، مدل‌سازی‌شده یا برآوردی است.",
+      "contents_en": "Employment, unemployment and labour-market indicators. The catalogue includes AFG-06-ILOEST-UNEMP-001 as a reference record.",
+      "contents_fa": "شاخص‌های اشتغال، بیکاری و بازار کار. رکورد AFG-06-ILOEST-UNEMP-001 در کاتالوگ به این منبع اشاره می‌کند.",
+      "license": "Verify dataset-level ILO terms; catalogue currently notes CC BY 4.0 attribution from a World Bank indicator page",
+      "license_status": "reconfirm-at-source-before-redistribution",
+      "access_status": "external-download",
+      "access_en": "Use ILOSTAT bulk download and preserve indicator metadata and estimation status; no file is mirrored here yet.",
+      "access_fa": "از دریافت گروهی ILOSTAT استفاده کنید و فراداده شاخص و وضعیت برآورد را حفظ کنید؛ فایلی هنوز در این مخزن میزبانی نمی‌شود.",
+      "caveat_en": "Modelled estimates are not equivalent to survey observations. Check breaks in series, definitions and uncertainty notes.",
+      "caveat_fa": "برآوردهای مدل‌سازی‌شده معادل مشاهده‌های پیمایشی نیستند. شکست سری، تعریف و عدم‌قطعیت را بررسی کنید.",
+      "source_url": "https://ilostat.ilo.org/data/bulk/",
+      "secondary_url": "https://ilostat.ilo.org/data/",
+      "format": "CSV / bulk files",
+      "period": "Series-specific",
+      "linked_dataset_ids": [
+        "AFG-06-ILOEST-UNEMP-001",
+        "AFG-06-WDI-001"
+      ]
     }
   ]
 }

@@ -119,3 +119,8 @@ See [CITATION.cff](CITATION.cff) for BibTeX / APA citation metadata.
 ## Interdisciplinary Research Hub
 
 The bilingual [Interdisciplinary Research Hub](https://sadat113.github.io/awesome-afghanistan-datasets/research.html) helps students and researchers discover catalogue records by 12 academic fields, filter by verification and file availability, inspect dataset profiles and sample previews, and start reproducible research projects. Discipline mappings are discovery aids: always review each dataset's provenance, methods, licence and limitations.
+
+
+## Curated research sources
+
+The bilingual Research Hub links selected sources for law and justice (Ministry of Justice, FAOLEX, ILO NATLEX), political science (World Bank WGI 2026 and V-Dem v16), education (UNESCO UIS), labour statistics (ILOSTAT) and geospatial land-cover research (ICIMOD NLCMS). These are external sources, not locally mirrored datasets. Review document-level rights, source methodology and access requirements before reuse.
