@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awesome Afghanistan Datasets — Free Open Database (SQLite, DuckDB, GeoJSON &amp; REST API)</title>
-  <meta name="description" content="Explore 191 verified Afghanistan open datasets in a normalized 36-table, 6-view SQLite &amp; DuckDB database: 34 provinces GeoJSON, 64,839 observations, 10,393 USGS earthquakes, 47,050 places, 4,097 hospitals &amp; schools, UN WPP 2024, IMF WEO, Dari/Pashto NLP &amp; free zero-auth JSON API." />
+  <title>Afghanistan Research Data Platform | Awesome Afghanistan Datasets</title>
+  <meta name="description" content="Explore 191 Afghanistan dataset catalogue records across six domains. Review 58 records with locally bundled raw or processed assets and 133 external references, inspect 64,839 typed observation rows and 34-province indicators, and use documented SQL tools and a public static JSON API. Source-specific licences and limitations apply." />
   <meta name="keywords" content="Afghanistan dataset, Afghanistan open data, Afghanistan SQLite database, Afghanistan DuckDB, Afghanistan provinces GeoJSON, Afghanistan API, Dari Pashto NLP corpus, UN WPP 2024 Afghanistan, IMF WEO Afghanistan, USGS Afghanistan earthquakes, دیتاست افغانستان, پایگاه داده افغانستان, نقشه ۳۴ ولایت افغانستان, د افغانستان ډیټابیس" />
   <meta name="author" content="Syed Hadi Mosavi" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -13,16 +13,16 @@
   <!-- OpenGraph (LinkedIn, Facebook, Telegram, Discord, WhatsApp rich preview) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Awesome Afghanistan Datasets" />
-  <meta property="og:title" content="Awesome Afghanistan Datasets v5.0.0 — 36-Table, 6-View Open Database, Interactive Map &amp; Free REST API" />
-  <meta property="og:description" content="64,839 verified observations, 34-province interactive map, 10,393 earthquakes, 4,097 hospitals &amp; schools, 1,715 Brown University publications, Dari/Pashto NLP &amp; in-browser SQLite Playground." />
+  <meta property="og:title" content="Afghanistan Research Data Platform — Dataset Catalogue, GeoData &amp; Public API" />
+  <meta property="og:description" content="A bilingual research data platform with 191 catalogue records, 58 records with local raw or processed assets, 133 external references, 64,839 typed observation rows, a 34-province explorer and reproducible SQL/API tools." />
   <meta property="og:url" content="https://sadat113.github.io/awesome-afghanistan-datasets/" />
   <meta property="og:image" content="https://sadat113.github.io/awesome-afghanistan-datasets/assets/kabul-skyline-snow.jpg" />
   <meta property="og:image:alt" content="Kabul skyline and Hindu Kush mountains — Awesome Afghanistan Datasets Open Data Platform" />
 
   <!-- Twitter / X Large Summary Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Awesome Afghanistan Datasets — Free SQLite, DuckDB &amp; REST API" />
-  <meta name="twitter:description" content="Normalized 36-table, 6-view Afghanistan open database: 34 provinces, 191 datasets, 64,839 observations, 10,393 USGS earthquakes, UN WPP 2024, IMF WEO, Dari/Pashto NLP &amp; live SQL playground." />
+  <meta name="twitter:title" content="Afghanistan Research Data Platform | Awesome Afghanistan Datasets" />
+  <meta name="twitter:description" content="Discover 191 catalogue records, 58 records with locally bundled files, 64,839 typed observation rows, 34-province indicators and research tools. Dataset licences and availability are documented separately." />
   <meta name="twitter:image" content="https://sadat113.github.io/awesome-afghanistan-datasets/assets/kabul-skyline-snow.jpg" />
 
   <!-- Google Dataset Search Structured Data (schema.org/Dataset) -->
@@ -30,16 +30,37 @@
   {
     "@context": "https://schema.org/",
     "@type": "Dataset",
-    "name": "Awesome Afghanistan Datasets (SQLite, DuckDB & REST API)",
-    "alternateName": ["پایگاه داده جامع افغانستان", "Afghanistan Open Data Platform"],
-    "description": "Production-ready, normalized 36-user-table and 6-view relational database (SQLite and DuckDB 2.0) and zero-auth Static REST JSON API unifying 191 datasets and 64,839 typed observations for Afghanistan (ISO3: AFG) across Geography, Health, Education, Climate, Agriculture, Dari/Pashto NLP, Culture, History, Academic Research, and Macroeconomics.",
+    "name": "Afghanistan Research Data Platform (Awesome Afghanistan Datasets)",
+    "alternateName": [
+      "پلتفرم پژوهش و داده‌های افغانستان",
+      "Afghanistan Open Research Data Platform"
+    ],
+    "description": "A bilingual research data platform for Afghanistan with 191 catalogue records, 64,839 typed observation rows, a 36-table SQLite/DuckDB relational database, 6 analytical SQL views and a public static JSON API. Only 58 catalogue records currently have a locally bundled raw or processed asset; 133 are external references. Observation status categories are preserved separately. Underlying datasets retain source-specific licences, attribution requirements and reuse limitations; the project code and API schema are MIT-licensed.",
     "url": "https://sadat113.github.io/awesome-afghanistan-datasets/",
     "sameAs": "https://github.com/sadat113/awesome-afghanistan-datasets",
     "version": "5.0.0",
     "isAccessibleForFree": true,
-    "license": "https://opensource.org/licenses/MIT",
-    "keywords": ["Afghanistan", "Open Data", "SQLite", "DuckDB", "GeoJSON", "Provinces", "UN WPP 2024", "IMF WEO", "USGS Earthquakes", "NASA POWER", "WFP Food Prices", "Dari NLP", "Pashto NLP", "REST API"],
-    "inLanguage": ["en", "fa", "ps"],
+    "keywords": [
+      "Afghanistan",
+      "Open Data",
+      "SQLite",
+      "DuckDB",
+      "GeoJSON",
+      "Provinces",
+      "UN WPP 2024",
+      "IMF WEO",
+      "USGS Earthquakes",
+      "NASA POWER",
+      "WFP Food Prices",
+      "Dari NLP",
+      "Pashto NLP",
+      "REST API"
+    ],
+    "inLanguage": [
+      "en",
+      "fa",
+      "ps"
+    ],
     "creator": {
       "@type": "Person",
       "name": "Syed Hadi Mosavi",
@@ -53,7 +74,6 @@
         "box": "29.377 60.517 38.490 74.889"
       }
     },
-    "temporalCoverage": "1900/2100",
     "distribution": [
       {
         "@type": "DataDownload",
@@ -191,7 +211,7 @@
               <div class="w-1/3 h-full bg-[#059669]"></div>
             </div>
             <div>
-              <div class="font-display font-bold text-white text-sm leading-tight" data-i18n="brand">Afghanistan Data</div>
+              <div class="font-display font-bold text-white text-sm leading-tight" data-i18n="brand">Afghanistan Research Data</div>
               <div class="text-[11px] text-[#d4af37] font-semibold tracking-wide uppercase mt-0.5">Platform v5.0.0</div>
             </div>
           </div>
@@ -264,73 +284,102 @@
             <div class="w-8 h-8 rounded-lg overflow-hidden border border-[#d4af37]/50 flex">
               <div class="w-1/3 bg-[#090a0d]"></div><div class="w-1/3 bg-[#d92626]"></div><div class="w-1/3 bg-[#059669]"></div>
             </div>
-            <div class="font-display font-bold text-sm text-white">Afghanistan Data v5.0.0</div>
+            <div class="font-display font-bold text-sm text-white"><span data-i18n="brand">Afghanistan Research Data</span> <span class="text-[#d4af37]">v5.0.0</span></div>
           </div>
           <button id="lang-toggle-mob" class="px-2.5 py-1 rounded-lg bg-white/5 border border-[#d4af37]/40 text-xs text-[#f3d46b]">دری / فا</button>
         </div>
         <div class="flex gap-1.5 overflow-x-auto pt-3 pb-1" id="mobile-nav">
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-tab="overview">Overview</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="geo">34-Prov Map</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="macro">Macro</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="climate">Climate</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="culture">Culture &amp; NLP</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="catalogue">Catalogue</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="sql">SQL</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="dev">API &amp; SDK</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-tab="overview" data-i18n="nav_overview">Overview</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="geo" data-i18n="nav_geo_short">34-Prov Map</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="macro" data-i18n="nav_macro_short">Macro</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="climate" data-i18n="nav_climate_short">Climate</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="culture" data-i18n="nav_culture_short">Culture &amp; NLP</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="catalogue" data-i18n="nav_catalogue">Catalogue</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="sql" data-i18n="nav_sql_short">SQL</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="dev" data-i18n="nav_dev_short">API &amp; SDK</button>
           <a href="research.html" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Research Hub</a>
         </div>
       </header>
 
       <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6">
-        <!-- Hero Banner (Kabul High-Rise Skyline & Snowy Mountains Backdrop) -->
-        <section class="hero-kabul rounded-2xl p-6 md:p-9 relative overflow-hidden">
-          <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#059669]/15 blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-[#d92626]/15 blur-3xl pointer-events-none"></div>
-          <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="space-y-2.5 max-w-2xl">
+        <!-- Academic research platform hero -->
+        <section class="hero-kabul research-home-hero rounded-2xl p-6 md:p-9 relative overflow-hidden" aria-labelledby="home-title">
+          <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#059669]/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-[#d4af37]/10 blur-3xl pointer-events-none"></div>
+          <div class="relative flex flex-col xl:flex-row xl:items-end justify-between gap-7">
+            <div class="space-y-3 max-w-3xl">
+              <div class="research-hero-kicker" data-i18n="home_eyebrow">AFGHANISTAN · RESEARCH DATA · REPRODUCIBLE ANALYSIS</div>
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-[#d4af37]/30 text-xs font-medium text-[#f3d46b]">
                 <span class="inline-flex w-3 h-2 rounded-sm overflow-hidden"><i class="w-1 bg-black"></i><i class="w-1 bg-[#d92626]"></i><i class="w-1 bg-[#059669]"></i></span>
-                <span data-i18n="hero_badge">ISO3: AFG · National &amp; Subnational Open Data Platform</span>
+                <span data-i18n="hero_badge">ISO3: AFG · Bilingual data discovery and research tools</span>
               </div>
-              <h1 class="font-display text-2xl md:text-4xl font-extrabold tracking-tight text-white">
-                <span data-i18n="hero_title">Awesome Afghanistan Datasets</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ef4444] via-[#d4af37] to-[#10b981]">v5.0.0</span>
+              <h1 id="home-title" class="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                <span data-i18n="hero_title">Afghanistan Research Data Platform</span>
               </h1>
-              <p class="text-sm md:text-base text-slate-300 leading-relaxed" data-i18n="hero_desc">
-                36 normalized SQL tables &amp; 6 analytical views uniting 191 datasets, 64,839 observations, 10,393 USGS earthquakes, 47,050 gazetteer places, 4,097 health &amp; education facilities, 1,715 academic publications &amp; 34-province climate series.
+              <p class="research-hero-description text-sm md:text-base leading-relaxed max-w-3xl" data-i18n="hero_desc">
+                Discover documented datasets, inspect national and provincial indicators, and work with reproducible data through SQL and a public static JSON API. Catalogue records, locally bundled files and external references are labelled separately.
               </p>
+              <div class="research-hero-meta">
+                <span>v5.0.0</span>
+                <span data-i18n="hero_meta">Database schema 5.0.0 · English / فارسی interface</span>
+              </div>
             </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-              <button onclick="switchTab('geo')" class="px-4 py-2.5 rounded-xl text-sm btn-primary flex items-center gap-2">
-                <span data-i18n="cta_map">Explore 34 Provinces</span>
-              </button>
-              <button onclick="switchTab('sql')" class="px-4 py-2.5 rounded-xl text-sm bg-white/5 hover:bg-white/10 border border-white/15 text-white font-medium transition">
-                <span data-i18n="cta_sql">SQL Playground</span>
-              </button>
-              <a href="research.html" class="px-4 py-2.5 rounded-xl text-sm bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 font-semibold transition">Research Hub</a>
+            <div class="research-hero-actions flex flex-wrap gap-2.5 shrink-0">
+              <button onclick="switchTab('catalogue')" class="px-4 py-2.5 rounded-xl text-sm btn-primary" type="button"><span data-i18n="cta_catalogue">Explore catalogue</span></button>
+              <button onclick="switchTab('geo')" class="px-4 py-2.5 rounded-xl text-sm bg-white/5 hover:bg-white/10 border border-white/15 text-white font-medium transition" type="button"><span data-i18n="cta_map">Provincial data</span></button>
+              <a href="research.html" class="px-4 py-2.5 rounded-xl text-sm bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 font-semibold transition" data-i18n="cta_research">Research Hub</a>
+              <a href="#research-integrity" class="px-4 py-2.5 rounded-xl text-sm bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 text-white font-medium transition" data-i18n="cta_quality">Data quality &amp; methods</a>
             </div>
           </div>
         </section>
 
-        <!-- KPI Bento Row -->
-        <section id="kpi-grid" class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3"></section>
+        <section id="kpi-grid" class="homepage-kpi-grid" aria-label="Platform data summary"></section>
+        <p class="homepage-kpi-note" data-i18n="kpi_note">Counts describe this repository snapshot. A catalogue record is not necessarily a locally downloadable file; observation rows include modelled, reported, estimated, projected and actual series.</p>
 
-        <!-- TAB 1: Overview -->
+        <section id="research-integrity" class="research-integrity-section" aria-labelledby="integrity-title">
+          <div class="research-section-heading">
+            <div>
+              <div class="research-section-kicker" data-i18n="integrity_kicker">RESEARCH TRANSPARENCY</div>
+              <h2 id="integrity-title" data-i18n="integrity_title">Data coverage, verification &amp; provenance</h2>
+              <p data-i18n="integrity_desc">Review what is actually bundled, how catalogue records are classified, and what each observation status means before using the data in research.</p>
+            </div>
+            <div class="integrity-snapshot"><span data-i18n="snapshot_label">API manifest snapshot (UTC)</span><strong id="api-manifest-time">Loading…</strong></div>
+          </div>
+          <div class="integrity-grid">
+            <article class="integrity-card"><div class="integrity-card-heading"><span class="integrity-index">01</span><h3 data-i18n="availability_heading">File availability</h3></div><div id="integrity-availability" aria-live="polite"></div></article>
+            <article class="integrity-card"><div class="integrity-card-heading"><span class="integrity-index">02</span><h3 data-i18n="verification_heading">Catalogue verification labels</h3></div><div id="integrity-verification" aria-live="polite"></div></article>
+            <article class="integrity-card"><div class="integrity-card-heading"><span class="integrity-index">03</span><h3 data-i18n="observation_heading">Observation status</h3></div><div id="integrity-observations" aria-live="polite"></div></article>
+            <article class="integrity-card integrity-workflow-card">
+              <div class="integrity-card-heading"><span class="integrity-index">04</span><h3 data-i18n="workflow_heading">A reproducible research path</h3></div>
+              <p data-i18n="workflow_desc">Discover a record, assess its source and reuse conditions, then analyse the appropriate data version.</p>
+              <div class="research-workflow-links">
+                <button type="button" onclick="switchTab('catalogue')"><span>01</span><b data-i18n="workflow_discover">Discover datasets</b><i>↗</i></button>
+                <a href="research.html"><span>02</span><b data-i18n="workflow_assess">Assess research fit</b><i>↗</i></a>
+                <button type="button" onclick="switchTab('sql')"><span>03</span><b data-i18n="workflow_analyze">Analyse reproducibly</b><i>↗</i></button>
+              </div>
+              <p class="workflow-caution" data-i18n="workflow_caution">Always cite the original publisher and check each record’s methodology, licence and limitations.</p>
+            </article>
+          </div>
+          <p class="integrity-disclaimer" data-i18n="integrity_note">Verification labels are project-level discovery metadata, not universal scientific certification. File-availability counts can overlap: a record may contain both raw and processed assets. Community-mapped facilities do not establish current operation, capacity or service quality.</p>
+        </section>
+
+        <!-- TAB 1: Overview --><!-- TAB 1: Overview -->
         <section id="tab-overview" class="tab-panel panel-anim space-y-6">
           <div class="grid lg:grid-cols-5 gap-6">
             <div class="card rounded-2xl p-6 lg:col-span-3">
               <div class="flex items-center justify-between mb-4">
                 <div>
-                  <h2 class="font-display text-base font-bold text-white" data-i18n="ov_domains">6-Domain Open Data Coverage</h2>
-                  <p class="text-xs text-slate-400 mt-0.5" data-i18n="ov_domains_sub">Catalogued records vs. verified local raw &amp; processed payloads</p>
+                  <h2 class="font-display text-base font-bold text-white" data-i18n="ov_domains">Catalogue distribution across six domains</h2>
+                  <p class="text-xs text-slate-400 mt-0.5" data-i18n="ov_domains_sub">Catalogue entries versus locally bundled raw/processed files; raw and processed counts may overlap.</p>
                 </div>
-                <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 font-medium">6 / 6 Active</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-200 border border-emerald-500/20 font-medium" data-i18n="domain_coverage_note">Six catalogue domains represented</span>
               </div>
-              <canvas id="chart-domains" height="190"></canvas>
+              <canvas id="chart-domains" height="190"></canvas><p class="chart-method-note" data-i18n="domain_chart_note">Raw-file and processed-file series overlap when a record contains both asset types.</p>
             </div>
             <div class="card rounded-2xl p-6 lg:col-span-2">
               <div class="mb-4">
-                <h2 class="font-display text-base font-bold text-white" data-i18n="ov_status">Observation Provenance Split</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Actuals, estimates, projections &amp; modelled series strictly separated</p>
+                <h2 class="font-display text-base font-bold text-white" data-i18n="ov_status">Observation status distribution</h2>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="ov_status_sub">Modelled, reported, estimated, projected and actual statuses are kept separate.</p>
               </div>
               <canvas id="chart-status" height="210"></canvas>
             </div>
@@ -341,7 +390,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h2 class="font-display text-base font-bold text-white" data-i18n="ov_prov_table">34-Province Subnational Intelligence Matrix (<code>v_province_profile</code>)</h2>
-                <p class="text-xs text-slate-400">Spatially joined health facilities, schools, airports, seismic history &amp; 45-year climate warming across all 34 provinces</p>
+                <p class="text-xs text-slate-400">Spatially joined community-mapped facilities, airports, seismic history and capital-point climate comparisons across 34 provinces</p>
               </div>
               <button onclick="switchTab('geo')" class="text-xs text-emerald-400 hover:underline">Open Interactive Map →</button>
             </div>
@@ -371,7 +420,7 @@
                     <option value="education_facilities">Color: Schools &amp; Universities</option>
                     <option value="health_facilities">Color: Health Facilities</option>
                     <option value="earthquakes_total">Color: Earthquakes (1900-2026)</option>
-                    <option value="warming_delta_c">Color: 45y Climate Warming (°C)</option>
+                    <option value="warming_delta_c">Color: Temperature change (1981–2025) (°C)</option>
                   </select>
                   <select id="map-province-jump" class="bg-[#080a0f] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-emerald-300">
                     <option value="">Fly to Province...</option>
@@ -406,7 +455,7 @@
                 <div class="grid grid-cols-2 gap-3" id="pd-stats"></div>
 
                 <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
-                  <div class="text-xs font-semibold text-[#f3d46b]">45-Year Climate Warming (NASA POWER)</div>
+                  <div class="text-xs font-semibold text-[#f3d46b]">Temperature comparison (NASA POWER)</div>
                   <div class="flex items-baseline justify-between">
                     <span class="text-xs text-slate-400">1981–1995 Mean:</span>
                     <span class="font-mono text-sm text-white" id="pd-t1">--</span>
@@ -416,7 +465,7 @@
                     <span class="font-mono text-sm text-white" id="pd-t2">--</span>
                   </div>
                   <div class="flex items-baseline justify-between pt-1 border-t border-white/10">
-                    <span class="text-xs text-slate-300 font-medium">Warming Delta:</span>
+                    <span class="text-xs text-slate-300 font-medium">Temperature delta:</span>
                     <span class="font-mono text-base font-bold text-[#ef4444]" id="pd-delta">--</span>
                   </div>
                 </div>
@@ -433,8 +482,8 @@
           <div class="card rounded-2xl p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="font-display text-base font-bold text-white">Live Afghan Afghani (AFN) Exchange Rates</h2>
-                <p class="text-xs text-slate-400">Updated automatically by Chief Data Director Worker · <a href="api/v1/exchange_rates_afn.json" target="_blank" class="text-emerald-400 hover:underline font-mono">JSON API ↗</a></p>
+                <h2 class="font-display text-base font-bold text-white" data-i18n="fx_title">Latest published Afghan Afghani (AFN) exchange-rate snapshot</h2>
+                <div class="text-xs text-slate-400"><span data-i18n="fx_subtitle">Published snapshot only; not a live trading quote. Source date and retrieval time are shown below.</span> · <a href="api/v1/exchange_rates_afn.json" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-mono">JSON source ↗</a></div>
               </div>
               <span id="fx-date" class="text-xs font-mono text-[#f3d46b]"></span>
             </div>
@@ -467,8 +516,8 @@
           <div class="card rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h2 class="font-display text-lg font-bold text-white">NASA POWER 45-Year Climate Series — ALL 34 Provinces (1981–2025)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Select any of Afghanistan's 34 provincial capitals (modelled point reanalysis)</p>
+                <h2 class="font-display text-lg font-bold text-white">NASA POWER point reanalysis at 34 provincial-capital locations (1981–2025)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Annual modelled point values at provincial-capital locations; these are not province-wide spatial averages.</p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <select id="clim-city" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white"></select>
@@ -574,8 +623,8 @@
             <div class="card rounded-2xl p-6 space-y-4">
               <div class="flex items-center justify-between">
                 <div>
-                  <h2 class="font-display text-lg font-bold text-white">Live Zero-Auth Static REST API (v1)</h2>
-                  <p class="text-xs text-slate-400 mt-0.5">CORS-enabled JSON endpoints hosted on GitHub Pages CDN — ready for React, Flutter, Android &amp; Node.js</p>
+                  <h2 class="font-display text-lg font-bold text-white">Public Static REST JSON API (v1)</h2>
+                  <p class="text-xs text-slate-400 mt-0.5">Public, read-only JSON files hosted on GitHub Pages; no API key is required. Dataset licences still apply to the underlying records.</p>
                 </div>
                 <a href="api/v1/openapi.json" target="_blank" class="px-2.5 py-1 rounded-lg bg-[#d4af37]/15 border border-[#d4af37]/30 text-[#f3d46b] text-xs font-mono">OpenAPI 3.1</a>
               </div>
@@ -588,8 +637,8 @@
 
             <div class="card rounded-2xl p-6 space-y-3 flex flex-col">
               <div class="flex items-center justify-between">
-                <h3 class="font-display text-base font-bold text-white">Live API Response Preview</h3>
-                <span id="api-preview-meta" class="text-xs font-mono text-emerald-400">Click any endpoint ←</span>
+                <h3 class="font-display text-base font-bold text-white">Published API response preview</h3>
+                <span id="api-preview-meta" class="text-xs font-mono text-emerald-400">Select an endpoint</span>
               </div>
               <pre id="api-preview-box" dir="ltr" class="flex-1 bg-[#06070a] border border-white/10 rounded-xl p-4 font-mono text-[11px] text-emerald-300 overflow-auto max-h-[380px]">// Click "Test" on any endpoint to inspect the live JSON response envelope.</pre>
             </div>
@@ -627,7 +676,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
 
         <footer class="pt-6 pb-4 text-center text-xs text-slate-500 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <span>Awesome Afghanistan Datasets v5.0.0 · Engineered by <strong class="text-slate-300">Syed Hadi Mosavi</strong></span>
-          <span>MIT Code License · Upstream Open Data Licenses Preserved</span>
+          <span data-i18n="footer_license">MIT applies to project code and API schema; underlying datasets retain source-specific licences.</span>
         </footer>
       </main>
     </div>
@@ -636,12 +685,17 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
   <script>
     const I18N = {
       en: {
-        brand: "Afghanistan Data", nav_overview: "Executive Overview", nav_geo: "34-Province Map & Risk",
+        brand: "Afghanistan Research Data", nav_geo_short: "Province map", nav_macro_short: "Macro", nav_climate_short: "Climate", nav_culture_short: "Culture & NLP", nav_sql_short: "SQL", nav_dev_short: "API & SDK", nav_overview: "Executive Overview", nav_geo: "34-Province Map & Risk",
         nav_macro: "Demographics & Macro", nav_climate: "34-Province Climate & WFP", nav_culture: "Culture, Heritage & NLP",
         nav_catalogue: "Dataset Catalogue", nav_sql: "SQLite WASM Playground", nav_dev: "Developers & API Hub", status_ok: "36 Tables + 6 SQL Views",
-        hero_badge: "ISO3: AFG · National & Subnational Open Data Platform",
-        hero_title: "Awesome Afghanistan Datasets",
-        hero_desc: "36 normalized SQL tables & 6 analytical views uniting 191 datasets, 64,839 observations, 10,393 USGS earthquakes, 47,050 gazetteer places, 4,097 health & education facilities, 1,715 academic publications & 34-province climate series.",
+        home_eyebrow: "AFGHANISTAN · RESEARCH DATA · REPRODUCIBLE ANALYSIS", hero_meta: "Database schema 5.0.0 · English / فارسی interface", hero_badge: "ISO3: AFG · Bilingual data discovery and research tools",
+        hero_title: "Afghanistan Research Data Platform",
+        hero_desc: "Discover documented datasets, inspect national and provincial indicators, and work with reproducible data through SQL and a public static JSON API. Catalogue records, locally bundled files and external references are labelled separately.",
+        cta_catalogue: "Explore catalogue", cta_research: "Research Hub", cta_quality: "Data quality & methods",
+        kpi_note: "Counts describe this repository snapshot. A catalogue record is not necessarily a locally downloadable file; observation rows include modelled, reported, estimated, projected and actual series.",
+        domain_coverage_note: "Six catalogue domains represented", domain_chart_note: "Raw-file and processed-file series overlap when a record contains both asset types.", ov_domains: "Catalogue distribution across six domains", ov_domains_sub: "Catalogue entries versus locally bundled raw/processed files; raw and processed counts may overlap.", ov_status_sub: "Modelled, reported, estimated, projected and actual statuses are kept separate.",
+        integrity_kicker: "RESEARCH TRANSPARENCY", integrity_title: "Data coverage, verification & provenance", integrity_desc: "Review what is actually bundled, how catalogue records are classified, and what each observation status means before using the data in research.", snapshot_label: "API manifest snapshot (UTC)", availability_heading: "File availability", verification_heading: "Catalogue verification labels", observation_heading: "Observation status", workflow_heading: "A reproducible research path", workflow_desc: "Discover a record, assess its source and reuse conditions, then analyse the appropriate data version.", workflow_discover: "Discover datasets", workflow_assess: "Assess research fit", workflow_analyze: "Analyse reproducibly", workflow_caution: "Always cite the original publisher and check each record’s methodology, licence and limitations.",
+        integrity_note: "Verification labels are project-level discovery metadata, not universal scientific certification. File-availability counts can overlap: a record may contain both raw and processed assets. Community-mapped facilities do not establish current operation, capacity or service quality.", footer_license: "MIT applies to project code and API schema; underlying datasets retain source-specific licences.", fx_title: "Latest published Afghan Afghani (AFN) exchange-rate snapshot", fx_subtitle: "Published snapshot only; not a live trading quote. Source date and retrieval time are shown below.",
         cta_map: "Explore 34 Provinces", cta_sql: "SQL Playground",
         ov_domains: "6-Domain Open Data Coverage", ov_domains_sub: "Catalogued records vs. verified local raw & processed payloads",
         ov_status: "Observation Provenance Split", ov_prov_table: "34-Province Subnational Intelligence Matrix",
@@ -649,12 +703,17 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         prov_profile: "Province Profile"
       },
       fa: {
-        brand: "دیتابیس ملی افغانستان", nav_overview: "نمای کلی اجرایی", nav_geo: "نقشه ۳۴ ولایت و زلزله",
+        brand: "پژوهش و داده افغانستان", nav_geo_short: "نقشه ولایت‌ها", nav_macro_short: "اقتصاد", nav_climate_short: "اقلیم", nav_culture_short: "فرهنگ و NLP", nav_sql_short: "SQL", nav_dev_short: "API و SDK", nav_overview: "نمای کلی اجرایی", nav_geo: "نقشه ۳۴ ولایت و زلزله",
         nav_macro: "جمعیت و اقتصاد کلان", nav_climate: "اقلیم ۳۴ ولایت و قیمت غذا", nav_culture: "فرهنگ، میراث و NLP",
         nav_catalogue: "کاتالوگ دیتاست‌ها", nav_sql: "محیط کوئری SQL زنده", nav_dev: "مستندات API و SDK", status_ok: "۳۶ جدول + ۶ ویو تحلیلی",
-        hero_badge: "ISO3: AFG · مرجع ملی و ولایتی داده‌های باز افغانستان",
-        hero_title: "پایگاه داده جامع افغانستان",
-        hero_desc: "۳۶ جدول نرمال‌سازی‌شده و ۶ ویو SQL شامل ۱۹۱ دیتاست، ۶۴٬۸۳۹ مشاهده آماری، ۱۰٬۳۹۳ زلزله تاریخی USGS، ۴۷٬۰۵۰ مکان جغرافیایی، ۴٬۰۹۷ مرکز درمانی و آموزشی، ۱٬۷۱۵ پژوهش دانشگاهی و سری اقلیمی هر ۳۴ ولایت.",
+        home_eyebrow: "افغانستان · داده‌های پژوهشی · تحلیل بازتولیدپذیر", hero_meta: "نسخه ساختار پایگاه داده ۵٫۰٫۰ · رابط فارسی / انگلیسی", hero_badge: "ISO3: AFG · کشف داده و ابزارهای پژوهشی دوزبانه",
+        hero_title: "پلتفرم پژوهش و داده‌های افغانستان",
+        hero_desc: "دیتاست‌های مستند را کشف کنید، شاخص‌های ملی و ولایتی را بررسی کنید و با SQL و API عمومی JSON تحلیل بازتولیدپذیر انجام دهید. رکوردهای کاتالوگ، فایل‌های موجود در مخزن و ارجاع‌های بیرونی جداگانه مشخص شده‌اند.",
+        cta_catalogue: "جست‌وجوی کاتالوگ", cta_research: "مرکز پژوهش", cta_quality: "کیفیت داده و روش‌شناسی",
+        kpi_note: "این اعداد نمایانگر وضعیت همین نسخه مخزن‌اند. هر رکورد کاتالوگ الزاماً فایل قابل دانلود در مخزن ندارد؛ ردیف‌های مشاهده شامل داده‌های مدل‌سازی‌شده، گزارش‌شده، برآوردی، پیش‌بینی‌شده و واقعی‌اند.",
+        domain_coverage_note: "هر شش حوزه در کاتالوگ نمایندگی دارند", domain_chart_note: "اگر یک رکورد هم فایل خام و هم فایل پردازش‌شده داشته باشد، این دو سری هم‌پوشانی دارند.", ov_domains: "توزیع کاتالوگ در شش حوزه", ov_domains_sub: "رکوردهای کاتالوگ در برابر فایل‌های خام و پردازش‌شده محلی؛ شمارش دو نوع فایل ممکن است هم‌پوشانی داشته باشد.", ov_status_sub: "وضعیت‌های مدل‌سازی‌شده، گزارش‌شده، برآوردی، پیش‌بینی‌شده و واقعی جداگانه حفظ شده‌اند.",
+        integrity_kicker: "شفافیت پژوهش", integrity_title: "پوشش داده، اعتبارسنجی و منشأ", integrity_desc: "پیش از استفاده پژوهشی، فایل‌های واقعاً موجود، طبقه‌بندی رکوردها و معنای وضعیت هر مشاهده را بررسی کنید.", snapshot_label: "زمان تولید نمایه API (UTC)", availability_heading: "وضعیت دسترسی فایل‌ها", verification_heading: "برچسب‌های اعتبارسنجی کاتالوگ", observation_heading: "وضعیت مشاهدات آماری", workflow_heading: "مسیر پژوهش بازتولیدپذیر", workflow_desc: "رکورد را پیدا کنید، منبع و شرایط استفاده را بسنجید و سپس نسخه مناسب داده را تحلیل کنید.", workflow_discover: "کشف دیتاست", workflow_assess: "ارزیابی تناسب پژوهش", workflow_analyze: "تحلیل بازتولیدپذیر", workflow_caution: "همیشه ناشر اصلی را استناد دهید و روش‌شناسی، مجوز و محدودیت هر رکورد را بررسی کنید.",
+        integrity_note: "برچسب‌های اعتبارسنجی، فراداده داخلی پروژه برای کشف داده‌اند و گواهی علمی جهان‌شمول نیستند. شمار فایل‌ها هم‌پوشانی دارد: ممکن است یک رکورد هم فایل خام و هم پردازش‌شده داشته باشد. ثبت یک مرکز روی نقشه، فعالیت فعلی، ظرفیت یا کیفیت خدمات آن را اثبات نمی‌کند.", footer_license: "مجوز MIT مربوط به کد پروژه و طرح API است؛ دیتاست‌های اصلی از مجوزهای اختصاصی ناشران خود پیروی می‌کنند.", fx_title: "آخرین snapshot منتشرشده نرخ افغانی (AFN)", fx_subtitle: "صرفاً snapshot منتشرشده است، نه نرخ معامله لحظه‌ای. تاریخ منبع و زمان دریافت در پایین نمایش داده می‌شود.",
         cta_map: "مشاهده نقشه ۳۴ ولایت", cta_sql: "اجرای کوئری SQL",
         ov_domains: "پوشش داده‌های باز در ۶ حوزه اصلی", ov_domains_sub: "مقایسه رکوردهای کاتالوگ با فایل‌های خام و پردازش‌شده واقعی",
         ov_status: "تفکیک وضعیت مشاهدات آماری", ov_prov_table: "جدول هوشمند ۳۴ ولایت افغانستان",
@@ -805,7 +864,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         <thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr>
           <th class="p-2.5">Province</th><th class="p-2.5">دری / پشتو</th><th class="p-2.5">Hospitals</th>
           <th class="p-2.5">Schools</th><th class="p-2.5">Airports</th><th class="p-2.5">Earthquakes</th>
-          <th class="p-2.5">Max Mag</th><th class="p-2.5">Warming (45y)</th>
+          <th class="p-2.5">Max Mag</th><th class="p-2.5">Temperature Δ (1981–2025)</th>
         </tr></thead><tbody>${rows}</tbody>`;
     }
 
