@@ -26,7 +26,7 @@ def write_endpoint(filename: str, data: Any, description: str) -> dict[str, Any]
     path = API_DIR / filename
     envelope = {
         "api_version": "1.0.0",
-        "database_version": "4.0.0",
+        "database_version": "5.0.0",
         "generated_at_utc": UTC_NOW,
         "count": len(data) if isinstance(data, list) else 1,
         "data": data,
@@ -135,7 +135,7 @@ def main() -> None:
     wfp = [dict(r) for r in cur.execute("SELECT * FROM v_wfp_food_price_trends").fetchall()]
     manifest.append(write_endpoint("food_prices_trends.json", wfp, "WFP annual Afghanistan market food price trends (AFN)"))
 
-    # 10. Full Dataset Catalogue (189)
+    # 10. Full Dataset Catalogue (dynamic count: 191)
     ds = [
         dict(r)
         for r in cur.execute("""
@@ -145,13 +145,13 @@ def main() -> None:
             FROM datasets ORDER BY section_id, dataset_id
         """).fetchall()
     ]
-    manifest.append(write_endpoint("datasets.json", ds, "Complete 189-dataset metadata catalogue with licensing & verification statuses"))
+    manifest.append(write_endpoint("datasets.json", ds, f"Complete {len(ds)}-dataset metadata catalogue with licensing & verification statuses"))
 
     # Discovery Index (index.json)
     index_obj = {
         "name": "Awesome Afghanistan Datasets Static REST API",
         "api_version": "1.0.0",
-        "database_version": "4.0.0",
+        "database_version": "5.0.0",
         "generated_at_utc": UTC_NOW,
         "base_url": BASE_URL,
         "license": "MIT (API/Schema) + Upstream Open Data Licenses",
@@ -189,7 +189,7 @@ def main() -> None:
     (API_DIR / "openapi.json").write_text(json.dumps(openapi, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # TypeScript Definitions (afgdata.d.ts)
-    dts = """// TypeScript definitions for Awesome Afghanistan Datasets API v1.0 (DB v4.0)
+    dts = """// TypeScript definitions for Awesome Afghanistan Datasets API v1.0 (DB v5.0.0)
 // Usage: fetch('https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/provinces.json')
 
 export interface ApiEnvelope<T> {

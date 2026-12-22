@@ -6,12 +6,22 @@ on:
     - cron: "0 4 1 * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-data-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh-open-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -21,15 +31,51 @@ jobs:
       - name: Install pipeline dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install duckdb requests
+          pip install duckdb requests shapely
 
-      - name: Fetch latest open API extracts
-        run: python scripts/download.py
+      - name: Refresh core v4/v5 open APIs
+        continue-on-error: true
+        run: python scripts/download_v4_expansion.py
 
-      - name: Run extraction and normalization
+      - name: Rebuild SQLite core, culture/heritage & OCHA COD-AB crosswalk
         run: |
-          python scripts/extract.py
-          python scripts/normalize.py
+          python scripts/upgrade_v4_database.py
+          python scripts/upgrade_culture_heritage.py
+          python scripts/parse_ocha_codab_crosswalk.py
 
-      - name: Validate database integrity
-        run: python scripts/validate.py
+      - name: Refresh commercial indicators, Meta RWI/RSS & Brown Impact DB
+        continue-on-error: true
+        run: |
+          python scripts/ingest_meta_wealth_and_rss.py
+          python scripts/ingest_brown_impact_afg.py
+          python scripts/ingest_afghan_bios_index.py
+
+      - name: Enforce v5.0.0 compliance, provenance, dedup & clean DuckDB mirror
+        run: python scripts/upgrade_v5_remediation.py
+
+      - name: Rebuild Static REST API v1 & dashboard JSON
+        run: |
+          python scripts/export_dashboard_data.py
+          python scripts/build_static_api.py
+
+      - name: Update SHA-256 checksums
+        run: python scripts/verify_checksums.py --update
+
+      - name: Validate v5.0.0 database, dedup, unit tests & checksums
+        run: |
+          python scripts/validate.py
+          python scripts/deduplicate.py
+          python -m unittest discover -s tests -v
+          python scripts/verify_checksums.py
+
+      - name: Commit refreshed datasets and metadata if changed
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(data): scheduled monthly v5.0.0 open data refresh [skip ci]"
+          git push

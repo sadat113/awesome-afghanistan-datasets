@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Awesome Afghanistan Datasets v4.0 — Self-Hostable Production FastAPI REST Server
+Awesome Afghanistan Datasets v5.0.0 — Self-Hostable Production FastAPI REST Server
 
 Run locally:
     pip install -r api/requirements.txt
@@ -21,12 +21,12 @@ from afgdata import AFGDatabase
 
 app = FastAPI(
     title="Awesome Afghanistan Datasets — Enterprise REST API",
-    version="4.0.0",
+    version="5.0.0",
     description=(
-        "Production REST API over the normalized 28-table Afghanistan Open Database "
-        "(34 provinces, 398 districts, 47,050 gazetteer places, 10,393 USGS earthquakes, "
-        "4,097 health & education facilities, 81 airports, IMF/WDI/WPP macroeconomics, "
-        "34-province NASA POWER climate, WFP food prices, culture & Dari/Pashto NLP)."
+        "Production REST API over the normalized 36-table, 6-view Afghanistan Open Database "
+        "(191 datasets, 64,839 observations, 34 provinces, 398 districts, 47,050 gazetteer places, "
+        "10,393 USGS earthquakes, 4,097 health & education facilities, 81 airports, "
+        "IMF/WDI/WPP macroeconomics, 34-province NASA POWER climate, WFP food prices, culture & Dari/Pashto NLP)."
     ),
     license_info={"name": "MIT (Code & API)"},
 )
@@ -44,7 +44,7 @@ db = AFGDatabase(_DB_PATH)
 
 @app.get("/health", tags=["System"])
 def health() -> dict[str, Any]:
-    return {"status": "ok", "version": "4.0.0", "counts": db.stats()}
+    return {"status": "ok", "version": "5.0.0", "counts": db.stats()}
 
 
 @app.get("/v1/provinces", tags=["Geography"])

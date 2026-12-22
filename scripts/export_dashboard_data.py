@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export compact v4.0 JSON & GeoJSON assets for the GitHub Pages interactive dashboard (docs/)."""
+"""Export compact v5.0.0 JSON & GeoJSON assets for the GitHub Pages interactive dashboard (docs/)."""
 from __future__ import annotations
 
 import csv
@@ -26,8 +26,8 @@ def main() -> None:
         "total_observations": cur.execute("SELECT COUNT(*) FROM observations").fetchone()[0],
         "admin_units": cur.execute("SELECT COUNT(*) FROM administrative_units").fetchone()[0],
         "orphans_resolved": cur.execute("SELECT COUNT(*) FROM orphan_audit_log").fetchone()[0],
-        "tables_count": 28,
-        "views_count": 5,
+        "tables_count": cur.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone()[0],
+        "views_count": cur.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='view'").fetchone()[0],
         "earthquakes_total": cur.execute("SELECT COUNT(*) FROM earthquakes").fetchone()[0],
         "health_facilities": cur.execute("SELECT COUNT(*) FROM facilities_health").fetchone()[0],
         "education_facilities": cur.execute("SELECT COUNT(*) FROM facilities_education").fetchone()[0],
@@ -216,7 +216,8 @@ def main() -> None:
 
     # Brown University Impact Afghanistan (top 150 recent), Afghan Biographies (200), Live AFN FX, News Pulse
     brown_pubs = [dict(r) for r in cur.execute("SELECT pub_id, title, author, date_of_pub, type_of_pub, topics, doi_or_link, reference_url FROM academic_publications_brown ORDER BY COALESCE(pub_year,0) DESC LIMIT 150").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='academic_publications_brown'").fetchone() else []
-    afghan_bios = [dict(r) for r in cur.execute("SELECT entry_id, name, role_function, short_note, last_modified, profile_url FROM afghan_bios_directory_index ORDER BY last_modified DESC LIMIT 200").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='afghan_bios_directory_index'").fetchone() else []
+    # Afghan Biographies is Reference-Only in v5.0.0 (zero redistributed rows)
+    afghan_bios = []
     fx_rates = [dict(r) for r in cur.execute("SELECT rate_date, currency_code, afn_per_unit FROM exchange_rates_afn WHERE rate_date=(SELECT MAX(rate_date) FROM exchange_rates_afn) ORDER BY currency_code").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='exchange_rates_afn'").fetchone() else []
     news_pulse = [dict(r) for r in cur.execute("SELECT source_name, language, title, published_at, topic_tag, article_url FROM afghan_news_pulse ORDER BY retrieved_at_utc DESC LIMIT 80").fetchall()] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='afghan_news_pulse'").fetchone() else []
     notables_sample = [
@@ -239,7 +240,7 @@ def main() -> None:
         """).fetchall()
     ]
 
-    # Catalogue (189 datasets)
+    # Catalogue (191 datasets)
     catalogue = [
         dict(r)
         for r in cur.execute("""
@@ -283,7 +284,7 @@ def main() -> None:
         shutil.copy2(adm1_src, DOCS_DATA / "afg_adm1.geojson")
 
     conn.close()
-    print(f"Exported v4.0 {out_json.name} ({out_json.stat().st_size / 1024:.1f} KB)")
+    print(f"Exported v5.0.0 {out_json.name} ({out_json.stat().st_size / 1024:.1f} KB)")
 
 
 if __name__ == "__main__":

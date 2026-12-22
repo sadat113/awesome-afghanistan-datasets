@@ -1,5 +1,5 @@
 """
-afgdata.client — Production Python SDK for Awesome Afghanistan Datasets v4.0.
+afgdata.client — Production Python SDK for Awesome Afghanistan Datasets v5.0.0.
 
 Zero external dependencies (uses Python stdlib sqlite3). Supports optional
 pandas DataFrame conversion via `to_dataframe=True` when pandas is installed.
@@ -29,7 +29,7 @@ def _default_db_path() -> Path:
 
 
 class AFGDatabase:
-    """Read-only high-level client for the 28-table Afghanistan Open Database."""
+    """Read-only high-level client for the 36-table, 6-view Afghanistan Open Database."""
 
     def __init__(self, db_path: str | Path | None = None) -> None:
         self.db_path = Path(db_path) if db_path else _default_db_path()

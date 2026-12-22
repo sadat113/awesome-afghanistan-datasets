@@ -176,7 +176,7 @@ def main() -> None:
     API_DIR.mkdir(parents=True, exist_ok=True)
     api_payload = {
         "api_version": "1.0.0",
-        "database_version": "5.2.0",
+        "database_version": "5.0.0",
         "reference_citation": CITATION,
         "reference_url": SOURCE_URL,
         "retrieved_at_utc": UTC_NOW,
@@ -192,23 +192,15 @@ def main() -> None:
     dconn = duckdb.connect(str(DUCK))
     dconn.execute("LOAD sqlite;")
     dconn.execute(f"ATTACH '{DB.as_posix()}' AS sq (TYPE SQLITE);")
-    sq_tables = [r[0] for r in dconn.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'sq' ORDER BY table_name").fetchall()]
+    sq_tables = [r[0] for r in dconn.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'sq' AND table_name NOT LIKE 'sqlite_%' ORDER BY table_name").fetchall()]
     for t in sq_tables:
         dconn.execute(f'CREATE TABLE "{t}" AS SELECT * FROM sq."{t}";')
     dconn.execute("DETACH sq;")
     views_sql = "-- View 1:" + SCHEMA.read_text(encoding="utf-8").split("-- View 1:")[1]
     dconn.execute(views_sql)
-    dconn.execute("""
-        CREATE VIEW IF NOT EXISTS v_provincial_commercial_index AS
-        SELECT p.pcode, p.province_en, p.province_fa, p.health_facilities, p.education_facilities,
-               p.airports_count, p.earthquakes_total,
-               ROUND((p.airports_count * 12.0) + (p.health_facilities * 1.5) + (p.education_facilities * 0.25) -
-               (CASE WHEN p.earthquakes_total > 500 THEN 15.0 WHEN p.earthquakes_total > 100 THEN 5.0 ELSE 0.0 END), 2) AS infrastructure_score
-        FROM v_province_profile p ORDER BY infrastructure_score DESC;
-    """)
     dconn.close()
     conn.close()
-    print(f"[OK] Ingested {len(rows)} Brown University Impact Afghanistan records into SQLite + DuckDB ({len(sq_tables)} tables + 6 views) + API!")
+    print(f"[OK] Ingested {len(rows)} Brown University Impact Afghanistan records into SQLite + DuckDB ({len(sq_tables)} user tables + 6 views) + API!")
 
 
 if __name__ == "__main__":

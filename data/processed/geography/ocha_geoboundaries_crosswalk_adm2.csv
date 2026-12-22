@@ -1,0 +1,460 @@
+ocha_adm2_pcode,ocha_adm2_srcid,ocha_adm2_name_en,ocha_adm2_name_fa,ocha_adm1_pcode,ocha_adm1_name_en,ocha_area_sqkm,capital_lat,capital_lon,gb_shape_id,gb_shape_name,spatial_mode,match_method
+AFG.001.001,AF0101,Kabul,کابل,AFG.001,Kabul,382.224,34.520163,69.180007,17698898B53195345217503,Kabul,point_in_polygon,exact_name_and_spatial
+AFG.001.002,AF0102,Paghman,پغمان,AFG.001,Kabul,383.959,34.588413,68.958451,17698898B18193137102003,Paghman,point_in_polygon,exact_name_and_spatial
+AFG.001.003,AF0103,Chahar Asyab,چهار آسیاب,AFG.001,Kabul,248.121,34.399524,69.164624,17698898B20052578515720,Chahar Asyab,point_in_polygon,exact_name_and_spatial
+AFG.001.004,AF0104,Bagrami,بگرامی,AFG.001,Kabul,230.94,34.496534,69.275479,17698898B21871678766535,Bagrami,point_in_polygon,exact_name_and_spatial
+AFG.001.005,AF0105,Deh Sabz,ده سبز,AFG.001,Kabul,522.268,34.579808,69.255771,17698898B46017522577675,Dih Sabz,point_in_polygon,spatial_capital_in_polygon
+AFG.001.006,AF0106,Shakardara,شکردره,AFG.001,Kabul,268.893,34.682177,69.037888,17698898B98539503250013,Shakardara,point_in_polygon,exact_name_and_spatial
+AFG.001.007,AF0107,Mosahi,موسهی,AFG.001,Kabul,114.336,34.365383,69.196034,17698898B32779649275791,Musayi,point_in_polygon,spatial_capital_in_polygon
+AFG.001.008,AF0108,Mir Bacha Kot,میر بچه کوت,AFG.001,Kabul,61.934,34.750836,69.120956,17698898B60289592793683,Mir Bacha Kot,point_in_polygon,exact_name_and_spatial
+AFG.001.009,AF0109,Khak-e-Jabar,خاک جبار,AFG.001,Kabul,590.851,34.373778,69.394731,17698898B74617180198500,Khaki Jabbar,point_in_polygon,spatial_capital_in_polygon
+AFG.001.010,AF0110,Kalakan,کلکان,AFG.001,Kabul,74.282,34.787674,69.146544,17698898B48331598249069,Kalakan,point_in_polygon,exact_name_and_spatial
+AFG.001.011,AF0111,Guldara,گلدره,AFG.001,Kabul,84.335,34.744489,69.057984,17698898B71756880207327,Guldara,point_in_polygon,exact_name_and_spatial
+AFG.001.012,AF0112,Farza,فرزه,AFG.001,Kabul,83.995,34.793473,69.038518,17698898B80217603644600,Farza,point_in_polygon,exact_name_and_spatial
+AFG.001.013,AF0113,Istalef,استالف,AFG.001,Kabul,107.047,34.830407,69.076493,17698898B12916528031123,Istalif,point_in_polygon,spatial_capital_in_polygon
+AFG.001.014,AF0114,Qarabagh,قره باغ,AFG.001,Kabul,232.205,34.849896,69.156108,17698898B97748995377228,Qarabagh,point_in_polygon,normalized_name_and_spatial
+AFG.001.015,AF0115,Surobi,سروبی,AFG.001,Kabul,1312.62,34.592512,69.755305,17698898B2615744519366,Surobi,point_in_polygon,exact_name_and_spatial
+AFG.002.001,AF0201,Mahmood-e-Raqi,محمود راقی,AFG.002,Kapisa,173.449,35.02352,69.351027,17698898B39893624636258,Mahmudi Raqi,point_in_polygon,spatial_capital_in_polygon
+AFG.002.002,AF0202,Hisa-e-Duwum-e-Kohistan,حصه دوم کوهستان,AFG.002,Kapisa,39.86,35.068199,69.323387,17698898B90427677065575,Hisa-i-Duwumi Kohistan,point_in_polygon,spatial_capital_in_polygon
+AFG.002.003,AF0203,Koh Band,کوه بند,AFG.002,Kapisa,160.02,35.108651,69.426409,17698898B92627850730576,Koh Band,point_in_polygon,exact_name_and_spatial
+AFG.002.004,AF0204,Hisa-e-Awal-e-Kohistan,حصه اول کوهستان,AFG.002,Kapisa,87.458,35.131839,69.297676,17698898B22800261216411,Hisa-i-Awali Kohistan,point_in_polygon,spatial_capital_in_polygon
+AFG.002.005,AF0205,Nijrab,نجراب,AFG.002,Kapisa,596.011,35.015423,69.600628,17698898B41631519248900,Nijrab,point_in_polygon,exact_name_and_spatial
+AFG.002.006,AF0206,Tagab,تگاب,AFG.002,Kapisa,498.472,34.855711,69.652265,17698898B88758953841617,Tagab,point_in_polygon,exact_name_and_spatial
+AFG.002.007,AF0207,Alasay,اله سای,AFG.002,Kapisa,325.968,34.893213,69.719462,17698898B62190249131225,Alasay,point_in_polygon,exact_name_and_spatial
+AFG.003.001,AF0301,Charikar,چاریکار,AFG.003,Parwan,258.069,35.01469,69.164255,17698898B78020451669057,Chaharikar,point_in_polygon,exact_name_and_spatial
+AFG.003.002,AF0302,Bagram,بگرام,AFG.003,Parwan,357.008,34.961088,69.226454,17698898B76580774118735,Bagram,point_in_polygon,exact_name_and_spatial
+AFG.003.003,AF0303,Shinwari,شینواری,AFG.003,Parwan,722.548,35.038867,69.005917,17698898B52761168478652,Shinwari,point_in_polygon,exact_name_and_spatial
+AFG.003.004,AF0304,Sayed Khel,سیدخیل,AFG.003,Parwan,30.882,35.058665,69.261748,17698898B88854070197950,Sayd Khel,point_in_polygon,exact_name_and_spatial
+AFG.003.005,AF0305,Jabal Saraj,جبل السراج,AFG.003,Parwan,102.764,35.121916,69.232965,17698898B46371415071663,Jabalussaraj,point_in_polygon,spatial_capital_in_polygon
+AFG.003.006,AF0306,Salang,سالنگ,AFG.003,Parwan,544.534,35.223762,69.213926,17698898B85596304948243,Salang,point_in_polygon,exact_name_and_spatial
+AFG.003.007,AF0307,Ghorband,غوربند,AFG.003,Parwan,891.22,34.996306,68.858733,17698898B53460503432272,Sia Gird ( Ghorbund),point_in_polygon,spatial_capital_in_polygon
+AFG.003.008,AF0308,Koh-e-Safi,کوهء صافی,AFG.003,Parwan,572.007,34.795822,69.467086,17698898B96190613421572,Kohi Safi,point_in_polygon,spatial_capital_in_polygon
+AFG.003.009,AF0309,Surkh-e-Parsa,سرخ پارسا,AFG.003,Parwan,1167.285,34.927152,68.646903,17698898B76183581414632,Surkhi Parsa,point_in_polygon,spatial_capital_in_polygon
+AFG.003.010,AF0310,Shekh Ali,شیخ علی,AFG.003,Parwan,908.438,34.945464,68.544509,17698898B71956168117358,Shekh  Ali,point_in_polygon,exact_name_and_spatial
+AFG.004.001,AF0401,Maidan Shahr,میدان شهر,AFG.004,Maidan Wardak,209.467,34.394504,68.866227,17698898B8299812932572,Maydan Shahr,point_in_polygon,exact_name_and_spatial
+AFG.004.002,AF0402,Nerkh,نرخ,AFG.004,Maidan Wardak,528.852,34.367141,68.806436,17698898B8299812932572,Maydan Shahr,point_in_polygon,v04_split_inside_gb_polygon
+AFG.004.003,AF0403,Jalrez,جلریز,AFG.004,Maidan Wardak,1183.355,34.471821,68.632685,17698898B40293713134027,Jalrez,point_in_polygon,exact_name_and_spatial
+AFG.004.004,AF0404,Chak,چک,AFG.004,Maidan Wardak,1150.566,34.121005,68.585593,17698898B26925173869114,Chaki Wardak,point_in_polygon,spatial_capital_in_polygon
+AFG.004.005,AF0405,Sayedabad,سید آباد,AFG.004,Maidan Wardak,1132.101,33.999839,68.711958,17698898B83186885490435,Saydabad,point_in_polygon,exact_name_and_spatial
+AFG.004.006,AF0406,Daimirdad,دایمیرداد,AFG.004,Maidan Wardak,980.489,34.222826,68.308184,17698898B95952614940522,Day Mirdad,point_in_polygon,spatial_capital_in_polygon
+AFG.004.007,AF0407,Hesa-e-Awal-e-Behsud,حصه اول بهسود,AFG.004,Maidan Wardak,1406.1,34.506305,68.23711,17698898B39012202863622,Hisa-I- Awali Bihsud,point_in_polygon,spatial_capital_in_polygon
+AFG.004.008,AF0408,Jaghato,جغتو,AFG.004,Maidan Wardak,597.136,33.818622,68.402857,17698898B88117199286775,Jaghatu,point_in_polygon,spatial_capital_in_polygon
+AFG.004.009,AF0409,Markaz-e-Behsud,مرکز بهسود,AFG.004,Maidan Wardak,3622.771,34.34358,67.905662,17698898B62516533587531,Markazi Bihsud,point_in_polygon,spatial_capital_in_polygon
+AFG.005.001,AF0501,Pul-e-Alam,پل علم,AFG.005,Logar,1131.702,34.006171,69.013717,17698898B11646874618159,Puli Alam,point_in_polygon,spatial_capital_in_polygon
+AFG.005.002,AF0502,Baraki Barak,برکی برک,AFG.005,Logar,235.436,33.96581,68.943204,17698898B34606037215802,Baraki Barak,point_in_polygon,exact_name_and_spatial
+AFG.005.003,AF0503,Charkh,چرخ,AFG.005,Logar,304.835,33.800916,68.943344,17698898B52143357969212,Charkh,point_in_polygon,exact_name_and_spatial
+AFG.005.004,AF0504,Khoshi,خوشی,AFG.005,Logar,399.56,34.009372,69.204654,17698898B48695657788361,Khoshi,point_in_polygon,exact_name_and_spatial
+AFG.005.005,AF0505,Mohammad Agha,محمدآغه,AFG.005,Logar,1075.955,34.202661,69.085329,17698898B22210022467973,Mohammad Agha,point_in_polygon,exact_name_and_spatial
+AFG.005.006,AF0506,Kharwar,خروار,AFG.005,Logar,470.77,33.665932,68.917914,17698898B82701186075668,Kharwar,point_in_polygon,exact_name_and_spatial
+AFG.005.007,AF0507,Azra,ازره,AFG.005,Logar,768.955,34.172201,69.64697,17698898B91002428816885,Azra,point_in_polygon,exact_name_and_spatial
+AFG.006.001,AF0601,Jalalabad,جلال آباد,AFG.006,Nangarhar,17.852,34.436132,70.455263,17698898B55913331863660,Jalalabad,point_in_polygon,exact_name_and_spatial
+AFG.006.002,AF0602,Behsud,بهسود,AFG.006,Nangarhar,263.441,34.413815,70.490045,17698898B49352656840522,Bihsud,point_in_polygon,spatial_capital_in_polygon
+AFG.006.003,AF0603,Surkh Rod,سرخ رود,AFG.006,Nangarhar,312.915,34.419889,70.326207,17698898B62584690937693,Surkh Rod,point_in_polygon,exact_name_and_spatial
+AFG.006.004,AF0604,Chaparhar,چپر هار,AFG.006,Nangarhar,282.21,34.28791,70.37341,17698898B74585757664988,Chaparhar,point_in_polygon,exact_name_and_spatial
+AFG.006.005,AF0605,Kama,کامه,AFG.006,Nangarhar,227.564,34.411758,70.640384,17698898B68978504686864,Kama,point_in_polygon,exact_name_and_spatial
+AFG.006.006,AF0606,Kuz Kunar,کوز کونړ,AFG.006,Nangarhar,302.303,34.579924,70.596099,17698898B40651827730083,Kuz Kunar,point_in_polygon,exact_name_and_spatial
+AFG.006.007,AF0607,Rodat,رودات,AFG.006,Nangarhar,273.652,34.257182,70.576692,17698898B37452568308908,Rodat,point_in_polygon,exact_name_and_spatial
+AFG.006.008,AF0608,Khogyani,خوگیانی,AFG.006,Nangarhar,781.586,34.253815,70.190196,17698898B58246966451205,Khogayani,point_in_polygon,spatial_capital_in_polygon
+AFG.006.009,AF0609,Bati Kot,بټی کوټ,AFG.006,Nangarhar,190.409,34.269309,70.742033,17698898B34842389530316,Bati Kot,point_in_polygon,exact_name_and_spatial
+AFG.006.010,AF0610,Deh Bala,ده بالا,AFG.006,Nangarhar,332.272,34.119117,70.460143,17698898B67359070524975,Deh Bala,point_in_polygon,exact_name_and_spatial
+AFG.006.011,AF0611,Pachiragam,پچیراگام,AFG.006,Nangarhar,511.52,34.200684,70.27918,17698898B31168234973124,Pachier Agam,point_in_polygon,spatial_capital_in_polygon
+AFG.006.012,AF0612,Dara-e-Nur,دره نور,AFG.006,Nangarhar,251.545,34.647265,70.592189,17698898B3395044113732,Dara-I-Nur,point_in_polygon,spatial_capital_in_polygon
+AFG.006.013,AF0613,Kot,کوټ,AFG.006,Nangarhar,187.896,34.180458,70.651146,17698898B10658108836681,Kot,point_in_polygon,exact_name_and_spatial
+AFG.006.014,AF0614,Goshta,گوشته,AFG.006,Nangarhar,524.774,34.355323,70.793554,17698898B80655497564577,Goshta,point_in_polygon,exact_name_and_spatial
+AFG.006.015,AF0615,Achin,اچین,AFG.006,Nangarhar,233.775,34.0858,70.70055,17698898B14779938213850,Acheen,point_in_polygon,exact_name_and_spatial
+AFG.006.016,AF0616,Shinwar,شینوار,AFG.006,Nangarhar,133.128,34.200335,70.799235,17698898B70414548234356,Shinwar,point_in_polygon,exact_name_and_spatial
+AFG.006.017,AF0617,Momand Darah,مومند دره,AFG.006,Nangarhar,239.504,34.244572,70.88031,17698898B11775537329403,Muhmand Dara,point_in_polygon,spatial_capital_in_polygon
+AFG.006.018,AF0618,Lalpura,لعل پوره,AFG.006,Nangarhar,473.76,34.232637,71.041213,17698898B89300652708023,Lal Por,point_in_polygon,spatial_capital_in_polygon
+AFG.006.019,AF0619,Sherzad,شیرزاد,AFG.006,Nangarhar,477.739,34.249504,69.997002,17698898B9118080572878,Shirzad,point_in_polygon,spatial_capital_in_polygon
+AFG.006.020,AF0620,Nazyan,نازیان,AFG.006,Nangarhar,213.631,34.125335,70.800959,17698898B65772173467801,Nazyan,point_in_polygon,exact_name_and_spatial
+AFG.006.021,AF0621,Hesarak,حصارک,AFG.006,Nangarhar,618.653,34.291869,69.806951,17698898B26698492431192,Hesarak,point_in_polygon,exact_name_and_spatial
+AFG.006.022,AF0622,Dur Baba,دُر بابا,AFG.006,Nangarhar,280.153,34.039596,70.92828,17698898B83279878098942,Dur Baba,point_in_polygon,exact_name_and_spatial
+AFG.006.023,AF0623,Spinghar,سپین غر,AFG.006,Nangarhar,231.192,34.126768,70.710565,17698898B14779938213850,Acheen,point_in_polygon,v04_split_inside_gb_polygon
+AFG.007.001,AF0701,Mehtarlam,مهتر لام,AFG.007,Laghman,433.281,34.666091,70.20743,17698898B85427598305070,Mihtarlam,point_in_polygon,spatial_capital_in_polygon
+AFG.007.002,AF0702,Qarghayee,قرغه ئی,AFG.007,Laghman,950.14,34.547606,70.242954,17698898B92687367018667,Qarghayi,point_in_polygon,exact_name_and_spatial
+AFG.007.003,AF0703,Alishang,الیشنگ,AFG.007,Laghman,654.106,34.78214,70.106186,17698898B23262153912138,Alishing,point_in_polygon,spatial_capital_in_polygon
+AFG.007.004,AF0704,Alingar,الینگار,AFG.007,Laghman,801.467,34.830741,70.361982,17698898B28188212808936,Alingar,point_in_polygon,exact_name_and_spatial
+AFG.007.005,AF0705,Dawlat Shah,دولت شاه,AFG.007,Laghman,326.085,34.940478,70.061795,17698898B80278762085258,Daulatshahi,point_in_polygon,spatial_capital_in_polygon
+AFG.007.006,AF0706,Frashgan,فراشغان,AFG.007,Laghman,417.807,35.024942,69.952987,17698898B80278762085258,Daulatshahi,point_in_polygon,v04_split_inside_gb_polygon
+AFG.007.007,AF0707,Badpash,بادپښ/ بادپش,AFG.007,Laghman,328.146,34.631616,69.888055,17698898B85427598305070,Mihtarlam,point_in_polygon,v04_split_inside_gb_polygon
+AFG.008.001,AF0801,Bazarak,بازارک,AFG.008,Panjsher,384.435,35.281138,69.481626,17698898B32986423945251,Bazarak,point_in_polygon,exact_name_and_spatial
+AFG.008.002,AF0802,Rukha,رُخه,AFG.008,Panjsher,128.097,35.249081,69.434442,17698898B51750891516418,Rukha,point_in_polygon,exact_name_and_spatial
+AFG.008.003,AF0803,Darah,دره,AFG.008,Panjsher,193.502,35.287308,69.664533,17698898B71703822686681,Dara,point_in_polygon,spatial_capital_in_polygon
+AFG.008.004,AF0804,Hesa-e-Awal,حصه اول,AFG.008,Panjsher,686.71,35.424906,69.723903,17698898B57544196063492,Khenj (Hese- Awal),point_in_polygon,spatial_capital_in_polygon
+AFG.008.005,AF0805,Onaba,عُنابه,AFG.008,Panjsher,179.156,35.232039,69.371449,17698898B86893454332633,Unaba,point_in_polygon,spatial_capital_in_polygon
+AFG.008.006,AF0806,Shutol,شتُل,AFG.008,Panjsher,222.849,35.207305,69.30052,17698898B27579571424346,Shutul,point_in_polygon,spatial_capital_in_polygon
+AFG.008.007,AF0807,Paryan,پریان,AFG.008,Panjsher,1440.541,35.618616,69.999665,17698898B9822156796156,Paryan,point_in_polygon,exact_name_and_spatial
+AFG.008.008,AF0808,Abshar,آبشار,AFG.008,Panjsher,512.301,35.256988,69.701236,17698898B71703822686681,Dara,point_in_polygon,v04_split_inside_gb_polygon
+AFG.009.001,AF0901,Pul-e-Khumri,بغلان مرکزی,AFG.009,Baghlan,340.025,35.955585,68.70725,17698898B34012534665236,Puli Khumri,point_in_polygon,spatial_capital_in_polygon
+AFG.009.002,AF0902,Dahana-e-Ghori,دهنۀ غوری,AFG.009,Baghlan,1402.501,35.910306,68.490392,17698898B98707545256283,Dahana-I- Ghuri,point_in_polygon,spatial_capital_in_polygon
+AFG.009.003,AF0903,Doshi,دوشی,AFG.009,Baghlan,2311.779,35.610812,68.682626,17698898B27904956690533,Dushi,point_in_polygon,spatial_capital_in_polygon
+AFG.009.004,AF0904,Nahrin,نهرین,AFG.009,Baghlan,1043.321,36.065837,69.135618,17698898B22383427297645,Nahrin,point_in_polygon,exact_name_and_spatial
+AFG.009.005,AF0905,Baghlan-e-Markazi,بغلان مرکزی,AFG.009,Baghlan,1804.003,36.174408,68.751983,17698898B32644110556911,Baghlani Jadid,point_in_polygon,spatial_capital_in_polygon
+AFG.009.006,AF0906,Khenjan,خنجان,AFG.009,Baghlan,1016.304,35.604132,68.901599,17698898B17409379319517,Khinjan,point_in_polygon,spatial_capital_in_polygon
+AFG.009.007,AF0907,Andarab,اندراب,AFG.009,Baghlan,802.945,35.635792,69.260882,17698898B69264511161666,Andarab,point_in_polygon,exact_name_and_spatial
+AFG.009.008,AF0908,Dehsalah,ده صلاح,AFG.009,Baghlan,636.847,35.688211,69.313965,17698898B284678917294,Dih Salah,point_in_polygon,spatial_capital_in_polygon
+AFG.009.009,AF0909,Jelgah,جلگه,AFG.009,Baghlan,660.399,35.994806,69.246561,17698898B633920692247,Khwaja Hijran (Jilga Nahrin),point_in_polygon,spatial_capital_in_polygon
+AFG.009.010,AF0910,Borka,بُرکه,AFG.009,Baghlan,875.95,36.22378,69.151199,17698898B87088675092373,Burka,point_in_polygon,spatial_capital_in_polygon
+AFG.009.011,AF0911,Tala-Wa-Barfak,تاله وبرفک,AFG.009,Baghlan,2526.873,35.385917,68.222581,17698898B52947947135359,Tala Wa Barfak,point_in_polygon,exact_name_and_spatial
+AFG.009.012,AF0912,Pul-e-Hesar,پُل حصار,AFG.009,Baghlan,905.86,35.61753,69.470596,17698898B10942587519321,Puli Hisar,point_in_polygon,spatial_capital_in_polygon
+AFG.009.013,AF0913,Khost Wa Fereng,خوست وفرینگ,AFG.009,Baghlan,1911.98,36.01489,69.603727,17698898B6565197896692,Khost Wa Firing,point_in_polygon,spatial_capital_in_polygon
+AFG.009.014,AF0914,Guzargah-e-Noor,گذرگاه نور,AFG.009,Baghlan,418.409,36.210816,69.534883,17698898B59041256807288,Guzargahi Nur,point_in_polygon,spatial_capital_in_polygon
+AFG.009.015,AF0915,Fereng-o-Gharu,فرینگ غارو,AFG.009,Baghlan,241.706,36.121724,69.639471,17698898B99069409178709,Farang Wa Gharu,point_in_polygon,spatial_capital_in_polygon
+AFG.009.016,AF0916,Dand-e-Ghori,ډنډ غوری,AFG.009,Baghlan,294.543,36.024,68.591,17698898B34012534665236,Puli Khumri,point_in_polygon,v04_split_inside_gb_polygon
+AFG.010.001,AF1001,Bamyan,بامیان,AFG.010,Bamyan,1800.828,34.805311,67.825667,17698898B60484555786592,Bamyan,point_in_polygon,exact_name_and_spatial
+AFG.010.002,AF1002,Shebar,شیبر,AFG.010,Bamyan,1366.173,34.881555,68.064323,17698898B92886105415602,Shibar,point_in_polygon,spatial_capital_in_polygon
+AFG.010.003,AF1003,Sayghan,سیغان,AFG.010,Bamyan,1732.662,35.181974,67.695717,17698898B65207327485001,Sayghan,point_in_polygon,exact_name_and_spatial
+AFG.010.004,AF1004,Kahmard,کهمرد,AFG.010,Bamyan,1384.782,35.322911,67.633823,17698898B38280205315717,Kahmard,point_in_polygon,exact_name_and_spatial
+AFG.010.005,AF1005,Yakawlang,یکاولنگ,AFG.010,Bamyan,4593.548,34.736444,66.970833,17698898B2066778831749,Yakawlang,point_in_polygon,exact_name_and_spatial
+AFG.010.006,AF1006,Panjab,پنجاب,AFG.010,Bamyan,1949.518,34.385647,67.022465,17698898B8527713612096,Panjab,point_in_polygon,exact_name_and_spatial
+AFG.010.007,AF1007,Waras,ورس,AFG.010,Bamyan,2969.073,34.206124,66.875085,17698898B34980340314796,Waras,point_in_polygon,exact_name_and_spatial
+AFG.010.008,AF1008,Yakawlang Dowm,یکه ولنگ دوم,AFG.010,Bamyan,2214.578,34.960938,66.540864,17698898B2066778831749,Yakawlang,point_in_polygon,v04_split_inside_gb_polygon
+AFG.011.001,AF1101,Ghazni,غزنی,AFG.011,Ghazni,391.475,33.54618,68.422286,17698898B66989319468531,Ghazni,point_in_polygon,exact_name_and_spatial
+AFG.011.002,AF1102,Wal-e-Muhammad-e-Shahid,ولی محمد شهید,AFG.011,Ghazni,143.905,33.553745,68.297549,17698898B1377495574710,Wali Muhammadi Shahid,point_in_polygon,spatial_capital_in_polygon
+AFG.011.003,AF1103,Khwaja Omari,خواجه عمری,AFG.011,Ghazni,174.556,33.693997,68.398786,17698898B91768416079756,Khwaja Umari,point_in_polygon,spatial_capital_in_polygon
+AFG.011.004,AF1104,Waghaz,واغظ,AFG.011,Ghazni,493.066,33.452318,68.272965,17698898B94947419719141,Waghaz,point_in_polygon,exact_name_and_spatial
+AFG.011.005,AF1105,Deh Yak,ده یک,AFG.011,Ghazni,709.253,33.499122,68.620047,17698898B43522428587975,Dih Yak,point_in_polygon,spatial_capital_in_polygon
+AFG.011.006,AF1106,Jaghatu,جغتو,AFG.011,Ghazni,698.504,33.57889,68.180627,17698898B48639262347956,Bahrami Shahid (Jaghatu),point_in_polygon,spatial_capital_in_polygon
+AFG.011.007,AF1107,Andar,اندړ,AFG.011,Ghazni,671.963,33.324423,68.439987,17698898B15836335276490,Andar,point_in_polygon,exact_name_and_spatial
+AFG.011.008,AF1108,Zana Khan,زنه خان,AFG.011,Ghazni,284.122,33.668339,68.600421,17698898B21749307466841,Zana Khan,point_in_polygon,exact_name_and_spatial
+AFG.011.009,AF1109,Rashidan,رشیدان,AFG.011,Ghazni,95.511,33.703095,68.215841,17698898B58745317907141,Rashidan,point_in_polygon,exact_name_and_spatial
+AFG.011.010,AF1110,Nawur,ناور,AFG.011,Ghazni,5089.932,33.897053,67.887059,17698898B93105470278005,Nawur,point_in_polygon,exact_name_and_spatial
+AFG.011.011,AF1111,Qarabagh,قره باغ,AFG.011,Ghazni,1706.492,33.192417,68.104499,17698898B40546749525056,Qarabagh,point_in_polygon,exact_name_and_spatial
+AFG.011.012,AF1112,Giro,گیرو,AFG.011,Ghazni,881.171,33.108868,68.306731,17698898B34806360196917,Giro,point_in_polygon,exact_name_and_spatial
+AFG.011.013,AF1113,Ab Band,آب بند,AFG.011,Ghazni,992.967,32.98523,67.963848,17698898B68993560499599,Ab Band,point_in_polygon,exact_name_and_spatial
+AFG.011.014,AF1114,Jaghori,جاغوری,AFG.011,Ghazni,1962.168,33.137663,67.440823,17698898B41383596061136,Jaghuri,point_in_polygon,spatial_capital_in_polygon
+AFG.011.015,AF1115,Muqur,مقر,AFG.011,Ghazni,931.55,32.819773,67.769221,17698898B49767340950773,Muqur,point_in_polygon,normalized_name_and_spatial
+AFG.011.016,AF1116,Malistan,مالستان,AFG.011,Ghazni,1979.497,33.295737,67.177504,17698898B54445118426490,Malistan,point_in_polygon,exact_name_and_spatial
+AFG.011.017,AF1117,Gelan,گیلان,AFG.011,Ghazni,1117.41,32.727353,67.637146,17698898B95721518303168,Gelan,point_in_polygon,exact_name_and_spatial
+AFG.011.018,AF1118,Ajristan,اجرستان,AFG.011,Ghazni,1461.688,33.513392,67.192311,17698898B56570025970807,Ajristan,point_in_polygon,exact_name_and_spatial
+AFG.011.019,AF1119,Nawa,ناوه,AFG.011,Ghazni,1757.268,32.321716,67.888242,17698898B13684385115275,Nawa,point_in_polygon,exact_name_and_spatial
+AFG.012.001,AF1201,Sharan,شرن,AFG.012,Paktika,478.603,33.171526,68.792245,17698898B15919803433958,Sharan,point_in_polygon,exact_name_and_spatial
+AFG.012.002,AF1202,Mata Khan,متاخان,AFG.012,Paktika,412.045,33.269266,68.859387,17698898B70029244120792,Mata Khan,point_in_polygon,exact_name_and_spatial
+AFG.012.003,AF1203,Yosuf Khel,یوسف خیل,AFG.012,Paktika,589.358,33.058978,68.667853,17698898B3457791350599,Yosuf Khel,point_in_polygon,exact_name_and_spatial
+AFG.012.004,AF1204,Yahya Khel,یحی خیل,AFG.012,Paktika,250.716,32.941128,68.639918,17698898B76739008753314,Yahya Khel,point_in_polygon,exact_name_and_spatial
+AFG.012.005,AF1205,Sar Rawza,سرروضه,AFG.012,Paktika,630.78,33.105262,68.975877,17698898B73657459588515,Sar Hawza,point_in_polygon,spatial_capital_in_polygon
+AFG.012.006,AF1206,Omna,اومنه,AFG.012,Paktika,436.196,32.899678,68.790651,17698898B71465249447941,Omna,point_in_polygon,exact_name_and_spatial
+AFG.012.007,AF1207,Zarghun Shahr,زرغون ښار,AFG.012,Paktika,365.404,32.851756,68.455175,17698898B30671190728626,Zarghun Shahr,point_in_polygon,exact_name_and_spatial
+AFG.012.008,AF1208,Gomal,گومل,AFG.012,Paktika,1298.348,32.512737,68.855591,17698898B48845645829739,Gomal,point_in_polygon,exact_name_and_spatial
+AFG.012.009,AF1209,Jani Khel,جانی خیل,AFG.012,Paktika,311.926,32.765447,68.398328,17698898B85546935814968,Jani Khel,point_in_polygon,exact_name_and_spatial
+AFG.012.010,AF1210,Surobi,سروبی,AFG.012,Paktika,422.406,32.792208,69.094062,17698898B39301080815863,Sarobi,point_in_polygon,spatial_capital_in_polygon
+AFG.012.011,AF1211,Urgun,اورگون,AFG.012,Paktika,480.197,32.941269,69.173172,17698898B81639948392076,Urgun,point_in_polygon,exact_name_and_spatial
+AFG.012.012,AF1212,Ziruk,زیړوک,AFG.012,Paktika,271.024,33.157802,69.30747,17698898B70025799678944,Ziruk,point_in_polygon,exact_name_and_spatial
+AFG.012.013,AF1213,Neka,نکه,AFG.012,Paktika,128.215,33.188979,69.25852,17698898B76017578354726,Nika,point_in_polygon,spatial_capital_in_polygon
+AFG.012.014,AF1214,Barmal,برمل,AFG.012,Paktika,907.883,32.715662,69.279765,17698898B35828896947271,Barmal,point_in_polygon,exact_name_and_spatial
+AFG.012.015,AF1215,Gyan,گیان,AFG.012,Paktika,260.856,32.97559,69.37124,17698898B31718885342690,Gayan,point_in_polygon,spatial_capital_in_polygon
+AFG.012.016,AF1216,Delah,ډیله,AFG.012,Paktika,593.201,32.597614,68.044269,17698898B75574585660656,Dila,point_in_polygon,spatial_capital_in_polygon
+AFG.012.017,AF1217,Wazakhwa,وازه خواه,AFG.012,Paktika,2252.704,32.193746,68.358468,17698898B79363414793444,Waza Khwa,point_in_polygon,spatial_capital_in_polygon
+AFG.012.018,AF1218,Wormamay,وړ ممی,AFG.012,Paktika,3014.386,32.089361,68.676545,17698898B36453114297847,Wor Mayi,point_in_polygon,spatial_capital_in_polygon
+AFG.012.019,AF1219,Turwo,تروو,AFG.012,Paktika,1028.106,31.794133,68.401935,17698898B92535545180031,Turwo,point_in_polygon,exact_name_and_spatial
+AFG.012.020,AF1220,Chahar Buran,چهاربران,AFG.012,Paktika,286.171,32.86736,68.94832,17698898B48845645829739,Gomal,point_in_polygon,v04_split_inside_gb_polygon
+AFG.012.021,AF1221,Khoshamand,خوشامند,AFG.012,Paktika,778.763,32.64037,68.26174,17698898B75574585660656,Dila,point_in_polygon,v04_split_inside_gb_polygon
+AFG.012.022,AF1222,Shakin,شکین,AFG.012,Paktika,579.856,32.482907,69.207829,17698898B35828896947271,Barmal,point_in_polygon,v04_split_inside_gb_polygon
+AFG.012.023,AF1223,Bakkhil,بکخېل,AFG.012,Paktika,378.457,32.82544,68.545877,17698898B30671190728626,Zarghun Shahr,point_in_polygon,v04_split_inside_gb_polygon
+AFG.012.024,AF1224,Shakhil Abad,شخېل آباد,AFG.012,Paktika,663.905,32.697189,68.481979,17698898B85546935814968,Jani Khel,point_in_polygon,v04_split_inside_gb_polygon
+AFG.012.025,AF1225,Nemat Abad,نعمت آباد,AFG.012,Paktika,2035.132,32.306785,69.001231,17698898B48845645829739,Gomal,point_in_polygon,v04_split_inside_gb_polygon
+AFG.013.001,AF1301,Gardez,گردیز,AFG.013,Paktya,678.207,33.598503,69.223082,17698898B10808081288517,Gardiz,point_in_polygon,spatial_capital_in_polygon
+AFG.013.002,AF1302,Ahmad Abad,احمد آبا,AFG.013,Paktya,361.092,33.676516,69.316635,17698898B88187802806148,Ahmad Abad,point_in_polygon,exact_name_and_spatial
+AFG.013.003,AF1303,Zurmat,زُرمت,AFG.013,Paktya,746.632,33.435648,69.031644,17698898B98040886120926,Zurmat,point_in_polygon,exact_name_and_spatial
+AFG.013.004,AF1304,Shawak,شواک,AFG.013,Paktya,113.172,33.420474,69.377488,17698898B57803424859740,Shawak,point_in_polygon,exact_name_and_spatial
+AFG.013.005,AF1305,Waza Zadran,وزه ځدراڼ,AFG.013,Paktya,263.247,33.3671,69.434836,17698898B94993264286601,Zadran,point_in_polygon,spatial_capital_in_polygon
+AFG.013.006,AF1306,Sayed Karam,سیدکرم,AFG.013,Paktya,258.269,33.695337,69.38025,17698898B66498358059232,Sayed Karam,point_in_polygon,exact_name_and_spatial
+AFG.013.007,AF1307,Zazi,آریوب ځاځۍ,AFG.013,Paktya,598.456,33.938737,69.704881,17698898B14177024461677,Ali Khail (Jaji),point_in_polygon,spatial_capital_in_polygon
+AFG.013.008,AF1308,Laj-e-Ahmadkhel,لژه احمد خیل,AFG.013,Paktya,227.899,33.844637,69.634631,17698898B63154587164483,Laja Ahmad Khail,point_in_polygon,spatial_capital_in_polygon
+AFG.013.009,AF1309,Jani Khel,جانی خیل,AFG.013,Paktya,340.136,33.652233,69.780914,17698898B50071469520952,Jani Khail,point_in_polygon,spatial_capital_in_polygon
+AFG.013.010,AF1310,Chamkani,څمکنی,AFG.013,Paktya,299.634,33.80374,69.816973,17698898B82499644290934,Chamkani,point_in_polygon,exact_name_and_spatial
+AFG.013.011,AF1311,Dand-e-Patan,ډندپټان,AFG.013,Paktya,221.365,33.830243,69.943785,17698898B13869186183429,Dand Patan,point_in_polygon,spatial_capital_in_polygon
+AFG.013.012,AF1312,Laja Mangal,لژه منگل,AFG.013,Paktya,186.516,33.765216,69.650059,17698898B63154587164483,Laja Ahmad Khail,point_in_polygon,v04_split_inside_gb_polygon
+AFG.013.013,AF1313,Mirzaka,میرزکه,AFG.013,Paktya,220.095,33.772657,69.491602,17698898B66498358059232,Sayed Karam,point_in_polygon,v04_split_inside_gb_polygon
+AFG.013.014,AF1314,Gerda Seari,گرده څېړی/ گرده سیری,AFG.013,Paktya,295.265,33.386181,69.380687,17698898B94993264286601,Zadran,point_in_polygon,v04_split_inside_gb_polygon
+AFG.013.015,AF1315,Rohani Baba,روحانی بابا,AFG.013,Paktya,657.787,33.441477,69.191477,17698898B98040886120926,Zurmat,point_in_polygon,v04_split_inside_gb_polygon
+AFG.014.001,AF1401,Matun,متون,AFG.014,Khost,423.726,33.335256,69.869303,17698898B31116405926030,Mando Zayi,point_in_polygon,spatial_capital_in_polygon
+AFG.014.002,AF1402,Esmail Khel Aw Mandozayi,اسماعیل خېل او مندوزي,AFG.014,Khost,127.615,33.318254,69.800848,17698898B31116405926030,Mando Zayi,point_in_polygon,v04_split_inside_gb_polygon
+AFG.014.003,AF1403,Gurbaz,گُربز,AFG.014,Khost,378.74,33.277622,69.914103,17698898B51729905625670,Gurbuz,point_in_polygon,spatial_capital_in_polygon
+AFG.014.004,AF1404,Tani,تڼی,AFG.014,Khost,407.931,33.237225,69.81834,17698898B67472405327916,Tani,point_in_polygon,exact_name_and_spatial
+AFG.014.005,AF1405,Musakhel,موسی خیل,AFG.014,Khost,468.347,33.532169,69.732844,17698898B48544319080592,Mosa Khail,point_in_polygon,spatial_capital_in_polygon
+AFG.014.006,AF1406,Nadershahkot,نادرشاه کوت,AFG.014,Khost,380.763,33.309556,69.683995,17698898B35159094518715,Nadir Shah Kot,point_in_polygon,spatial_capital_in_polygon
+AFG.014.007,AF1407,Sabari Aw Yaqubi,صبری او یعقوبی,AFG.014,Khost,269.996,33.498802,69.991227,17698898B69525481970606,Sabri,point_in_polygon,spatial_capital_in_polygon
+AFG.014.008,AF1408,Alisher Aw Terizi,علیشیراوتریزي,AFG.014,Khost,421.006,33.418501,70.051077,17698898B7218373032226,Khost(Matun),point_in_polygon,spatial_capital_in_polygon
+AFG.014.009,AF1409,Bak,باک,AFG.014,Khost,143.769,33.522985,70.023482,17698898B23350919974293,Bak,point_in_polygon,exact_name_and_spatial
+AFG.014.010,AF1410,Qalandar,قلندر,AFG.014,Khost,99.26,33.471002,69.671399,17698898B50021728189298,Qalandar,point_in_polygon,exact_name_and_spatial
+AFG.014.011,AF1411,Spera,سپیره,AFG.014,Khost,499.973,33.20757,69.519499,17698898B16660327351788,Spira,point_in_polygon,spatial_capital_in_polygon
+AFG.014.012,AF1412,Shumul,شمل,AFG.014,Khost,167.406,33.279904,69.597238,17698898B16828551038730,Shamal,point_in_polygon,spatial_capital_in_polygon
+AFG.014.013,AF1413,Zazi Maydan,ځاځی میدان,AFG.014,Khost,330.245,33.626314,70.117438,17698898B38396690303170,Jaji Maidan,point_in_polygon,spatial_capital_in_polygon
+AFG.015.001,AF1501,Asadabad,اسد آباد,AFG.015,Kunar,85.471,34.872091,71.152978,17698898B74946320403220,Asadabad,point_in_polygon,exact_name_and_spatial
+AFG.015.002,AF1502,Marawara,منوری,AFG.015,Kunar,145.003,34.886514,71.181627,17698898B77023916462062,Marawara,point_in_polygon,exact_name_and_spatial
+AFG.015.003,AF1503,Watapor,وټه پور,AFG.015,Kunar,211.441,34.924657,71.093947,17698898B10413991082827,Wata Pur,point_in_polygon,spatial_capital_in_polygon
+AFG.015.004,AF1504,Narang,نرنگ,AFG.015,Kunar,183.564,34.750722,71.022512,17698898B49094759287106,Narang,point_in_polygon,exact_name_and_spatial
+AFG.015.005,AF1505,Sarkani,سرکاڼی,AFG.015,Kunar,315.892,34.787299,71.107255,17698898B12728543796406,Sarkani,point_in_polygon,exact_name_and_spatial
+AFG.015.006,AF1506,Shigal,شیگل وشلتن,AFG.015,Kunar,330.479,34.966199,71.275207,17698898B95618579984997,Shaygal wa shital,point_in_polygon,spatial_capital_in_polygon
+AFG.015.007,AF1507,Darah-e-Pech,درهء پیچ,AFG.015,Kunar,417.378,34.989515,70.912374,17698898B49910454876794,Dara-I-Pech,point_in_polygon,spatial_capital_in_polygon
+AFG.015.008,AF1508,Bar Kunar,برکنر,AFG.015,Kunar,187.71,35.031909,71.350484,17698898B27007301103583,Dangam,point_in_polygon,spatial_capital_in_polygon
+AFG.015.009,AF1509,Chawkay,څوکی/ سوکی,AFG.015,Kunar,242.345,34.691565,70.927758,17698898B13238252869015,Chawkay,point_in_polygon,exact_name_and_spatial
+AFG.015.010,AF1510,Khas Kunar,خاص کنر,AFG.015,Kunar,215.018,34.64756,70.89778,17698898B97188555075093,Khas Kunar,point_in_polygon,exact_name_and_spatial
+AFG.015.011,AF1511,Ghazi Abad,غازی آباد,AFG.015,Kunar,446.878,35.146115,71.389326,17698898B49694139697201,Ghaziabad,point_in_polygon,spatial_capital_in_polygon
+AFG.015.012,AF1512,Dangam,دانگام,AFG.015,Kunar,174.06,34.99245,71.419821,17698898B27007301103583,Dangam,point_in_polygon,exact_name_and_spatial
+AFG.015.013,AF1513,Chapa Darah,چپه دره,AFG.015,Kunar,415.46,34.951507,70.779825,17698898B43925637284130,Chapa Dara,point_in_polygon,spatial_capital_in_polygon
+AFG.015.014,AF1514,Noorgal,نورگل,AFG.015,Kunar,308.123,34.612458,70.760778,17698898B50805537510816,Nurgal,point_in_polygon,exact_name_and_spatial
+AFG.015.015,AF1515,Narai,ناړی,AFG.015,Kunar,307.794,35.226977,71.527678,17698898B78521415915100,Nari,point_in_polygon,spatial_capital_in_polygon
+AFG.015.016,AF1516,Sheltan,شلتن,AFG.015,Kunar,93.73,34.969481,71.284682,17698898B95618579984997,Shaygal wa shital,point_in_polygon,v04_split_inside_gb_polygon
+AFG.016.001,AF1601,Parun,پارون,AFG.016,Nuristan,776.299,35.315702,70.867284,17698898B98242564837272,Parun,point_in_polygon,exact_name_and_spatial
+AFG.016.002,AF1602,Waygal,وایگل,AFG.016,Nuristan,587.728,35.189447,70.990719,17698898B53177499733328,Waygal,point_in_polygon,exact_name_and_spatial
+AFG.016.003,AF1603,Wama,واما,AFG.016,Nuristan,390.714,35.086928,70.733439,17698898B43925637284130,Chapa Dara,point_in_polygon,v04_split_inside_gb_polygon
+AFG.016.004,AF1604,Nurgeram,نورگرام,AFG.016,Nuristan,944.551,35.021358,70.404442,17698898B7537232997430,Nurgaram,point_in_polygon,spatial_capital_in_polygon
+AFG.016.005,AF1605,Dowab,دو آب,AFG.016,Nuristan,657.779,35.110396,70.320424,17698898B72528920014944,Du Ab,point_in_polygon,spatial_capital_in_polygon
+AFG.016.006,AF1606,Kamdesh,کامدیش,AFG.016,Nuristan,1591.318,35.422845,71.329875,17698898B16169279194462,Kamdesh,point_in_polygon,exact_name_and_spatial
+AFG.016.007,AF1607,Mandol,مندول,AFG.016,Nuristan,1997.115,35.281044,70.169787,17698898B41954644585299,Mandol,point_in_polygon,exact_name_and_spatial
+AFG.016.008,AF1608,Barg-e-Matal,برگمټال,AFG.016,Nuristan,1715.166,35.680476,71.345359,17698898B91812370370798,Bargi Matal,point_in_polygon,spatial_capital_in_polygon
+AFG.016.009,AF1609,Kantowa,کانتوا,AFG.016,Nuristan,729.075,35.311429,70.749555,17698898B98242564837272,Parun,point_in_polygon,v04_split_inside_gb_polygon
+AFG.016.010,AF1610,Want,وانت,AFG.016,Nuristan,321.028,35.053713,70.909962,17698898B49910454876794,Dara-I-Pech,point_in_polygon,v04_split_inside_gb_polygon
+AFG.017.001,AF1701,Fayzabad,فیض آباد,AFG.017,Badakhshan,630.431,37.12147,70.576377,17698898B13673571865374,Fayzabad,point_in_polygon,normalized_name_and_spatial
+AFG.017.002,AF1702,Argo,ارگو,AFG.017,Badakhshan,919.557,37.051089,70.41568,17698898B44605407424991,Argo,point_in_polygon,exact_name_and_spatial
+AFG.017.003,AF1703,Arghanchkhwah,ارغنچخواه,AFG.017,Badakhshan,2360.692,37.16813,70.782965,17698898B60025751668674,Arghanj Khaw,point_in_polygon,spatial_capital_in_polygon
+AFG.017.004,AF1704,Yaftal,یفتل,AFG.017,Badakhshan,608.166,37.281488,70.41622,17698898B6830111316734,Yaftal Sufla,point_in_polygon,spatial_capital_in_polygon
+AFG.017.005,AF1705,Khash,خاش,AFG.017,Badakhshan,240.784,36.94621,70.749362,17698898B8170759231465,Khash,point_in_polygon,exact_name_and_spatial
+AFG.017.006,AF1706,Baharak,بهارک,AFG.017,Badakhshan,329.444,36.998574,70.89442,17698898B92283953739248,Baharak,point_in_polygon,exact_name_and_spatial
+AFG.017.007,AF1707,Darayem,درایم,AFG.017,Badakhshan,587.653,36.913311,70.3676,17698898B6814893485448,Darayim,point_in_polygon,spatial_capital_in_polygon
+AFG.017.008,AF1708,Kohistan,کوهستان,AFG.017,Badakhshan,492.775,37.478357,70.618955,17698898B26989253690642,Kohistan,point_in_polygon,normalized_name_and_spatial
+AFG.017.009,AF1709,Yawan,یاوان,AFG.017,Badakhshan,425.494,37.541336,70.444587,17698898B9112322205672,Yawan,point_in_polygon,exact_name_and_spatial
+AFG.017.010,AF1710,Jorm,جرم,AFG.017,Badakhshan,1227.824,36.868086,70.834915,17698898B98024385511002,Jurm,point_in_polygon,spatial_capital_in_polygon
+AFG.017.011,AF1711,Teshkan,تشکان,AFG.017,Badakhshan,827.444,36.881927,70.275574,17698898B22921587278202,Tashkan,point_in_polygon,spatial_capital_in_polygon
+AFG.017.012,AF1712,Shuhada,شهدا,AFG.017,Badakhshan,1216.457,37.059362,71.101416,17698898B86453350447825,Shahada,point_in_polygon,spatial_capital_in_polygon
+AFG.017.013,AF1713,Shahr-e-Buzorg,شهر بزرگ,AFG.017,Badakhshan,908.55,37.314669,70.171525,17698898B83014236154214,Shahri Buzurg,point_in_polygon,spatial_capital_in_polygon
+AFG.017.014,AF1714,Raghestan,راغستان,AFG.017,Badakhshan,1322.544,37.593553,70.552645,17698898B15363372694269,Raghistan,point_in_polygon,spatial_capital_in_polygon
+AFG.017.015,AF1715,Keshem,کشم,AFG.017,Badakhshan,767.179,36.818503,70.10499,17698898B32376525007973,Kishim,point_in_polygon,spatial_capital_in_polygon
+AFG.017.016,AF1716,Warduj,وردوج,AFG.017,Badakhshan,676.832,36.917675,71.059534,17698898B39229335816242,"Warduj
+",point_in_polygon,exact_name_and_spatial
+AFG.017.017,AF1717,Tagab,تگاب,AFG.017,Badakhshan,1402.979,36.599338,70.248108,17698898B12331044799427,Tagab (Kishmi Bala),point_in_polygon,normalized_name_and_spatial
+AFG.017.018,AF1718,Yamgan,یمگان,AFG.017,Badakhshan,1739.349,36.516777,70.794144,17698898B77372347309342,Yamgan (Girwan),point_in_polygon,exact_name_and_spatial
+AFG.017.019,AF1719,Shighnan,شغنان,AFG.017,Badakhshan,1962.908,37.55308,71.493288,17698898B95650823120892,Shighnan,point_in_polygon,exact_name_and_spatial
+AFG.017.020,AF1720,Khwahan,خواهان,AFG.017,Badakhshan,701.199,37.887203,70.222155,17698898B28919940592911,Khwahan,point_in_polygon,exact_name_and_spatial
+AFG.017.021,AF1721,Kofab,کوف آب,AFG.017,Badakhshan,1432.517,38.04363,70.474512,17698898B52906026797315,Kuf Ab,point_in_polygon,spatial_capital_in_polygon
+AFG.017.022,AF1722,Darwaz,درواز,AFG.017,Badakhshan,1218.461,38.444435,70.803391,17698898B757957454065,Darwaz,point_in_polygon,exact_name_and_spatial
+AFG.017.023,AF1723,Eshkashem,اشکاشم,AFG.017,Badakhshan,1415.915,36.704417,71.571218,17698898B72396469505647,Ishkashiem,point_in_polygon,spatial_capital_in_polygon
+AFG.017.024,AF1724,Shakai,شکی,AFG.017,Badakhshan,632.64,38.238669,70.547127,17698898B19581778816483,Shaki,point_in_polygon,spatial_capital_in_polygon
+AFG.017.025,AF1725,Zebak,زیباک,AFG.017,Badakhshan,2073.578,36.52893,71.342869,17698898B62998583061214,Zebak,point_in_polygon,exact_name_and_spatial
+AFG.017.026,AF1726,Koran Wa Monjan,کران ومنجان,AFG.017,Badakhshan,4706.774,36.026174,70.764305,17698898B50007129326451,Kuran Wa Munjan,point_in_polygon,spatial_capital_in_polygon
+AFG.017.027,AF1727,Darwaz-e-Balla,درواز بالا,AFG.017,Badakhshan,1583.077,38.409983,71.044434,17698898B25739808204727,Darwazbala,point_in_polygon,spatial_capital_in_polygon
+AFG.017.028,AF1728,Wakhan,واخان,AFG.017,Badakhshan,3907.431,36.950202,72.31936,17698898B90987170586720,Wakhan,point_in_polygon,exact_name_and_spatial
+AFG.017.029,AF1729,Pamir,پامیر,AFG.017,Badakhshan,7008.204,37.143739,74.014504,17698898B90987170586720,Wakhan,point_in_polygon,v04_split_inside_gb_polygon
+AFG.018.001,AF1801,Taloqan,تالقان,AFG.018,Takhar,816.224,36.729778,69.541207,17698898B41592630019355,Taluqan,point_in_polygon,spatial_capital_in_polygon
+AFG.018.002,AF1802,Hazar Sumuch,هزار سمُچ,AFG.018,Takhar,262.189,36.856611,69.551633,17698898B42975993540698,Hazar Sumuch,point_in_polygon,exact_name_and_spatial
+AFG.018.003,AF1803,Baharak,بهارک,AFG.018,Takhar,397.492,36.820894,69.412735,17698898B80624423467641,Baharak,point_in_polygon,normalized_name_and_spatial
+AFG.018.004,AF1804,Bangi,بنگی,AFG.018,Takhar,432.14,36.665444,69.34346,17698898B76311187018184,Bangi,point_in_polygon,exact_name_and_spatial
+AFG.018.005,AF1805,Chal,چال,AFG.018,Takhar,420.295,36.531437,69.556337,17698898B10542195200094,Chal,point_in_polygon,exact_name_and_spatial
+AFG.018.006,AF1806,Namak Ab,نمک آب,AFG.018,Takhar,402.554,36.541394,69.702724,17698898B54825742015716,Namak Ab,point_in_polygon,exact_name_and_spatial
+AFG.018.007,AF1807,Kalafgan,کلفگان,AFG.018,Takhar,525.221,36.774425,69.945916,17698898B6578659675582,Kalfagan,point_in_polygon,spatial_capital_in_polygon
+AFG.018.008,AF1808,Farkhar,فرخار,AFG.018,Takhar,1316.462,36.582608,69.854873,17698898B42329311601444,Farkhar,point_in_polygon,exact_name_and_spatial
+AFG.018.009,AF1809,Khwaja Ghar,خواجه غار,AFG.018,Takhar,402.497,37.064496,69.4224,17698898B17227259683371,Khwaja Ghar,point_in_polygon,exact_name_and_spatial
+AFG.018.010,AF1810,Rustaq,رُستاق,AFG.018,Takhar,1870.275,37.129451,69.825321,17698898B56243841682349,Rustaq,point_in_polygon,exact_name_and_spatial
+AFG.018.011,AF1811,Eshkamesh,اشکمش,AFG.018,Takhar,948.493,36.382751,69.329002,17698898B29888456693038,Ishkamish,point_in_polygon,spatial_capital_in_polygon
+AFG.018.012,AF1812,Dasht-e-Qala,دشت قلعه,AFG.018,Takhar,300.889,37.155916,69.445474,17698898B88978758104399,Dashti Qala,point_in_polygon,spatial_capital_in_polygon
+AFG.018.013,AF1813,Warsaj,ورسج,AFG.018,Takhar,2678.212,36.21916,69.994752,17698898B63901396703969,Warsaj,point_in_polygon,exact_name_and_spatial
+AFG.018.014,AF1814,Khwaja Bahawuddin,خواجه بهاوالدین,AFG.018,Takhar,187.951,37.34663,69.534449,17698898B60646731922830,Khwaja Bahawuddin,point_in_polygon,exact_name_and_spatial
+AFG.018.015,AF1815,Darqad,درقد,AFG.018,Takhar,303.838,37.382061,69.455803,17698898B31964799049136,Darqad,point_in_polygon,exact_name_and_spatial
+AFG.018.016,AF1816,Chah Ab,چاه آب,AFG.018,Takhar,827.621,37.396757,69.815737,17698898B49058624531399,Chah Ab,point_in_polygon,exact_name_and_spatial
+AFG.018.017,AF1817,Yangi Qalah,ینگی قلعه,AFG.018,Takhar,363.87,37.465333,69.612528,17698898B77381605069236,Yangi Qala,point_in_polygon,spatial_capital_in_polygon
+AFG.019.001,AF1901,Kunduz,کندز,AFG.019,Kunduz,479.997,36.723366,68.871874,17698898B60886536033067,Kunduz,point_in_polygon,exact_name_and_spatial
+AFG.019.002,AF1902,Chahar Darah,چهار دره,AFG.019,Kunduz,1157.73,36.693563,68.801292,17698898B50082095746100,Chahar Dara,point_in_polygon,spatial_capital_in_polygon
+AFG.019.003,AF1903,Ali Abad,علی آباد,AFG.019,Kunduz,531.147,36.548265,68.905576,17698898B86734293398191,Aliabad,point_in_polygon,spatial_capital_in_polygon
+AFG.019.004,AF1904,Khan Abad,خان آباد,AFG.019,Kunduz,627.686,36.680525,69.113857,17698898B4103502183848,Khanabad,point_in_polygon,spatial_capital_in_polygon
+AFG.019.005,AF1905,Imam Sahib,امام صاحب,AFG.019,Kunduz,1631.784,37.182297,68.921467,17698898B57330379329878,Imam Sahib,point_in_polygon,exact_name_and_spatial
+AFG.019.006,AF1906,Dasht-e-Archi,دشت ارچی,AFG.019,Kunduz,686.372,37.089657,69.219573,17698898B21333678660273,Dashte Archi,point_in_polygon,spatial_capital_in_polygon
+AFG.019.007,AF1907,Qala-e-zal,قلعه ذال,AFG.019,Kunduz,1991.119,36.983965,68.560645,17698898B46441820846756,Qalay-I- Zal,point_in_polygon,spatial_capital_in_polygon
+AFG.019.008,AF1908,Kalbad,کلباد,AFG.019,Kunduz,144.641,37.107615,69.182301,17698898B57330379329878,Imam Sahib,point_in_polygon,v04_split_inside_gb_polygon
+AFG.019.009,AF1909,Gul Tepa,گل تیپه,AFG.019,Kunduz,138.229,36.806619,68.739404,17698898B60886536033067,Kunduz,point_in_polygon,v04_split_inside_gb_polygon
+AFG.019.010,AF1910,Aqtash,آقتاش,AFG.019,Kunduz,430.354,36.726615,69.089455,17698898B4103502183848,Khanabad,point_in_polygon,v04_split_inside_gb_polygon
+AFG.020.001,AF2001,Aybak,ایبک,AFG.020,Samangan,2092.716,36.278399,68.032786,17698898B9034512008121,Aybak,point_in_polygon,exact_name_and_spatial
+AFG.020.002,AF2002,Hazrat-e-Sultan,حضرت سلطان,AFG.020,Samangan,2100.797,36.455243,67.896221,17698898B97300978442775,Hazrati Sultan,point_in_polygon,spatial_capital_in_polygon
+AFG.020.003,AF2003,Khuram Wa Sarbagh,خرم وسارباغ,AFG.020,Samangan,1813.159,35.997762,68.054772,17698898B56476132623567,Khuram Wa Sarbagh,point_in_polygon,exact_name_and_spatial
+AFG.020.004,AF2004,Feroz Nakhchir,فیروز نخچیر,AFG.020,Samangan,926.113,36.51761,67.68702,17698898B61408580089249,Feroz Nakhchir,point_in_polygon,exact_name_and_spatial
+AFG.020.005,AF2005,Ruy-e-Duab,روی دو آب,AFG.020,Samangan,2476.263,35.559508,67.826803,17698898B6996072822964,Ruyi Du Ab,point_in_polygon,spatial_capital_in_polygon
+AFG.020.006,AF2006,Dara-e-Suf-e-Payin,درۀ صوف پائین,AFG.020,Samangan,1705.881,35.956817,67.269834,17698898B17027001788279,Dara-I-Sufi Payin,point_in_polygon,spatial_capital_in_polygon
+AFG.020.007,AF2007,Dara-e-Suf-e-Bala,درۀ صوف بالا,AFG.020,Samangan,2274.625,35.908331,67.284641,17698898B79609876731743,Dara-I-Sufi Bala,point_in_polygon,spatial_capital_in_polygon
+AFG.020.008,AF2008,Khulm,خُلم,AFG.020,Samangan,3188.275,36.69749,67.689223,17698898B55936753676845,Khulm,point_in_polygon,exact_name_and_spatial
+AFG.021.001,AF2101,Mazar-e-Sharif,مزار شریف,AFG.021,Balkh,67.121,36.706574,67.110883,17698898B70189679586713,Mazari Sharif,point_in_polygon,spatial_capital_in_polygon
+AFG.021.002,AF2102,Nahr-e-Shahi,نهر شاهی,AFG.021,Balkh,1419.81,36.70835,67.084403,17698898B92770889491620,Nahri Shahi,point_in_polygon,spatial_capital_in_polygon
+AFG.021.003,AF2103,Dehdadi,دهدادی,AFG.021,Balkh,274.872,36.665659,66.982641,17698898B12921472973415,Dihdadi,point_in_polygon,spatial_capital_in_polygon
+AFG.021.004,AF2104,Charkent,چار کنت,AFG.021,Balkh,1223.595,36.416537,67.188205,17698898B85275633227328,Chahar Kint,point_in_polygon,spatial_capital_in_polygon
+AFG.021.005,AF2105,Marmul,مارمُل,AFG.021,Balkh,369.65,36.547042,67.30839,17698898B88855258477888,Marmul,point_in_polygon,exact_name_and_spatial
+AFG.021.006,AF2106,Balkh,بلخ,AFG.021,Balkh,538.171,36.75798,66.893044,17698898B77931863880594,Balkh,point_in_polygon,exact_name_and_spatial
+AFG.021.007,AF2107,Sholgarah,شولگره,AFG.021,Balkh,1739.487,36.316527,66.877708,17698898B55574996468051,Sholgara,point_in_polygon,spatial_capital_in_polygon
+AFG.021.008,AF2108,Chemtal,چمتال,AFG.021,Balkh,817.169,36.669211,66.757646,17698898B2431624392014,Chimtal,point_in_polygon,spatial_capital_in_polygon
+AFG.021.009,AF2109,Dawlat Abad,دولت آباد,AFG.021,Balkh,902.974,36.989098,66.820977,17698898B77647475536898,Dawlatabad,point_in_polygon,spatial_capital_in_polygon
+AFG.021.010,AF2111,Chaharbolak,چار بولک,AFG.021,Balkh,551.87,36.790761,66.687658,17698898B81421616745366,Chahar Bolak,point_in_polygon,spatial_capital_in_polygon
+AFG.021.011,AF2112,Shortepa,شور تیپه,AFG.021,Balkh,1568.455,37.330589,66.826001,17698898B96349450413345,Shortepa,point_in_polygon,exact_name_and_spatial
+AFG.021.012,AF2113,Kaldar,کلدار,AFG.021,Balkh,793.213,37.202017,67.671333,17698898B94329436911274,Kaldar,point_in_polygon,exact_name_and_spatial
+AFG.021.013,AF2114,Kushenda,کشنده,AFG.021,Balkh,1100.766,36.082224,66.840447,17698898B65056922872965,Kishindih,point_in_polygon,spatial_capital_in_polygon
+AFG.021.014,AF2115,Zari,زاری,AFG.021,Balkh,871.432,35.963432,66.687915,17698898B37192900102961,Zari,point_in_polygon,exact_name_and_spatial
+AFG.021.015,AF2116,Chahi,چاهی,AFG.021,Balkh,957.814,36.990687,66.688,17698898B77647475536898,Dawlatabad,point_in_polygon,v04_split_inside_gb_polygon
+AFG.021.016,AF2117,Kohi-e-Alborz,کوه البرز,AFG.021,Balkh,1134.669,36.487896,66.55,17698898B2431624392014,Chimtal,point_in_polygon,v04_split_inside_gb_polygon
+AFG.022.001,AF2201,Sar-e-Pul,سرپل,AFG.022,Sar-e-Pul,983.244,36.231052,65.933808,17698898B87621417384436,Sari Pul,point_in_polygon,spatial_capital_in_polygon
+AFG.022.002,AF2202,Sayad,صیاد,AFG.022,Sar-e-Pul,1263.867,36.137215,65.830543,17698898B83091698293220,Sayyad,point_in_polygon,spatial_capital_in_polygon
+AFG.022.003,AF2203,Kohestanat,کوهستانات,AFG.022,Sar-e-Pul,2213.355,35.767295,65.773743,17698898B60638950590338,Kohistanat,point_in_polygon,spatial_capital_in_polygon
+AFG.022.004,AF2204,Sozmaqala,سوزمه قلعه,AFG.022,Sar-e-Pul,553.053,36.099989,66.217,17698898B50201186809314,Sozma Qala,point_in_polygon,spatial_capital_in_polygon
+AFG.022.005,AF2205,Sancharak,سانچارک,AFG.022,Sar-e-Pul,1049.194,35.957694,66.434186,17698898B35985361203914,Sangcharak,point_in_polygon,spatial_capital_in_polygon
+AFG.022.006,AF2206,Gosfandi,گوسفندی,AFG.022,Sar-e-Pul,866.129,35.933288,66.522146,17698898B49472031583936,Gosfandi,point_in_polygon,exact_name_and_spatial
+AFG.022.007,AF2207,Balkhab,بلخاب,AFG.022,Sar-e-Pul,2957.635,35.503712,66.520653,17698898B73489110800958,Balkhab,point_in_polygon,exact_name_and_spatial
+AFG.022.008,AF2208,Alfateh,الفتح,AFG.022,Sar-e-Pul,1007.127,35.709846,66.059,17698898B60638950590338,Kohistanat,point_in_polygon,v04_split_inside_gb_polygon
+AFG.022.009,AF2209,Albader,البدر,AFG.022,Sar-e-Pul,2516.714,35.298249,65.969,17698898B60638950590338,Kohistanat,point_in_polygon,v04_split_inside_gb_polygon
+AFG.022.010,AF2210,Aljihad,الجهاد,AFG.022,Sar-e-Pul,771.54,36.312065,66.163,17698898B87621417384436,Sari Pul,point_in_polygon,v04_split_inside_gb_polygon
+AFG.022.011,AF2211,Sayed Abad,سید آباد,AFG.022,Sar-e-Pul,787.754,36.425046,65.824,17698898B87621417384436,Sari Pul,point_in_polygon,v04_split_inside_gb_polygon
+AFG.023.001,AF2301,Feroz Koh,فیروز کوه,AFG.023,Ghor,5691.307,34.527783,65.254635,17698898B78061514041898,Chaghcharan,point_in_polygon,spatial_capital_in_polygon
+AFG.023.002,AF2302,Do Layna,دو لینه,AFG.023,Ghor,3243.957,34.183538,64.777134,17698898B44512241751427,Du Layna,point_in_polygon,spatial_capital_in_polygon
+AFG.023.003,AF2303,Dawlatyar,دولت یار,AFG.023,Ghor,1685.021,34.554169,65.783892,17698898B51753935446001,Dawlat Yar,point_in_polygon,spatial_capital_in_polygon
+AFG.023.004,AF2304,Chaharsada,چار سده,AFG.023,Ghor,1432.469,35.129838,65.02865,17698898B8940895568860,Charsada,point_in_polygon,exact_name_and_spatial
+AFG.023.005,AF2305,Pasaband,پسابند,AFG.023,Ghor,5080.595,33.689478,64.855673,17698898B90993953751325,Pasaband,point_in_polygon,exact_name_and_spatial
+AFG.023.006,AF2306,Shahrak,شهرک,AFG.023,Ghor,4146.309,34.108451,64.305335,17698898B24017508247144,Shahrak,point_in_polygon,exact_name_and_spatial
+AFG.023.007,AF2307,Lal Wa Sarjangal,لعل و سرجنگل,AFG.023,Ghor,3629.583,34.49901,66.280518,17698898B32541112128206,Lal Wa Sarjangal,point_in_polygon,exact_name_and_spatial
+AFG.023.008,AF2308,Taywarah,تیوره,AFG.023,Ghor,4029.762,33.522411,64.416069,17698898B99964188527696,Taywara,point_in_polygon,spatial_capital_in_polygon
+AFG.023.009,AF2309,Tolak,تولک,AFG.023,Ghor,2903.149,33.972313,63.720799,17698898B19883224301342,Tulak,point_in_polygon,spatial_capital_in_polygon
+AFG.023.010,AF2310,Saghar,ساغر,AFG.023,Ghor,2403.959,33.702929,63.859974,17698898B17817856005515,Saghar,point_in_polygon,exact_name_and_spatial
+AFG.023.011,AF2311,Murghab,مرغاب,AFG.023,Ghor,3240.427,34.975587,65.616813,17698898B78061514041898,Chaghcharan,point_in_polygon,v04_split_inside_gb_polygon
+AFG.023.012,AF2312,Allah Yar,الله یار,AFG.023,Ghor,1609.218,34.663505,64.570359,17698898B78061514041898,Chaghcharan,point_in_polygon,v04_split_inside_gb_polygon
+AFG.023.013,AF2313,Alfarooq,الفاروق,AFG.023,Ghor,748.746,34.98302,64.977925,17698898B43817755523450,Jawand,point_in_polygon,spatial_capital_in_polygon
+AFG.024.001,AF2401,Nili,نیلی,AFG.024,Daykundi,587.339,33.743671,66.150516,17698898B71478968309259,Nili,point_in_polygon,exact_name_and_spatial
+AFG.024.002,AF2402,Shahristan,شهرستان,AFG.024,Daykundi,1917.833,33.695529,66.547614,17698898B15040398145446,Shahristan,point_in_polygon,exact_name_and_spatial
+AFG.024.003,AF2403,Ashtarlay,اشترلی,AFG.024,Daykundi,1620.138,34.046136,66.2379,17698898B83390857552519,Ishtarlay,point_in_polygon,spatial_capital_in_polygon
+AFG.024.004,AF2404,Khader,خدیر,AFG.024,Daykundi,1745.041,33.922946,65.932678,17698898B85896963055106,Khadir,point_in_polygon,spatial_capital_in_polygon
+AFG.024.005,AF2405,Kiti,کیتی,AFG.024,Daykundi,1000.626,33.512185,65.675562,17698898B68976671585509,Gaiti,point_in_polygon,spatial_capital_in_polygon
+AFG.024.006,AF2406,Meramor,میرامور,AFG.024,Daykundi,2205.51,33.813225,66.772941,17698898B99775155489299,Miramor,point_in_polygon,spatial_capital_in_polygon
+AFG.024.007,AF2407,Sang-e-Takht,سنگ تخت,AFG.024,Daykundi,1711.843,34.197496,65.80023,17698898B86995719870790,Sangi Takht,point_in_polygon,spatial_capital_in_polygon
+AFG.024.008,AF2408,Kejran,کجران,AFG.024,Daykundi,879.753,33.209416,65.469956,17698898B11793530317199,Kajran,point_in_polygon,spatial_capital_in_polygon
+AFG.024.009,AF2409,Pato,پاتو,AFG.024,Daykundi,1840.533,33.601138,66.060886,17698898B77867409932082,Gizab,point_in_polygon,spatial_capital_in_polygon
+AFG.025.001,AF2501,Tirenkot,ترینکوت,AFG.025,Uruzgan,2141.141,32.621775,65.858648,17698898B6220132089386,Tirin Kot,point_in_polygon,spatial_capital_in_polygon
+AFG.025.002,AF2502,Dehrawud,دهراود,AFG.025,Uruzgan,1365.889,32.625725,65.446914,17698898B28778258305736,Dihrawud,point_in_polygon,spatial_capital_in_polygon
+AFG.025.003,AF2503,Chorah,چوره,AFG.025,Uruzgan,1295.077,32.85653,66.046942,17698898B30857026979621,Chora,point_in_polygon,spatial_capital_in_polygon
+AFG.025.004,AF2504,Chahar Chino,چهارچینو,AFG.025,Uruzgan,2255.061,32.926269,65.56901,17698898B7154367860778,Shahidi Hassas,point_in_polygon,spatial_capital_in_polygon
+AFG.025.005,AF2505,Khas Urozgan,خاص ارزگان,AFG.025,Uruzgan,2366.975,32.938539,66.638575,17698898B34778403037326,Khas Uruzgan,point_in_polygon,spatial_capital_in_polygon
+AFG.025.006,AF2506,Gizab,گیزاب,AFG.025,Uruzgan,2626.841,33.379354,66.264812,17698898B77867409932082,Gizab,point_in_polygon,exact_name_and_spatial
+AFG.025.007,AF2507,Chinarto,چنارتو,AFG.025,Uruzgan,1179.556,32.732502,66.268448,17698898B30857026979621,Chora,point_in_polygon,v04_split_inside_gb_polygon
+AFG.026.001,AF2601,Qalat,قلات,AFG.026,Zabul,1911.973,32.103643,66.903004,17698898B215404734211,Qalat,point_in_polygon,exact_name_and_spatial
+AFG.026.002,AF2602,Tarnak Wa Jaldak,ترنک و جلدک,AFG.026,Zabul,1439.922,31.800509,66.324692,17698898B61039964161642,Tarnak Wa Jaldak,point_in_polygon,exact_name_and_spatial
+AFG.026.003,AF2603,Shinkay,شینکی,AFG.026,Zabul,1107.911,31.9836,67.336045,17698898B55948983877195,Shinkay,point_in_polygon,exact_name_and_spatial
+AFG.026.004,AF2604,Mizan,میزان,AFG.026,Zabul,1078.616,32.176697,66.513715,17698898B26335447462058,Mizan,point_in_polygon,exact_name_and_spatial
+AFG.026.005,AF2605,Arghandab,ارغنداب,AFG.026,Zabul,1492.762,32.556789,67.03689,17698898B65639983209731,Arghandab,point_in_polygon,normalized_name_and_spatial
+AFG.026.006,AF2606,Shahjoy,شاه جوی,AFG.026,Zabul,1874.859,32.518508,67.413363,17698898B33097773516332,Shahjoy,point_in_polygon,exact_name_and_spatial
+AFG.026.007,AF2607,Daychopan,دای چوپان,AFG.026,Zabul,1491.612,32.631792,66.784894,17698898B96504361187718,Daychopan,point_in_polygon,exact_name_and_spatial
+AFG.026.008,AF2608,Atghar,اټغر,AFG.026,Zabul,457.369,31.735327,67.361112,17698898B30924552115619,Atghar,point_in_polygon,exact_name_and_spatial
+AFG.026.009,AF2609,Nawbahar,نوبهار,AFG.026,Zabul,1136.822,32.204954,67.639365,17698898B69450200493830,Naw Bahar,point_in_polygon,spatial_capital_in_polygon
+AFG.026.010,AF2610,Shamolzai,شملزی,AFG.026,Zabul,3294.399,31.901429,67.625309,17698898B12488155068203,Shamulzayi,point_in_polygon,spatial_capital_in_polygon
+AFG.026.011,AF2611,Khak-e-Afghan,خاک افغان,AFG.026,Zabul,978.475,32.835778,67.104372,17698898B65527099858560,Kakar,point_in_polygon,spatial_capital_in_polygon
+AFG.026.012,AF2612,Seorai,سیوری,AFG.026,Zabul,756.923,31.971659,67.037868,17698898B55948983877195,Shinkay,point_in_polygon,v04_split_inside_gb_polygon
+AFG.027.001,AF2701,Kandahar,کندهار,AFG.027,Kandahar,271.331,31.621781,65.701046,17698898B3536630965398,Kandahar,point_in_polygon,exact_name_and_spatial
+AFG.027.002,AF2702,Arghandab,ارغنداب,AFG.027,Kandahar,602.132,31.658008,65.651102,17698898B64879556076818,Arghandab,point_in_polygon,exact_name_and_spatial
+AFG.027.003,AF2703,Daman,دامان,AFG.027,Kandahar,4144.218,31.620461,65.897136,17698898B75395514710531,Daman,point_in_polygon,exact_name_and_spatial
+AFG.027.004,AF2704,Panjwayi,پنجوائی,AFG.027,Kandahar,5840.301,31.544395,65.457035,17698898B87789129076781,Panjwayi,point_in_polygon,exact_name_and_spatial
+AFG.027.005,AF2705,Zheray,ژړۍ,AFG.027,Kandahar,745.748,31.586404,65.41723,17698898B43026433871983,Zhari,point_in_polygon,spatial_capital_in_polygon
+AFG.027.006,AF2706,Shah Walikot,شاه ولیکوت,AFG.027,Kandahar,1724.999,32.163279,66.097724,17698898B71321154096819,Shah Wali Kot,point_in_polygon,spatial_capital_in_polygon
+AFG.027.007,AF2707,Khakrez,خاکریز,AFG.027,Kandahar,1741.087,31.985573,65.473361,17698898B19619181561833,Khakrez,point_in_polygon,exact_name_and_spatial
+AFG.027.008,AF2708,Arghistan,ارغستان,AFG.027,Kandahar,3724.977,31.562634,66.583461,17698898B69048224790287,Arghistan,point_in_polygon,exact_name_and_spatial
+AFG.027.009,AF2709,Ghorak,غورک,AFG.027,Kandahar,1748.982,32.016041,65.11291,17698898B45857053631158,Ghorak,point_in_polygon,exact_name_and_spatial
+AFG.027.010,AF2710,Maiwand,میوند,AFG.027,Kandahar,1410.835,31.626321,65.053687,17698898B71155129152352,Maywand,point_in_polygon,exact_name_and_spatial
+AFG.027.011,AF2711,Spin Boldak,سپین بولدک,AFG.027,Kandahar,2950.754,31.007855,66.399766,17698898B16178473007687,Spin Boldak,point_in_polygon,exact_name_and_spatial
+AFG.027.012,AF2712,Neash,نیش,AFG.027,Kandahar,1105.941,32.431898,65.635033,17698898B6361113189303,Nesh,point_in_polygon,spatial_capital_in_polygon
+AFG.027.013,AF2713,Meyanishin,میانشین,AFG.027,Kandahar,803.331,32.374128,66.368384,17698898B54317495727224,Miya Nishin,point_in_polygon,spatial_capital_in_polygon
+AFG.027.014,AF2714,Shorabak,شور آبک,AFG.027,Kandahar,4160.861,30.183925,66.183492,17698898B62386399242941,Shorabak,point_in_polygon,exact_name_and_spatial
+AFG.027.015,AF2715,Marof,معروف,AFG.027,Kandahar,3335.237,31.620962,67.171337,17698898B10294811949528,Maruf,point_in_polygon,spatial_capital_in_polygon
+AFG.027.016,AF2716,Reg,ریگ,AFG.027,Kandahar,13494.313,29.726479,65.718877,17698898B86043618783876,Registan,point_in_polygon,spatial_capital_in_polygon
+AFG.027.017,AF2717,Keshta Shah Walikot,کښته شاه ولیکوت,AFG.027,Kandahar,1617.636,31.865663,65.849016,17698898B71321154096819,Shah Wali Kot,point_in_polygon,v04_split_inside_gb_polygon
+AFG.027.018,AF2718,Keshta Maiwand,کښته میوند,AFG.027,Kandahar,1519.121,31.663889,64.941659,17698898B71155129152352,Maywand,point_in_polygon,v04_split_inside_gb_polygon
+AFG.027.019,AF2719,Dand,ډنډ/ دند,AFG.027,Kandahar,503.47,31.555452,65.703255,17698898B3536630965398,Kandahar,point_in_polygon,v04_split_inside_gb_polygon
+AFG.027.020,AF2720,Takhtapul,تختهپل,AFG.027,Kandahar,2944.693,31.321196,65.961232,17698898B16178473007687,Spin Boldak,point_in_polygon,v04_split_inside_gb_polygon
+AFG.028.001,AF2801,Sheberghan,شبرغان,AFG.028,Jawzjan,1970.909,36.665676,65.750322,17698898B53467877879512,Shibirghan,point_in_polygon,spatial_capital_in_polygon
+AFG.028.002,AF2802,Khwaja Dukoh,خواجه دوکوه,AFG.028,Jawzjan,2042.067,36.824417,65.612123,17698898B16843161206497,Khwaja Du Koh,point_in_polygon,spatial_capital_in_polygon
+AFG.028.003,AF2803,Khanaqa,خانقا,AFG.028,Jawzjan,317.189,36.865029,66.105698,17698898B3221081044108,Khaniqa,point_in_polygon,spatial_capital_in_polygon
+AFG.028.004,AF2804,Mingajek,منگجک,AFG.028,Jawzjan,916.57,37.005622,66.069154,17698898B33311091031062,Mangajek,point_in_polygon,spatial_capital_in_polygon
+AFG.028.005,AF2805,Qush Tepa,قوش تیپه,AFG.028,Jawzjan,883.315,36.095631,65.400526,17698898B63288108708260,Qush Tepa,point_in_polygon,exact_name_and_spatial
+AFG.028.006,AF2806,Kham Ab,خم آب,AFG.028,Jawzjan,912.121,37.524676,65.731584,17698898B49127881316954,Kham Ab,point_in_polygon,exact_name_and_spatial
+AFG.028.007,AF2807,Aqcha,آقچه,AFG.028,Jawzjan,636.111,36.910234,66.18669,17698898B46917889525806,Aqcha,point_in_polygon,exact_name_and_spatial
+AFG.028.008,AF2808,Fayzabad,فیض آباد,AFG.028,Jawzjan,790.078,36.813386,66.451947,17698898B33300576741298,Fayzabad,point_in_polygon,exact_name_and_spatial
+AFG.028.009,AF2809,Mardyan,مردیان,AFG.028,Jawzjan,650.945,36.999177,66.303171,17698898B10243065088514,Mardyan,point_in_polygon,exact_name_and_spatial
+AFG.028.010,AF2810,Qarqen,قرقین,AFG.028,Jawzjan,981.072,37.414423,66.031021,17698898B9912817102687,Qarqin,point_in_polygon,spatial_capital_in_polygon
+AFG.028.011,AF2811,Darz Ab,درز آب,AFG.028,Jawzjan,489.449,35.977697,65.375659,17698898B18601855151181,Darzab,point_in_polygon,spatial_capital_in_polygon
+AFG.029.001,AF2901,Maimana,میمنه,AFG.029,Faryab,143.776,35.920789,64.779807,17698898B62547569841807,Maymana,point_in_polygon,exact_name_and_spatial
+AFG.029.002,AF2902,Pashtun Kot,پشتون کوت,AFG.029,Faryab,1580.267,35.906991,64.794637,17698898B62547569841807,Maymana,point_in_polygon,v04_split_inside_gb_polygon
+AFG.029.003,AF2903,Khwaja Sabzposh,خواجه سبزپوش,AFG.029,Faryab,521.447,36.080581,64.844403,17698898B86175881575923,Khwaja Sabz Posh,point_in_polygon,spatial_capital_in_polygon
+AFG.029.004,AF2904,Almar,المار,AFG.029,Faryab,1454.967,35.84773,64.532165,17698898B15834343688253,Almar,point_in_polygon,exact_name_and_spatial
+AFG.029.005,AF2905,Bilcheragh,بلچراغ,AFG.029,Faryab,1020.43,35.838771,65.227485,17698898B99148698827275,Bilchiragh,point_in_polygon,spatial_capital_in_polygon
+AFG.029.006,AF2906,Shirin Tagab,شرین تگاب,AFG.029,Faryab,1298.904,36.28687,64.873844,17698898B36085950129723,Shirin Tagab,point_in_polygon,exact_name_and_spatial
+AFG.029.007,AF2907,Qaisar,قیصار,AFG.029,Faryab,1511.167,35.688975,64.293359,17698898B12348234721190,Qaysar,point_in_polygon,exact_name_and_spatial
+AFG.029.008,AF2908,Garziwan,گرزیوان,AFG.029,Faryab,1832.493,35.711943,65.225569,17698898B36180835815829,Gurziwan,point_in_polygon,spatial_capital_in_polygon
+AFG.029.009,AF2909,Dawlat Abad,دولت آباد,AFG.029,Faryab,2659.38,36.421476,64.900535,17698898B78823885330812,Dawlatabad,point_in_polygon,spatial_capital_in_polygon
+AFG.029.010,AF2910,Kohistan,کوهستان,AFG.029,Faryab,1703.371,35.380456,64.754917,17698898B67216790829009,Kohistan,point_in_polygon,exact_name_and_spatial
+AFG.029.011,AF2911,Qaramqul,قرم قل,AFG.029,Faryab,1079.244,36.860878,65.062172,17698898B29599265384553,Qaramqol,point_in_polygon,spatial_capital_in_polygon
+AFG.029.012,AF2912,Qurghan,قرغان,AFG.029,Faryab,814.309,36.91712,65.09378,17698898B72434564939727,Andkhoy,point_in_polygon,spatial_capital_in_polygon
+AFG.029.013,AF2913,Andkhoy,اندخوی,AFG.029,Faryab,366.052,36.94652,65.13035,17698898B72434564939727,Andkhoy,point_in_polygon,exact_name_and_spatial
+AFG.029.014,AF2914,Khan-e-Char Bagh,خان چهارباغ,AFG.029,Faryab,938.615,37.001845,65.225561,17698898B58243827416032,Khani Chahar Bagh,point_in_polygon,spatial_capital_in_polygon
+AFG.029.015,AF2915,Khawaja Musa,خواجه موسی,AFG.029,Faryab,1177.15,36.043895,64.677,17698898B54717162176823,Pashtun Kot,point_in_polygon,spatial_capital_in_polygon
+AFG.029.016,AF2916,Khaibar,خیبر,AFG.029,Faryab,760.181,35.597484,64.547,17698898B12348234721190,Qaysar,point_in_polygon,v04_split_inside_gb_polygon
+AFG.029.017,AF2917,Chehel Gazi,چهل گزی,AFG.029,Faryab,774.447,35.742425,64.006,17698898B12348234721190,Qaysar,point_in_polygon,v04_split_inside_gb_polygon
+AFG.029.018,AF2918,Bandar,بندر,AFG.029,Faryab,862.992,35.35168,64.581,17698898B67216790829009,Kohistan,point_in_polygon,v04_split_inside_gb_polygon
+AFG.029.019,AF2919,Ferdows,فردوس,AFG.029,Faryab,618.757,35.920063,65.029026,17698898B54717162176823,Pashtun Kot,point_in_polygon,v04_split_inside_gb_polygon
+AFG.030.001,AF3001,Lashkargah,لشکرگاه,AFG.030,Helmand,1711.523,31.584923,64.359304,17698898B167183806480,Lashkar Gah,point_in_polygon,spatial_capital_in_polygon
+AFG.030.002,AF3002,Nad-e-Ali,نادعلی,AFG.030,Helmand,2970.131,31.638343,64.238371,17698898B93501902948280,Nad Ali,point_in_polygon,spatial_capital_in_polygon
+AFG.030.003,AF3003,Nawa,ناوه,AFG.030,Helmand,624.577,31.389738,64.324309,17698898B23236612264479,Nawa-I- Barak Zayi,point_in_polygon,spatial_capital_in_polygon
+AFG.030.004,AF3004,Gereshk,گرشک,AFG.030,Helmand,663.415,31.820713,64.571879,17698898B22352554505248,Nahri Sarraj,point_in_polygon,spatial_capital_in_polygon
+AFG.030.005,AF3005,Washir,واشیر,AFG.030,Helmand,4662.138,32.251924,63.853396,17698898B86762050859643,Washer,point_in_polygon,spatial_capital_in_polygon
+AFG.030.006,AF3006,Garmser,گرم سیر,AFG.030,Helmand,9777.584,31.147216,64.191753,17698898B34482796057231,Garmser,point_in_polygon,exact_name_and_spatial
+AFG.030.007,AF3007,Nawzad,نوزاد,AFG.030,Helmand,5308.101,32.401793,64.465796,17698898B96274707297205,Naw Zad,point_in_polygon,spatial_capital_in_polygon
+AFG.030.008,AF3008,Sangin,سنگین,AFG.030,Helmand,515.234,32.07524,64.834246,17698898B63216716382211,Sangin,point_in_polygon,exact_name_and_spatial
+AFG.030.009,AF3009,Musa Qala,موسی قلعه,AFG.030,Helmand,1244.172,32.353296,64.771737,17698898B14674073600616,Musa Qala,point_in_polygon,exact_name_and_spatial
+AFG.030.010,AF3010,Kajaki,کجکی,AFG.030,Helmand,2160.637,32.323152,65.104383,17698898B29414773205721,Kajaki,point_in_polygon,exact_name_and_spatial
+AFG.030.011,AF3011,Khanshin,خانشین,AFG.030,Helmand,7060.037,30.554381,63.785957,17698898B2508287101636,Reg(Khanshin),point_in_polygon,spatial_capital_in_polygon
+AFG.030.012,AF3012,Baghran,باغران,AFG.030,Helmand,2326.525,33.070018,65.089079,17698898B34489246879191,Baghran,point_in_polygon,exact_name_and_spatial
+AFG.030.013,AF3013,Disho,دیشو,AFG.030,Helmand,2953.573,30.434326,63.309739,17698898B25309519003719,Dishu,point_in_polygon,spatial_capital_in_polygon
+AFG.030.014,AF3014,Nahr-e-Saraj,نهرسراج,AFG.030,Helmand,463.964,31.672583,64.60734,17698898B22352554505248,Nahri Sarraj,point_in_polygon,v04_split_inside_gb_polygon
+AFG.030.015,AF3015,Babaji,باباجی,AFG.030,Helmand,725.497,31.779911,64.467865,17698898B22352554505248,Nahri Sarraj,point_in_polygon,v04_split_inside_gb_polygon
+AFG.030.016,AF3016,Bughni,بغنی,AFG.030,Helmand,866.841,32.751833,64.979447,17698898B34489246879191,Baghran,point_in_polygon,v04_split_inside_gb_polygon
+AFG.030.017,AF3017,Bahramcha,بهرامچه,AFG.030,Helmand,13220.151,29.4302,64.01189,17698898B2508287101636,Reg(Khanshin),point_in_polygon,v04_split_inside_gb_polygon
+AFG.030.018,AF3018,Marja,مارجه,AFG.030,Helmand,2873.112,31.543381,64.081918,17698898B93501902948280,Nad Ali,point_in_polygon,v04_split_inside_gb_polygon
+AFG.030.019,AF3019,Nawahmesh,ناوهمیش,AFG.030,Helmand,666.198,33.393883,65.544643,17698898B11793530317199,Kajran,point_in_polygon,v04_split_inside_gb_polygon
+AFG.031.001,AF3101,Qala-e Naw,قلعه نو,AFG.031,Badghis,724.992,34.987451,63.127462,17698898B11614254206376,Qala-I- Naw,point_in_polygon,spatial_capital_in_polygon
+AFG.031.002,AF3102,Abkamari,آب کمری,AFG.031,Badghis,1555.929,34.90959,63.027707,17698898B73770643817409,Ab Kamari,point_in_polygon,spatial_capital_in_polygon
+AFG.031.003,AF3103,Muqur,مقر,AFG.031,Badghis,498.757,35.080021,63.270958,17698898B64553162233341,Muqur,point_in_polygon,exact_name_and_spatial
+AFG.031.004,AF3104,Qades,قادیس,AFG.031,Badghis,2962.616,34.80409,63.438878,17698898B6337453827047,Qadis,point_in_polygon,spatial_capital_in_polygon
+AFG.031.005,AF3105,Bala Murghab,بالامرغاب,AFG.031,Badghis,2742.035,35.585037,63.336557,17698898B57091539838302,Bala Murghab,point_in_polygon,exact_name_and_spatial
+AFG.031.006,AF3106,Jawand,جوند,AFG.031,Badghis,3734.582,35.06776,64.138438,17698898B43817755523450,Jawand,point_in_polygon,exact_name_and_spatial
+AFG.031.007,AF3107,Ghormach,غورماچ,AFG.031,Badghis,1625.894,35.72944,63.783548,17698898B84996327477794,Ghormach,point_in_polygon,exact_name_and_spatial
+AFG.031.008,AF3108,Darah-e-Bom,دره بوم,AFG.031,Badghis,1432.655,35.267233,63.476,17698898B57091539838302,Bala Murghab,point_in_polygon,v04_split_inside_gb_polygon
+AFG.031.009,AF3109,Sang-e-Atash,سنگ آتش,AFG.031,Badghis,938.155,35.249025,63.002731,17698898B64553162233341,Muqur,point_in_polygon,v04_split_inside_gb_polygon
+AFG.031.010,AF3110,Tagab Alam,تگاب عالم,AFG.031,Badghis,1847.812,35.20203,63.840061,17698898B43817755523450,Jawand,point_in_polygon,v04_split_inside_gb_polygon
+AFG.032.001,AF3201,Herat,هرات,AFG.032,Herat,241.291,34.350188,62.216324,17698898B52348915786714,Hirat,point_in_polygon,spatial_capital_in_polygon
+AFG.032.002,AF3202,Injil,انجیل,AFG.032,Herat,895.058,34.313338,62.217046,17698898B52348915786714,Hirat,point_in_polygon,v04_split_inside_gb_polygon
+AFG.032.003,AF3203,Guzara,گذره,AFG.032,Herat,2453.454,34.243109,62.219706,17698898B41376487693068,Guzara,point_in_polygon,exact_name_and_spatial
+AFG.032.004,AF3204,Karukh,کرُخ,AFG.032,Herat,2125.003,34.494321,62.58969,17698898B76505255120202,Karukh,point_in_polygon,exact_name_and_spatial
+AFG.032.005,AF3205,Zindajan,زنده جان,AFG.032,Herat,2542.766,34.336239,61.767927,17698898B40667895693210,"Zanda  Jan
+",point_in_polygon,spatial_capital_in_polygon
+AFG.032.006,AF3206,Pashtun Zarghun,پښتون زرغون,AFG.032,Herat,2195.755,34.227711,62.688884,17698898B48568225140824,Pashtun Zarghun,point_in_polygon,exact_name_and_spatial
+AFG.032.007,AF3207,Kushk,کُشک,AFG.032,Herat,2950.117,34.791692,62.128813,17698898B82675281335003,Koshk,point_in_polygon,spatial_capital_in_polygon
+AFG.032.008,AF3208,Gulran,گلران,AFG.032,Herat,5536.614,34.93884,61.776286,17698898B98443198567384,Gulran,point_in_polygon,exact_name_and_spatial
+AFG.032.009,AF3209,Adraskan,ادرسکن,AFG.032,Herat,8136.646,33.661955,62.27052,17698898B23166050371692,Adraskan,point_in_polygon,exact_name_and_spatial
+AFG.032.010,AF3210,Kushk-e-Kohna,کُشک کهنه,AFG.032,Herat,1734.324,34.850551,62.561515,17698898B84066352785355,Koshki Kohna,point_in_polygon,spatial_capital_in_polygon
+AFG.032.011,AF3211,Ghoryan,غوریان,AFG.032,Herat,7867.175,34.346619,61.489701,17698898B30811011988841,Ghoryan,point_in_polygon,exact_name_and_spatial
+AFG.032.012,AF3212,Obe,اوبه,AFG.032,Herat,2427.188,34.370477,63.172586,17698898B82424005626981,Obe,point_in_polygon,exact_name_and_spatial
+AFG.032.013,AF3213,Kohsan,کوهسان,AFG.032,Herat,2673.901,34.662018,61.202065,17698898B88962028797570,Kohsan,point_in_polygon,exact_name_and_spatial
+AFG.032.014,AF3214,Shindand,شیندند,AFG.032,Herat,321.901,33.305488,62.159157,17698898B23157226416647,Shindand,point_in_polygon,exact_name_and_spatial
+AFG.032.015,AF3215,Farsi,فرسی,AFG.032,Herat,2197.172,33.789513,63.270111,17698898B70680099642368,Farsi,point_in_polygon,exact_name_and_spatial
+AFG.032.016,AF3216,Chesht-e-Sharif,چشت شریف,AFG.032,Herat,1623.712,34.337065,63.740403,17698898B84127122841675,Chishti Sharif,point_in_polygon,spatial_capital_in_polygon
+AFG.032.017,AF3217,Zerekoh,زیرکوه,AFG.032,Herat,1328.938,33.209489,62.179892,17698898B23157226416647,Shindand,point_in_polygon,v04_split_inside_gb_polygon
+AFG.032.018,AF3218,Pusht-e-koh,پشت کوه,AFG.032,Herat,10333.545,33.290339,61.925257,17698898B23157226416647,Shindand,point_in_polygon,v04_split_inside_gb_polygon
+AFG.032.019,AF3219,Kohezor,کوه زور,AFG.032,Herat,3182.092,33.116085,62.491599,17698898B23157226416647,Shindand,point_in_polygon,v04_split_inside_gb_polygon
+AFG.032.020,AF3220,Zawal,زاول,AFG.032,Herat,589.95,33.342061,62.324504,17698898B23157226416647,Shindand,point_in_polygon,v04_split_inside_gb_polygon
+AFG.033.001,AF3301,Farah,فراه,AFG.033,Farah,3589.375,32.384184,62.122651,17698898B12847742424468,Farah,point_in_polygon,exact_name_and_spatial
+AFG.033.002,AF3302,Pushterod,پُشت رود,AFG.033,Farah,321.953,32.495909,62.138869,17698898B71599149457148,Pusht Rod,point_in_polygon,spatial_capital_in_polygon
+AFG.033.003,AF3303,Khak-e-Safid,خاک سفید,AFG.033,Farah,1953.845,32.645932,62.094973,17698898B43056583417710,Khaki Safed,point_in_polygon,spatial_capital_in_polygon
+AFG.033.004,AF3304,Qalah-e-Kah,قلعه کاه,AFG.033,Farah,4475.083,32.304052,61.515306,17698898B70788174101538,Qala Ka,point_in_polygon,spatial_capital_in_polygon
+AFG.033.005,AF3305,Shebkoh,شیب کوه,AFG.033,Farah,2936.437,32.131355,61.61641,17698898B4337459540017,Shib Koh,point_in_polygon,spatial_capital_in_polygon
+AFG.033.006,AF3306,Bala Bulok,بالا بلوک,AFG.033,Farah,1519.854,32.621536,62.502129,17698898B60738219309416,Bala Buluk,point_in_polygon,spatial_capital_in_polygon
+AFG.033.007,AF3307,Anar Dara,انار دره,AFG.033,Farah,1702.954,32.77019,61.658637,17698898B63284847438017,Anar Dara,point_in_polygon,exact_name_and_spatial
+AFG.033.008,AF3308,Bakwa,بکواه,AFG.033,Farah,2374.796,32.237575,62.94497,17698898B63900733266218,Bakwa,point_in_polygon,exact_name_and_spatial
+AFG.033.009,AF3309,Lash-e-Juwayn,لاش جوین,AFG.033,Farah,5330.13,31.717409,61.619681,17698898B12487072568653,Lash Wa Juwayn,point_in_polygon,spatial_capital_in_polygon
+AFG.033.010,AF3310,Gulistan,گُلستان,AFG.033,Farah,4457.885,32.6127,63.659751,17698898B61842936481586,Gulistan,point_in_polygon,exact_name_and_spatial
+AFG.033.011,AF3311,Purchaman,پُرچمن,AFG.033,Farah,5852.903,33.139125,63.854038,17698898B41043106697334,Pur Chaman,point_in_polygon,spatial_capital_in_polygon
+AFG.033.012,AF3312,Farahrod,فراه رود,AFG.033,Farah,6444.181,32.74977,62.599163,17698898B60738219309416,Bala Buluk,point_in_polygon,v04_split_inside_gb_polygon
+AFG.034.001,AF3401,Zaranj,زرنج,AFG.034,Nimroz,1716.496,30.960982,61.860832,17698898B39156943056373,Zaranj,point_in_polygon,exact_name_and_spatial
+AFG.034.002,AF3402,Kang,کنگ,AFG.034,Nimroz,893.449,31.168856,61.820632,17698898B66712247557735,Kang,point_in_polygon,exact_name_and_spatial
+AFG.034.003,AF3403,Chakhansur,چخانسور,AFG.034,Nimroz,8863.013,31.176316,62.065992,17698898B69274941627579,Chakhansur,point_in_polygon,exact_name_and_spatial
+AFG.034.004,AF3404,Chahar Burjak,چهاربرجک,AFG.034,Nimroz,20633.6,30.279958,62.059289,17698898B34314103911118,Chahar Burjak,point_in_polygon,exact_name_and_spatial
+AFG.034.005,AF3405,Khashrod,خاشرود,AFG.034,Nimroz,6170.505,31.453545,62.631616,17698898B58844392220215,Khash Rod,point_in_polygon,spatial_capital_in_polygon
+AFG.034.006,AF3406,Delaram,دلارام,AFG.034,Nimroz,1849.212,32.164463,63.423993,17698898B58844392220215,Khash Rod,point_in_polygon,v04_split_inside_gb_polygon

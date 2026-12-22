@@ -1,5 +1,5 @@
--- Awesome Afghanistan Datasets v3.0 — Production Normalized Relational Schema
--- Compatible with SQLite 3.35+ and DuckDB (via build_database.py mirror)
+-- Awesome Afghanistan Datasets v5.0.0 — Production Normalized Relational Schema
+-- Compatible with SQLite 3.35+ and DuckDB 2.0 (36 user tables + 6 views; no sqlite_% leakage)
 PRAGMA foreign_keys = ON;
 
 -- 1. Licenses Registry
@@ -563,4 +563,24 @@ JOIN time_dimensions t ON o.time_id = t.time_id
 WHERE o.dataset_id = 'AFG-03-WFP-FOOD-PRICES'
 GROUP BY i.indicator_name, t.year
 ORDER BY i.indicator_name, t.year;
+
+-- View 6: Experimental Infrastructure Coverage Proxy (Unweighted Prototype — NOT a Commercial/Investment Index)
+CREATE VIEW IF NOT EXISTS v_experimental_infrastructure_coverage AS
+SELECT
+    p.pcode,
+    p.province_en,
+    p.province_fa,
+    p.health_facilities,
+    p.education_facilities,
+    p.airports_count,
+    p.earthquakes_total,
+    ROUND(
+        (p.airports_count * 12.0) +
+        (p.health_facilities * 1.5) +
+        (p.education_facilities * 0.25) -
+        (CASE WHEN p.earthquakes_total > 500 THEN 15.0 WHEN p.earthquakes_total > 100 THEN 5.0 ELSE 0.0 END),
+        2
+    ) AS infrastructure_score
+FROM v_province_profile p
+ORDER BY infrastructure_score DESC;
 

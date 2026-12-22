@@ -170,7 +170,7 @@
     },
     "/datasets.json": {
       "get": {
-        "summary": "Complete 189-dataset metadata catalogue with licensing & verification statuses",
+        "summary": "Complete 191-dataset metadata catalogue with licensing & verification statuses",
         "responses": {
           "200": {
             "description": "Successful JSON response envelope",

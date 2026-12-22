@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this dataset or relational database in your research, software, or AI models, please cite it as below."
-title: "Awesome Afghanistan Datasets v3.0: Normalized Multi-Domain Open Database (SQLite & DuckDB)"
-version: "3.0.0"
-date-released: "2026-12-20"
+title: "Awesome Afghanistan Datasets v5.0.0: Normalized Multi-Domain Open Database (SQLite & DuckDB)"
+version: "5.0.0"
+date-released: "2026-12-21"
 license: "MIT"
 keywords:
   - afghanistan
@@ -19,9 +19,11 @@ authors:
   - family-names: "Mosavi"
     given-names: "Syed Hadi"
 abstract: >-
-  A production-ready, normalized 19-table relational database (SQLite and DuckDB)
-  and open-data repository for Afghanistan (ISO3: AFG), unifying 28,824 typed
-  observations across six domains (Geography & Infrastructure; Health, Education &
-  Humanitarian; Agriculture, Environment & Climate; Dari/Pashto Languages & AI;
-  History, Culture & Sports; Demographics, Economy & Finance) with full provenance,
-  SHA-256 verification, and licensing metadata.
+  A production-ready, normalized 36-user-table and 6-view relational database
+  (SQLite and DuckDB 2.0) and open-data platform for Afghanistan (ISO3: AFG),
+  unifying 191 catalogued datasets and 64,839 typed observations across six
+  domains (Geography & Infrastructure; Health, Education & Humanitarian;
+  Agriculture, Environment & Climate; Dari/Pashto Languages & AI; History,
+  Culture & Sports; Demographics, Economy & Finance) with 100% provenance and
+  quality-check coverage, zero primary duplicate keys, OCHA COD-AB v04 to
+  geoBoundaries spatial crosswalk, and SHA-256 verification.

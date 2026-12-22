@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Awesome Afghanistan Datasets — Free Open Database (SQLite, DuckDB, GeoJSON &amp; REST API)</title>
-  <meta name="description" content="Explore 191 verified Afghanistan open datasets in a normalized 37-table SQLite &amp; DuckDB database: 34 provinces GeoJSON, 64,839 observations, 10,393 USGS earthquakes, 47,050 places, 4,097 hospitals &amp; schools, UN WPP 2024, IMF WEO, Dari/Pashto NLP &amp; free zero-auth JSON API." />
+  <meta name="description" content="Explore 191 verified Afghanistan open datasets in a normalized 36-table, 6-view SQLite &amp; DuckDB database: 34 provinces GeoJSON, 64,839 observations, 10,393 USGS earthquakes, 47,050 places, 4,097 hospitals &amp; schools, UN WPP 2024, IMF WEO, Dari/Pashto NLP &amp; free zero-auth JSON API." />
   <meta name="keywords" content="Afghanistan dataset, Afghanistan open data, Afghanistan SQLite database, Afghanistan DuckDB, Afghanistan provinces GeoJSON, Afghanistan API, Dari Pashto NLP corpus, UN WPP 2024 Afghanistan, IMF WEO Afghanistan, USGS Afghanistan earthquakes, دیتاست افغانستان, پایگاه داده افغانستان, نقشه ۳۴ ولایت افغانستان, د افغانستان ډیټابیس" />
   <meta name="author" content="Syed Hadi Mosavi" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -13,7 +13,7 @@
   <!-- OpenGraph (LinkedIn, Facebook, Telegram, Discord, WhatsApp rich preview) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Awesome Afghanistan Datasets" />
-  <meta property="og:title" content="Awesome Afghanistan Datasets — 37-Table Open Database, Interactive Map &amp; Free REST API" />
+  <meta property="og:title" content="Awesome Afghanistan Datasets v5.0.0 — 36-Table, 6-View Open Database, Interactive Map &amp; Free REST API" />
   <meta property="og:description" content="64,839 verified observations, 34-province interactive map, 10,393 earthquakes, 4,097 hospitals &amp; schools, 1,715 Brown University publications, Dari/Pashto NLP &amp; in-browser SQLite Playground." />
   <meta property="og:url" content="https://sadat113.github.io/awesome-afghanistan-datasets/" />
   <meta property="og:image" content="https://sadat113.github.io/awesome-afghanistan-datasets/assets/kabul-skyline-snow.jpg" />
@@ -22,7 +22,7 @@
   <!-- Twitter / X Large Summary Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Awesome Afghanistan Datasets — Free SQLite, DuckDB &amp; REST API" />
-  <meta name="twitter:description" content="Normalized 37-table Afghanistan open database: 34 provinces, 64,839 observations, 10,393 USGS earthquakes, UN WPP 2024, IMF WEO, Dari/Pashto NLP &amp; live SQL playground." />
+  <meta name="twitter:description" content="Normalized 36-table, 6-view Afghanistan open database: 34 provinces, 191 datasets, 64,839 observations, 10,393 USGS earthquakes, UN WPP 2024, IMF WEO, Dari/Pashto NLP &amp; live SQL playground." />
   <meta name="twitter:image" content="https://sadat113.github.io/awesome-afghanistan-datasets/assets/kabul-skyline-snow.jpg" />
 
   <!-- Google Dataset Search Structured Data (schema.org/Dataset) -->
@@ -32,10 +32,10 @@
     "@type": "Dataset",
     "name": "Awesome Afghanistan Datasets (SQLite, DuckDB & REST API)",
     "alternateName": ["پایگاه داده جامع افغانستان", "Afghanistan Open Data Platform"],
-    "description": "Production-ready, normalized 37-table relational database (SQLite and DuckDB 2.0) and zero-auth Static REST JSON API unifying 191 datasets and 64,839 typed observations for Afghanistan (ISO3: AFG) across Geography, Health, Education, Climate, Agriculture, Dari/Pashto NLP, Culture, History, Academic Research, and Macroeconomics.",
+    "description": "Production-ready, normalized 36-user-table and 6-view relational database (SQLite and DuckDB 2.0) and zero-auth Static REST JSON API unifying 191 datasets and 64,839 typed observations for Afghanistan (ISO3: AFG) across Geography, Health, Education, Climate, Agriculture, Dari/Pashto NLP, Culture, History, Academic Research, and Macroeconomics.",
     "url": "https://sadat113.github.io/awesome-afghanistan-datasets/",
     "sameAs": "https://github.com/sadat113/awesome-afghanistan-datasets",
-    "version": "5.3.0",
+    "version": "5.0.0",
     "isAccessibleForFree": true,
     "license": "https://opensource.org/licenses/MIT",
     "keywords": ["Afghanistan", "Open Data", "SQLite", "DuckDB", "GeoJSON", "Provinces", "UN WPP 2024", "IMF WEO", "USGS Earthquakes", "NASA POWER", "WFP Food Prices", "Dari NLP", "Pashto NLP", "REST API"],
@@ -191,7 +191,7 @@
             </div>
             <div>
               <div class="font-display font-bold text-white text-sm leading-tight" data-i18n="brand">Afghanistan Data</div>
-              <div class="text-[11px] text-[#d4af37] font-semibold tracking-wide uppercase mt-0.5">Platform v4.0</div>
+              <div class="text-[11px] text-[#d4af37] font-semibold tracking-wide uppercase mt-0.5">Platform v5.0.0</div>
             </div>
           </div>
           <button id="lang-toggle" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-[#d4af37]/40 text-xs font-semibold text-[#f3d46b] transition">دری / فا</button>
@@ -221,7 +221,7 @@
           <button class="nav-item" data-tab="catalogue">
             <svg class="w-4 h-4 text-[#ef4444] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
             <span data-i18n="nav_catalogue">Dataset Catalogue</span>
-            <span class="ms-auto text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200 tabular" id="badge-cat">189</span>
+            <span class="ms-auto text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200 tabular" id="badge-cat">191</span>
           </button>
           <button class="nav-item" data-tab="sql">
             <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
@@ -238,10 +238,10 @@
         <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
           <div class="flex items-center gap-2 text-xs font-medium text-emerald-400">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-i18n="status_ok">28 Tables + 5 SQL Views</span>
+            <span data-i18n="status_ok">36 Tables + 6 SQL Views</span>
           </div>
           <div class="text-[11px] text-slate-400">SQLite + DuckDB 2.0 · 0 FK Errors</div>
-          <div class="text-[11px] text-slate-400">64,839 Obs · 10,393 Earthquakes</div>
+          <div class="text-[11px] text-slate-400">191 Datasets · 64,839 Obs</div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <a href="https://github.com/sadat113/awesome-afghanistan-datasets" target="_blank" class="text-center py-2 text-xs font-medium rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">GitHub</a>
@@ -259,7 +259,7 @@
             <div class="w-8 h-8 rounded-lg overflow-hidden border border-[#d4af37]/50 flex">
               <div class="w-1/3 bg-[#090a0d]"></div><div class="w-1/3 bg-[#d92626]"></div><div class="w-1/3 bg-[#059669]"></div>
             </div>
-            <div class="font-display font-bold text-sm text-white">Afghanistan Data v4.0</div>
+            <div class="font-display font-bold text-sm text-white">Afghanistan Data v5.0.0</div>
           </div>
           <button id="lang-toggle-mob" class="px-2.5 py-1 rounded-lg bg-white/5 border border-[#d4af37]/40 text-xs text-[#f3d46b]">دری / فا</button>
         </div>
@@ -287,10 +287,10 @@
                 <span data-i18n="hero_badge">ISO3: AFG · National &amp; Subnational Open Data Platform</span>
               </div>
               <h1 class="font-display text-2xl md:text-4xl font-extrabold tracking-tight text-white">
-                <span data-i18n="hero_title">Awesome Afghanistan Datasets</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ef4444] via-[#d4af37] to-[#10b981]">v4.0</span>
+                <span data-i18n="hero_title">Awesome Afghanistan Datasets</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ef4444] via-[#d4af37] to-[#10b981]">v5.0.0</span>
               </h1>
               <p class="text-sm md:text-base text-slate-300 leading-relaxed" data-i18n="hero_desc">
-                28 normalized SQL tables &amp; 5 analytical views uniting 64,839 observations, 10,393 USGS earthquakes, 47,050 gazetteer places, 4,097 health &amp; education facilities, 8,391 cultural figures &amp; 34-province climate series.
+                36 normalized SQL tables &amp; 6 analytical views uniting 191 datasets, 64,839 observations, 10,393 USGS earthquakes, 47,050 gazetteer places, 4,097 health &amp; education facilities, 1,715 academic publications &amp; 34-province climate series.
               </p>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
@@ -508,7 +508,7 @@
         <!-- TAB 6: Catalogue -->
         <section id="tab-catalogue" class="tab-panel panel-anim hidden space-y-4">
           <div class="card rounded-2xl p-4 flex flex-wrap gap-3 items-center">
-            <input id="cat-search" type="text" placeholder="Search 189 datasets by title, publisher, category, or ID..." class="flex-1 min-w-[240px] bg-[#080a0f] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500" />
+            <input id="cat-search" type="text" placeholder="Search 191 datasets by title, publisher, category, or ID..." class="flex-1 min-w-[240px] bg-[#080a0f] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500" />
             <select id="cat-domain" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
               <option value="ALL">All 6 Domains</option>
               <option value="AFG-01">AFG-01 Geography &amp; Hazards</option>
@@ -534,13 +534,13 @@
           <div class="card rounded-2xl p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 class="font-display text-lg font-bold text-white">In-Browser SQLite v4.0 Playground (WebAssembly)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Query all 28 tables &amp; 5 SQL views directly in your browser — zero server required</p>
+                <h2 class="font-display text-lg font-bold text-white">In-Browser SQLite v5.0.0 Playground (WebAssembly)</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Query all 36 user tables &amp; 6 SQL views directly in your browser — zero server required</p>
               </div>
-              <button id="btn-load-db" class="px-4 py-2.5 rounded-xl btn-primary text-sm">Load SQLite v4.0 DB</button>
+              <button id="btn-load-db" class="px-4 py-2.5 rounded-xl btn-primary text-sm">Load SQLite v5.0.0 DB</button>
             </div>
             <div id="sql-status" class="text-xs px-3.5 py-2 rounded-lg bg-[#d4af37]/10 border border-[#d4af37]/25 text-[#f3d46b]">
-              Click "Load SQLite v4.0 DB" to initialize the WebAssembly SQLite engine.
+              Click "Load SQLite v5.0.0 DB" to initialize the WebAssembly SQLite engine.
             </div>
             <div class="flex flex-wrap gap-2">
               <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" data-q="SELECT province_en, province_fa, health_facilities, education_facilities, airports_count, earthquakes_total, max_earthquake_mag FROM v_province_profile ORDER BY education_facilities DESC;">34-Province Profile View</button>
@@ -619,7 +619,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         </section>
 
         <footer class="pt-6 pb-4 text-center text-xs text-slate-500 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <span>Awesome Afghanistan Datasets v4.0.0 · Engineered by <strong class="text-slate-300">Syed Hadi Mosavi</strong></span>
+          <span>Awesome Afghanistan Datasets v5.0.0 · Engineered by <strong class="text-slate-300">Syed Hadi Mosavi</strong></span>
           <span>MIT Code License · Upstream Open Data Licenses Preserved</span>
         </footer>
       </main>
@@ -631,10 +631,10 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       en: {
         brand: "Afghanistan Data", nav_overview: "Executive Overview", nav_geo: "34-Province Map & Risk",
         nav_macro: "Demographics & Macro", nav_climate: "34-Province Climate & WFP", nav_culture: "Culture, Heritage & NLP",
-        nav_catalogue: "Dataset Catalogue", nav_sql: "SQLite WASM Playground", nav_dev: "Developers & API Hub", status_ok: "28 Tables + 5 SQL Views",
+        nav_catalogue: "Dataset Catalogue", nav_sql: "SQLite WASM Playground", nav_dev: "Developers & API Hub", status_ok: "36 Tables + 6 SQL Views",
         hero_badge: "ISO3: AFG · National & Subnational Open Data Platform",
         hero_title: "Awesome Afghanistan Datasets",
-        hero_desc: "28 normalized SQL tables & 5 analytical views uniting 64,839 observations, 10,393 USGS earthquakes, 47,050 gazetteer places, 4,097 health & education facilities, 8,391 cultural figures & 34-province climate series.",
+        hero_desc: "36 normalized SQL tables & 6 analytical views uniting 191 datasets, 64,839 observations, 10,393 USGS earthquakes, 47,050 gazetteer places, 4,097 health & education facilities, 1,715 academic publications & 34-province climate series.",
         cta_map: "Explore 34 Provinces", cta_sql: "SQL Playground",
         ov_domains: "6-Domain Open Data Coverage", ov_domains_sub: "Catalogued records vs. verified local raw & processed payloads",
         ov_status: "Observation Provenance Split", ov_prov_table: "34-Province Subnational Intelligence Matrix",
@@ -644,10 +644,10 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       fa: {
         brand: "دیتابیس ملی افغانستان", nav_overview: "نمای کلی اجرایی", nav_geo: "نقشه ۳۴ ولایت و زلزله",
         nav_macro: "جمعیت و اقتصاد کلان", nav_climate: "اقلیم ۳۴ ولایت و قیمت غذا", nav_culture: "فرهنگ، میراث و NLP",
-        nav_catalogue: "کاتالوگ دیتاست‌ها", nav_sql: "محیط کوئری SQL زنده", nav_dev: "مستندات API و SDK", status_ok: "۲۸ جدول + ۵ ویو تحلیلی",
+        nav_catalogue: "کاتالوگ دیتاست‌ها", nav_sql: "محیط کوئری SQL زنده", nav_dev: "مستندات API و SDK", status_ok: "۳۶ جدول + ۶ ویو تحلیلی",
         hero_badge: "ISO3: AFG · مرجع ملی و ولایتی داده‌های باز افغانستان",
         hero_title: "پایگاه داده جامع افغانستان",
-        hero_desc: "۲۸ جدول نرمال‌سازی‌شده و ۵ ویو SQL شامل ۶۴٬۸۳۹ مشاهده آماری، ۱۰٬۳۹۳ زلزله تاریخی USGS، ۴۷٬۰۵۰ مکان جغرافیایی، ۴٬۰۹۷ مرکز درمانی و آموزشی، ۸٬۳۹۱ چهره فرهنگی و سری اقلیمی هر ۳۴ ولایت.",
+        hero_desc: "۳۶ جدول نرمال‌سازی‌شده و ۶ ویو SQL شامل ۱۹۱ دیتاست، ۶۴٬۸۳۹ مشاهده آماری، ۱۰٬۳۹۳ زلزله تاریخی USGS، ۴۷٬۰۵۰ مکان جغرافیایی، ۴٬۰۹۷ مرکز درمانی و آموزشی، ۱٬۷۱۵ پژوهش دانشگاهی و سری اقلیمی هر ۳۴ ولایت.",
         cta_map: "مشاهده نقشه ۳۴ ولایت", cta_sql: "اجرای کوئری SQL",
         ov_domains: "پوشش داده‌های باز در ۶ حوزه اصلی", ov_domains_sub: "مقایسه رکوردهای کاتالوگ با فایل‌های خام و پردازش‌شده واقعی",
         ov_status: "تفکیک وضعیت مشاهدات آماری", ov_prov_table: "جدول هوشمند ۳۴ ولایت افغانستان",
@@ -1142,14 +1142,19 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           <div class="card rounded-2xl overflow-x-auto max-h-[520px]"><table class="w-full text-start text-xs"><thead class="text-slate-400 uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Title</th><th class="p-3">Author</th><th class="p-3">Date</th><th class="p-3">Topics</th><th class="p-3">DOI / Link</th></tr></thead><tbody>` +
           rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 font-medium text-white">${r.title}</td><td class="p-3 text-slate-300">${r.author || '—'}</td><td class="p-3 font-mono text-slate-400 whitespace-nowrap">${r.date_of_pub || '—'}</td><td class="p-3 text-[#f3d46b]">${(r.topics || '').slice(0, 60)}</td><td class="p-3 whitespace-nowrap">${r.doi_or_link ? `<a href="${r.doi_or_link}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 font-mono">Open ↗</a>` : '—'}</td></tr>`).join('') + `</tbody></table></div>`;
       } else if (activeCultureSub === 'bios') {
-        const rows = (DATA.afghan_bios || []).filter(b => !q || (b.name || '').toLowerCase().includes(q) || (b.short_note || '').toLowerCase().includes(q));
         box.innerHTML = `
-          <div class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-slate-200">Official Reference: <strong class="text-[#f3d46b]">Afghan Biographies (afghan-bios.info)</strong> — Public Directory Metadata Index</span>
-            <a href="https://www.afghan-bios.info/index.php/database" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg btn-primary text-xs">Visit Afghan-Bios ↗</a>
-          </div>
-          <div class="card rounded-2xl overflow-x-auto max-h-[520px]"><table class="w-full text-start text-xs"><thead class="text-slate-400 uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Name</th><th class="p-3">Role / Note</th><th class="p-3">Last Updated</th><th class="p-3">Profile</th></tr></thead><tbody>` +
-          rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 font-medium text-white">${r.name}</td><td class="p-3 text-slate-300">${r.short_note || r.role_function || '—'}</td><td class="p-3 font-mono text-slate-400 whitespace-nowrap">${r.last_modified || '—'}</td><td class="p-3 whitespace-nowrap"><a href="${r.profile_url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 font-mono">Profile ↗</a></td></tr>`).join('') + `</tbody></table></div>`;
+          <div class="card rounded-2xl p-6 space-y-3 border border-[#d4af37]/30">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f3d46b] mb-2">Reference-Only · REVIEW-REQUIRED</span>
+                <h3 class="font-display font-bold text-base text-white">Afghan Biographies (afghan-bios.info)</h3>
+              </div>
+              <a href="https://www.afghan-bios.info/index.php/database" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl btn-primary text-xs">Visit Official Portal ↗</a>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              In compliance with v5.0.0 licensing policy (<code>redistribution_allowed = 0</code>, <code>license_id = 'REVIEW-REQUIRED'</code>), dataset <code>AFG-05-AFGHAN-BIOS-INDEX</code> is maintained strictly in <strong>Reference-Only</strong> mode. No biographical entries or scraped directory rows are redistributed in this repository, SQLite/DuckDB database, or Static API.
+            </p>
+          </div>`;
       } else if (activeCultureSub === 'notables') {
         const items = (DATA.notables || []).filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.name_fa || '').includes(q) || (x.occupation_or_sport || '').toLowerCase().includes(q));
         const featured = items.filter(x => x.is_featured);
@@ -1239,13 +1244,13 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     document.querySelectorAll('.sql-preset').forEach(b => b.addEventListener('click', () => { document.getElementById('sql-input').value = b.dataset.q; }));
     document.getElementById('btn-load-db').addEventListener('click', async () => {
       const status = document.getElementById('sql-status');
-      status.textContent = 'Loading afghanistan_datasets.sqlite (v4.0) into browser WebAssembly...';
+      status.textContent = 'Loading afghanistan_datasets.sqlite (v5.0.0) into browser WebAssembly...';
       try {
         const SQL = await initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}` });
         const dbUrl = 'https://raw.githubusercontent.com/sadat113/awesome-afghanistan-datasets/main/database/afghanistan_datasets.sqlite';
         const buf = await (await fetch(dbUrl)).arrayBuffer();
         sqlDb = new SQL.Database(new Uint8Array(buf));
-        status.textContent = 'Connected! SQLite v4.0 (28 tables, 5 views, 64,839 observations) is live in your browser.';
+        status.textContent = 'Connected! SQLite v5.0.0 (36 user tables, 6 views, 191 datasets, 64,839 observations) is live in your browser.';
         status.className = 'text-xs px-3.5 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300';
         document.getElementById('btn-run-sql').disabled = false;
       } catch (e) {

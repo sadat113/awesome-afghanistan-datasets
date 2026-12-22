@@ -387,7 +387,12 @@ def main() -> None:
                 yr = pint(r["year"])
                 tid = f"T-CAL-{yr}"
                 cur.execute("INSERT OR IGNORE INTO time_dimensions VALUES (?,?,?,?,?,?,?,?,?)", (tid, str(yr), "calendar_year", yr, None, None, None, None, "Gregorian"))
-                obs_add.append(("AFG-02-WHO-GHO", "SRC-V4-WHO-GHO", iid, "GEO-AFG", tid, None, None, pfloat(r["value"]), None, r["unit"], "reported", 0, who_csv.name, None, None))
+                obs_add.append((
+                    "AFG-02-WHO-GHO", "SRC-V4-WHO-GHO", iid, "GEO-AFG", tid,
+                    r.get("disaggregation_dimension") or None,
+                    r.get("disaggregation_value") or None,
+                    pfloat(r["value"]), None, r["unit"], "reported", 0, who_csv.name, None, None,
+                ))
 
     # Replace NASA POWER observations with ALL 34 Provinces (1981-2025) so every province has climate!
     nasa34 = RAW / "climate" / "nasa_power_afg_34_provinces_monthly_1981_2025.csv"
@@ -449,14 +454,14 @@ def main() -> None:
     dconn = duckdb.connect(str(DUCK))
     dconn.execute("LOAD sqlite;")
     dconn.execute(f"ATTACH '{DB.as_posix()}' AS sq (TYPE SQLITE);")
-    sq_tables = [r[0] for r in dconn.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'sq' ORDER BY table_name").fetchall()]
+    sq_tables = [r[0] for r in dconn.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'sq' AND table_name NOT LIKE 'sqlite_%' ORDER BY table_name").fetchall()]
     for t in sq_tables:
         dconn.execute(f'CREATE TABLE "{t}" AS SELECT * FROM sq."{t}";')
     dconn.execute("DETACH sq;")
-    # Create the same 5 analytical views in DuckDB
+    # Create all 6 analytical views from schema.sql
     views_sql = "-- View 1:" + SCHEMA.read_text(encoding="utf-8").split("-- View 1:")[1]
     dconn.execute(views_sql)
-    print(f"DuckDB v4.0 mirror built: {len(sq_tables)} tables + 5 SQL views, {dconn.execute('SELECT COUNT(*) FROM observations').fetchone()[0]} observations!")
+    print(f"DuckDB mirror built: {len(sq_tables)} user tables + 6 SQL views, {dconn.execute('SELECT COUNT(*) FROM observations').fetchone()[0]} observations!")
     dconn.close()
 
 

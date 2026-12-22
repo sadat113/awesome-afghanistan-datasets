@@ -1,37 +1,63 @@
 {
+  "schema_version": "5.0.0",
   "sqlite_integrity_check": [
     "ok"
   ],
   "sqlite_foreign_key_errors": 0,
+  "sqlite_user_tables": 36,
+  "sqlite_views": 6,
+  "sqlite_view_names": [
+    "v_climate_warming_by_province",
+    "v_earthquake_summary_by_province",
+    "v_experimental_infrastructure_coverage",
+    "v_macro_latest",
+    "v_province_profile",
+    "v_wfp_food_price_trends"
+  ],
   "missing_required_tables": [],
   "table_counts": {
     "datasets": 191,
     "sources": 29,
     "licenses": 10,
-    "files": 86,
+    "files": 91,
     "dataset_sources": 27,
-    "dataset_files": 87,
+    "dataset_files": 92,
     "indicators": 363,
     "observations": 64839,
     "geographies": 480,
     "administrative_units": 432,
     "time_dimensions": 719,
     "survey_metadata": 6,
-    "data_quality_checks": 186,
-    "provenance": 23,
-    "dataset_versions": 191,
-    "processing_runs": 2,
+    "data_quality_checks": 191,
+    "provenance": 191,
+    "dataset_versions": 192,
+    "processing_runs": 3,
     "spatial_layer_metadata": 4,
     "ai_dataset_readiness": 191,
     "orphan_audit_log": 49
   },
+  "afghan_bios_reference_only": {
+    "metadata": [
+      "REVIEW-REQUIRED",
+      0,
+      0,
+      0,
+      "C"
+    ],
+    "table_rows": 0,
+    "linked_files": 0
+  },
+  "provenance_coverage": "191/191",
+  "dqc_coverage": "191/191",
+  "primary_duplicate_key_groups": 0,
+  "remaining_ghanzi_typos": 0,
   "missing_disk_files": 0,
   "domain_coverage": [
     {
       "section_id": "AFG-01",
       "total": 23,
       "raw_available": 6,
-      "processed_available": 4
+      "processed_available": 5
     },
     {
       "section_id": "AFG-02",
@@ -54,7 +80,7 @@
     {
       "section_id": "AFG-05",
       "total": 21,
-      "raw_available": 4,
+      "raw_available": 3,
       "processed_available": 3
     },
     {
@@ -73,7 +99,7 @@
     {
       "status": "reported",
       "is_derived": 0,
-      "count": 7162
+      "count": 7152
     },
     {
       "status": "projection",
@@ -89,11 +115,18 @@
       "status": "estimate",
       "is_derived": 0,
       "count": 717
+    },
+    {
+      "status": "reported",
+      "is_derived": 1,
+      "count": 10
     }
   ],
   "duckdb_verified": true,
-  "duckdb_tables": 43,
+  "duckdb_tables": 36,
+  "duckdb_views": 6,
   "duckdb_observations": 64839,
+  "duckdb_has_sqlite_sequence": false,
   "errors": [],
   "passed": true
 }

@@ -8,7 +8,7 @@ from .client import AFGDatabase
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="afgdata", description="CLI for Awesome Afghanistan Datasets v4.0")
+    parser = argparse.ArgumentParser(prog="afgdata", description="CLI for Awesome Afghanistan Datasets v5.0.0")
     parser.add_argument("--db", help="Optional path to afghanistan_datasets.sqlite")
     sub = parser.add_subparsers(dest="cmd", required=True)
 

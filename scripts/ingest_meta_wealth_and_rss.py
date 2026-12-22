@@ -237,11 +237,11 @@ def export_apis_and_duckdb(conn: sqlite3.Connection) -> None:
     rwi = [dict(r) for r in conn.execute("SELECT * FROM meta_provincial_wealth_index ORDER BY wealth_rank").fetchall()]
     news = [dict(r) for r in conn.execute("SELECT * FROM afghan_news_pulse ORDER BY retrieved_at_utc DESC LIMIT 120").fetchall()]
     (API_DIR / "meta_provincial_wealth.json").write_text(
-        json.dumps({"api_version": "1.0.0", "database_version": "5.1.0", "license": "CC-BY-4.0 (Meta Data for Good / HDX)", "count": len(rwi), "data": rwi}, ensure_ascii=False, separators=(",", ":")),
+        json.dumps({"api_version": "1.0.0", "database_version": "5.0.0", "license": "CC-BY-4.0 (Meta Data for Good / HDX)", "count": len(rwi), "data": rwi}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
     (API_DIR / "news_pulse_metadata.json").write_text(
-        json.dumps({"api_version": "1.0.0", "database_version": "5.1.0", "license": "Metadata & Official Links Only (No Article Bodies)", "count": len(news), "data": news}, ensure_ascii=False, separators=(",", ":")),
+        json.dumps({"api_version": "1.0.0", "database_version": "5.0.0", "license": "Metadata & Official Links Only (No Article Bodies)", "count": len(news), "data": news}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
 
@@ -251,22 +251,14 @@ def export_apis_and_duckdb(conn: sqlite3.Connection) -> None:
     dconn = duckdb.connect(str(DUCK))
     dconn.execute("LOAD sqlite;")
     dconn.execute(f"ATTACH '{DB.as_posix()}' AS sq (TYPE SQLITE);")
-    sq_tables = [r[0] for r in dconn.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'sq' ORDER BY table_name").fetchall()]
+    sq_tables = [r[0] for r in dconn.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'sq' AND table_name NOT LIKE 'sqlite_%' ORDER BY table_name").fetchall()]
     for t in sq_tables:
         dconn.execute(f'CREATE TABLE "{t}" AS SELECT * FROM sq."{t}";')
     dconn.execute("DETACH sq;")
     views_sql = "-- View 1:" + SCHEMA.read_text(encoding="utf-8").split("-- View 1:")[1]
     dconn.execute(views_sql)
-    dconn.execute("""
-        CREATE VIEW IF NOT EXISTS v_provincial_commercial_index AS
-        SELECT p.pcode, p.province_en, p.province_fa, p.health_facilities, p.education_facilities,
-               p.airports_count, p.earthquakes_total,
-               ROUND((p.airports_count * 12.0) + (p.health_facilities * 1.5) + (p.education_facilities * 0.25) -
-               (CASE WHEN p.earthquakes_total > 500 THEN 15.0 WHEN p.earthquakes_total > 100 THEN 5.0 ELSE 0.0 END), 2) AS infrastructure_score
-        FROM v_province_profile p ORDER BY infrastructure_score DESC;
-    """)
     dconn.close()
-    print(f"[OK] Exported meta_provincial_wealth.json + news_pulse_metadata.json & updated DuckDB ({len(sq_tables)} tables + 6 views)!")
+    print(f"[OK] Exported meta_provincial_wealth.json + news_pulse_metadata.json & updated DuckDB ({len(sq_tables)} user tables + 6 views)!")
 
 
 def main() -> None:

@@ -149,12 +149,18 @@ def fetch_who_gho() -> None:
                 val = item.get("NumericValue")
                 if yr is None or val is None:
                     continue
+                dim3_type = item.get("Dim3Type") or ""
+                dim3_val = item.get("Dim3") or ""
+                disagg_dim = "wealth_quintile" if dim3_type == "WEALTHQUINTILE" or dim3_val.startswith("WEALTHQUINTILE_") else (dim3_type.lower() if dim3_type else "")
+                disagg_val = dim3_val.replace("WEALTHQUINTILE_", "") if dim3_val else ""
                 rows.append({
                     "dataset_id": "AFG-02-WHO-GHO",
                     "country_iso3": "AFG",
                     "indicator_code": code,
                     "indicator_name": name,
                     "year": int(yr),
+                    "disaggregation_dimension": disagg_dim,
+                    "disaggregation_value": disagg_val,
                     "value": val,
                     "unit": unit,
                     "source_url": url,

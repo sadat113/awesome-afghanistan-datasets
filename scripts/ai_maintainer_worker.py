@@ -8,7 +8,7 @@ Acts as an autonomous, strictly grounded Chief Data Director:
      - Live AFN Exchange Rates (USD, EUR, AED, PKR, IRR, CNY, GBP, TRY) -> `exchange_rates_afn`
      - World Bank Commercial, Trade, Telecom, Energy, Banking & FDI Series -> `commercial_market_indicators`
      - Live HDX Commercial/Trade/Market Dataset Discovery -> `discovered_datasets_queue`
-     - Builds `v_provincial_commercial_index` ranking all 34 provinces for market/infrastructure readiness
+     - Builds `v_experimental_infrastructure_coverage` (experimental unweighted proxy, NOT a commercial/investment index)
   3. Rebuilds SQLite + DuckDB mirror, Static REST API v1 (including commercial_intelligence.json & exchange_rates_afn.json), and Dashboard JSON
   4. Runs Local Cached Ollama (`qwen2.5:7b` ~4.7GB) as Chief Data Director to produce:
      - reports/ai_director_supervision.md (Bilingual EN + Dari/Persian Executive Audit & Commercial Intelligence Brief)
@@ -95,8 +95,8 @@ def ensure_commercial_tables(conn: sqlite3.Connection) -> None:
             discovered_at_utc TEXT NOT NULL
         );
 
-        -- View 6: Provincial Commercial & Infrastructure Attractiveness Index
-        CREATE VIEW IF NOT EXISTS v_provincial_commercial_index AS
+        -- View 6: Experimental Infrastructure Coverage Proxy (Unweighted Prototype — NOT a Commercial/Investment Index)
+        CREATE VIEW IF NOT EXISTS v_experimental_infrastructure_coverage AS
         SELECT
             p.pcode,
             p.province_en,
@@ -258,7 +258,7 @@ def export_commercial_api_and_duckdb(conn: sqlite3.Connection) -> None:
             FROM ranked WHERE rn = 1 ORDER BY sector, indicator_code
         """).fetchall()
     ]
-    prov_idx = [dict(r) for r in conn.execute("SELECT * FROM v_provincial_commercial_index").fetchall()]
+    prov_idx = [dict(r) for r in conn.execute("SELECT * FROM v_experimental_infrastructure_coverage").fetchall()]
     disc = [dict(r) for r in conn.execute("SELECT * FROM discovered_datasets_queue ORDER BY last_modified DESC LIMIT 25").fetchall()]
 
     (API_DIR / "exchange_rates_afn.json").write_text(
@@ -269,35 +269,27 @@ def export_commercial_api_and_duckdb(conn: sqlite3.Connection) -> None:
         json.dumps({
             "api_version": "1.0.0", "database_version": "5.0.0", "generated_at_utc": UTC_NOW,
             "latest_indicators": comm_latest,
-            "provincial_commercial_index": prov_idx,
+            "experimental_infrastructure_coverage": prov_idx,
             "discovered_hdx_queue": disc,
         }, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
 
-    # Refresh DuckDB 2.0 mirror with all 33 tables + 6 views
+    # Refresh DuckDB 2.0 mirror excluding sqlite_% system tables
     import duckdb
     if DUCK.exists():
         DUCK.unlink()
     dconn = duckdb.connect(str(DUCK))
     dconn.execute("LOAD sqlite;")
     dconn.execute(f"ATTACH '{DB.as_posix()}' AS sq (TYPE SQLITE);")
-    sq_tables = [r[0] for r in dconn.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'sq' ORDER BY table_name").fetchall()]
+    sq_tables = [r[0] for r in dconn.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'sq' AND table_name NOT LIKE 'sqlite_%' ORDER BY table_name").fetchall()]
     for t in sq_tables:
         dconn.execute(f'CREATE TABLE "{t}" AS SELECT * FROM sq."{t}";')
     dconn.execute("DETACH sq;")
     views_sql = "-- View 1:" + SCHEMA.read_text(encoding="utf-8").split("-- View 1:")[1]
     dconn.execute(views_sql)
-    dconn.execute("""
-        CREATE VIEW IF NOT EXISTS v_provincial_commercial_index AS
-        SELECT p.pcode, p.province_en, p.province_fa, p.health_facilities, p.education_facilities,
-               p.airports_count, p.earthquakes_total,
-               ROUND((p.airports_count * 12.0) + (p.health_facilities * 1.5) + (p.education_facilities * 0.25) -
-               (CASE WHEN p.earthquakes_total > 500 THEN 15.0 WHEN p.earthquakes_total > 100 THEN 5.0 ELSE 0.0 END), 2) AS infrastructure_score
-        FROM v_province_profile p ORDER BY infrastructure_score DESC;
-    """)
     dconn.close()
-    print(f"[OK] Exported commercial APIs & updated DuckDB ({len(sq_tables)} tables + 6 views)!")
+    print(f"[OK] Exported commercial APIs & updated DuckDB ({len(sq_tables)} user tables + 6 views)!")
 
 
 def collect_director_telemetry(conn: sqlite3.Connection) -> dict[str, Any]:
@@ -313,7 +305,7 @@ def collect_director_telemetry(conn: sqlite3.Connection) -> dict[str, Any]:
             "discovered_hdx_datasets": cur.execute("SELECT COUNT(*) FROM discovered_datasets_queue").fetchone()[0],
         },
         "latest_afn_fx": [dict(r) for r in cur.execute("SELECT rate_date, currency_code, afn_per_unit FROM exchange_rates_afn WHERE rate_date = (SELECT MAX(rate_date) FROM exchange_rates_afn) ORDER BY currency_code").fetchall()],
-        "top_commercial_provinces": [dict(r) for r in cur.execute("SELECT province_en, province_fa, airports_count, health_facilities, education_facilities, infrastructure_score FROM v_provincial_commercial_index LIMIT 8").fetchall()],
+        "top_infrastructure_coverage_provinces": [dict(r) for r in cur.execute("SELECT province_en, province_fa, airports_count, health_facilities, education_facilities, infrastructure_score FROM v_experimental_infrastructure_coverage LIMIT 8").fetchall()],
         "commercial_kpis": [dict(r) for r in cur.execute("WITH r AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY indicator_code ORDER BY year DESC) rn FROM commercial_market_indicators) SELECT sector, indicator_name, year, ROUND(value_numeric,2) AS val, unit FROM r WHERE rn=1").fetchall()],
         "newly_discovered_hdx": [dict(r) for r in cur.execute("SELECT title, organization, license_id, last_modified, hdx_url FROM discovered_datasets_queue ORDER BY last_modified DESC LIMIT 6").fetchall()],
         "brown_university_publications_count": cur.execute("SELECT COUNT(*) FROM academic_publications_brown").fetchone()[0] if cur.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='academic_publications_brown'").fetchone() else 0,

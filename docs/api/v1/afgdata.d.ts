@@ -1,4 +1,4 @@
-// TypeScript definitions for Awesome Afghanistan Datasets API v1.0 (DB v4.0)
+// TypeScript definitions for Awesome Afghanistan Datasets API v1.0 (DB v5.0.0)
 // Usage: fetch('https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/provinces.json')
 
 export interface ApiEnvelope<T> {
