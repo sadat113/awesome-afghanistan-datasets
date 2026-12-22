@@ -195,7 +195,7 @@
               <div class="text-[11px] text-[#d4af37] font-semibold tracking-wide uppercase mt-0.5">Platform v5.0.0</div>
             </div>
           </div>
-          <button id="lang-toggle" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-[#d4af37]/40 text-xs font-semibold text-[#f3d46b] transition">دری / فا</button>
+          <button id="lang-toggle" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-[#d4af37]/40 text-xs font-semibold text-[#f3d46b] transition">دری</button>
         </div>
 
         <nav class="space-y-1" id="sidebar-nav">
@@ -266,7 +266,7 @@
             </div>
             <div class="font-display font-bold text-sm text-white">Afghanistan Data v5.0.0</div>
           </div>
-          <button id="lang-toggle-mob" class="px-2.5 py-1 rounded-lg bg-white/5 border border-[#d4af37]/40 text-xs text-[#f3d46b]">دری / فا</button>
+          <button id="lang-toggle-mob" class="px-2.5 py-1 rounded-lg bg-white/5 border border-[#d4af37]/40 text-xs text-[#f3d46b]">دری</button>
         </div>
         <div class="flex gap-1.5 overflow-x-auto pt-3 pb-1" id="mobile-nav">
           <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-tab="overview">Overview</button>
@@ -330,7 +330,7 @@
             <div class="card rounded-2xl p-6 lg:col-span-2">
               <div class="mb-4">
                 <h2 class="font-display text-base font-bold text-white" data-i18n="ov_status">Observation Provenance Split</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Actuals, estimates, projections &amp; modelled series strictly separated</p>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="ov_status_sub">Actuals, estimates, projections &amp; modelled series strictly separated</p>
               </div>
               <canvas id="chart-status" height="210"></canvas>
             </div>
@@ -341,9 +341,9 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h2 class="font-display text-base font-bold text-white" data-i18n="ov_prov_table">34-Province Subnational Intelligence Matrix (<code>v_province_profile</code>)</h2>
-                <p class="text-xs text-slate-400">Spatially joined health facilities, schools, airports, seismic history &amp; 45-year climate warming across all 34 provinces</p>
+                <p class="text-xs text-slate-400" data-i18n="prov_matrix_sub">Joined health, education, airport, earthquake and climate data for all 34 provinces</p>
               </div>
-              <button onclick="switchTab('geo')" class="text-xs text-emerald-400 hover:underline">Open Interactive Map →</button>
+              <button onclick="switchTab('geo')" class="text-xs text-emerald-400 hover:underline" data-i18n="open_map">Open Interactive Map →</button>
             </div>
             <div class="max-h-[360px] overflow-y-auto">
               <table class="w-full text-start text-xs md:text-sm" id="province-matrix-table"></table>
@@ -433,8 +433,8 @@
           <div class="card rounded-2xl p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="font-display text-base font-bold text-white">Live Afghan Afghani (AFN) Exchange Rates</h2>
-                <p class="text-xs text-slate-400">Updated automatically by Chief Data Director Worker · <a href="api/v1/exchange_rates_afn.json" target="_blank" class="text-emerald-400 hover:underline font-mono">JSON API ↗</a></p>
+                <h2 class="font-display text-base font-bold text-white" data-i18n="fx_title">Live Afghan Afghani (AFN) Exchange Rates</h2>
+                <p class="text-xs text-slate-400" data-i18n="fx_sub">Automatically updated · JSON API ↗</p>
               </div>
               <span id="fx-date" class="text-xs font-mono text-[#f3d46b]"></span>
             </div>
@@ -443,8 +443,8 @@
           <div class="card rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h2 class="font-display text-lg font-bold text-white">UN DESA World Population Prospects 2024 (1950–2100)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Emerald solid = Historical Estimates (1950–2023) · Crimson dashed = Medium Projections (2024–2100)</p>
+                <h2 class="font-display text-lg font-bold text-white" data-i18n="wpp_title">UN DESA World Population Prospects 2024 (1950–2100)</h2>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="wpp_sub">Historical estimates (1950–2023) · Medium projections (2024–2100)</p>
               </div>
               <span class="text-xs px-3 py-1 rounded-full bg-[#059669]/15 text-emerald-300 border border-[#059669]/30 font-mono">AFG-06-WPP24-001</span>
             </div>
@@ -453,7 +453,7 @@
           <div class="card rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h2 class="font-display text-lg font-bold text-white">IMF World Economic Outlook (WEO) Explorer</h2>
+                <h2 class="font-display text-lg font-bold text-white" data-i18n="imf_title">IMF World Economic Outlook (WEO) Explorer</h2>
                 <p class="text-xs text-slate-400 mt-0.5" id="imf-subtitle"></p>
               </div>
               <select id="imf-select" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-xs md:text-sm text-white"></select>
@@ -467,14 +467,14 @@
           <div class="card rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h2 class="font-display text-lg font-bold text-white">NASA POWER 45-Year Climate Series — ALL 34 Provinces (1981–2025)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Select any of Afghanistan's 34 provincial capitals (modelled point reanalysis)</p>
+                <h2 class="font-display text-lg font-bold text-white" data-i18n="climate_title">NASA POWER 45-Year Climate Series — ALL 34 Provinces (1981–2025)</h2>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="climate_sub">Choose a provincial capital (modelled point reanalysis)</p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <select id="clim-city" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white"></select>
                 <select id="clim-param" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white">
-                  <option value="T2M">Temperature (°C)</option>
-                  <option value="PRECTOTCORR">Precipitation (mm/day)</option>
+                  <option value="T2M" data-i18n="temp_label">Temperature (°C)</option>
+                  <option value="PRECTOTCORR" data-i18n="precip_label">Precipitation (mm/day)</option>
                 </select>
               </div>
             </div>
@@ -483,8 +483,8 @@
           <div class="card rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h2 class="font-display text-lg font-bold text-white">WFP Market Food Prices (Annual Average, AFN)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Aggregated from 46,209 real World Food Programme market price records</p>
+                <h2 class="font-display text-lg font-bold text-white" data-i18n="wfp_title">WFP Market Food Prices (Annual Average, AFN)</h2>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="wfp_sub">From 46,209 World Food Programme market-price records</p>
               </div>
               <select id="wfp-select" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white"></select>
             </div>
@@ -644,7 +644,15 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         hero_desc: "36 normalized SQL tables & 6 analytical views uniting 191 datasets, 64,839 observations, 10,393 USGS earthquakes, 47,050 gazetteer places, 4,097 health & education facilities, 1,715 academic publications & 34-province climate series.",
         cta_map: "Explore 34 Provinces", cta_sql: "SQL Playground",
         ov_domains: "6-Domain Open Data Coverage", ov_domains_sub: "Catalogued records vs. verified local raw & processed payloads",
-        ov_status: "Observation Provenance Split", ov_prov_table: "34-Province Subnational Intelligence Matrix",
+        ov_status: "Observation Provenance Split", ov_status_sub: "Actuals, estimates, projections & modelled series strictly separated",
+        ov_prov_table: "34-Province Subnational Intelligence Matrix", prov_matrix_sub: "Joined health, education, airport, earthquake and climate data for all 34 provinces",
+        open_map: "Open Interactive Map →",
+        fx_title: "Live Afghan Afghani (AFN) Exchange Rates", fx_sub: "Automatically updated · JSON API ↗",
+        wpp_title: "UN DESA World Population Prospects 2024 (1950–2100)", wpp_sub: "Historical estimates (1950–2023) · Medium projections (2024–2100)",
+        imf_title: "IMF World Economic Outlook (WEO) Explorer",
+        climate_title: "NASA POWER 45-Year Climate Series — All 34 Provinces (1981–2025)", climate_sub: "Choose a provincial capital (modelled point reanalysis)",
+        temp_label: "Temperature (°C)", precip_label: "Precipitation (mm/day)",
+        wfp_title: "WFP Market Food Prices (Annual Average, AFN)", wfp_sub: "From 46,209 World Food Programme market-price records",
         map_title: "34-Province Interactive Intelligence Map", map_sub: "Click any province to inspect Dari/Pashto profile, facilities, seismic risk & climate warming",
         prov_profile: "Province Profile"
       },
@@ -657,13 +665,43 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         hero_desc: "۳۶ جدول نرمال‌سازی‌شده و ۶ ویو SQL شامل ۱۹۱ دیتاست، ۶۴٬۸۳۹ مشاهده آماری، ۱۰٬۳۹۳ زلزله تاریخی USGS، ۴۷٬۰۵۰ مکان جغرافیایی، ۴٬۰۹۷ مرکز درمانی و آموزشی، ۱٬۷۱۵ پژوهش دانشگاهی و سری اقلیمی هر ۳۴ ولایت.",
         cta_map: "مشاهده نقشه ۳۴ ولایت", cta_sql: "اجرای کوئری SQL",
         ov_domains: "پوشش داده‌های باز در ۶ حوزه اصلی", ov_domains_sub: "مقایسه رکوردهای کاتالوگ با فایل‌های خام و پردازش‌شده واقعی",
-        ov_status: "تفکیک وضعیت مشاهدات آماری", ov_prov_table: "جدول هوشمند ۳۴ ولایت افغانستان",
+        ov_status: "تفکیک وضعیت مشاهدات آماری", ov_status_sub: "داده‌های واقعی، برآوردی، پیش‌بینی‌شده و مدل‌سازی‌شده جداگانه نمایش داده می‌شوند",
+        ov_prov_table: "جدول هوشمند ۳۴ ولایت افغانستان", prov_matrix_sub: "داده‌های مراکز صحی و آموزشی، میدان‌های هوایی، زمین‌لرزه و اقلیم برای هر ۳۴ ولایت",
+        open_map: "بازکردن نقشه تعاملی ←",
+        fx_title: "نرخ زنده تبادله افغانی (AFN)", fx_sub: "به‌روزرسانی خودکار · API جیسون ↗",
+        wpp_title: "چشم‌انداز جمعیت جهان ۲۰۲۴ سازمان ملل (۱۹۵۰–۲۱۰۰)", wpp_sub: "برآوردهای تاریخی (۱۹۵۰–۲۰۲۳) · پیش‌بینی‌های میان‌مدت (۲۰۲۴–۲۱۰۰)",
+        imf_title: "بررسی چشم‌انداز اقتصاد جهانی صندوق بین‌المللی پول",
+        climate_title: "سری اقلیمی ۴۵ ساله NASA POWER — هر ۳۴ ولایت (۱۹۸۱–۲۰۲۵)", climate_sub: "پایتخت یک ولایت را انتخاب کنید (بازتحلیل نقطه‌ای مدل‌سازی‌شده)",
+        temp_label: "دما (°C)", precip_label: "بارندگی (میلی‌متر در روز)",
+        wfp_title: "قیمت مواد غذایی در بازارها — برنامه جهانی غذا (میانگین سالانه، AFN)", wfp_sub: "بر پایه ۴۶٬۲۰۹ رکورد قیمت بازار برنامه جهانی غذا",
         map_title: "نقشه تعاملی ۳۴ ولایت، مراکز و ریسک زلزله", map_sub: "روی هر ولایت کلیک کنید تا پروفایل کامل دری/پشتو، شفاخانه‌ها، مکاتب، زلزله و گرمایش اقلیمی آن باز شود",
         prov_profile: "پروفایل ولایت"
+      },
+      prs: {
+        brand: "داده‌های افغانستان", nav_overview: "نمای کلی", nav_geo: "نقشه و خطرهای ۳۴ ولایت",
+        nav_macro: "نفوس و اقتصاد کلان", nav_climate: "اقلیم ۳۴ ولایت و قیمت مواد غذایی", nav_culture: "فرهنگ، میراث و زبان‌ها",
+        nav_catalogue: "فهرست مجموعه‌داده‌ها", nav_sql: "محیط آزمایشی SQLite", nav_dev: "مرکز برنامه‌نویسان و API", status_ok: "۳۶ جدول و ۶ نمای تحلیلی",
+        hero_badge: "ISO3: AFG · بستر ملی و محلی داده‌های باز",
+        hero_title: "مجموعه‌داده‌های افغانستان",
+        hero_desc: "۳۶ جدول SQL معیارشده و ۶ نمای تحلیلی، ۱۹۱ مجموعه‌داده، ۶۴٬۸۳۹ مشاهده، ۱۰٬۳۹۳ زمین‌لرزه ثبت‌شده در USGS، ۴۷٬۰۵۰ مکان جغرافیایی، ۴٬۰۹۷ مرکز صحی و آموزشی، ۱٬۷۱۵ پژوهش علمی و داده‌های اقلیمی ۳۴ ولایت را یک‌جا می‌سازد.",
+        cta_map: "دیدن ۳۴ ولایت", cta_sql: "محیط آزمایشی SQL",
+        ov_domains: "پوشش داده‌های باز در ۶ حوزه", ov_domains_sub: "رکوردهای فهرست‌شده در برابر فایل‌های خام و پردازش‌شده تأییدشده",
+        ov_status: "تفکیک منشأ مشاهدات", ov_status_sub: "داده‌های ثبت‌شده، تخمینی، پیش‌بینی‌شده و مدل‌سازی‌شده جداگانه نمایش داده می‌شوند",
+        ov_prov_table: "نمای تحلیلی محلی ۳۴ ولایت", prov_matrix_sub: "داده‌های مراکز صحی و آموزشی، میدان‌های هوایی، زمین‌لرزه و اقلیم برای همه ۳۴ ولایت",
+        open_map: "گشودن نقشه تعاملی ←",
+        fx_title: "نرخ زنده تبادله افغانی (AFN)", fx_sub: "به‌روزشدن خودکار · API جیسون ↗",
+        wpp_title: "چشم‌انداز جمعیت جهان ۲۰۲۴ سازمان ملل (۱۹۵۰–۲۱۰۰)", wpp_sub: "تخمین‌های تاریخی (۱۹۵۰–۲۰۲۳) · پیش‌بینی‌های میان‌مدت (۲۰۲۴–۲۱۰۰)",
+        imf_title: "بررسی چشم‌انداز اقتصاد جهانی صندوق بین‌المللی پول",
+        climate_title: "سری اقلیمی ۴۵ ساله NASA POWER — همه ۳۴ ولایت (۱۹۸۱–۲۰۲۵)", climate_sub: "پایتخت یک ولایت را انتخاب کنید (بازتحلیل نقطه‌ای مدل‌سازی‌شده)",
+        temp_label: "درجه حرارت (°C)", precip_label: "بارندگی (میلی‌متر در روز)",
+        wfp_title: "قیمت مواد غذایی بازارها — برنامه جهانی غذا (میانگین سالانه، AFN)", wfp_sub: "بر پایه ۴۶٬۲۰۹ رکورد قیمت بازار برنامه جهانی غذا",
+        map_title: "نقشه تعاملی داده‌های ۳۴ ولایت", map_sub: "برای دیدن معلومات دری و پشتو، مراکز خدماتی، خطر زمین‌لرزه و گرم‌شدن اقلیم، روی هر ولایت کلیک کنید.",
+        prov_profile: "نمای ولایت"
       }
     };
 
     let lang = 'en';
+    const defaultPageTitle = document.title;
     let DATA = null;
     let charts = {};
     let mapInstance = null;
@@ -675,25 +713,92 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     let sqlDb = null;
     let lastSqlResult = null;
     let activeCultureSub = 'heritage';
+    let activeProvince = null;
 
     Chart.defaults.color = '#94a3b8';
     Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
 
+    const DOMAIN_LABELS = {
+      fa: { 'AFG-01': 'جغرافیا و مخاطرات', 'AFG-02': 'سلامت و آموزش', 'AFG-03': 'کشاورزی و اقلیم', 'AFG-04': 'زبان‌ها و هوش مصنوعی', 'AFG-05': 'فرهنگ و ورزش', 'AFG-06': 'اقتصاد و نفوس' },
+      prs: { 'AFG-01': 'جغرافیا و خطرها', 'AFG-02': 'صحت و آموزش', 'AFG-03': 'زراعت و اقلیم', 'AFG-04': 'زبان‌ها و هوش مصنوعی', 'AFG-05': 'فرهنگ و ورزش', 'AFG-06': 'اقتصاد و نفوس' }
+    };
+    const STATUS_LABELS = {
+      fa: { actual: 'واقعی', estimate: 'برآورد', projection: 'پیش‌بینی', modelled: 'مدل‌سازی‌شده', reported: 'گزارش‌شده' },
+      prs: { actual: 'ثبت‌شده', estimate: 'تخمین', projection: 'پیش‌بینی', modelled: 'مدل‌سازی‌شده', reported: 'گزارش‌شده' }
+    };
+    const MAP_TEXT = {
+      fa: { province: 'ولایت', hospitals: 'شفاخانه‌ها', schools: 'مکاتب', airports: 'میدان‌های هوایی', earthquakes: 'زمین‌لرزه‌ها', maxMagnitude: 'بیشترین بزرگی', warming: 'گرمایش (۴۵ سال)', warmingLegend: 'گرمایش ۴۵ ساله' },
+      prs: { province: 'ولایت', hospitals: 'شفاخانه‌ها', schools: 'مکتب‌ها', airports: 'میدان‌های هوایی', earthquakes: 'زمین‌لرزه‌ها', maxMagnitude: 'بزرگی بیشینه', warming: 'گرم‌شدن (۴۵ سال)', warmingLegend: 'گرم‌شدن در ۴۵ سال' }
+    };
+    function mapText(key, fallback) {
+      return MAP_TEXT[lang]?.[key] || fallback;
+    }
+    function updateOverviewCharts() {
+      if (!DATA) return;
+      Chart.defaults.locale = lang === 'fa' ? 'fa-IR' : lang === 'prs' ? 'fa-AF' : 'en-US';
+      const localized = lang !== 'en';
+      if (charts.domains) {
+        const domainLabels = DOMAIN_LABELS[lang] || {};
+        charts.domains.data.labels = DATA.domains.map(d => localized ? (domainLabels[d.section_id] || d.section_id) : d.section_id);
+        charts.domains.data.datasets[0].label = lang === 'fa' ? 'ثبت‌شده در کاتالوگ' : lang === 'prs' ? 'ثبت‌شده در فهرست' : 'Catalogued';
+        charts.domains.data.datasets[1].label = lang === 'fa' ? 'فایل پردازش‌شده' : lang === 'prs' ? 'فایل پردازش‌شده' : 'Processed';
+        charts.domains.data.datasets[2].label = lang === 'fa' ? 'فایل خام موجود' : lang === 'prs' ? 'فایل خام بسته‌بندی‌شده' : 'Raw Bundled';
+        charts.domains.update();
+      }
+      if (charts.status) {
+        const statusLabels = STATUS_LABELS[lang] || {};
+        charts.status.data.labels = DATA.obs_status.map(s => localized ? (statusLabels[String(s.status).toLowerCase()] || s.status) : s.status);
+        charts.status.update();
+      }
+      if (charts.wpp) {
+        charts.wpp.data.datasets[0].label = lang === 'fa' ? 'برآورد تاریخی (میلیون نفر)' : lang === 'prs' ? 'تخمین تاریخی (میلیون نفر)' : 'Historical Estimate (Millions)';
+        charts.wpp.data.datasets[1].label = lang === 'fa' ? 'پیش‌بینی میان‌مدت (میلیون نفر)' : lang === 'prs' ? 'پیش‌بینی میان‌مدت (میلیون نفر)' : 'Medium Projection (Millions)';
+        charts.wpp.update();
+      }
+      const imfSelect = document.getElementById('imf-select');
+      if (imfSelect?.value && DATA.imf[imfSelect.value]) {
+        document.getElementById('imf-subtitle').textContent = imfSubtitle(DATA.imf[imfSelect.value]);
+      }
+      if (charts.climate) {
+        const city = document.getElementById('clim-city')?.value || '';
+        const param = document.getElementById('clim-param')?.value || 'T2M';
+        const paramLabel = param === 'T2M' ? I18N[lang].temp_label : I18N[lang].precip_label;
+        charts.climate.data.datasets[0].label = `${city} — ${paramLabel}`;
+        charts.climate.update();
+      }
+      if (charts.wfp) {
+        const commodity = document.getElementById('wfp-select')?.value || '';
+        const unit = DATA.wfp[commodity]?.[0]?.unit || 'AFN';
+        charts.wfp.data.datasets[0].label = `${commodity} (${unit})`;
+        charts.wfp.update();
+      }
+    }
+
     function applyLang() {
       document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.documentElement.dir = lang === 'fa' || lang === 'prs' ? 'rtl' : 'ltr';
+      document.title = lang === 'en' ? defaultPageTitle : `${I18N[lang].hero_title} — داده‌های افغانستان`;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.dataset.i18n;
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
-      const btnText = lang === 'en' ? 'دری / فا' : 'English';
+      const btnText = lang === 'en' ? 'دری' : lang === 'prs' ? 'فارسی' : 'English';
       document.getElementById('lang-toggle').textContent = btnText;
       document.getElementById('lang-toggle-mob').textContent = btnText;
-      if (DATA) renderCultureTable();
+      updateOverviewCharts();
+      if (DATA) {
+        renderCultureTable();
+        renderProvinceMatrix();
+        if (activeProvince) selectProvince(activeProvince);
+      }
     }
     ['lang-toggle', 'lang-toggle-mob'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => { lang = lang === 'en' ? 'fa' : 'en'; applyLang(); });
+      document.getElementById(id).addEventListener('click', () => {
+        lang = lang === 'en' ? 'prs' : lang === 'prs' ? 'fa' : 'en';
+        applyLang();
+      });
     });
+    updateOverviewCharts();
 
     async function init() {
       const res = await fetch('data/dashboard_data.json');
@@ -705,6 +810,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       selectProvince(DATA.provinces.find(p => (p.province_en || '').toLowerCase() === 'kabul') || DATA.provinces[0]);
       initMacroTab();
       initClimateTab();
+      updateOverviewCharts();
       renderCultureTable();
       renderCatalogue();
       window.dispatchEvent(new Event('afg:data-ready'));
@@ -803,9 +909,11 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         </tr>`).join('');
       document.getElementById('province-matrix-table').innerHTML = `
         <thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr>
-          <th class="p-2.5">Province</th><th class="p-2.5">دری / پشتو</th><th class="p-2.5">Hospitals</th>
-          <th class="p-2.5">Schools</th><th class="p-2.5">Airports</th><th class="p-2.5">Earthquakes</th>
-          <th class="p-2.5">Max Mag</th><th class="p-2.5">Warming (45y)</th>
+          <th class="p-2.5">${lang === 'fa' ? 'ولایت' : lang === 'prs' ? 'ولایت' : 'Province'}</th>
+          <th class="p-2.5">دری / پشتو</th><th class="p-2.5">${mapText('hospitals', 'Hospitals')}</th>
+          <th class="p-2.5">${mapText('schools', 'Schools')}</th><th class="p-2.5">${mapText('airports', 'Airports')}</th>
+          <th class="p-2.5">${mapText('earthquakes', 'Earthquakes')}</th>
+          <th class="p-2.5">${mapText('maxMagnitude', 'Max Mag')}</th><th class="p-2.5">${mapText('warming', 'Warming (45y)')}</th>
         </tr></thead><tbody>${rows}</tbody>`;
     }
 
@@ -817,14 +925,15 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
 
     function selectProvince(p) {
       if (!p) return;
+      activeProvince = p;
       document.getElementById('pd-en').textContent = p.province_en;
       document.getElementById('pd-local').textContent = `${p.province_fa || ''} · ${p.province_ps || ''}`;
       document.getElementById('pd-pcode').textContent = p.pcode || 'AFG';
       const cards = [
-        ['Health Facilities', p.health_facilities, 'text-emerald-400'],
-        ['Education Facilities', p.education_facilities, 'text-white'],
-        ['Airports', p.airports_count, 'text-[#f3d46b]'],
-        ['Earthquakes (M≥4)', `${p.earthquakes_total} (Max ${p.max_earthquake_mag || '—'})`, 'text-red-400'],
+        [lang === 'fa' ? 'مراکز صحی' : lang === 'prs' ? 'مراکز صحی' : 'Health Facilities', p.health_facilities, 'text-emerald-400'],
+        [lang === 'fa' ? 'مراکز آموزشی' : lang === 'prs' ? 'مراکز آموزشی' : 'Education Facilities', p.education_facilities, 'text-white'],
+        [mapText('airports', 'Airports'), p.airports_count, 'text-[#f3d46b]'],
+        [lang === 'fa' ? 'زمین‌لرزه‌ها (M≥4)' : lang === 'prs' ? 'زمین‌لرزه‌ها (M≥4)' : 'Earthquakes (M≥4)', `${p.earthquakes_total} (${lang === 'fa' ? 'بیشینه' : lang === 'prs' ? 'بیشینه' : 'Max'} ${p.max_earthquake_mag || '—'})`, 'text-red-400'],
       ];
       document.getElementById('pd-stats').innerHTML = cards.map(([l, v, c]) => `
         <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
@@ -847,10 +956,10 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       const el = document.getElementById('map-legend');
       if (!el) return;
       const legends = {
-        education_facilities: '<b>Schools:</b> <span style="color:#d4af37">■ >250</span> · <span style="color:#10b981">■ 120-250</span> · <span style="color:#059669">■ 50-120</span> · <span style="color:#065f46">■ 15-50</span>',
-        health_facilities: '<b>Hospitals:</b> <span style="color:#10b981">■ >40</span> · <span style="color:#059669">■ 20-40</span> · <span style="color:#047857">■ 10-20</span> · <span style="color:#065f46">■ 3-10</span>',
-        earthquakes_total: '<b>Earthquakes:</b> <span style="color:#dc2626">■ >500</span> · <span style="color:#ef4444">■ 150-500</span> · <span style="color:#b91c1c">■ 40-150</span> · <span style="color:#7f1d1d">■ 10-40</span>',
-        warming_delta_c: '<b>45y Warming:</b> <span style="color:#dc2626">■ ≥1.25°C</span> · <span style="color:#f59e0b">■ 1.1°C</span> · <span style="color:#d4af37">■ 0.95°C</span> · <span style="color:#059669">■ &lt;0.95°C</span>',
+        education_facilities: `<b>${mapText('schools', 'Schools')}:</b> <span style="color:#d4af37">■ >250</span> · <span style="color:#10b981">■ 120-250</span> · <span style="color:#059669">■ 50-120</span> · <span style="color:#065f46">■ 15-50</span>`,
+        health_facilities: `<b>${mapText('hospitals', 'Hospitals')}:</b> <span style="color:#10b981">■ >40</span> · <span style="color:#059669">■ 20-40</span> · <span style="color:#047857">■ 10-20</span> · <span style="color:#065f46">■ 3-10</span>`,
+        earthquakes_total: `<b>${mapText('earthquakes', 'Earthquakes')}:</b> <span style="color:#dc2626">■ >500</span> · <span style="color:#ef4444">■ 150-500</span> · <span style="color:#b91c1c">■ 40-150</span> · <span style="color:#7f1d1d">■ 10-40</span>`,
+        warming_delta_c: `<b>${mapText('warmingLegend', '45y Warming')}:</b> <span style="color:#dc2626">■ ≥1.25°C</span> · <span style="color:#f59e0b">■ 1.1°C</span> · <span style="color:#d4af37">■ 0.95°C</span> · <span style="color:#059669">■ &lt;0.95°C</span>`,
       };
       el.innerHTML = legends[metric] || '';
     }
@@ -1020,7 +1129,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       charts.wpp = new Chart(ctx, {
         type: 'line',
         data: { labels: years, datasets: [
-          { label: 'Estimate (Millions)', data: est, borderColor: '#10b981', backgroundColor: g, fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
+          { label: 'Historical Estimate (Millions)', data: est, borderColor: '#10b981', backgroundColor: g, fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
           { label: 'Medium Projection (Millions)', data: proj, borderColor: '#ef4444', borderDash: [6, 4], tension: 0.25, pointRadius: 0, borderWidth: 2.5 }
         ]},
         options: { responsive: true, interaction: { mode: 'index', intersect: false } }
@@ -1036,13 +1145,19 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
 
     function drawIMF(code) {
       const obj = DATA.imf[code];
-      document.getElementById('imf-subtitle').textContent = `Unit: ${obj.unit} · Green = Actual, Gold = Estimate, Crimson = Projection`;
+      document.getElementById('imf-subtitle').textContent = imfSubtitle(obj);
       if (charts.imf) charts.imf.destroy();
       charts.imf = new Chart(document.getElementById('chart-imf'), {
         type: 'bar',
         data: { labels: obj.series.map(s => s.year), datasets: [{ label: code, data: obj.series.map(s => s.value), borderRadius: 5, backgroundColor: obj.series.map(s => s.status === 'actual' ? '#059669' : (s.status === 'estimate' ? '#d4af37' : '#d92626')) }] },
         options: { responsive: true, plugins: { legend: { display: false } } }
       });
+    }
+
+    function imfSubtitle(obj) {
+      if (lang === 'fa') return `واحد: ${obj.unit} · سبز = واقعی، طلایی = برآورد، سرخ = پیش‌بینی`;
+      if (lang === 'prs') return `واحد: ${obj.unit} · سبز = ثبت‌شده، طلایی = تخمین، سرخ = پیش‌بینی`;
+      return `Unit: ${obj.unit} · Green = Actual, Gold = Estimate, Crimson = Projection`;
     }
 
     function initClimateTab() {
@@ -1058,7 +1173,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         const isTemp = psel.value === 'T2M';
         charts.climate = new Chart(document.getElementById('chart-climate'), {
           type: 'line',
-          data: { labels: series.map(s => s.year), datasets: [{ label: `${csel.value} — ${psel.value}`, data: series.map(s => s.value), borderColor: isTemp ? '#ef4444' : '#10b981', backgroundColor: isTemp ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)', fill: true, tension: 0.25, pointRadius: 1.5 }] },
+          data: { labels: series.map(s => s.year), datasets: [{ label: `${csel.value} — ${I18N[lang][isTemp ? 'temp_label' : 'precip_label']}`, data: series.map(s => s.value), borderColor: isTemp ? '#ef4444' : '#10b981', backgroundColor: isTemp ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)', fill: true, tension: 0.25, pointRadius: 1.5 }] },
           options: { responsive: true }
         });
       };
@@ -1092,7 +1207,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         const cardsHtml = featured.map(h => {
           const isWH = (h.unesco_status || '').includes('World Heritage');
           const badgeCls = isWH ? 'bg-[#d4af37]/20 text-[#f3d46b] border-[#d4af37]/40' : ((h.unesco_status || '').includes('Tentative') ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-[#d92626]/15 text-red-300 border-[#d92626]/30');
-          const desc = (lang === 'fa' && h.description_fa) ? h.description_fa : (h.description_en || '');
+          const desc = (lang !== 'en' && h.description_fa) ? h.description_fa : (h.description_en || '');
           return `
             <div class="card rounded-2xl p-5 flex flex-col justify-between space-y-3 border-t-2 ${isWH ? 'border-t-[#d4af37]' : 'border-t-[#059669]'}">
               <div class="space-y-2">
@@ -1135,7 +1250,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
             </div>
             <h3 class="font-display text-base font-bold text-white">${e.era_name_en}</h3>
             <div class="text-sm text-[#f3d46b] font-medium mt-0.5">${e.era_name_fa}</div>
-            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${lang === 'fa' && e.significance_fa ? e.significance_fa : e.significance_en}</p>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${lang !== 'en' && e.significance_fa ? e.significance_fa : e.significance_en}</p>
             <div class="mt-3 pt-2.5 border-t border-white/10 flex justify-end">
               <a href="${e.reference_url || 'https://en.wikipedia.org/wiki/History_of_Afghanistan'}" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 text-xs font-medium">Read Historical Reference ↗</a>
             </div>
