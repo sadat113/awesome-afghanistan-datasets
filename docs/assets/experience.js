@@ -1,16 +1,47 @@
-/* Progressive enhancement: bilingual dataset discovery, details, pagination and navigation */
+/* Progressive enhancement: multilingual dataset discovery, details, pagination and navigation */
 (() => {
   'use strict';
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const faDigits = n => Number(n||0).toLocaleString('fa-IR');
+  const faDigits = n => Number(n||0).toLocaleString(document.documentElement.lang === 'prs' ? 'fa-AF' : 'fa-IR');
   const domainFa = {'AFG-01':'جغرافیا و زیرساخت','AFG-02':'سلامت، آموزش و امور بشردوستانه','AFG-03':'کشاورزی، محیط‌زیست و اقلیم','AFG-04':'زبان‌ها و هوش مصنوعی','AFG-05':'فرهنگ، میراث و ورزش','AFG-06':'اقتصاد و جمعیت'};
+  const domainPrs = {'AFG-01':'جغرافیا و زیربنا','AFG-02':'صحت، آموزش و امور بشردوستانه','AFG-03':'زراعت، محیط زیست و اقلیم','AFG-04':'زبان‌ها و هوش مصنوعی','AFG-05':'تاریخ، فرهنگ و ورزش','AFG-06':'نفوس و اقتصاد'};
   const catFa = {'Geography':'جغرافیا','Natural hazards':'مخاطرات طبیعی','Health':'سلامت','Education':'آموزش','Climate':'اقلیم','Agriculture':'کشاورزی','Economy':'اقتصاد','Demographics':'جمعیت','Culture':'فرهنگ','Language':'زبان','Research':'پژوهش'};
+  const catPrs = {'Geography':'جغرافیا','Natural hazards':'خطرهای طبیعی','Health':'صحت','Education':'آموزش','Climate':'اقلیم','Agriculture':'زراعت','Economy':'اقتصاد','Demographics':'نفوس','Culture':'فرهنگ','Language':'زبان','Research':'پژوهش'};
+  const prsLabels = {
+    'Raw + database bundled':'فایل خام و پایگاه داده شامل است',
+    'Processed payload available':'فایل پردازش‌شده موجود است',
+    'Catalogue reference only':'فقط ارجاع فهرست',
+    'Dataset ID':'شناسه مجموعه‌داده', 'Domain':'حوزه', 'Category':'دسته‌بندی',
+    'Publisher':'ناشر / نهاد', 'Records':'تعداد رکوردها', 'Verification grade':'درجه بررسی',
+    'License':'جواز استفاده', 'Availability':'وضعیت دسترسی', 'Review required':'نیازمند بررسی',
+    'A transparent record of the dataset, its origin, reuse terms and local availability.':'نمای روشن مجموعه‌داده، منبع، شرایط استفاده دوباره و دسترسی محلی.',
+    'Open original source ↗':'گشودن منبع اصلی ↗', 'Copy dataset ID':'کاپی شناسه مجموعه‌داده',
+    'Important: a catalogue entry does not automatically mean the original source file is bundled or freely redistributable. Check the source licence before reuse.':'مهم: ثبت در فهرست به این معنا نیست که فایل اصلی شامل مخزن است یا بازنشر آن آزاد می‌باشد. پیش از استفاده دوباره، جواز منبع را بررسی کنید.',
+    'Copied':'کاپی شد', 'Sort results':'ترتیب نتایج', 'Original order':'ترتیب اصلی',
+    'Most records first':'نخست بیشترین رکورد', 'Fewest records first':'نخست کمترین رکورد',
+    'Name A–Z':'نام از الف تا ی', 'File availability':'موجودبودن فایل', 'All entries':'همه موارد',
+    'Raw files bundled':'فایل‌های خام شامل است', 'Processed files':'فایل‌های پردازش‌شده',
+    'Catalogue only':'فقط فهرست', 'Raw + DB':'خام + پایگاه داده', 'Processed':'پردازش‌شده',
+    'Details':'جزئیات', '← Previous':'→ پیشین', 'Next →':'بعدی ←',
+    'Catalogued':'ثبت‌شده در فهرست', 'Processed files':'فایل‌های پردازش‌شده',
+    'Raw bundled':'فایل خام شامل است'
+  };
   let page=1, pageSize=20, sortMode='default', availability='all';
   let detailRoot, pager, extraFilter;
   const isFa = () => document.documentElement.lang === 'fa';
-  const label = (en,fa) => isFa()?fa:en;
+  const isPrs = () => document.documentElement.lang === 'prs';
+  const label = (en,fa) => {
+    if(isPrs()){
+      const count=en.match(/^(\d+) \/ (\d+) datasets$/);
+      if(count)return `${faDigits(count[1])} از ${faDigits(count[2])} مجموعه‌داده`;
+      const pageLabel=en.match(/^Page (\d+) of (\d+)$/);
+      if(pageLabel)return `صفحه ${faDigits(pageLabel[1])} از ${faDigits(pageLabel[2])}`;
+      return prsLabels[en]||fa;
+    }
+    return isFa()?fa:en;
+  };
   function setupNavigation(){
     if(!$('#afg-scroll-progress')){
       const p=document.createElement('div');p.id='afg-scroll-progress';document.body.append(p);
@@ -35,10 +66,10 @@
     const status=raw?label('Raw + database bundled','فایل خام + پایگاه داده'):processed?label('Processed payload available','داده پردازش‌شده موجود'):label('Catalogue reference only','فقط رکورد کاتالوگ');
     const cells=[
       [label('Dataset ID','شناسه دیتاست'),d.dataset_id],
-      [label('Domain','حوزه'),(isFa()?domainFa[d.section_id]||d.section_id:d.section_id+' · '+(d.section_name||''))],
-      [label('Category','دسته‌بندی'),(isFa()?catFa[d.category]||d.category:d.category)],
+      [label('Domain','حوزه'),(isFa()?domainFa[d.section_id]||d.section_id:isPrs()?domainPrs[d.section_id]||d.section_id:d.section_id+' · '+(d.section_name||''))],
+      [label('Category','دسته‌بندی'),(isFa()?catFa[d.category]||d.category:isPrs()?catPrs[d.category]||d.category:d.category)],
       [label('Publisher','ناشر / سازمان'),d.publisher],
-      [label('Records','تعداد رکوردها'),Number(d.record_count||0).toLocaleString()],
+      [label('Records','تعداد رکوردها'),Number(d.record_count||0).toLocaleString(isPrs()?'fa-AF':isFa()?'fa-IR':'en-US')],
       [label('Verification grade','درجه اعتبارسنجی'),d.verification_status||'—'],
       [label('License','مجوز استفاده'),d.license||label('Review required','نیازمند بررسی')],
       [label('Availability','وضعیت دسترسی'),status]
@@ -111,8 +142,9 @@
   function refreshChartLocale(){
     if(typeof DATA==='undefined'||!DATA||typeof charts==='undefined')return;
     const statusFa={modelled:'مدل‌سازی‌شده',reported:'گزارش‌شده',projection:'پیش‌بینی',actual:'واقعی',estimate:'برآورد'};
+    const statusPrs={modelled:'مدل‌سازی‌شده',reported:'گزارش‌شده',projection:'پیش‌بینی',actual:'ثبت‌شده',estimate:'تخمین'};
     if(charts.domains){
-      charts.domains.data.labels=DATA.domains.map(d=>isFa()?domainFa[d.section_id]||d.section_id:d.section_id+' · '+d.section_name);
+    charts.domains.data.labels=DATA.domains.map(d=>isFa()?domainFa[d.section_id]||d.section_id:isPrs()?domainPrs[d.section_id]||d.section_id:d.section_id+' · '+d.section_name);
       charts.domains.data.datasets[0].label=label('Catalogued','ثبت‌شده در کاتالوگ');
       charts.domains.data.datasets[1].label=label('Processed files','فایل پردازش‌شده');
       charts.domains.data.datasets[2].label=label('Raw bundled','فایل خام موجود');
@@ -120,7 +152,7 @@
       charts.domains.update();
     }
     if(charts.status){
-      charts.status.data.labels=DATA.obs_status.map(s=>isFa()?statusFa[s.status]||s.status:s.status);
+      charts.status.data.labels=DATA.obs_status.map(s=>isFa()?statusFa[s.status]||s.status:isPrs()?statusPrs[s.status]||s.status:s.status);
       charts.status.update();
     }
   }
