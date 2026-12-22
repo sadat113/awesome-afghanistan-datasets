@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Afghanistan Interdisciplinary Research Hub",
+  "title_fa": "مرکز پژوهش‌های بین‌رشته‌ای افغانستان",
+  "description": "A discovery and learning layer over the existing public catalogue. Discipline matches are candidate links to source domains, not certifications that every record is directly relevant.",
+  "description_fa": "لایه‌ای برای کشف داده و آموزش بر فراز کاتالوگ موجود. تطبیق رشته‌ها پیشنهاد منابع مرتبط است و به معنای تأیید تخصصی ارتباط همه رکوردها نیست.",
+  "matching_policy": "A dataset is counted as a direct keyword match when its actual catalog metadata contains one or more discipline keywords. Other records from mapped source sections are shown as adjacent candidates and must be reviewed by researchers.",
+  "matching_policy_fa": "دیتاست زمانی تطبیق مستقیم می‌گیرد که فراداده واقعی آن یک یا چند کلیدواژه رشته را داشته باشد. سایر رکوردهای بخش‌های مرتبط فقط نامزدهای مجاورند و باید توسط پژوهشگر بررسی شوند.",
+  "disciplines": [
+    {
+      "id": "law",
+      "icon": "⚖️",
+      "name_en": "Law & Justice",
+      "name_fa": "حقوق و علوم قضایی",
+      "desc_en": "Public laws, legal texts, official gazettes, justice and human-rights indicators, and legal history.",
+      "desc_fa": "قوانین عمومی، اسناد حقوقی، روزنامه‌های رسمی، شاخص‌های عدالت و حقوق بشر و تاریخ حقوقی.",
+      "sections": [
+        "AFG-05",
+        "AFG-02"
+      ],
+      "keywords": [
+        "law",
+        "legal",
+        "legislation",
+        "constitution",
+        "court",
+        "justice",
+        "rights",
+        "regulation",
+        "قانون",
+        "حقوق",
+        "عدالت",
+        "قضایی",
+        "محکمه"
+      ]
+    },
+    {
+      "id": "politics",
+      "icon": "🏛️",
+      "name_en": "Political Science & Governance",
+      "name_fa": "علوم سیاسی و حکومت‌داری",
+      "desc_en": "Governance, public institutions, policy, development assistance, political history and public-sector indicators.",
+      "desc_fa": "حکومت‌داری، نهادهای عمومی، سیاست‌گذاری، کمک‌های توسعه‌ای، تاریخ سیاسی و شاخص‌های بخش عمومی.",
+      "sections": [
+        "AFG-05",
+        "AFG-06",
+        "AFG-02"
+      ],
+      "keywords": [
+        "governance",
+        "political",
+        "policy",
+        "government",
+        "election",
+        "parliament",
+        "public finance",
+        "حکومت",
+        "سیاسی",
+        "سیاست",
+        "انتخابات",
+        "پارلمان"
+      ]
+    },
+    {
+      "id": "civil",
+      "icon": "🏗️",
+      "name_en": "Civil Engineering & Urban Planning",
+      "name_fa": "مهندسی عمران و شهرسازی",
+      "desc_en": "Administrative boundaries, land, settlements, hazards, water, climate and public infrastructure context.",
+      "desc_fa": "مرزهای اداری، زمین، سکونتگاه‌ها، مخاطرات، آب، اقلیم و زمینه‌های زیرساخت عمومی.",
+      "sections": [
+        "AFG-01",
+        "AFG-03"
+      ],
+      "keywords": [
+        "boundary",
+        "district",
+        "province",
+        "urban",
+        "infrastructure",
+        "road",
+        "earthquake",
+        "flood",
+        "water",
+        "geography",
+        "مرز",
+        "ولایت",
+        "ولسوالی",
+        "شهرسازی",
+        "زلزله",
+        "سیلاب",
+        "آب"
+      ]
+    },
+    {
+      "id": "health",
+      "icon": "🩺",
+      "name_en": "Medicine & Public Health",
+      "name_fa": "پزشکی و بهداشت عمومی",
+      "desc_en": "Health indicators, public health, nutrition, WASH, health-service access and facility locations.",
+      "desc_fa": "شاخص‌های سلامت، بهداشت عمومی، تغذیه، آب و بهداشت، دسترسی به خدمات و موقعیت مراکز صحی.",
+      "sections": [
+        "AFG-02"
+      ],
+      "keywords": [
+        "health",
+        "medical",
+        "hospital",
+        "clinic",
+        "nutrition",
+        "mortality",
+        "wash",
+        "healthcare",
+        "سلامت",
+        "صحی",
+        "بهداشت",
+        "درمان",
+        "تغذیه",
+        "مرگ‌ومیر"
+      ]
+    },
+    {
+      "id": "education",
+      "icon": "🎓",
+      "name_en": "Education & Pedagogy",
+      "name_fa": "آموزش و علوم تربیتی",
+      "desc_en": "Schools, universities, literacy, enrolment, education access and learning indicators.",
+      "desc_fa": "مدارس، دانشگاه‌ها، سواد، ثبت‌نام، دسترسی به آموزش و شاخص‌های یادگیری.",
+      "sections": [
+        "AFG-02",
+        "AFG-06"
+      ],
+      "keywords": [
+        "education",
+        "school",
+        "university",
+        "literacy",
+        "enrolment",
+        "learning",
+        "student",
+        "آموزش",
+        "مکتب",
+        "مدرسه",
+        "دانشگاه",
+        "سواد",
+        "دانش‌آموز"
+      ]
+    },
+    {
+      "id": "economics",
+      "icon": "📈",
+      "name_en": "Economics, Trade & Business",
+      "name_fa": "اقتصاد، تجارت و کسب‌وکار",
+      "desc_en": "Macroeconomic indicators, prices, trade, labour, poverty, finance and household economics.",
+      "desc_fa": "شاخص‌های اقتصاد کلان، قیمت‌ها، تجارت، بازار کار، فقر، امور مالی و اقتصاد خانوار.",
+      "sections": [
+        "AFG-06",
+        "AFG-03"
+      ],
+      "keywords": [
+        "economy",
+        "economic",
+        "gdp",
+        "inflation",
+        "trade",
+        "export",
+        "import",
+        "price",
+        "poverty",
+        "labour",
+        "employment",
+        "finance",
+        "اقتصاد",
+        "تجارت",
+        "صادرات",
+        "واردات",
+        "تورم",
+        "قیمت",
+        "فقر",
+        "اشتغال"
+      ]
+    },
+    {
+      "id": "agriculture",
+      "icon": "🌾",
+      "name_en": "Agriculture & Environment",
+      "name_fa": "کشاورزی و محیط زیست",
+      "desc_en": "Agricultural production, land and water, climate, drought, biodiversity and environmental indicators.",
+      "desc_fa": "تولید کشاورزی، زمین و آب، اقلیم، خشکسالی، تنوع زیستی و شاخص‌های محیط‌زیستی.",
+      "sections": [
+        "AFG-03",
+        "AFG-01"
+      ],
+      "keywords": [
+        "agriculture",
+        "crop",
+        "irrigation",
+        "drought",
+        "climate",
+        "rainfall",
+        "temperature",
+        "biodiversity",
+        "environment",
+        "کشاورزی",
+        "محصول",
+        "آبیاری",
+        "خشکسالی",
+        "اقلیم",
+        "بارندگی",
+        "محیط زیست"
+      ]
+    },
+    {
+      "id": "computing",
+      "icon": "💻",
+      "name_en": "Computer Science & AI",
+      "name_fa": "علوم کامپیوتر و هوش مصنوعی",
+      "desc_en": "Dari and Pashto corpora, NLP resources, structured APIs, geospatial data and reproducible data workflows.",
+      "desc_fa": "پیکره‌های دری و پشتو، منابع پردازش زبان، APIهای ساختاریافته، داده‌های مکانی و گردش‌کارهای بازتولیدپذیر.",
+      "sections": [
+        "AFG-04",
+        "AFG-01"
+      ],
+      "keywords": [
+        "nlp",
+        "artificial intelligence",
+        "machine learning",
+        "text corpus",
+        "language",
+        "dari",
+        "pashto",
+        "api",
+        "computer",
+        "هوش مصنوعی",
+        "یادگیری ماشین",
+        "پردازش زبان",
+        "پیکره",
+        "دری",
+        "پشتو",
+        "برنامه‌نویسی"
+      ]
+    },
+    {
+      "id": "history",
+      "icon": "📚",
+      "name_en": "History, Culture & Linguistics",
+      "name_fa": "تاریخ، فرهنگ و زبان‌شناسی",
+      "desc_en": "Historical sources, cultural heritage, publications, languages, archives and documented cultural collections.",
+      "desc_fa": "منابع تاریخی، میراث فرهنگی، انتشارات پژوهشی، زبان‌ها، آرشیوها و مجموعه‌های فرهنگی مستند.",
+      "sections": [
+        "AFG-05",
+        "AFG-04"
+      ],
+      "keywords": [
+        "history",
+        "historical",
+        "culture",
+        "heritage",
+        "archive",
+        "language",
+        "linguistic",
+        "literature",
+        "تاریخ",
+        "فرهنگ",
+        "میراث",
+        "آرشیو",
+        "زبان",
+        "ادبیات",
+        "تاریخی"
+      ]
+    },
+    {
+      "id": "society",
+      "icon": "👥",
+      "name_en": "Sociology & Demography",
+      "name_fa": "جامعه‌شناسی و جمعیت‌شناسی",
+      "desc_en": "Population, displacement, migration, household surveys, poverty, urbanisation and social indicators.",
+      "desc_fa": "جمعیت، بی‌جاشدگی، مهاجرت، پیمایش خانوار، فقر، شهرنشینی و شاخص‌های اجتماعی.",
+      "sections": [
+        "AFG-02",
+        "AFG-06",
+        "AFG-05"
+      ],
+      "keywords": [
+        "population",
+        "demographic",
+        "migration",
+        "displacement",
+        "refugee",
+        "household",
+        "poverty",
+        "urbanization",
+        "social",
+        "جمعیت",
+        "جمعیت‌شناسی",
+        "مهاجرت",
+        "بی‌جاشدگی",
+        "پناهنده",
+        "خانوار",
+        "جامعه",
+        "فقر"
+      ]
+    },
+    {
+      "id": "transport",
+      "icon": "🚆",
+      "name_en": "Transport & Energy",
+      "name_fa": "حمل‌ونقل و انرژی",
+      "desc_en": "Public transport context, roads, airports, mobility, energy access and published electricity indicators.",
+      "desc_fa": "زمینه حمل‌ونقل عمومی، راه‌ها، فرودگاه‌ها، جابه‌جایی، دسترسی به انرژی و شاخص‌های منتشرشده برق.",
+      "sections": [
+        "AFG-01",
+        "AFG-06"
+      ],
+      "keywords": [
+        "transport",
+        "road",
+        "airport",
+        "mobility",
+        "energy",
+        "electricity",
+        "power",
+        "rail",
+        "حمل‌ونقل",
+        "راه",
+        "جاده",
+        "فرودگاه",
+        "انرژی",
+        "برق"
+      ]
+    },
+    {
+      "id": "architecture",
+      "icon": "🏙️",
+      "name_en": "Architecture & Construction",
+      "name_fa": "معماری و مهندسی ساختمان",
+      "desc_en": "Urban form, land use, climate context, building-related standards and public settlement datasets.",
+      "desc_fa": "ساختار شهری، کاربری زمین، زمینه اقلیمی، استانداردهای ساختمانی و داده‌های عمومی سکونتگاه‌ها.",
+      "sections": [
+        "AFG-01",
+        "AFG-03"
+      ],
+      "keywords": [
+        "architecture",
+        "building",
+        "construction",
+        "urban",
+        "land use",
+        "settlement",
+        "climate",
+        "housing",
+        "معماری",
+        "ساختمان",
+        "ساخت‌وساز",
+        "شهر",
+        "کاربری زمین",
+        "مسکن"
+      ]
+    }
+  ],
+  "project_blueprints": [
+    {
+      "id": "urban-change",
+      "discipline": "civil",
+      "difficulty": "Intermediate",
+      "title_en": "Map urban growth and settlement change",
+      "title_fa": "نقشه‌سازی رشد شهری و تغییر سکونتگاه‌ها",
+      "question_en": "How have built-up areas and settlement patterns changed over time?",
+      "question_fa": "مناطق ساخته‌شده و الگوهای سکونت در طول زمان چگونه تغییر کرده‌اند؟",
+      "method_en": "Combine dated satellite products, administrative boundaries and documented settlement layers. Record resolution, CRS and observation dates.",
+      "method_fa": "محصولات ماهواره‌ای تاریخ‌دار، مرزهای اداری و لایه‌های مستند سکونتگاه را ترکیب کنید. وضوح مکانی، CRS و تاریخ مشاهده را ثبت کنید.",
+      "search": "urban settlement boundary geography"
+    },
+    {
+      "id": "law-timeline",
+      "discipline": "law",
+      "difficulty": "Advanced",
+      "title_en": "Build a sourced legal timeline",
+      "title_fa": "ساخت خط زمانی حقوقی مستند",
+      "question_en": "How did a selected legal topic change across published legal periods?",
+      "question_fa": "یک موضوع حقوقی منتخب در دوره‌های حقوقی منتشرشده چگونه تغییر کرده است؟",
+      "method_en": "Collect public legal texts, preserve document dates and issuing bodies, then compare provisions with human-reviewed citations.",
+      "method_fa": "متون حقوقی عمومی را گردآوری کنید، تاریخ و مرجع صدور را نگه دارید و مواد قانونی را با ارجاع و بازبینی انسانی مقایسه کنید.",
+      "search": "legal law constitution rights"
+    },
+    {
+      "id": "health-access",
+      "discipline": "health",
+      "difficulty": "Intermediate",
+      "title_en": "Explore geographic access to health facilities",
+      "title_fa": "بررسی دسترسی جغرافیایی به مراکز صحی",
+      "question_en": "How are mapped health facilities distributed across provinces?",
+      "question_fa": "مراکز صحی ثبت‌شده در ولایت‌ها چگونه توزیع شده‌اند؟",
+      "method_en": "Use facility point data and province polygons. Treat mapped counts as map coverage, not proof of operating status, capacity or service quality.",
+      "method_fa": "از نقاط مراکز و پلیگون ولایت‌ها استفاده کنید. تعداد نقاط ثبت‌شده را پوشش نقشه بدانید، نه اثبات فعالیت، ظرفیت یا کیفیت خدمات.",
+      "search": "health facility province clinic"
+    },
+    {
+      "id": "education-gap",
+      "discipline": "education",
+      "difficulty": "Beginner",
+      "title_en": "Compare education indicators over time",
+      "title_fa": "مقایسه روند شاخص‌های آموزش",
+      "question_en": "Which published education indicators show the largest changes over time?",
+      "question_fa": "کدام شاخص‌های منتشرشده آموزش در طول زمان بیشترین تغییر را نشان می‌دهند؟",
+      "method_en": "Compare indicator definitions, units and status (actual, estimate or projection) before making charts.",
+      "method_fa": "پیش از نمودارسازی، تعریف شاخص، واحد و وضعیت داده (واقعی، برآورد یا پیش‌بینی) را مقایسه کنید.",
+      "search": "education literacy school enrolment"
+    },
+    {
+      "id": "prices-trade",
+      "discipline": "economics",
+      "difficulty": "Intermediate",
+      "title_en": "Study food-price and trade trends",
+      "title_fa": "مطالعه روند قیمت مواد غذایی و تجارت",
+      "question_en": "How do recorded market prices and trade indicators vary across years?",
+      "question_fa": "قیمت‌های ثبت‌شده بازار و شاخص‌های تجارت در سال‌های مختلف چه تغییری دارند؟",
+      "method_en": "Check market, commodity, currency, unit, date and source methodology. Do not equate annual aggregates with live prices.",
+      "method_fa": "بازار، کالا، ارز، واحد، تاریخ و روش منبع را بررسی کنید. میانگین سالانه را قیمت لحظه‌ای تلقی نکنید.",
+      "search": "food price trade export inflation"
+    },
+    {
+      "id": "drought-risk",
+      "discipline": "agriculture",
+      "difficulty": "Advanced",
+      "title_en": "Analyse drought and climate indicators",
+      "title_fa": "تحلیل خشکسالی و شاخص‌های اقلیمی",
+      "question_en": "Where and when do climate indicators suggest elevated drought exposure?",
+      "question_fa": "شاخص‌های اقلیمی در چه مکان‌ها و زمان‌هایی احتمال مواجهه بیشتر با خشکسالی را نشان می‌دهند؟",
+      "method_en": "Combine rainfall and temperature time series with agriculture indicators; document spatial resolution and avoid causal claims without supporting design.",
+      "method_fa": "سری زمانی بارندگی و دما را با شاخص‌های کشاورزی ترکیب کنید؛ وضوح مکانی را مستند کنید و بدون طراحی پژوهشی مناسب ادعای علی مطرح نکنید.",
+      "search": "climate drought rainfall agriculture"
+    },
+    {
+      "id": "dari-pashto-nlp",
+      "discipline": "computing",
+      "difficulty": "Advanced",
+      "title_en": "Create a small, licensed Dari/Pashto NLP benchmark",
+      "title_fa": "ساخت معیار کوچک و مجاز NLP دری و پشتو",
+      "question_en": "How well do baseline models perform on a documented text task?",
+      "question_fa": "مدل‌های پایه روی یک وظیفه متنی مستند چه عملکردی دارند؟",
+      "method_en": "Use only text with an explicit compatible license and suitable privacy basis. Deduplicate, document dialect coverage and create leakage-safe splits.",
+      "method_fa": "فقط متنی را استفاده کنید که مجوز سازگار و مبنای حریم خصوصی مناسب دارد. تکرارها را حذف و پوشش گویشی را مستند کنید و بخش‌بندی بدون نشت داده بسازید.",
+      "search": "dari pashto nlp language text"
+    },
+    {
+      "id": "population-policy",
+      "discipline": "society",
+      "difficulty": "Intermediate",
+      "title_en": "Study population and displacement indicators",
+      "title_fa": "مطالعه شاخص‌های جمعیت و جابه‌جایی",
+      "question_en": "How do published population and displacement series differ across years and sources?",
+      "question_fa": "سری‌های منتشرشده جمعیت و جابه‌جایی در سال‌ها و منابع مختلف چه تفاوتی دارند؟",
+      "method_en": "Keep estimates, projections, administrative counts and survey estimates distinct; record population universe and methodology.",
+      "method_fa": "برآوردها، پیش‌بینی‌ها، آمار اداری و برآوردهای پیمایشی را جدا نگه دارید و جامعه آماری و روش‌شناسی را ثبت کنید.",
+      "search": "population displacement migration refugee"
+    }
+  ]
+}

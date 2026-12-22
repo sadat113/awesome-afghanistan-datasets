@@ -114,3 +114,8 @@ Open `notebooks/afghanistan_data_showcase.ipynb` in Jupyter / VS Code for DuckDB
 
 ## Citation
 See [CITATION.cff](CITATION.cff) for BibTeX / APA citation metadata.
+
+
+## Interdisciplinary Research Hub
+
+The bilingual [Interdisciplinary Research Hub](https://sadat113.github.io/awesome-afghanistan-datasets/research.html) helps students and researchers discover catalogue records by 12 academic fields, filter by verification and file availability, inspect dataset profiles and sample previews, and start reproducible research projects. Discipline mappings are discovery aids: always review each dataset's provenance, methods, licence and limitations.
