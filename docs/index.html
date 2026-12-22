@@ -269,14 +269,14 @@
           <button id="lang-toggle-mob" class="px-2.5 py-1 rounded-lg bg-white/5 border border-[#d4af37]/40 text-xs text-[#f3d46b]">دری</button>
         </div>
         <div class="flex gap-1.5 overflow-x-auto pt-3 pb-1" id="mobile-nav">
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-tab="overview">Overview</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="geo">34-Prov Map</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="macro">Macro</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="climate">Climate</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="culture">Culture &amp; NLP</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="catalogue">Catalogue</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="sql">SQL</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="dev">API &amp; SDK</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-tab="overview" data-i18n="nav_overview">Overview</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="geo" data-i18n="nav_geo">34-Prov Map</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="macro" data-i18n="nav_macro">Macro</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="climate" data-i18n="nav_climate">Climate</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="culture" data-i18n="nav_culture">Culture &amp; NLP</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="catalogue" data-i18n="nav_catalogue">Catalogue</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="sql" data-i18n="nav_sql">SQL</button>
+          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="dev" data-i18n="nav_dev">API &amp; SDK</button>
           <a href="research.html" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Research Hub</a>
         </div>
       </header>
@@ -362,28 +362,28 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <select id="map-basemap" class="bg-[#080a0f] border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-xs text-[#f3d46b]">
-                    <option value="carto">Base: Dark Matter</option>
-                    <option value="satellite">Base: Satellite Imagery</option>
-                    <option value="osm">Base: OpenStreetMap</option>
-                    <option value="vector">Base: Pure Vector Dark (Zero-Tile)</option>
+                    <option value="carto" data-i18n="map_carto">Base: Dark Matter</option>
+                    <option value="satellite" data-i18n="map_satellite">Base: Satellite Imagery</option>
+                    <option value="osm" data-i18n="map_osm">Base: OpenStreetMap</option>
+                    <option value="vector" data-i18n="map_vector">Base: Pure Vector Dark</option>
                   </select>
                   <select id="choropleth-metric" class="bg-[#080a0f] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
-                    <option value="education_facilities">Color: Schools &amp; Universities</option>
-                    <option value="health_facilities">Color: Health Facilities</option>
-                    <option value="earthquakes_total">Color: Earthquakes (1900-2026)</option>
-                    <option value="warming_delta_c">Color: 45y Climate Warming (°C)</option>
+                    <option value="education_facilities" data-i18n="metric_schools">Color: Schools &amp; Universities</option>
+                    <option value="health_facilities" data-i18n="metric_health">Color: Health Facilities</option>
+                    <option value="earthquakes_total" data-i18n="metric_earthquakes">Color: Earthquakes (1900-2026)</option>
+                    <option value="warming_delta_c" data-i18n="metric_climate">Color: 45y Climate Warming (°C)</option>
                   </select>
                   <select id="map-province-jump" class="bg-[#080a0f] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-emerald-300">
-                    <option value="">Fly to Province...</option>
+                    <option value="" data-i18n="map_jump">Fly to Province…</option>
                   </select>
                 </div>
               </div>
               <div class="flex flex-wrap gap-2.5 text-xs">
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-eq" checked class="accent-[#ef4444]" /> Earthquakes M≥5.5</label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-heritage" checked class="accent-[#d4af37]" /> UNESCO &amp; Heritage</label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-airports" checked class="accent-[#38bdf8]" /> 81 Airports</label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-health" class="accent-[#10b981]" /> 641 Health Facilities</label>
-                <button onclick="resetMapView()" class="ms-auto px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">Reset View</button>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-eq" checked class="accent-[#ef4444]" /> <span data-i18n="map_eq">Earthquakes M≥5.5</span></label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-heritage" checked class="accent-[#d4af37]" /> <span data-i18n="map_heritage">UNESCO &amp; Heritage</span></label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-airports" checked class="accent-[#38bdf8]" /> <span data-i18n="map_airports">81 Airports</span></label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-health" class="accent-[#10b981]" /> <span data-i18n="map_health">641 Health Facilities</span></label>
+                <button onclick="resetMapView()" class="ms-auto px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition" data-i18n="map_reset">Reset View</button>
               </div>
               <div class="relative">
                 <div id="map"></div>
@@ -406,17 +406,17 @@
                 <div class="grid grid-cols-2 gap-3" id="pd-stats"></div>
 
                 <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
-                  <div class="text-xs font-semibold text-[#f3d46b]">45-Year Climate Warming (NASA POWER)</div>
+                  <div class="text-xs font-semibold text-[#f3d46b]" data-i18n="clim_warming">45-Year Climate Warming (NASA POWER)</div>
                   <div class="flex items-baseline justify-between">
-                    <span class="text-xs text-slate-400">1981–1995 Mean:</span>
+                    <span class="text-xs text-slate-400" data-i18n="clim_mean_1">1981–1995 Mean:</span>
                     <span class="font-mono text-sm text-white" id="pd-t1">--</span>
                   </div>
                   <div class="flex items-baseline justify-between">
-                    <span class="text-xs text-slate-400">2011–2025 Mean:</span>
+                    <span class="text-xs text-slate-400" data-i18n="clim_mean_2">2011–2025 Mean:</span>
                     <span class="font-mono text-sm text-white" id="pd-t2">--</span>
                   </div>
                   <div class="flex items-baseline justify-between pt-1 border-t border-white/10">
-                    <span class="text-xs text-slate-300 font-medium">Warming Delta:</span>
+                    <span class="text-xs text-slate-300 font-medium" data-i18n="clim_delta">Warming Delta:</span>
                     <span class="font-mono text-base font-bold text-[#ef4444]" id="pd-delta">--</span>
                   </div>
                 </div>
@@ -653,6 +653,13 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         climate_title: "NASA POWER 45-Year Climate Series — All 34 Provinces (1981–2025)", climate_sub: "Choose a provincial capital (modelled point reanalysis)",
         temp_label: "Temperature (°C)", precip_label: "Precipitation (mm/day)",
         wfp_title: "WFP Market Food Prices (Annual Average, AFN)", wfp_sub: "From 46,209 World Food Programme market-price records",
+        map_base: "Base map", map_metric: "Color by measure", map_jump: "Fly to province…", map_eq: "Earthquakes M≥5.5",
+        map_carto: "Base: Dark Matter", map_satellite: "Base: Satellite Imagery", map_osm: "Base: OpenStreetMap", map_vector: "Base: Pure Vector Dark",
+        metric_schools: "Color: Schools & Universities", metric_health: "Color: Health Facilities", metric_earthquakes: "Color: Earthquakes (1900–2026)", metric_climate: "Color: 45-year climate warming (°C)",
+        map_heritage: "UNESCO & Heritage", map_airports: "81 Airports", map_health: "641 Health Facilities", map_reset: "Reset View",
+        clim_warming: "45-Year Climate Warming (NASA POWER)", clim_mean_1: "1981–1995 Mean:", clim_mean_2: "2011–2025 Mean:", clim_delta: "Warming Delta:",
+        kpi_observations: "Observations", kpi_datasets: "Datasets", kpi_tables: "SQL Tables", kpi_earthquakes: "Earthquakes",
+        kpi_schools: "Schools", kpi_hospitals: "Hospitals", kpi_places: "Places", kpi_culture: "Culture & Docs",
         map_title: "34-Province Interactive Intelligence Map", map_sub: "Click any province to inspect Dari/Pashto profile, facilities, seismic risk & climate warming",
         prov_profile: "Province Profile"
       },
@@ -674,6 +681,13 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         climate_title: "سری اقلیمی ۴۵ ساله NASA POWER — هر ۳۴ ولایت (۱۹۸۱–۲۰۲۵)", climate_sub: "پایتخت یک ولایت را انتخاب کنید (بازتحلیل نقطه‌ای مدل‌سازی‌شده)",
         temp_label: "دما (°C)", precip_label: "بارندگی (میلی‌متر در روز)",
         wfp_title: "قیمت مواد غذایی در بازارها — برنامه جهانی غذا (میانگین سالانه، AFN)", wfp_sub: "بر پایه ۴۶٬۲۰۹ رکورد قیمت بازار برنامه جهانی غذا",
+        map_base: "نقشه پایه", map_metric: "رنگ بر اساس شاخص", map_jump: "رفتن به ولایت…", map_eq: "زمین‌لرزه‌ها M≥5.5",
+        map_carto: "نقشه پایه: تیره", map_satellite: "نقشه ماهواره‌ای", map_osm: "نقشه OpenStreetMap", map_vector: "نقشه برداری تیره",
+        metric_schools: "رنگ: مکتب‌ها و دانشگاه‌ها", metric_health: "رنگ: مراکز صحی", metric_earthquakes: "رنگ: زمین‌لرزه‌ها (۱۹۰۰–۲۰۲۶)", metric_climate: "رنگ: گرمایش اقلیم در ۴۵ سال (°C)",
+        map_heritage: "یونسکو و میراث", map_airports: "۸۱ میدان هوایی", map_health: "۶۴۱ مرکز صحی", map_reset: "بازنشانی دید",
+        clim_warming: "گرمایش ۴۵ ساله اقلیم (NASA POWER)", clim_mean_1: "میانگین ۱۹۸۱–۱۹۹۵:", clim_mean_2: "میانگین ۲۰۱۱–۲۰۲۵:", clim_delta: "تغییر گرمایش:",
+        kpi_observations: "مشاهدات", kpi_datasets: "دیتاست‌ها", kpi_tables: "جداول SQL", kpi_earthquakes: "زمین‌لرزه‌ها",
+        kpi_schools: "مکاتب", kpi_hospitals: "شفاخانه‌ها", kpi_places: "مکان‌ها", kpi_culture: "فرهنگ و اسناد",
         map_title: "نقشه تعاملی ۳۴ ولایت، مراکز و ریسک زلزله", map_sub: "روی هر ولایت کلیک کنید تا پروفایل کامل دری/پشتو، شفاخانه‌ها، مکاتب، زلزله و گرمایش اقلیمی آن باز شود",
         prov_profile: "پروفایل ولایت"
       },
@@ -695,6 +709,13 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         climate_title: "سری اقلیمی ۴۵ ساله NASA POWER — همه ۳۴ ولایت (۱۹۸۱–۲۰۲۵)", climate_sub: "پایتخت یک ولایت را انتخاب کنید (بازتحلیل نقطه‌ای مدل‌سازی‌شده)",
         temp_label: "درجه حرارت (°C)", precip_label: "بارندگی (میلی‌متر در روز)",
         wfp_title: "قیمت مواد غذایی بازارها — برنامه جهانی غذا (میانگین سالانه، AFN)", wfp_sub: "بر پایه ۴۶٬۲۰۹ رکورد قیمت بازار برنامه جهانی غذا",
+        map_base: "نقشه پایه", map_metric: "رنگ بر پایه شاخص", map_jump: "رفتن به ولایت…", map_eq: "زمین‌لرزه‌ها M≥5.5",
+        map_carto: "نقشه پایه: تیره", map_satellite: "تصویر ماهواره‌ای", map_osm: "نقشه OpenStreetMap", map_vector: "نقشه برداری تیره",
+        metric_schools: "رنگ: مکتب‌ها و دانشگاه‌ها", metric_health: "رنگ: مراکز صحی", metric_earthquakes: "رنگ: زمین‌لرزه‌ها (۱۹۰۰–۲۰۲۶)", metric_climate: "رنگ: گرم‌شدن اقلیم در ۴۵ سال (°C)",
+        map_heritage: "یونسکو و میراث فرهنگی", map_airports: "۸۱ میدان هوایی", map_health: "۶۴۱ مرکز صحی", map_reset: "بازنشانی نقشه",
+        clim_warming: "گرم‌شدن اقلیم در ۴۵ سال (NASA POWER)", clim_mean_1: "میانگین ۱۹۸۱–۱۹۹۵:", clim_mean_2: "میانگین ۲۰۱۱–۲۰۲۵:", clim_delta: "تغییر گرما:",
+        kpi_observations: "مشاهده‌ها", kpi_datasets: "مجموعه‌داده‌ها", kpi_tables: "جدول‌های SQL", kpi_earthquakes: "زمین‌لرزه‌ها",
+        kpi_schools: "مکتب‌ها", kpi_hospitals: "شفاخانه‌ها", kpi_places: "مکان‌ها", kpi_culture: "فرهنگ و اسناد",
         map_title: "نقشه تعاملی داده‌های ۳۴ ولایت", map_sub: "برای دیدن معلومات دری و پشتو، مراکز خدماتی، خطر زمین‌لرزه و گرم‌شدن اقلیم، روی هر ولایت کلیک کنید.",
         prov_profile: "نمای ولایت"
       }
@@ -787,10 +808,12 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       document.getElementById('lang-toggle-mob').textContent = btnText;
       updateOverviewCharts();
       if (DATA) {
+        renderKPIs();
         renderCultureTable();
         renderProvinceMatrix();
         if (activeProvince) selectProvince(activeProvince);
       }
+      if (mapInstance) updateMapLegend(document.getElementById('choropleth-metric').value);
     }
     ['lang-toggle', 'lang-toggle-mob'].forEach(id => {
       document.getElementById(id).addEventListener('click', () => {
@@ -853,19 +876,20 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
 
     function renderKPIs() {
       const k = DATA.kpis;
+      const numberLocale = lang === 'fa' ? 'fa-IR' : lang === 'prs' ? 'fa-AF' : 'en-US';
       const items = [
-        ['Observations', k.total_observations.toLocaleString(), '#f3d46b', '#d4af37', 'macro'],
-        ['Datasets', k.total_datasets.toLocaleString(), '#ffffff', '#334155', 'catalogue'],
-        ['SQL Tables', '37+6v', '#10b981', '#059669', 'sql'],
-        ['Earthquakes', k.earthquakes_total.toLocaleString(), '#ef4444', '#d92626', 'geo'],
-        ['Schools', k.education_facilities.toLocaleString(), '#10b981', '#059669', 'geo'],
-        ['Hospitals', k.health_facilities.toLocaleString(), '#ef4444', '#d92626', 'geo'],
-        ['Places', k.gazetteer_places.toLocaleString(), '#f3d46b', '#d4af37', 'sql'],
-        ['Culture & Docs', (k.notables_count + 1715).toLocaleString(), '#e2e8f0', '#475569', 'culture'],
+        ['kpi_observations', k.total_observations.toLocaleString(numberLocale), '#f3d46b', '#d4af37', 'macro'],
+        ['kpi_datasets', k.total_datasets.toLocaleString(numberLocale), '#ffffff', '#334155', 'catalogue'],
+        ['kpi_tables', '37+6v', '#10b981', '#059669', 'sql'],
+        ['kpi_earthquakes', k.earthquakes_total.toLocaleString(numberLocale), '#ef4444', '#d92626', 'geo'],
+        ['kpi_schools', k.education_facilities.toLocaleString(numberLocale), '#10b981', '#059669', 'geo'],
+        ['kpi_hospitals', k.health_facilities.toLocaleString(numberLocale), '#ef4444', '#d92626', 'geo'],
+        ['kpi_places', k.gazetteer_places.toLocaleString(numberLocale), '#f3d46b', '#d4af37', 'sql'],
+        ['kpi_culture', (k.notables_count + 1715).toLocaleString(numberLocale), '#e2e8f0', '#475569', 'culture'],
       ];
-      document.getElementById('kpi-grid').innerHTML = items.map(([lbl, val, color, bar, targetTab]) => `
+      document.getElementById('kpi-grid').innerHTML = items.map(([labelKey, val, color, bar, targetTab]) => `
         <button onclick="switchTab('${targetTab}')" class="card kpi-card rounded-2xl p-3.5 text-start cursor-pointer hover:scale-[1.02] transition" style="--accent:${bar}" title="Open ${targetTab}">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${lbl}</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${I18N[lang][labelKey]}</div>
           <div class="font-display text-xl md:text-2xl font-extrabold mt-1 tabular" style="color:${color}">${val}</div>
         </button>
       `).join('');
