@@ -18,8 +18,10 @@ a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}.wra
 .hero{border:1px solid var(--line);border-radius:24px;padding:34px;background:linear-gradient(130deg,rgba(24,73,53,.72),rgba(14,26,22,.95));box-shadow:0 24px 80px #0005}
 .eyebrow{font-size:12px;color:var(--green);font-weight:700;letter-spacing:.08em}.hero h1{font-size:clamp(25px,4vw,42px);line-height:1.35;margin:12px 0}.hero p{max-width:850px;color:#c0d0c8;margin:0}
 .metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.metric{background:#07120f99;border:1px solid #315445;padding:8px 13px;border-radius:12px;font-size:12px;color:#d9ece2}
+.category-section{margin:26px 0 18px}.category-heading{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.category-heading h2{font-size:18px;margin:0;color:#e8f4ec}.category-heading span{font-size:12px;color:var(--muted)}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.category-card{direction:rtl;text-align:right;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(145deg,#13271f,#0d1915);color:var(--text);font:inherit;cursor:pointer;min-height:84px;transition:border-color .15s,background .15s,transform .15s}.category-card:hover{border-color:#42d392;transform:translateY(-1px)}.category-card.active{border-color:#42d392;background:#16402d}.category-card .cat-title{display:block;font-weight:700;font-size:13px}.category-card .cat-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:7px;color:var(--muted);font-size:10px}.category-card .cat-count{color:#7ee5ae;font-weight:700;white-space:nowrap}
 .notice{margin:18px 0 24px;padding:14px 18px;border:1px solid #6c5a27;background:#30291155;border-radius:14px;color:#f1dfaa;font-size:13px}
-.controls{display:grid;grid-template-columns:1fr 190px 190px;gap:12px;margin:24px 0 16px}.controls input,.controls select{width:100%;border:1px solid var(--line);background:#101d19;color:var(--text);border-radius:12px;padding:13px 15px;font:inherit;outline:none}.controls input:focus,.controls select:focus{border-color:var(--green);box-shadow:0 0 0 3px #42d39222}
+.controls{display:grid;grid-template-columns:minmax(220px,1fr) repeat(3,minmax(145px,190px));gap:12px;margin:24px 0 16px}.controls input,.controls select{width:100%;border:1px solid var(--line);background:#101d19;color:var(--text);border-radius:12px;padding:13px 15px;font:inherit;outline:none}.controls input:focus,.controls select:focus{border-color:var(--green);box-shadow:0 0 0 3px #42d39222}
 .status{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:12px}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#0d1915}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:right;padding:14px 15px;border-bottom:1px solid #20352d;vertical-align:top}th{font-size:12px;color:#a8c0b4;background:#13241d;position:sticky;top:0}td{font-size:13px}tbody tr:hover{background:#14271f}td strong{font-size:15px;color:#f5fff8}td small{display:block;color:var(--muted);font-size:11px;direction:ltr;text-align:right}
 .pill{display:inline-block;border:1px solid #315445;border-radius:99px;padding:2px 9px;margin:2px;font-size:10px;color:#a9d8bd;white-space:nowrap}.pill.high{color:#7ee5ae;border-color:#327b55}.pill.pending{color:#ead38d;border-color:#7e6a32}
@@ -31,15 +33,16 @@ a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}.wra
 <div class="wrap">
 <header class="top"><div class="brand">AFG DATA <span style="color:var(--green)">/ Language Lab</span></div><nav class="links"><a href="index.html">داشبورد اصلی</a><a href="research.html">مرکز پژوهش</a><a href="https://github.com/sadat113/awesome-afghanistan-datasets">GitHub</a></nav></header>
 <section class="hero">
-<div class="eyebrow">AFG-04 · LANGUAGES & AI · RELEASE 0.3.0</div>
+<div class="eyebrow">AFG-04 · LANGUAGES & AI · RELEASE 0.4.0</div>
 <h1>واژه‌نامهٔ دری افغانستان ↔ فارسی ایران</h1>
-<p>واژه‌ها، تفاوت‌های معنایی و برابرهای رایج در فارسی ایران؛ همراه با معنی فارسی و انگلیسی، حوزهٔ کاربرد، دامنهٔ گویشی و وضعیت اعتبارسنجی. این منبع پژوهشی است و تفاوت‌های منطقه‌ای را پنهان نمی‌کند.</p>
-<div class="metrics"><span class="metric"><b id="total-count">232</b> مدخل واژگانی</span><span class="metric"><b id="verified-count">75</b> مدخل دارای منبع مشخص</span><span class="metric"><b id="pending-count">157</b> پیشنهاد/نامزد نیازمند بازبینی بومی</span></div>
+<p>واژه‌ها و اصطلاحات دری را در ۱۸ بخش موضوعی مانند خوراکی‌ها، مکالمات روزانه، خانواده، خانه، پوشاک، سفر، آموزش و سلامت مرور کن؛ هر مدخل معادل فارسی ایران، معنی انگلیسی، دامنهٔ کاربرد و منبع یا وضعیت بازبینی دارد.</p>
+<div class="metrics"><span class="metric"><b id="total-count">232</b> مدخل واژگانی</span><span class="metric"><b id="category-count">18</b> بخش موضوعی</span><span class="metric"><b id="verified-count">75</b> مدخل دارای منبع مشخص</span><span class="metric"><b id="pending-count">157</b> پیشنهاد/نامزد نیازمند بازبینی بومی</span></div>
 </section>
 <div class="notice">یادداشت روش‌شناختی: این نسخه یک فهرست آغازین است، نه واژه‌نامهٔ نهایی ۵۰٬۰۰۰ مدخلی. واژه‌های مشترک فارسی/دری، تفاوت معنایی و تفاوت‌های محلی باید جداگانه برچسب‌گذاری شوند. مدخل‌های زردرنگ پیش از استفادهٔ پژوهشی جدی به بازبینی گویشور بومی نیاز دارند.</div>
-<section class="controls" aria-label="جست‌وجو و فیلتر"><input id="q" type="search" placeholder="جست‌وجو در واژهٔ دری، معادل ایرانی، معنی فارسی یا انگلیسی..." autocomplete="off"><select id="domain"><option value="">همهٔ حوزه‌ها</option></select><select id="review"><option value="">همهٔ وضعیت‌ها</option><option value="source_documented">دارای منبع مشخص</option><option value="editorial_seed_pending_native_review">نیازمند بازبینی بومی</option></select></section>
+<section class="category-section"><div class="category-heading"><h2>دسته‌بندی موضوعی واژه‌ها</h2><span>برای دیدن واژه‌های هر بخش، روی دسته کلیک کن.</span></div><div id="category-grid" class="category-grid" aria-label="دسته‌بندی واژه‌ها"></div></section>
+<section class="controls" aria-label="جست‌وجو و فیلتر"><input id="q" type="search" placeholder="جست‌وجو در واژهٔ دری، معادل ایرانی، معنی فارسی یا انگلیسی..." autocomplete="off"><select id="category"><option value="">همهٔ دسته‌های موضوعی</option></select><select id="domain"><option value="">همهٔ زیرحوزه‌ها</option></select><select id="review"><option value="">همهٔ وضعیت‌ها</option><option value="source_documented">دارای منبع مشخص</option><option value="editorial_seed_pending_native_review">نیازمند بازبینی بومی</option></select></section>
 <div class="status"><span id="results-label">در حال بارگذاری...</span><span>جست‌وجو در هر سه زبان · مرتب‌سازی الفبایی</span></div>
-<div class="table-wrap"><table><thead><tr><th>واژهٔ دری</th><th>معادل فارسی ایران</th><th>معنی فارسی و انگلیسی</th><th>حوزه / اعتبار</th><th>منبع</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">در حال بارگذاری واژه‌نامه...</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>واژهٔ دری</th><th>معادل فارسی ایران</th><th>بخش موضوعی</th><th>معنی فارسی و انگلیسی</th><th>زیرحوزه / اعتبار</th><th>منبع</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">در حال بارگذاری واژه‌نامه...</td></tr></tbody></table></div>
 <a class="download" href="data/dari_iranian_persian_lexicon.csv" download>دریافت فایل CSV</a>
 <footer class="foot">
 <p>منبع مستند اصلی: <a href="https://www.iranicaonline.org/articles/kaboli-colloquial-persian/">Encyclopaedia Iranica — KĀBOLI</a>. سایر مدخل‌ها در نسخهٔ آغازین به‌عنوان نامزد ویراستاری مشخص شده‌اند.</p>
@@ -51,42 +54,60 @@ English: A searchable seed lexicon. Please inspect dialect scope, notes, rights 
 </footer>
 </div>
 <script>
-const labels={education:"آموزش",administration:"اداره و تقسیمات کشوری",transport:"حمل‌ونقل",food:"خوراک",home:"خانه",clothing:"پوشاک",commerce:"بازرگانی",conversation:"گفت‌وگو",emotion:"احساسات",kinship:"خویشاوندی",geography:"جغرافیا",adjective:"صفت",verb:"فعل"};
+const labels={"food":"خوراک","conversation":"مکالمه","emotion":"احساسات","kinship":"خویشاوندی","home":"خانه","clothing":"پوشاک","transport":"حمل‌ونقل","education":"آموزش","health":"سلامت","administration":"امور اداری","law":"قانون و حقوق","work":"کار","commerce":"تجارت","economy":"اقتصاد","media":"رسانه","technology":"فناوری","geography":"جغرافیا","crafts":"هنرهای دستی","recreation":"تفریح","social":"روابط اجتماعی","time":"زمان","adjective":"صفت","adverb":"قید","verb":"فعل","noun":"اسم","conjunction":"حرف ربط"};
 let entries=[];
+let categories=[];
 let sourceIndex={};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderCategoryCards(){
+ const selected=document.getElementById("category").value;
+ const grid=document.getElementById("category-grid");
+ const cards=[{category_id:"",category_fa:"همهٔ واژه‌ها",description_fa:"نمایش همهٔ بخش‌ها",count:entries.length},...categories];
+ grid.innerHTML=cards.map(c=>{
+  const active=c.category_id===selected;
+  return '<button type="button" class="category-card'+(active?' active':'')+'" data-category="'+esc(c.category_id)+'" aria-pressed="'+(active?'true':'false')+'"><span class="cat-title">'+esc(c.category_fa)+'</span><span class="cat-meta"><span>'+esc(c.description_fa||"مرور واژه‌های این بخش")+'</span><span class="cat-count">'+c.count+' واژه</span></span></button>';
+ }).join("");
+}
 function render(){
  const q=document.getElementById("q").value.trim().toLocaleLowerCase();
+ const category=document.getElementById("category").value;
  const d=document.getElementById("domain").value;
  const review=document.getElementById("review").value;
  const filtered=entries.filter(e=>{
   const hay=[e.dari_term,e.transliteration,e.iranian_persian_equivalent,e.meaning_fa,e.meaning_en,e.usage_note_fa,e.usage_note_en].join(" ").toLocaleLowerCase();
-  return (!q||hay.includes(q))&&(!d||e.domain===d)&&(!review||e.review_status===review);
+  return (!q||hay.includes(q))&&(!category||e.category_id===category)&&(!d||e.domain===d)&&(!review||e.review_status===review);
  }).sort((a,b)=>a.dari_term.localeCompare(b.dari_term,"fa"));
  document.getElementById("results-label").textContent=filtered.length+" از "+entries.length+" مدخل";
  const body=document.getElementById("rows");
- if(!filtered.length){body.innerHTML='<tr><td colspan="5" class="empty">موردی پیدا نشد. املای دیگری را امتحان کنید.</td></tr>';return}
+ if(!filtered.length){body.innerHTML='<tr><td colspan="6" class="empty">موردی پیدا نشد. املای دیگری را امتحان کنید.</td></tr>';return}
  body.innerHTML=filtered.map(e=>{
   const high=e.review_status==="source_documented";
   const status=high?'<span class="pill high">مستند</span>':'<span class="pill pending">نیازمند بازبینی بومی</span>';
   const trans=e.transliteration?'<small>'+esc(e.transliteration)+'</small>':"";
   const srcs=String(e.source_ids||"").split(";").map(id=>sourceIndex[id]).filter(Boolean);
   const sourceLinks=srcs.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a>').join(" · ");
-  return '<tr><td><strong>'+esc(e.dari_term)+'</strong>'+trans+'</td><td><strong>'+esc(e.iranian_persian_equivalent)+'</strong></td><td>'+esc(e.meaning_fa)+'<small>'+esc(e.meaning_en)+'</small><small>'+esc(e.usage_note_fa)+'</small></td><td><span class="pill">'+esc(labels[e.domain]||e.domain)+'</span>'+status+'<small>'+esc(e.dialect_scope)+'</small></td><td><small>'+sourceLinks+'</small></td></tr>';
+  return '<tr><td><strong>'+esc(e.dari_term)+'</strong>'+trans+'</td><td><strong>'+esc(e.iranian_persian_equivalent)+'</strong></td><td><span class="pill">'+esc(e.category_fa)+'</span></td><td>'+esc(e.meaning_fa)+'<small>'+esc(e.meaning_en)+'</small><small>'+esc(e.usage_note_fa)+'</small></td><td><span class="pill">'+esc(labels[e.domain]||e.domain)+'</span>'+status+'<small>'+esc(e.dialect_scope)+'</small></td><td><small>'+sourceLinks+'</small></td></tr>';
  }).join("");
 }
 fetch("data/dari_iranian_persian_lexicon.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(data=>{
  entries=data.entries||[];
+ categories=(data.categories||[]).filter(c=>c.count>0);
  sourceIndex=Object.fromEntries((data.sources||[]).map(s=>[s.source_id,s]));
+ const categorySelect=document.getElementById("category");
+ categories.forEach(c=>{const o=document.createElement("option");o.value=c.category_id;o.textContent=c.category_fa+" ("+c.count+")";categorySelect.appendChild(o)});
+ renderCategoryCards();
  const domain=document.getElementById("domain");
  [...new Set(entries.map(e=>e.domain))].sort().forEach(d=>{const o=document.createElement("option");o.value=d;o.textContent=labels[d]||d;domain.appendChild(o)});
  document.getElementById("total-count").textContent=entries.length;
+ document.getElementById("category-count").textContent=categories.length;
  document.getElementById("verified-count").textContent=entries.filter(e=>e.review_status==="source_documented").length;
  document.getElementById("pending-count").textContent=entries.filter(e=>e.review_status!=="source_documented").length;
  render();
-}).catch(err=>{document.getElementById("rows").innerHTML='<tr><td colspan="5" class="empty">بارگذاری داده ناموفق بود: '+esc(err.message)+'</td></tr>';document.getElementById("results-label").textContent="خطا در بارگذاری"});
+}).catch(err=>{document.getElementById("rows").innerHTML='<tr><td colspan="6" class="empty">بارگذاری داده ناموفق بود: '+esc(err.message)+'</td></tr>';document.getElementById("results-label").textContent="خطا در بارگذاری"});
 document.getElementById("q").addEventListener("input",render);
 document.getElementById("domain").addEventListener("change",render);
+document.getElementById("category").addEventListener("change",()=>{renderCategoryCards();render()});
+document.getElementById("category-grid").addEventListener("click",event=>{const card=event.target.closest("[data-category]");if(!card)return;document.getElementById("category").value=card.dataset.category;renderCategoryCards();render()});
 document.getElementById("review").addEventListener("change",render);
 </script>
 </body></html>
