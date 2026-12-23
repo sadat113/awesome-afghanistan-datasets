@@ -41,7 +41,7 @@ def parse_month(value: str) -> str:
     if not value:
         return ""
     try:
-        # Accept ISO timestamps or dates; emit month only, never a row-level timestamp.
+        # Keep only YYYY-MM, not a row-level timestamp.
         return datetime.fromisoformat(value.replace("Z", "+00:00")).strftime("%Y-%m")
     except ValueError:
         return ""
@@ -49,10 +49,13 @@ def parse_month(value: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", required=True, type=Path, help="Approved CSV export with platform, created_at and text columns")
-    parser.add_argument("--output", required=True, type=Path, help="Aggregate candidate CSV output")
+    parser.add_argument("--input", required=True, type=Path,
+                        help="Approved CSV export with platform, created_at and text columns")
+    parser.add_argument("--output", required=True, type=Path,
+                        help="Aggregate candidate CSV output")
     parser.add_argument("--minimum-frequency", type=int, default=3)
-    parser.add_argument("--include-bigrams", action="store_true", help="Also count adjacent two-token expressions")
+    parser.add_argument("--include-bigrams", action="store_true",
+                        help="Also count adjacent two-token expressions")
     args = parser.parse_args()
     if args.minimum_frequency < 1:
         parser.error("--minimum-frequency must be >= 1")
@@ -60,9 +63,9 @@ def main() -> int:
         print(f"ERROR: input file not found: {args.input}", file=sys.stderr)
         return 2
 
-    counts: Counter[tuple[str, str]] = Counter()
-    documents: Counter[tuple[str, str]] = Counter()
-    platforms: dict[str, set[str]] = defaultdict(set)
+    token_frequency: Counter[tuple[str, str]] = Counter()
+    document_frequency: Counter[tuple[str, str]] = Counter()
+    platform_by_term: dict[str, set[str]] = defaultdict(set)
     first_month: dict[str, str] = {}
     last_month: dict[str, str] = {}
     row_count = 0
@@ -79,45 +82,51 @@ def main() -> int:
             platform = (row.get("platform") or "unspecified").strip().lower()[:40]
             month = parse_month(row.get("created_at", ""))
             terms = tokenize(row.get("text", ""))
-            candidates = set(terms)
+            occurrences = Counter(terms)
             if args.include_bigrams:
-                candidates.update(terms[i] + " " + terms[i + 1] for i in range(len(terms) - 1))
-            for term in candidates:
+                occurrences.update(
+                    terms[i] + " " + terms[i + 1]
+                    for i in range(len(terms) - 1)
+                )
+            for term, count in occurrences.items():
                 if all(part in STOPWORDS for part in term.split()):
                     continue
                 key = (term, platform)
-                counts[key] += 1
-                documents[key] += 1
-                platforms[term].add(platform)
+                token_frequency[key] += count
+                document_frequency[key] += 1
+                platform_by_term[term].add(platform)
                 if month:
                     first_month[term] = min(first_month.get(term, month), month)
                     last_month[term] = max(last_month.get(term, month), month)
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    by_term: Counter[str] = Counter()
-    by_docs: Counter[str] = Counter()
-    by_platforms: dict[str, set[str]] = defaultdict(set)
-    for (term, platform), count in counts.items():
-        by_term[term] += count
-        by_docs[term] += count
-        by_platforms[term].add(platform)
+    totals: Counter[str] = Counter()
+    docs: Counter[str] = Counter()
+    for (term, _platform), count in token_frequency.items():
+        totals[term] += count
+    for (term, _platform), count in document_frequency.items():
+        docs[term] += count
 
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["candidate_term", "token_frequency", "source_platforms", "first_month", "last_month", "review_status"])
-        for term, count in sorted(by_term.items(), key=lambda item: (-item[1], item[0])):
+        writer.writerow([
+            "candidate_term", "token_frequency", "document_frequency",
+            "source_platforms", "first_month", "last_month", "review_status",
+        ])
+        for term, count in sorted(totals.items(), key=lambda item: (-item[1], item[0])):
             if count < args.minimum_frequency:
                 continue
             writer.writerow([
-                term, count, ";".join(sorted(by_platforms[term])),
+                term, count, docs[term], ";".join(sorted(platform_by_term[term])),
                 first_month.get(term, ""), last_month.get(term, ""),
                 "candidate_only_requires_language_and_native_speaker_review",
             ])
 
-    kept = sum(1 for count in by_term.values() if count >= args.minimum_frequency)
+    kept = sum(1 for count in totals.values() if count >= args.minimum_frequency)
     print(f"Input rows processed: {row_count}")
-    print(f"Unique normalized candidates: {len(by_term)}")
-    print(f"Candidates written (min frequency {args.minimum_frequency}): {kept}")
+    print(f"Unique normalized candidates: {len(totals)}")
+    print(f"Candidates written (min token frequency {args.minimum_frequency}): {kept}")
+    print("Output includes token frequency and document frequency separately.")
     print("No post text, usernames, account IDs, post IDs, URLs or quotations were written.")
     print("Confirm that aggregate export is permitted before sharing or publishing the output.")
     return 0
