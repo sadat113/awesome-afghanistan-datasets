@@ -1,7 +1,7 @@
 # Dari–Iranian Persian Lexicon: methodology and data status
 
 **Dataset ID:** `AFG-04-DARI-IRANIAN-PERSIAN-LEXICON`  
-**Release:** `0.3.0` · **Snapshot date:** 2026-12-23  
+**Release:** `0.4.0` · **Snapshot date:** 2026-12-23  
 **Current seed size:** 232 entries (not 50,000)
 
 ## Scope and linguistic policy
@@ -121,3 +121,10 @@ python scripts/aggregate_social_lexicon_candidates.py \
 ```
 
 The candidate output is **not** an approved dictionary. Review and enrich it before merging any term into the published lexicon.
+
+
+## Topic classification (release 0.4.0)
+
+Every entry now carries `category_id`, `category_fa` and `category_en` alongside the finer semantic `domain`. All records are assigned to one of 18 primary reader-facing sections: food and drinks; daily conversation and feelings; family and kinship; home and household; clothing and personal items; transport and travel; education and study; health and medicine; government, law and documents; work, business and money; media and technology; places and geography; culture, arts and leisure; social relations and customs; time and calendar; descriptions, adjectives and adverbs; verbs and actions; and general/function words.
+
+The explorer displays clickable category cards and live entry counts. Category, semantic-domain, search and review-status filters work together. The original `domain` is preserved as the more precise linguistic subcategory. Counts are computed from records rather than hard-coded.
