@@ -105,7 +105,7 @@
     "In-Browser SQLite v5.0.0 Playground (WebAssembly)": "محیط آزمایش SQLite نسخهٔ ۵٫۰٫۰ در مرورگر (WebAssembly)",
     "Query all 36 user tables & 6 SQL views directly in your browser — zero server required": "همهٔ ۳۶ جدول و ۶ نمای SQL را مستقیم در مرورگر جست‌وجو کنید؛ به سرور نیاز نیست.",
     "Load SQLite v5.0.0 DB": "بارگذاری پایگاه دادهٔ SQLite نسخهٔ ۵٫۰٫۰",
-    "Click ""Load SQLite v5.0.0 DB"" to initialize the WebAssembly SQLite engine.": "برای راه‌اندازی موتور SQLite در WebAssembly، روی «بارگذاری پایگاه دادهٔ SQLite نسخهٔ ۵٫۰٫۰» کلیک کنید.",
+    'Click "Load SQLite v5.0.0 DB" to initialize the WebAssembly SQLite engine.': "برای راه‌اندازی موتور SQLite در WebAssembly، روی «بارگذاری پایگاه دادهٔ SQLite نسخهٔ ۵٫۰٫۰» کلیک کنید.",
     "34-Province Profile View": "نمایهٔ ۳۴ ولایت",
     "Fastest Warming Provinces": "ولایت‌های دارای سریع‌ترین گرمایش",
     "Seismic Risk by Province": "خطر زمین‌لرزه به تفکیک ولایت",
