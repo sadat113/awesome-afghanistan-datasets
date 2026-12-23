@@ -341,7 +341,7 @@ def main() -> None:
         if airports_csv.exists():
             ap = pd.read_csv(airports_csv)
             ap_map = ap[["latitude_deg", "longitude_deg"]].dropna().rename(
-                columns={"latitude_deg": "عرض جغرافیایی", "longitude_deg": "طول جغرافیایی"}
+                columns={"latitude_deg": "lat", "longitude_deg": "lon"}
             )
             st.map(ap_map)
             st.caption(
