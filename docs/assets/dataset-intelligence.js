@@ -11,7 +11,7 @@
     if (Number.isNaN(d.getTime())) return String(value);
     return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB",{dateStyle:"medium",timeZone:"UTC"}).format(d);
   };
-  let lang = "en", profile = null, observationChart = null, indicatorChart = null, entityChart = null;
+  let lang = "fa", profile = null, observationChart = null, indicatorChart = null, entityChart = null;
   const t = (en,fa) => lang === "fa" ? fa : en;
   const domainLabels = {
     "AFG-01": ["Geography & Infrastructure","جغرافیا و زیرساخت"],
@@ -68,8 +68,10 @@
   function applyLanguage() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-    $$("[data-en][data-fa]").forEach(node => { node.textContent = node.dataset[lang]; });
+    $("[data-en][data-fa]").forEach(node => { node.textContent = node.dataset[lang]; });
     $("#language-toggle").textContent = lang === "fa" ? "English" : "فارسی";
+    $("#language-toggle").setAttribute("aria-label", lang === "fa" ? "تغییر زبان" : "Switch language");
+    document.title = t("Dataset Intelligence | Awesome Afghanistan Datasets", "نمایهٔ داده | مجموعه‌داده‌های افغانستان");
     if (profile) renderProfile();
   }
   function $$(selector) { return [...document.querySelectorAll(selector)]; }
@@ -344,5 +346,6 @@
     }catch(error){showError(error.message||t("Could not load this dataset profile.","بارگذاری پروفایل این دیتاست ناموفق بود."))}
   }
   $("#language-toggle").addEventListener("click",()=>{lang=lang==="en"?"fa":"en";applyLanguage()});
+  applyLanguage();
   init();
 })();
