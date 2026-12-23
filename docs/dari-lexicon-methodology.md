@@ -1,8 +1,8 @@
 # Dari–Iranian Persian Lexicon: methodology and data status
 
 **Dataset ID:** `AFG-04-DARI-IRANIAN-PERSIAN-LEXICON`  
-**Release:** `0.5.0` · **Snapshot date:** 2026-12-23  
-**Current seed size:** 295 entries (not 50,000)
+**Release:** `0.6.0` · **Snapshot date:** 2026-12-23  
+**Current seed size:** 441 entries (not 50,000)
 
 ## Scope and linguistic policy
 
@@ -21,8 +21,9 @@ The seed lexicon currently carries `REVIEW-REQUIRED` as its dataset-level redist
 - `docs/dari-lexicon.html`: bilingual searchable browser.
 - Release 0.2.0 added 69 entries from an educational language source and a community-maintained reference.
 - Release 0.3.0 adds 91 AI-assisted model-curated candidates; all remain pending native-speaker review.
-- Release 0.5.0 adds 63 source-attributed candidates from the CeLCAR Dari Phrasebook and Cambridge's glossary for Afghan Persian. Their comparative mappings and regional scope still require native-speaker review.
-- Current status: 75 `source_documented` entries (24 grounded in Encyclopaedia Iranica and 51 in Persian Language Online) and 220 candidates pending native-speaker review (48 editorial seed, 18 Wikibooks, 91 model-curated, and 63 new phrasebook/glossary candidates).
+- Release 0.5.0 added 63 source-attributed candidates from the CeLCAR Dari Phrasebook and Cambridge's glossary for Afghan Persian.
+- Release 0.6.0 adds 146 previously absent candidate forms from the DariBERT v1.0 training-vocabulary list. All are attributed to the source and remain pending native-speaker review.
+- Current status: 75 `source_documented` entries and 366 candidates pending native-speaker review.
 
 Additional source for release 0.2.0: Persian Language Online's educational article on Afghan Persian vocabulary and expressions (https://persianlanguageonline.com/introduction-to-afghan-persian-dari-part-2-vocabulary-and-expressions/). Community-maintained Wikibooks entries are kept as candidates pending native-speaker review (https://fa.wikibooks.org/wiki/ویکی‌کتاب:فارسی_افغانستان). Neither source is treated as an exhaustive or uniform description of all Dari speakers.
 
@@ -97,6 +98,10 @@ These resources are recorded for a future extraction and comparison phase. They 
 
 The two CC BY-NC literary corpora are valuable for non-commercial research candidate extraction, but their restrictions are not interchangeable with CC BY, Apache-2.0 or a commercial/open-data licence. Keep their source IDs, acknowledgements and licence conditions attached to every derived candidate. Do not mix them into a freely reusable release until the project's redistribution terms have been reviewed.
 
+
+8. **DariBERT v1.0 — manually curated Dari–Persian training vocabulary**  
+   https://huggingface.co/hahang/DariBERT  
+   The model card reports 211 training rows and 207 unique Dari forms. It explicitly describes the model as experimental and states that it has no large independent held-out Dari evaluation. The repository declares Apache-2.0. This release adds 146 previously absent forms as source-attributed candidates only; they are not treated as verified regional contrasts. Verify dataset-specific rights and the underlying ParsBERT terms before redistribution.
 
 ### Facebook / Meta and TikTok
 
@@ -184,3 +189,8 @@ The explorer displays clickable category cards and live entry counts. Category, 
 ## Release 0.5.0 candidate expansion
 
 The 63 new records were referenced to the CeLCAR Dari Phrasebook and Cambridge's Afghan-Persian glossary. They cover kinship, education, occupations, municipal administration, places and services, health, household and food vocabulary, colloquial expressions, time, and all 12 Afghan Solar Hijri month names. All 63 are marked `editorial_seed_pending_native_review`; inclusion in a reference does not by itself prove a form is exclusive to Afghanistan or that the proposed Iranian equivalent is exact. The dataset remains `REVIEW-REQUIRED` for redistribution/licensing.
+
+
+## Release 0.6.0 candidate expansion
+
+This release imports 146 previously absent forms from the DariBERT v1.0 vocabulary list. The source list has inconsistencies and some overly broad or doubtful mappings; each imported row therefore includes a caveat and remains `editorial_seed_pending_native_review`. Normalized duplicates were excluded. A candidate's presence in a manually curated ML training list does not establish regional exclusivity, frequency, or an exact Iranian equivalent.

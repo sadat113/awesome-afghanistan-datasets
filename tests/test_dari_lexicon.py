@@ -65,11 +65,11 @@ class DariLexiconTests(unittest.TestCase):
             csv_rows = list(csv.DictReader(handle))
         with json_path.open("r", encoding="utf-8") as handle:
             payload = json.load(handle)
-        self.assertEqual(payload["version"], "0.5.0")
+        self.assertEqual(payload["version"], "0.6.0")
         self.assertEqual(payload["entry_count"], len(csv_rows))
         self.assertEqual({row["entry_id"] for row in csv_rows},
                          {row["entry_id"] for row in payload["entries"]})
-        self.assertEqual(len(csv_rows), 295)
+        self.assertEqual(len(csv_rows), 441)
 
     def test_corpus_candidate_extractor_counts_tokens_and_documents(self) -> None:
         script = ROOT / "scripts" / "extract_dari_corpus_candidates.py"
@@ -93,6 +93,16 @@ class DariLexiconTests(unittest.TestCase):
             self.assertEqual(records["موتر"]["document_frequency"], "2")
             self.assertEqual(records["موتر کچالو"]["token_frequency"], "3")
             self.assertEqual(records["موتر کچالو"]["document_frequency"], "2")
+
+    def test_daribert_candidates_are_attributed_and_unverified(self) -> None:
+        json_path = ROOT / "docs" / "data" / "dari_iranian_persian_lexicon.json"
+        with json_path.open("r", encoding="utf-8") as handle:
+            payload = json.load(handle)
+        rows = [row for row in payload["entries"]
+                if row["source_ids"] == "SRC-DARIBERT-V1-TRAINING-LEXICON"]
+        self.assertEqual(len(rows), 146)
+        self.assertTrue(all(row["review_status"] == "editorial_seed_pending_native_review"
+                            for row in rows))
 
 
 if __name__ == "__main__":
