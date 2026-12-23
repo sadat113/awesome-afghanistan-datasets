@@ -20,7 +20,21 @@ class DariLexiconTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("Validation PASSED", result.stdout)
 
-    def test_social_aggregator_separates_token_and_document_frequency(self) -> None:
+    def test_all_entries_have_valid_topic_categories(self) -> None:
+        path = ROOT / "data" / "processed" / "languages" / "dari_iranian_persian_lexicon.csv"
+        allowed = {"food_drink", "daily_conversation", "family_relations", "home_life",
+                   "clothing_personal", "transport_travel", "education_study", "health_medicine",
+                   "government_law", "work_money", "media_technology", "places_geography",
+                   "culture_leisure", "social_customs", "time_calendar", "descriptions",
+                   "actions_verbs", "general_words"}
+        with path.open("r", encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertTrue(rows)
+        self.assertTrue(all(row["category_id"] in allowed for row in rows))
+        self.assertTrue(all(row["category_fa"] and row["category_en"] for row in rows))
+        self.assertGreaterEqual(len({row["category_id"] for row in rows}), 10)
+
+    def test_social_aggregator_separates_token_and_document_frequency(self) -> None
         script = ROOT / "scripts" / "aggregate_social_lexicon_candidates.py"
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "approved_export.csv"
