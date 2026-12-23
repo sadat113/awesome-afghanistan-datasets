@@ -2,57 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/research.html</loc>
+    <lastmod>2025-07-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/dataset.html</loc>
+    <lastmod>2025-07-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/dari-lexicon.html</loc>
+    <lastmod>2025-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/index.json</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/provinces.json</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/districts.json</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/earthquakes_major.json</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/exchange_rates_afn.json</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/commercial_intelligence.json</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/cultural_heritage.json</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/brown_academic_publications.json</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/openapi.json</loc>
+    <lastmod>2025-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/research.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
 </urlset>
