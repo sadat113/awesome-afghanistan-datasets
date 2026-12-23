@@ -54,7 +54,7 @@ A candidate becomes a validated lexicon entry only after a human reviewer confir
 
 2. **VOA Dari corpus (2011)**  
    https://jon.dehdari.org/corpora/  
-   The corpus page describes a public-domain Dari corpus of approximately 82,000 words (2011). It is a text corpus, not an 82,000-entry dictionary. Candidate frequency extraction is planned through `scripts/extract_dari_corpus_candidates.py`; generated candidates still need normalization, lemmatization, Iranian-Persian comparison and native-speaker review.
+   The corpus page describes a public-domain Dari corpus of approximately 82,000 words (2011). It is a text corpus, not an 82,000-entry dictionary. The repository now includes `scripts/extract_dari_corpus_candidates.py` for normalized token and 1–3-gram frequency extraction from a local UTF-8 or `.xz` corpus. Its output remains a review-only candidate bank; lemmatization, language identification, Iranian-Persian comparison and native-speaker review are still required.
 
 3. **Wiktionary Persian/Dari-related lemmas**  
    The repository's existing `wiktionary_persian_dari_lemmas.csv` is a shared Persian lemma inventory with CC BY-SA 4.0 provenance. It must remain labelled as shared vocabulary and must not be relabelled wholesale as distinct Dari vocabulary.
@@ -74,6 +74,29 @@ A candidate becomes a validated lexicon entry only after a human reviewer confir
 7. **International Assistance Mission (IAM) Dari materials**  
    https://www.iam-afghanistan.org/lcp/online-resources/  
    The organization states that its language-learning resources are licensed CC BY-NC-SA 4.0. Useful for future non-commercial research batches, subject to attribution, share-alike and compatibility review.
+
+
+### Corpus resources for the 50,000-entry expansion
+
+These resources are recorded for a future extraction and comparison phase. They have **not** been bulk-imported into the lexicon.
+
+8. **Aim Foundation Dari Literature Corpus** — more than 700,000 Dari tokens, literary and non-fiction texts, distributed as TXT in a TAR.GZ archive. License: CC BY-NC 4.0. The provider page also lists an additional restriction for organizations with annual revenue above USD 1 million. Use only after checking those conditions and the intended project's non-commercial status.  
+   https://mozilladatacollective.com/datasets/cmiq9ulwl004ao207pglxpszv
+
+9. **Dari Literature Corpus by Anjuman e Adabi Nayestan** — approximately 1 million tokens across 25 files, UTF-8 text. License: CC BY-NC 4.0; proper acknowledgement of Anjuman e Adabi Nayestan is required and commercial redistribution is not allowed without permission.  
+   https://mozilladatacollective.com/datasets/cmmdpikpq003imh077foix53d
+
+10. **ASJP Dari wordlist** — 92 basic concepts, CC BY 4.0. The published wordlist is associated with a sociolinguistic assessment of the Darwazi speech variety; it must be labelled as regional evidence, not treated as a representative national Dari list.  
+    https://asjp.clld.org/languages/DARI
+
+11. **Uppsala Persian Corpus (UPC)** — approximately 2.7 million tokens with 31 part-of-speech tags, developed by Mojgan Seraji. Its project page lists the GNU General Public License. This can support the Iranian-Persian comparison side, subject to GPL and derivative-data review.  
+    https://sites.google.com/view/mojganseraji-com/home/upc
+
+12. **DariBERT v1.0 vocabulary** — the project describes 211 manually curated entries (207 unique Dari forms) in 24 categories and identifies its release as Apache-2.0. It is an experimental resource without a large independent evaluation benchmark. Treat it as a cross-checking candidate source; do not assume every mapping is a validated dialect contrast or that model quality proves dictionary quality.  
+    https://huggingface.co/hahang/DariBERT
+
+The two CC BY-NC literary corpora are valuable for non-commercial research candidate extraction, but their restrictions are not interchangeable with CC BY, Apache-2.0 or a commercial/open-data licence. Keep their source IDs, acknowledgements and licence conditions attached to every derived candidate. Do not mix them into a freely reusable release until the project's redistribution terms have been reviewed.
+
 
 ### Facebook / Meta and TikTok
 
@@ -122,6 +145,22 @@ Validate the seed dataset:
 ```bash
 python scripts/validate_dari_iranian_lexicon.py
 ```
+
+
+Extract candidate unigrams, bigrams and trigrams from the public-domain VOA corpus after downloading the compressed text file:
+
+```bash
+python scripts/extract_dari_corpus_candidates.py \
+  --input voa_dari_2011.txt.xz \
+  --output voa_dari_candidates.csv \
+  --minimum-frequency 2 \
+  --minimum-document-frequency 2 \
+  --max-ngram 3 \
+  --document-mode paragraph
+```
+
+The CSV reports token frequency and document frequency separately. It does not create lexicon entries or infer Dari-vs-Iranian differences. Do not add its output directly to the release; first normalize, de-duplicate, identify language/register, compare senses, record provenance and obtain native-speaker review.
+
 
 Aggregate lexical candidates from an approved local research export (CSV columns: `platform`, `created_at`, `text`):
 
