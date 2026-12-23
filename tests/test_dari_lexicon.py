@@ -77,7 +77,7 @@ class DariLexiconTests(unittest.TestCase):
             source = Path(tmp) / "corpus.txt"
             target = Path(tmp) / "candidates.csv"
             source.write_text(
-                "موتر موتر کچالو\\nموتر کچالو\\n\\nموتر در کابل\\nموتر کچالو\\n",
+                "موتر موتر کچالو\nموتر کچالو\n\nموتر در کابل\nموتر کچالو\n",
                 encoding="utf-8",
             )
             result = subprocess.run(
