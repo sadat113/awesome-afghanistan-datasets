@@ -15,7 +15,7 @@
   const t = (en,fa) => lang === "fa" ? fa : en;
   const domainLabels = {
     "AFG-01": ["Geography & Infrastructure","جغرافیا و زیرساخت"],
-    "AFG-02": ["Health, Education & Humanitarian","سلامت، آموزش و امور بشردوستانه"],
+    "AFG-02": ["Health, Education & Humanitarian","صحت، آموزش و امور بشردوستانه"],
     "AFG-03": ["Agriculture, Environment & Climate","کشاورزی، محیط‌زیست و اقلیم"],
     "AFG-04": ["Languages & Artificial Intelligence","زبان‌ها و هوش مصنوعی"],
     "AFG-05": ["History, Culture, News & Sports","تاریخ، فرهنگ، رسانه و ورزش"],
@@ -93,7 +93,7 @@
     $("#dataset-use").hidden = !(lang==="fa" && tr.use_fa);
     $("#dataset-use").textContent = tr.use_fa ? t("Suggested use: ","کاربرد پیشنهادی: ")+tr.use_fa : "";
     $("#translation-note").hidden = !(lang==="fa" && !tr.description_fa);
-    $("#translation-note").textContent = lang==="fa" && !tr.description_fa ? t("Persian editorial description has not yet been reviewed for this entry. No automatic translation is presented as fact.","توضیح فارسی بازبینی‌شده برای این مورد هنوز ثبت نشده است؛ ترجمه خودکار به‌عنوان واقعیت نمایش داده نمی‌شود.") : "";
+    $("#translation-note").textContent = lang==="fa" && !tr.description_fa ? t("Persian editorial description has not yet been reviewed for this entry. No automatic translation is presented as fact.","توضیح دری بازبینی‌شده برای این مورد هنوز ثبت نشده است؛ ترجمه خودکار به‌عنوان واقعیت نمایش داده نمی‌شود.") : "";
     setText("dataset-id",d.dataset_id);
     setText("dataset-publisher",d.publisher);
     const domain=$("#domain-chip"); domain.textContent=labelDomain(d.section_id); domain.className="chip green";
@@ -169,7 +169,7 @@
         ["Consistency","سازگاری","consistency_score"],["Validity","اعتبار","validity_score"],
         ["Uniqueness","یکتایی","uniqueness_score"],["Timeliness","به‌هنگامی","timeliness_score"],
         ["Geographic coverage","پوشش جغرافیایی","geographic_coverage_score"],["Temporal coverage","پوشش زمانی","temporal_coverage_score"],
-        ["Licensing clarity","شفافیت مجوز","licensing_clarity_score"],["Provenance","مستندسازی منشأ","provenance_score"]
+        ["Licensing clarity","شفافیت جواز","licensing_clarity_score"],["Provenance","مستندسازی منشأ","provenance_score"]
       ].filter(([,,key])=>q[key]!=null);
       html+='<div class="score-grid">'+metrics.map(([en,fa,key])=>{const n=Math.max(0,Math.min(5,Number(q[key])));return '<div class="score-item"><label><span>'+esc(t(en,fa))+'</span><b>'+n.toFixed(1)+'/5</b></label><div class="score-track"><div class="score-fill" style="width:'+(n/5*100)+'%"></div></div></div>'}).join("")+'</div>';
       if(q.check_notes) html+='<p class="quality-foot">'+esc(q.check_notes)+'</p>';
@@ -195,7 +195,7 @@
   }
   function renderLicence(p) {
     const d=p.dataset||{},redistributable=Number(d.redistribution_allowed)===1;
-    $("#licence-content").innerHTML='<div class="licence-box"><b>'+esc(d.license||d.license_id||t("Licence not recorded","مجوز ثبت نشده"))+'</b><p>'+esc(d.license_id||t("No SPDX / registry identifier supplied","شناسه SPDX یا فهرست مجوز ارائه نشده است"))+'</p><div class="licence-warning">'+esc(redistributable?t("The project registry marks redistribution as allowed. The upstream licence and attribution requirements still apply.","در فهرست پروژه بازنشر مجاز ثبت شده است؛ رعایت متن مجوز اصلی و الزام انتساب همچنان ضروری است."):t("The registry does not confirm redistribution permission. The page will not expose repository file downloads for this record; use the upstream source and check its terms.","مجوز بازنشر در فهرست پروژه تأیید نشده است. دانلود فایل مخزن برای این مورد فعال نمی‌شود؛ شرایط منبع اصلی را بررسی کنید."))+'</div></div>';
+    $("#licence-content").innerHTML='<div class="licence-box"><b>'+esc(d.license||d.license_id||t("Licence not recorded","جواز ثبت نشده"))+'</b><p>'+esc(d.license_id||t("No SPDX / registry identifier supplied","شناسه SPDX یا فهرست جواز ارائه نشده است"))+'</p><div class="licence-warning">'+esc(redistributable?t("The project registry marks redistribution as allowed. The upstream licence and attribution requirements still apply.","در فهرست پروژه بازنشر مجاز ثبت شده است؛ رعایت متن جواز اصلی و الزام انتساب همچنان ضروری است."):t("The registry does not confirm redistribution permission. The page will not expose repository file downloads for this record; use the upstream source and check its terms.","جواز بازنشر در فهرست پروژه تأیید نشده است. دانلود فایل مخزن برای این مورد فعال نمی‌شود؛ شرایط منبع اصلی را بررسی کنید."))+'</div></div>';
     const files=p.files||[];
     let fileHtml=files.length?files.map(f=>'<div class="file-row"><div><b>'+esc(f.filename||f.relative_path)+'</b><small>'+esc([f.file_role,f.file_format,formatBytes(f.file_size_bytes),f.record_count!=null?number(f.record_count)+" records":""].filter(Boolean).join(" · "))+'</small></div>'+(f.download_url?'<a href="'+esc(f.download_url)+'" download>'+esc(t("Download","دانلود"))+' ↗</a>':'<span class="disabled-file">'+esc(t("Download restricted","دانلود محدود"))+'</span>')+'</div>').join(""):'<div class="empty-note">'+esc(t("No linked repository files are recorded for this dataset.","فایل پیوندخورده‌ای برای این دیتاست در فهرست فایل‌ها ثبت نشده است."))+'</div>';
     $("#files-content").innerHTML=fileHtml;

@@ -17,8 +17,8 @@
 <body>
   <div class="topline"></div>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Afghanistan Data home"><span class="brand-mark">AFG</span><span><b>AFGHANISTAN DATA</b><small>INTERDISCIPLINARY RESEARCH HUB</small></span></a>
-    <nav class="topnav" aria-label="Main navigation">
+    <a class="brand" href="./" aria-label="خانهٔ داده‌های افغانستان"><span class="brand-mark">AFG</span><span><b data-en="AFGHANISTAN DATA" data-fa="داده‌های افغانستان">داده‌های افغانستان</b><small data-en="INTERDISCIPLINARY RESEARCH HUB" data-fa="مرکز پژوهش میان‌رشته‌ای">مرکز پژوهش میان‌رشته‌ای</small></span></a>
+    <nav class="topnav" aria-label="پیمایش اصلی">
       <a href="./" data-en="Data dashboard" data-fa="داشبورد داده">Data dashboard</a>
       <a href="#disciplines" data-en="Disciplines" data-fa="رشته‌ها">Disciplines</a>
       <a href="#sources" data-en="Source library" data-fa="کتابخانه منابع">Source library</a>
@@ -65,16 +65,16 @@
       <div class="filters">
         <label class="search-field"><span>⌕</span><input id="search-input" type="search" autocomplete="off" placeholder="Search title, publisher, ID, category…" data-placeholder-en="Search title, publisher, ID, category…" data-placeholder-fa="جست‌وجو در عنوان، ناشر، شناسه و دسته‌بندی…"></label>
         <label><span data-en="Discipline" data-fa="رشته">Discipline</span><select id="discipline-filter"><option value="all">All disciplines</option></select></label>
-        <label><span data-en="Source domain" data-fa="حوزه منبع">Source domain</span><select id="section-filter"><option value="all">All source domains</option><option value="AFG-01">Geography</option><option value="AFG-02">Health & Education</option><option value="AFG-03">Agriculture & Climate</option><option value="AFG-04">Languages & AI</option><option value="AFG-05">Culture & History</option><option value="AFG-06">Economy & Demographics</option></select></label>
-        <label><span data-en="Verification" data-fa="اعتبارسنجی">Verification</span><select id="verification-filter"><option value="all">Any grade</option><option value="A">A · Verified</option><option value="B">B · Partial</option><option value="C">C · Catalogue/review</option><option value="X">X · Restricted/excluded</option></select></label>
-        <label><span data-en="File availability" data-fa="وضعیت فایل">File availability</span><select id="availability-filter"><option value="all">Any availability</option><option value="files">Has local file</option><option value="reference">Reference only</option><option value="raw">Raw file</option><option value="processed">Processed file</option></select></label>
-        <label><span data-en="Format" data-fa="قالب">Format</span><select id="format-filter"><option value="all">Any format</option></select></label>
+        <label><span data-en="Source domain" data-fa="حوزه منبع">Source domain</span><select id="section-filter"><option value="all" data-en="All source domains" data-fa="همهٔ حوزه‌های منبع">همهٔ حوزه‌های منبع</option><option value="AFG-01" data-en="Geography" data-fa="جغرافیا">جغرافیا</option><option value="AFG-02" data-en="Health & Education" data-fa="صحت و آموزش">صحت و آموزش</option><option value="AFG-03" data-en="Agriculture & Climate" data-fa="زراعت و اقلیم">زراعت و اقلیم</option><option value="AFG-04" data-en="Languages & AI" data-fa="زبان‌ها و هوش مصنوعی">زبان‌ها و هوش مصنوعی</option><option value="AFG-05" data-en="Culture & History" data-fa="فرهنگ و تاریخ">فرهنگ و تاریخ</option><option value="AFG-06" data-en="Economy & Demographics" data-fa="اقتصاد و جمعیت">اقتصاد و جمعیت</option></select></label>
+        <label><span data-en="Verification" data-fa="اعتبارسنجی">Verification</span><select id="verification-filter"><option value="all" data-en="Any grade" data-fa="همهٔ درجه‌ها">همهٔ درجه‌ها</option><option value="A" data-en="A · Verified" data-fa="A · تأییدشده">A · تأییدشده</option><option value="B" data-en="B · Partial" data-fa="B · تأیید نسبی">B · تأیید نسبی</option><option value="C" data-en="C · Catalogue/review" data-fa="C · فهرست / نیازمند بررسی">C · فهرست / نیازمند بررسی</option><option value="X" data-en="X · Restricted/excluded" data-fa="X · محدود / کنارگذاشته‌شده">X · محدود / کنارگذاشته‌شده</option></select></label>
+        <label><span data-en="File availability" data-fa="وضعیت فایل">File availability</span><select id="availability-filter"><option value="all" data-en="Any availability" data-fa="همهٔ حالت‌ها">همهٔ حالت‌ها</option><option value="files" data-en="Has local file" data-fa="دارای فایل محلی">دارای فایل محلی</option><option value="reference" data-en="Reference only" data-fa="فقط ارجاعی">فقط ارجاعی</option><option value="raw" data-en="Raw file" data-fa="فایل خام">فایل خام</option><option value="processed" data-en="Processed file" data-fa="فایل پردازش‌شده">فایل پردازش‌شده</option></select></label>
+        <label><span data-en="Format" data-fa="قالب">Format</span><select id="format-filter"><option value="all" data-en="Any format" data-fa="همهٔ قالب‌ها">همهٔ قالب‌ها</option></select></label>
         <label class="check-filter"><input id="open-license-filter" type="checkbox"><span data-en="Redistribution allowed in registry" data-fa="بازنشر در رجیستر مجاز ثبت شده">Redistribution allowed in registry</span></label>
         <button id="reset-filters" class="reset-button" type="button" data-en="Reset filters" data-fa="پاک‌کردن فیلترها">Reset filters</button>
       </div>
 
-      <div class="results-toolbar"><div><b id="result-count">—</b> <span data-en="records shown" data-fa="رکورد نمایش داده‌شده">records shown</span><span id="active-filter-label"></span></div><div class="sort-box"><label for="sort-filter" data-en="Sort" data-fa="مرتب‌سازی">Sort</label><select id="sort-filter"><option value="quality">Verification grade</option><option value="name">Name A–Z</option><option value="records">Record count</option></select></div></div>
-      <div id="results-list" class="results-list" aria-live="polite"><div class="loading-card">Loading catalogue…</div></div>
+      <div class="results-toolbar"><div><b id="result-count">—</b> <span data-en="records shown" data-fa="رکورد نمایش داده‌شده">records shown</span><span id="active-filter-label"></span></div><div class="sort-box"><label for="sort-filter" data-en="Sort" data-fa="مرتب‌سازی">Sort</label><select id="sort-filter"><option value="quality" data-en="Verification grade" data-fa="درجهٔ اعتبارسنجی">درجهٔ اعتبارسنجی</option><option value="name" data-en="Name A–Z" data-fa="نام از الف تا ی">نام از الف تا ی</option><option value="records" data-en="Record count" data-fa="شمار رکوردها">شمار رکوردها</option></select></div></div>
+      <div id="results-list" class="results-list" aria-live="polite"><div class="loading-card" data-en="Loading catalogue…" data-fa="در حال بارگذاری فهرست داده‌ها…">در حال بارگذاری فهرست داده‌ها…</div></div>
       <div id="empty-state" class="empty-state" hidden><b data-en="No matching datasets" data-fa="دیتاستی با این شرایط پیدا نشد">No matching datasets</b><p data-en="Try removing a filter or using a broader search phrase." data-fa="یک فیلتر را حذف کنید یا عبارت عمومی‌تری جست‌وجو کنید.">Try removing a filter or using a broader search phrase.</p></div>
     </section>
 
@@ -104,9 +104,15 @@ print(health[["dataset_id", "title", "publisher", "license"]].head())</code></pr
   </main>
 
   <dialog id="dataset-dialog" class="dataset-dialog">
-    <div class="dialog-top"><div><span class="kicker" data-en="DATASET PROFILE" data-fa="پروفایل دیتاست">DATASET PROFILE</span><h2 id="dialog-title">Dataset profile</h2></div><button id="dialog-close" type="button" aria-label="Close dialog">×</button></div>
-    <div id="dialog-body"><p>Loading…</p></div>
+    <div class="dialog-top"><div><span class="kicker" data-en="DATASET PROFILE" data-fa="نمایهٔ مجموعه‌داده">نمایهٔ مجموعه‌داده</span><h2 id="dialog-title">نمایهٔ مجموعه‌داده</h2></div><button id="dialog-close" type="button" aria-label="بستن پنجره">×</button></div>
+    <div id="dialog-body"><p>در حال بارگذاری…</p></div>
   </dialog>
   <footer class="footer"><a href="./">Awesome Afghanistan Datasets</a><span> · </span><span data-en="Open research infrastructure for Afghanistan" data-fa="زیرساخت پژوهش باز افغانستان">Open research infrastructure for Afghanistan</span><span> · </span><a href="https://github.com/sadat113/awesome-afghanistan-datasets" target="_blank" rel="noopener">GitHub ↗</a></footer>
+  <script>
+    document.documentElement.lang = "fa";
+    document.documentElement.dir = "rtl";
+    document.querySelectorAll("[data-fa]").forEach(node => { node.innerHTML = node.dataset.fa; });
+    document.querySelectorAll("[data-placeholder-fa]").forEach(node => { node.placeholder = node.dataset.placeholderFa; });
+  </script>
 </body>
 </html>

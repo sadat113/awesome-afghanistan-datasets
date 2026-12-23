@@ -749,17 +749,25 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     function applyLang() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      Chart.defaults.locale = lang === 'fa' ? 'fa-IR' : 'en-US';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (I18N[lang][key]) el.textContent = I18N[lang][key];
       });
-      const btnText = lang === 'en' ? 'دری / فا' : 'English';
+      const btnText = lang === 'en' ? 'دری' : 'English';
       document.getElementById('lang-toggle').textContent = btnText;
       document.getElementById('lang-toggle-mob').textContent = btnText;
       if (DATA) {
         renderKPIs();
         renderResearchIntegrity();
         renderCultureTable();
+        refreshInlineChartLocale();
+        const jump = document.getElementById('map-province-jump');
+        if (jump && DATA.provinces) [...jump.options].forEach((option, index) => {
+          if (index === 0) return;
+          const province = DATA.provinces.find(p => p.province_en === option.value);
+          if (province) option.textContent = lang === 'fa' ? (province.province_fa || province.province_en) : province.province_en;
+        });
       }
     }
 
@@ -814,8 +822,8 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
                 <div class="text-[11px] text-slate-400 truncate mt-0.5">${ep.description}</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <span class="text-[10px] font-mono text-[#f3d46b]">${ep.record_count} rows</span>
-                <button onclick="testStaticEndpoint('${fname}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Test</button>
+                <span class="text-[10px] font-mono text-[#f3d46b]">${ep.record_count} ${lang === 'fa' ? 'ردیف' : 'rows'}</span>
+                <button onclick="testStaticEndpoint('${fname}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">${lang === 'fa' ? 'آزمایش' : 'Test'}</button>
               </div>
             </div>`;
         }).join('');
@@ -829,12 +837,12 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
     async function testStaticEndpoint(fname) {
       const pre = document.getElementById('api-preview-box');
       const meta = document.getElementById('api-preview-meta');
-      meta.textContent = `Fetching api/v1/${fname}...`;
+      meta.textContent = lang === 'fa' ? `در حال دریافت api/v1/${fname}...` : `Fetching api/v1/${fname}...`;
       const t0 = performance.now();
       const res = await fetch(`api/v1/${fname}`);
       const json = await res.json();
       const ms = Math.round(performance.now() - t0);
-      meta.textContent = `200 OK · ${json.count} records · ${ms} ms`;
+      meta.textContent = lang === 'fa' ? `۲۰۰ موفق · ${Number(json.count).toLocaleString('fa-IR')} رکورد · ${ms} میلی‌ثانیه` : `200 OK · ${json.count} records · ${ms} ms`;
       const sample = { ...json, data: Array.isArray(json.data) ? json.data.slice(0, 3) : json.data };
       pre.textContent = JSON.stringify(sample, null, 2) + (Array.isArray(json.data) && json.data.length > 3 ? `\n// ... +${json.data.length - 3} more records` : '');
     }
@@ -1020,9 +1028,9 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
         </tr>`).join('');
       document.getElementById('province-matrix-table').innerHTML = `
         <thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr>
-          <th class="p-2.5">Province</th><th class="p-2.5">دری / پشتو</th><th class="p-2.5">Hospitals</th>
-          <th class="p-2.5">Schools</th><th class="p-2.5">Airports</th><th class="p-2.5">Earthquakes</th>
-          <th class="p-2.5">Max Mag</th><th class="p-2.5">Temperature Δ (1981–2025)</th>
+          <th class="p-2.5">${lang === 'fa' ? 'ولایت' : 'Province'}</th><th class="p-2.5">${lang === 'fa' ? 'پشتو' : 'Pashto'}</th><th class="p-2.5">${lang === 'fa' ? 'شفاخانه‌ها' : 'Hospitals'}</th>
+          <th class="p-2.5">${lang === 'fa' ? 'مکاتب' : 'Schools'}</th><th class="p-2.5">${lang === 'fa' ? 'میدان‌های هوایی' : 'Airports'}</th><th class="p-2.5">${lang === 'fa' ? 'زمین‌لرزه‌ها' : 'Earthquakes'}</th>
+          <th class="p-2.5">${lang === 'fa' ? 'بیشینهٔ بزرگی' : 'Max Mag'}</th><th class="p-2.5">${lang === 'fa' ? 'تفاوت دما (۱۹۸۱–۲۰۲۵)' : 'Temperature Δ (1981–2025)'}</th>
         </tr></thead><tbody>${rows}</tbody>`;
     }
 
@@ -1038,10 +1046,10 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       document.getElementById('pd-local').textContent = `${p.province_fa || ''} · ${p.province_ps || ''}`;
       document.getElementById('pd-pcode').textContent = p.pcode || 'AFG';
       const cards = [
-        ['Health Facilities', p.health_facilities, 'text-emerald-400'],
-        ['Education Facilities', p.education_facilities, 'text-white'],
-        ['Airports', p.airports_count, 'text-[#f3d46b]'],
-        ['Earthquakes (M≥4)', `${p.earthquakes_total} (Max ${p.max_earthquake_mag || '—'})`, 'text-red-400'],
+        [lang === 'fa' ? 'شفاخانه‌ها' : 'Health Facilities', p.health_facilities, 'text-emerald-400'],
+        [lang === 'fa' ? 'مکاتب' : 'Education Facilities', p.education_facilities, 'text-white'],
+        [lang === 'fa' ? 'میدان‌های هوایی' : 'Airports', p.airports_count, 'text-[#f3d46b]'],
+        [lang === 'fa' ? 'زمین‌لرزه‌ها (M≥۴)' : 'Earthquakes (M≥4)', `${p.earthquakes_total} (${lang === 'fa' ? 'بیشینه' : 'Max'} ${p.max_earthquake_mag || '—'})`, 'text-red-400'],
       ];
       document.getElementById('pd-stats').innerHTML = cards.map(([l, v, c]) => `
         <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
@@ -1067,10 +1075,10 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       const el = document.getElementById('map-legend');
       if (!el) return;
       const legends = {
-        education_facilities: '<b>Schools:</b> <span style="color:#d4af37">■ >250</span> · <span style="color:#10b981">■ 120-250</span> · <span style="color:#059669">■ 50-120</span> · <span style="color:#065f46">■ 15-50</span>',
-        health_facilities: '<b>Hospitals:</b> <span style="color:#10b981">■ >40</span> · <span style="color:#059669">■ 20-40</span> · <span style="color:#047857">■ 10-20</span> · <span style="color:#065f46">■ 3-10</span>',
-        earthquakes_total: '<b>Earthquakes:</b> <span style="color:#dc2626">■ >500</span> · <span style="color:#ef4444">■ 150-500</span> · <span style="color:#b91c1c">■ 40-150</span> · <span style="color:#7f1d1d">■ 10-40</span>',
-        warming_delta_c: '<b>45y Warming:</b> <span style="color:#dc2626">■ ≥1.25°C</span> · <span style="color:#f59e0b">■ 1.1°C</span> · <span style="color:#d4af37">■ 0.95°C</span> · <span style="color:#059669">■ &lt;0.95°C</span>',
+        education_facilities: `<b>${lang === 'fa' ? 'مکاتب' : 'Schools'}:</b> <span style="color:#d4af37">■ >250</span> · <span style="color:#10b981">■ 120-250</span> · <span style="color:#059669">■ 50-120</span> · <span style="color:#065f46">■ 15-50</span>`,
+        health_facilities: `<b>${lang === 'fa' ? 'شفاخانه‌ها' : 'Hospitals'}:</b> <span style="color:#10b981">■ >40</span> · <span style="color:#059669">■ 20-40</span> · <span style="color:#047857">■ 10-20</span> · <span style="color:#065f46">■ 3-10</span>`,
+        earthquakes_total: `<b>${lang === 'fa' ? 'زمین‌لرزه‌ها' : 'Earthquakes'}:</b> <span style="color:#dc2626">■ >500</span> · <span style="color:#ef4444">■ 150-500</span> · <span style="color:#b91c1c">■ 40-150</span> · <span style="color:#7f1d1d">■ 10-40</span>`,
+        warming_delta_c: `<b>${lang === 'fa' ? 'گرمایش در ۴۵ سال' : '45y Warming'}:</b> <span style="color:#dc2626">■ ≥1.25°C</span> · <span style="color:#f59e0b">■ 1.1°C</span> · <span style="color:#d4af37">■ 0.95°C</span> · <span style="color:#059669">■ &lt;0.95°C</span>`,
       };
       el.innerHTML = legends[metric] || '';
     }
@@ -1092,7 +1100,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       mapReadyPromise = (async () => {
         try {
           if (typeof L === 'undefined') {
-            document.getElementById('map').innerHTML = '<div class="p-6 text-center text-red-400 text-sm">Leaflet library failed to load from CDN. Please refresh the page.</div>';
+            document.getElementById('map').innerHTML = `<div class="p-6 text-center text-red-400 text-sm">${lang === 'fa' ? 'بارگذاری کتابخانهٔ نقشه ناموفق بود. صفحه را تازه‌سازی کنید.' : 'Leaflet library failed to load from CDN. Please refresh the page.'}</div>`;
             return;
           }
           if (!DATA) {
@@ -1150,7 +1158,8 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
             onEachFeature: (f, layer) => {
               const name = f.properties?.shapeName || 'Province';
               const p = provMap[name.toLowerCase()];
-              layer.bindTooltip(`<div style="font-family:Inter,Vazirmatn,sans-serif;font-size:12px"><b>${name}</b> ${p?.province_fa ? '(' + p.province_fa + ')' : ''}<br/>Hospitals: <b>${p?.health_facilities ?? 0}</b> · Schools: <b>${p?.education_facilities ?? 0}</b><br/>Earthquakes: <b>${p?.earthquakes_total ?? 0}</b> · Warming: <b>+${p?.warming_delta_c ?? '—'}°C</b></div>`, { sticky: true });
+                const displayName = lang === 'fa' ? (p?.province_fa || name) : name;
+              layer.bindTooltip(`<div style="font-family:Vazirmatn,Inter,sans-serif;font-size:12px"><b>${displayName}</b><br/>${lang === 'fa' ? 'شفاخانه‌ها' : 'Hospitals'}: <b>${p?.health_facilities ?? 0}</b> · ${lang === 'fa' ? 'مکاتب' : 'Schools'}: <b>${p?.education_facilities ?? 0}</b><br/>${lang === 'fa' ? 'زمین‌لرزه‌ها' : 'Earthquakes'}: <b>${p?.earthquakes_total ?? 0}</b> · ${lang === 'fa' ? 'گرمایش' : 'Warming'}: <b>+${p?.warming_delta_c ?? '—'}°C</b></div>`, { sticky: true });
               layer.on('click', () => {
                 if (p) selectProvince(p);
                 mapInstance.fitBounds(layer.getBounds(), { padding: [30, 30], maxZoom: 8 });
@@ -1170,7 +1179,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           layers.eq = L.layerGroup();
           (DATA.major_earthquakes || []).forEach(e => {
             L.circleMarker([e.lat, e.lon], { radius: Math.max(3.5, (e.magnitude - 4.8) * 3.4), color: '#fca5a5', fillColor: '#dc2626', fillOpacity: 0.65, weight: 1 })
-              .bindPopup(`<b>M${e.magnitude} Earthquake (${e.year})</b><br/>${e.place || ''}<br/>Province: ${e.province_en || 'Border'} · Depth: ${e.depth_km ?? '?'} km`)
+              .bindPopup(`<b>${lang === 'fa' ? 'زمین‌لرزه' : 'Earthquake'} M${e.magnitude} (${e.year})</b><br/>${e.place || ''}<br/>${lang === 'fa' ? 'ولایت' : 'Province'}: ${e.province_en || (lang === 'fa' ? 'مرز' : 'Border')} · ${lang === 'fa' ? 'عمق' : 'Depth'}: ${e.depth_km ?? '?'} km`)
               .addTo(layers.eq);
           });
           layers.eq.addTo(mapInstance);
@@ -1180,7 +1189,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           (DATA.heritage || []).forEach(h => {
             if (!h.latitude || !h.longitude) return;
             L.circleMarker([h.latitude, h.longitude], { radius: 6.5, color: '#ffffff', fillColor: '#d4af37', fillOpacity: 0.95, weight: 1.5 })
-              .bindPopup(`<b>${h.name}</b><br/>${h.name_fa || ''}<br/><span style="color:#059669">${h.unesco_status || ''}</span><br/><a href="${h.wikidata_uri}" target="_blank">Wikidata Source ↗</a>`)
+              .bindPopup(`<b>${h.name}</b><br/>${h.name_fa || ''}<br/><span style="color:#059669">${h.unesco_status || ''}</span><br/><a href="${h.wikidata_uri}" target="_blank">${lang === 'fa' ? 'منبع Wikidata ↗' : 'Wikidata Source ↗'}</a>`)
               .addTo(layers.heritage);
           });
           layers.heritage.addTo(mapInstance);
@@ -1189,7 +1198,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           layers.airports = L.layerGroup();
           (DATA.airports || []).forEach(a => {
             L.circleMarker([a.lat, a.lon], { radius: 4, color: '#bae6fd', fillColor: '#0284c7', fillOpacity: 0.9, weight: 1 })
-              .bindPopup(`<b>${a.name}</b><br/>Type: ${a.type} · Province: ${a.province_en || ''}`)
+              .bindPopup(`<b>${a.name}</b><br/>${lang === 'fa' ? 'نوع' : 'Type'}: ${a.type} · ${lang === 'fa' ? 'ولایت' : 'Province'}: ${a.province_en || ''}`)
               .addTo(layers.airports);
           });
           layers.airports.addTo(mapInstance);
@@ -1198,7 +1207,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           layers.health = L.layerGroup();
           (DATA.health_points || []).forEach(h => {
             L.circleMarker([h.lat, h.lon], { radius: 3, color: '#6ee7b7', fillColor: '#059669', fillOpacity: 0.8, weight: 0.5 })
-              .bindPopup(`<b>${h.name}</b><br/>Type: ${h.amenity || 'health'} · Province: ${h.province_en || ''}`)
+              .bindPopup(`<b>${h.name}</b><br/>${lang === 'fa' ? 'نوع' : 'Type'}: ${h.amenity || 'health'} · ${lang === 'fa' ? 'ولایت' : 'Province'}: ${h.province_en || ''}`)
               .addTo(layers.health);
           });
 
@@ -1216,7 +1225,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
           }, 220);
         } catch (err) {
           console.error('Map init error:', err);
-          document.getElementById('map').innerHTML = `<div class="p-6 text-center text-red-400 text-sm">Map error: ${err.message}</div>`;
+          document.getElementById('map').innerHTML = `<div class="p-6 text-center text-red-400 text-sm">${lang === 'fa' ? 'خطای نقشه' : 'Map error'}: ${err.message}</div>`;
         }
       })();
       return mapReadyPromise;
@@ -1247,8 +1256,8 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       charts.wpp = new Chart(ctx, {
         type: 'line',
         data: { labels: years, datasets: [
-          { label: 'Estimate (Millions)', data: est, borderColor: '#10b981', backgroundColor: g, fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
-          { label: 'Medium Projection (Millions)', data: proj, borderColor: '#ef4444', borderDash: [6, 4], tension: 0.25, pointRadius: 0, borderWidth: 2.5 }
+          { label: lang === 'fa' ? 'برآورد تاریخی (میلیون نفر)' : 'Estimate (Millions)', data: est, borderColor: '#10b981', backgroundColor: g, fill: true, tension: 0.25, pointRadius: 0, borderWidth: 2.5 },
+          { label: lang === 'fa' ? 'پیش‌بینی میانه (میلیون نفر)' : 'Medium Projection (Millions)', data: proj, borderColor: '#ef4444', borderDash: [6, 4], tension: 0.25, pointRadius: 0, borderWidth: 2.5 }
         ]},
         options: { responsive: true, interaction: { mode: 'index', intersect: false } }
       });
@@ -1263,13 +1272,38 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
 
     function drawIMF(code) {
       const obj = DATA.imf[code];
-      document.getElementById('imf-subtitle').textContent = `Unit: ${obj.unit} · Green = Actual, Gold = Estimate, Crimson = Projection`;
+      document.getElementById('imf-subtitle').textContent = lang === 'fa' ? `واحد: ${obj.unit} · سبز = واقعی، طلایی = برآورد، سرخ = پیش‌بینی` : `Unit: ${obj.unit} · Green = Actual, Gold = Estimate, Crimson = Projection`;
       if (charts.imf) charts.imf.destroy();
       charts.imf = new Chart(document.getElementById('chart-imf'), {
         type: 'bar',
         data: { labels: obj.series.map(s => s.year), datasets: [{ label: code, data: obj.series.map(s => s.value), borderRadius: 5, backgroundColor: obj.series.map(s => s.status === 'actual' ? '#059669' : (s.status === 'estimate' ? '#d4af37' : '#d92626')) }] },
         options: { responsive: true, plugins: { legend: { display: false } } }
       });
+    }
+
+    function refreshInlineChartLocale() {
+      if (!DATA) return;
+      Chart.defaults.locale = lang === 'fa' ? 'fa-IR' : 'en-US';
+      if (charts.wpp) {
+        charts.wpp.data.datasets[0].label = lang === 'fa' ? 'برآورد تاریخی (میلیون نفر)' : 'Estimate (Millions)';
+        charts.wpp.data.datasets[1].label = lang === 'fa' ? 'پیش‌بینی میانه (میلیون نفر)' : 'Medium Projection (Millions)';
+        charts.wpp.update();
+      }
+      const imfSelect = document.getElementById('imf-select');
+      if (charts.imf && imfSelect && imfSelect.value) drawIMF(imfSelect.value);
+      if (charts.climate) {
+        const city = document.getElementById('clim-city')?.value || '';
+        const param = document.getElementById('clim-param')?.value || '';
+        charts.climate.data.datasets[0].label = `${city} — ${param}`;
+        charts.climate.update();
+      }
+      if (charts.wfp) {
+        const selected = document.getElementById('wfp-select')?.value || '';
+        const unit = charts.wfp.data.datasets[0].label.match(/\(([^)]+)\)$/)?.[1] || 'AFN';
+        charts.wfp.data.datasets[0].label = `${selected} (${unit})`;
+        charts.wfp.update();
+      }
+      if (mapInstance) updateMapLegend(document.getElementById('choropleth-metric')?.value || 'education_facilities');
     }
 
     function initClimateTab() {
@@ -1499,21 +1533,21 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       const tbl = document.getElementById('sql-results');
       const rc = document.getElementById('sql-rowcount');
       if (!q.toLowerCase().startsWith('select') && !q.toLowerCase().startsWith('with')) {
-        tbl.innerHTML = '<tr><td class="p-3 text-[#f3d46b]">Read-only SELECT / WITH queries only.</td></tr>';
+        tbl.innerHTML = `<tr><td class="p-3 text-[#f3d46b]">${lang === 'fa' ? 'فقط پرس‌وجوهای خواندنی SELECT و WITH مجاز است.' : 'Read-only SELECT / WITH queries only.'}</td></tr>`;
         return;
       }
       try {
         const res = sqlDb.exec(q);
-        if (!res.length) { lastSqlResult = null; document.getElementById('btn-export-csv').disabled = true; rc.textContent = '0 rows'; tbl.innerHTML = '<tr><td class="p-3 text-slate-400">0 rows returned.</td></tr>'; return; }
+        if (!res.length) { lastSqlResult = null; document.getElementById('btn-export-csv').disabled = true; rc.textContent = lang === 'fa' ? '۰ ردیف' : '0 rows'; tbl.innerHTML = `<tr><td class="p-3 text-slate-400">${lang === 'fa' ? 'هیچ ردیفی بازگردانده نشد.' : '0 rows returned.'}</td></tr>`; return; }
         lastSqlResult = res[0];
         document.getElementById('btn-export-csv').disabled = false;
         const { columns, values } = res[0];
-        rc.textContent = `${values.length.toLocaleString()} rows returned`;
+        rc.textContent = lang === 'fa' ? `${values.length.toLocaleString('fa-IR')} ردیف بازگردانده شد` : `${values.length.toLocaleString()} rows returned`;
         const head = columns.map(c => `<th class="p-2.5 bg-[#0b0e14] text-slate-300 font-semibold">${c}</th>`).join('');
         const body = values.slice(0, 200).map(row => `<tr class="border-t border-white/10 hover:bg-white/[0.03]">${row.map(v => `<td class="p-2.5 text-slate-200 font-mono">${v ?? 'NULL'}</td>`).join('')}</tr>`).join('');
         tbl.innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
       } catch (e) {
-        tbl.innerHTML = `<tr><td class="p-3 text-red-400">SQL Error: ${e.message}</td></tr>`;
+        tbl.innerHTML = `<tr><td class="p-3 text-red-400">${lang === 'fa' ? 'خطای SQL' : 'SQL Error'}: ${e.message}</td></tr>`;
       }
     });
 
