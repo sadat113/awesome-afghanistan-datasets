@@ -15,7 +15,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-TOKEN_RE = re.compile(r"[\\u0621-\\u064A\\u066E-\\u06D3\\u06FA-\\u06FC\\u0750-\\u077F]+")
+TOKEN_RE = re.compile(r"[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FC\u0750-\u077F]+")
 STOPWORDS = {
     "از", "به", "با", "در", "را", "که", "و", "یا", "اما", "اگر", "برای",
     "این", "آن", "یک", "هم", "تا", "بر", "من", "تو", "او", "ما", "شما",
@@ -27,7 +27,7 @@ def normalize_text(value: str) -> str:
     value = unicodedata.normalize("NFC", value)
     value = value.replace("ي", "ی").replace("ى", "ی").replace("ك", "ک")
     value = value.replace("ـ", "").replace("\u200c", " ")
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def read_corpus(path: Path) -> str:
@@ -41,7 +41,7 @@ def split_documents(text: str, mode: str) -> list[str]:
         return [text] if text.strip() else []
     if mode == "line":
         return [line for line in text.splitlines() if line.strip()]
-    chunks = [chunk for chunk in re.split(r"(?:\\r?\\n\\s*){2,}", text) if chunk.strip()]
+    chunks = [chunk for chunk in re.split(r"(?:\r?\n\s*){2,}", text) if chunk.strip()]
     # Some plain-text corpora have one article or sentence per line and no
     # blank separators. In that case, lines are the least misleading unit.
     if len(chunks) <= 1:
