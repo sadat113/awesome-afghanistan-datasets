@@ -20,6 +20,41 @@
       "publisher": "Awesome Afghanistan Datasets maintainers",
       "url": "https://github.com/sadat113/awesome-afghanistan-datasets",
       "license_note": "Original candidate mappings; require native-speaker validation before high-stakes or formal use."
+    },
+    {
+      "source_id": "SRC-VOA-DARI-CORPUS",
+      "title": "VOA Dari corpus (2011)",
+      "publisher": "Jon Dehdari corpus collection",
+      "url": "https://jon.dehdari.org/corpora/",
+      "license_note": "The corpus page describes an approximately 82,000-word public-domain Dari corpus; it is an external corpus reference, not included in this lexicon."
+    },
+    {
+      "source_id": "SRC-WIKTIONARY-PERSIAN-DARI",
+      "title": "Wiktionary Persian lemmas",
+      "publisher": "Wiktionary contributors",
+      "url": "https://en.wiktionary.org/wiki/Category:Persian_lemmas",
+      "license_note": "Existing repository inventory is attributed CC BY-SA 4.0 shared Persian vocabulary and is not assumed to be Afghanistan-exclusive."
+    },
+    {
+      "source_id": "SRC-GLOTTOLOG-DARI",
+      "title": "Dari (prs)",
+      "publisher": "Glottolog",
+      "url": "https://glottolog.org/resource/languoid/id/dari1249",
+      "license_note": "Language identification/reference metadata."
+    },
+    {
+      "source_id": "SRC-META-CONTENT-LIBRARY",
+      "title": "Meta Content Library and API",
+      "publisher": "Meta",
+      "url": "https://developers.facebook.com/documentation/meta-content-library/",
+      "license_note": "Controlled-access research environment; platform terms and access approval govern use and outputs."
+    },
+    {
+      "source_id": "SRC-TIKTOK-RESEARCH-TOOLS",
+      "title": "TikTok Research Tools",
+      "publisher": "TikTok for Developers",
+      "url": "https://developers.tiktok.com/products/research-api/",
+      "license_note": "Application-based access for qualifying researchers and approved projects; terms and ethics requirements apply."
     }
   ],
   "fields": [
@@ -1264,5 +1299,8 @@
       "review_status": "editorial_seed_pending_native_review",
       "last_reviewed": "2026-12-23"
     }
-  ]
+  ],
+  "license_status": "REVIEW-REQUIRED",
+  "rights_note_fa": "مجوز مستقل بازنشر این مجموعه هنوز تعیین نشده است؛ مجوز MIT مخزن به‌تنهایی مجوز داده را تعیین نمی‌کند. پیش از بازنشر گسترده، مجوز هر منبع باید جداگانه بررسی شود.",
+  "rights_note_en": "The lexicon does not yet have a single dataset-level redistribution licence. The repository's MIT code licence does not automatically license the data. Review source-specific rights before bulk redistribution."
 }

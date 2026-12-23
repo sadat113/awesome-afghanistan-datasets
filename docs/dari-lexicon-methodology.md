@@ -10,6 +10,10 @@ This resource records lexical and semantic contrasts between Dari/Persian variet
 
 The term “Dari” is used for the Afghan standard variety and for relevant spoken Afghan Persian usage. Each item must be interpreted with its `dialect_scope`, contrast type and usage notes. A mapped equivalent is context-dependent, not a claim of perfect semantic identity.
 
+## Dataset-level rights status
+
+The seed lexicon currently carries `REVIEW-REQUIRED` as its dataset-level redistribution status. The repository's MIT code licence does **not** automatically grant a licence to all data. The Iranica source is copyrighted, and the relevant source terms/attribution must be reviewed before bulk redistribution. Do not describe this dataset as fully open-licensed until a separate data licence and source-rights review are complete.
+
 ## What is in this release
 
 - `data/processed/languages/dari_iranian_persian_lexicon.csv`: research and data-science format.
