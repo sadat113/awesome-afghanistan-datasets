@@ -124,3 +124,15 @@ The bilingual [Interdisciplinary Research Hub](https://sadat113.github.io/awesom
 ## Curated research sources
 
 The bilingual Research Hub links selected sources for law and justice (Ministry of Justice, FAOLEX, ILO NATLEX), political science (World Bank WGI 2026 and V-Dem v16), education (UNESCO UIS), labour statistics (ILOSTAT) and geospatial land-cover research (ICIMOD NLCMS). These are external sources, not locally mirrored datasets. Review document-level rights, source methodology and access requirements before reuse.
+
+
+## Dari–Iranian Persian Lexicon
+
+The **Dari–Iranian Persian Lexicon** is a searchable, bilingual starter resource for documented vocabulary and semantic differences between Afghan Dari/Persian varieties and common Iranian Persian equivalents.
+
+- [Open the lexicon explorer](https://sadat113.github.io/awesome-afghanistan-datasets/dari-lexicon.html)
+- [CSV data](data/processed/languages/dari_iranian_persian_lexicon.csv)
+- [Methodology, provenance and 50,000-entry expansion plan](docs/dari-lexicon-methodology.md)
+
+Release 0.1.0 contains 72 seed entries. Source-documented items are separated from editorial candidates that still require native-speaker review. This is **not** claimed to be a completed 50,000-word dictionary. Social-media data may be processed only through approved research access and subject to platform, legal and ethics conditions; raw posts and personal identifiers are not redistributed.
+

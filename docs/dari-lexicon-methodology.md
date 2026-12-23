@@ -1,0 +1,111 @@
+# Dari–Iranian Persian Lexicon: methodology and data status
+
+**Dataset ID:** `AFG-04-DARI-IRANIAN-PERSIAN-LEXICON`  
+**Release:** `0.1.0` · **Snapshot date:** 2026-12-23  
+**Current seed size:** 72 entries (not 50,000)
+
+## Scope and linguistic policy
+
+This resource records lexical and semantic contrasts between Dari/Persian varieties used in Afghanistan and common Iranian Persian equivalents. It does **not** assume that every entry is exclusive to Afghanistan, or that Afghanistan has one uniform spoken variety. The documented Kabul variety is only one part of Afghan Persian: regional varieties include Herat, Farah, Badghis, Mazar-e Sharif, Ghor, Hazarajat, Panjshir and Badakhshan. Standard written Persian in Afghanistan and Iran is also much closer than everyday spoken vocabulary might suggest.
+
+The term “Dari” is used for the Afghan standard variety and for relevant spoken Afghan Persian usage. Each item must be interpreted with its `dialect_scope`, contrast type and usage notes. A mapped equivalent is context-dependent, not a claim of perfect semantic identity.
+
+## What is in this release
+
+- `data/processed/languages/dari_iranian_persian_lexicon.csv`: research and data-science format.
+- `docs/data/dari_iranian_persian_lexicon.json`: web explorer payload.
+- `docs/dari-lexicon.html`: bilingual searchable browser.
+- `24` entries are tagged `source_documented` and grounded in the Encyclopaedia Iranica article on Kāboli.
+- `48` entries are editorial seed candidates and explicitly await review by native speakers and regional language specialists.
+
+The current repository also contains a Wiktionary-derived list of Persian lemmas. That list is useful for shared Persian vocabulary and spelling coverage, but it is **not** treated as an Afghan-Dari-only dictionary. The existing Afghanistan-scoped Persian Wikipedia corpus is likewise labelled as mixed Dari/Iranian Persian provenance; it must not be used as if every text were written by an Afghan Dari speaker.
+
+## 50,000-entry target: what it should mean
+
+The long-term target should be **50,000 distinct, normalized lexical headwords or multiword expressions with useful linguistic metadata**, not 50,000 raw tokens. The final count must exclude:
+- inflectional variants already represented by a lemma;
+- duplicate spellings and Unicode variants;
+- usernames, hashtags, URLs, account names, phone numbers and place/person identifiers;
+- code-switching tokens that have not been language-identified;
+- Persian words shared across Afghanistan and Iran when no meaningful difference is documented;
+- unsupported machine-generated translations.
+
+A candidate becomes a validated lexicon entry only after a human reviewer confirms its spelling, sense, regional scope, Iranian equivalent, English gloss and provenance. Ambiguous words may have multiple senses and multiple equivalents.
+
+## Source and acquisition plan
+
+### Academic and open reference sources
+
+1. **Encyclopaedia Iranica — KĀBOLI**  
+   https://www.iranicaonline.org/articles/kaboli-colloquial-persian/  
+   A scholarly account of Kabul colloquial Persian, regional variation, phonology, grammar and selected everyday lexical contrasts. This release cites/paraphrases its lexical examples rather than reproducing the article.
+
+2. **VOA Dari corpus (2011)**  
+   https://jon.dehdari.org/corpora/  
+   The corpus page describes a public-domain Dari corpus of approximately 82,000 words. It is a useful seed for frequency and candidate extraction, but it is not itself an annotated 82,000-entry dictionary. Frequency candidates still need normalization, lemmatization and review.
+
+3. **Wiktionary Persian/Dari-related lemmas**  
+   The repository's existing `wiktionary_persian_dari_lemmas.csv` is a shared Persian lemma inventory with CC BY-SA 4.0 provenance. It must remain labelled as shared vocabulary and must not be relabelled wholesale as distinct Dari vocabulary.
+
+4. **Glottolog — Dari (prs)**  
+   https://glottolog.org/resource/languoid/id/dari1249  
+   Useful for language identifiers and reference metadata. Use `prs` for Dari in compatible language metadata; distinguish it from generic Persian `fa` where a source provides that distinction.
+
+### Facebook / Meta and TikTok
+
+The project must **not** scrape behind login walls, bypass rate limits, collect private posts, or evade platform controls.
+
+- **Meta Content Library / API:** https://developers.facebook.com/documentation/meta-content-library/  
+  Controlled-access research tools for public Meta content. Applications are screened; API research takes place in Meta's Secure Research Environment. Public availability does not automatically grant redistribution rights.
+- **TikTok Research Tools:** https://developers.tiktok.com/products/research-api/  
+  Access is application-based and limited to qualifying researchers/organizations, approved non-commercial public-interest research, and required data-security/ethics safeguards. A developer account alone does not grant Research API permission.
+
+The included social-candidate utility only aggregates text from a **lawfully obtained and approved research export** supplied by the researcher. It emits term counts and coarse date/platform aggregates; it does not persist post text, user names, account IDs, post IDs, URLs or quotations. Platform terms may further restrict even aggregate outputs, so the researcher must check the approval and export rules before running it or publishing results. The script does not connect to, scrape or automate either platform.
+
+## Data schema
+
+| Field | Description |
+|---|---|
+| `entry_id` | Stable dataset identifier |
+| `dari_term` | Headword or multiword expression |
+| `transliteration` | Optional Latin transliteration |
+| `iranian_persian_equivalent` | Most useful Iranian Persian equivalent(s) |
+| `meaning_fa` / `meaning_en` | Meaning notes in Persian and English |
+| `domain` | Semantic/domain label |
+| `contrast_type` | Lexical substitution, semantic shift, register, administrative term, etc. |
+| `dialect_scope` | Region/register to which the evidence applies |
+| `usage_note_fa` / `usage_note_en` | Context and caveats |
+| `source_ids` | Traceable source identifier(s) |
+| `confidence` | `high` or `medium` |
+| `review_status` | `source_documented` or `editorial_seed_pending_native_review` |
+| `last_reviewed` | Snapshot/review date |
+
+## Quality gates before expansion
+
+1. Unicode normalization (NFC), normalize Arabic yeh/kaf to Persian ی/ک, preserve original spellings as variants.
+2. De-duplicate normalized headwords without merging distinct senses.
+3. Tag dialect, subregion, register, part of speech and semantic domain.
+4. Keep corpus frequency separate from dictionary validity.
+5. Require source traceability for every high-confidence item.
+6. Have at least two independent native-speaker reviews for disputed/region-specific entries.
+7. Keep a changelog and publish checksums for every released data snapshot.
+8. Do not publish raw social-media content or personal identifiers.
+
+## Reproducibility
+
+Validate the seed dataset:
+
+```bash
+python scripts/validate_dari_iranian_lexicon.py
+```
+
+Aggregate lexical candidates from an approved local research export (CSV columns: `platform`, `created_at`, `text`):
+
+```bash
+python scripts/aggregate_social_lexicon_candidates.py \
+  --input approved_research_export.csv \
+  --output social_lexicon_candidates.csv \
+  --minimum-frequency 3
+```
+
+The candidate output is **not** an approved dictionary. Review and enrich it before merging any term into the published lexicon.
