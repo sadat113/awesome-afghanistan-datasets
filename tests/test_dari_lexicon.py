@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import zipfile
 import unittest
 from pathlib import Path
 
@@ -65,7 +66,7 @@ class DariLexiconTests(unittest.TestCase):
             csv_rows = list(csv.DictReader(handle))
         with json_path.open("r", encoding="utf-8") as handle:
             payload = json.load(handle)
-        self.assertEqual(payload["version"], "0.6.0")
+        self.assertEqual(payload["version"], "0.7.0")
         self.assertEqual(payload["entry_count"], len(csv_rows))
         self.assertEqual({row["entry_id"] for row in csv_rows},
                          {row["entry_id"] for row in payload["entries"]})
@@ -103,6 +104,70 @@ class DariLexiconTests(unittest.TestCase):
         self.assertEqual(len(rows), 146)
         self.assertTrue(all(row["review_status"] == "editorial_seed_pending_native_review"
                             for row in rows))
+
+    def test_asjp_candidate_inventory_is_separate_and_untranscribed(self) -> None:
+        candidate_path = ROOT / "data" / "processed" / "languages" / "darwazi_asjp_candidates.csv"
+        json_path = ROOT / "docs" / "data" / "dari_iranian_persian_lexicon.json"
+        with candidate_path.open("r", encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        with json_path.open("r", encoding="utf-8") as handle:
+            payload = json.load(handle)
+        self.assertEqual(len(rows), 92)
+        self.assertTrue(all(row["asjp_form"] for row in rows))
+        self.assertTrue(all(not row["dari_script_form"] for row in rows))
+        self.assertTrue(all(not row["iranian_persian_equivalent"] for row in rows))
+        self.assertTrue(all(
+            row["review_status"] == "needs_persian_script_transcription_and_native_review"
+            for row in rows
+        ))
+        inventory = next(
+            item for item in payload["candidate_inventories"]
+            if item["inventory_id"] == "INV-ASJP-DARI-100"
+        )
+        self.assertEqual(inventory["record_count"], 92)
+        self.assertEqual(inventory["concept_count"], 100)
+        self.assertEqual(inventory["missing_form_count"], 8)
+
+    def test_archive_extractor_handles_zip_xml_and_shared_reference_flags(self) -> None:
+        script = ROOT / "scripts" / "extract_dari_archive_candidates.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            archive_path = tmp_path / "corpus.zip"
+            output_path = tmp_path / "candidates.csv"
+            shared_path = tmp_path / "shared.csv"
+            existing_path = tmp_path / "existing.csv"
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                archive.writestr("doc1.txt", "موتر کچالو سرک سرک")
+                archive.writestr(
+                    "doc2.xml",
+                    "<root><word>موتر</word><word>کچالو</word><word>سرک</word></root>",
+                )
+            with shared_path.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(["lemma"])
+                writer.writerow(["کچالو"])
+            with existing_path.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(["dari_term"])
+                writer.writerow(["موتر"])
+            result = subprocess.run(
+                [sys.executable, str(script), "--input", str(archive_path),
+                 "--output", str(output_path), "--source-id", "TEST-CORPUS",
+                 "--minimum-frequency", "2", "--minimum-document-frequency", "2",
+                 "--max-ngram", "1",
+                 "--existing-lexicon-csv", str(existing_path),
+                 "--shared-reference-csv", str(shared_path)],
+                cwd=ROOT, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            with output_path.open("r", encoding="utf-8-sig", newline="") as handle:
+                records = {row["candidate_term"]: row for row in csv.DictReader(handle)}
+            self.assertEqual(records["موتر"]["candidate_status"], "already_in_lexicon")
+            self.assertEqual(records["کچالو"]["candidate_status"], "shared_persian_reference")
+            self.assertEqual(records["سرک"]["candidate_status"], "new_candidate_unreviewed")
+            self.assertEqual(records["سرک"]["token_frequency"], "3")
+            self.assertEqual(records["سرک"]["document_frequency"], "2")
+            self.assertEqual(records["سرک"]["source_id"], "TEST-CORPUS")
 
 
 if __name__ == "__main__":

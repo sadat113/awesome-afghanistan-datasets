@@ -1,8 +1,8 @@
 # Dari–Iranian Persian Lexicon: methodology and data status
 
 **Dataset ID:** `AFG-04-DARI-IRANIAN-PERSIAN-LEXICON`  
-**Release:** `0.6.0` · **Snapshot date:** 2026-12-23  
-**Current seed size:** 441 entries (not 50,000)
+**Release:** `0.7.0` · **Snapshot date:** 2026-12-24  
+**Current seed size:** 441 main entries (not 50,000); separate ASJP candidate inventory: 92 raw forms
 
 ## Scope and linguistic policy
 
@@ -87,13 +87,20 @@ These resources are recorded for a future extraction and comparison phase. They 
 9. **Dari Literature Corpus by Anjuman e Adabi Nayestan** — approximately 1 million tokens across 25 files, UTF-8 text. License: CC BY-NC 4.0; proper acknowledgement of Anjuman e Adabi Nayestan is required and commercial redistribution is not allowed without permission.  
    https://mozilladatacollective.com/datasets/cmmdpikpq003imh077foix53d
 
-10. **ASJP Dari wordlist** — 92 basic concepts, CC BY 4.0. The published wordlist is associated with a sociolinguistic assessment of the Darwazi speech variety; it must be labelled as regional evidence, not treated as a representative national Dari list.  
-    https://asjp.clld.org/languages/DARI
+10. **ASJP Database v21 — Dari wordlist** — CC BY 4.0. The ASJP page exposes a 100-concept list for doculect `DARI` (`prs`, Glottocode `dari1249`); 92 concepts have a form and 8 are missing. The ASJP page cites Beck & Beyer (2013), *A Sociolinguistic Assessment of the Darwazi Speech Variety in Afghanistan*. This release adds the 92 non-missing records to a **separate** candidate inventory, preserving their ASJP transcription exactly. They are not main lexicon entries because ASJP notation is not Persian-script spelling and the regional scope must not be generalized to all Afghanistan.  
+    https://asjp.clld.org/languages/DARI  
+    Data repository: https://github.com/lexibank/asjp
 
-11. **Uppsala Persian Corpus (UPC)** — approximately 2.7 million tokens with 31 part-of-speech tags, developed by Mojgan Seraji. Its project page lists the GNU General Public License. This can support the Iranian-Persian comparison side, subject to GPL and derivative-data review.  
+11. **DariCoref — Dari Dataset for Coreference Resolution (2020)** — a 7.27 MB archive whose documents are described as collected from Dari VOA and Azadi Radio and annotated for coreference. DepositOnce records the bundle as GNU GPL-3.0. The actual archive must be downloaded and inspected before candidate extraction; verify underlying article-text rights and preserve the dataset licence/attribution.  
+    https://depositonce.tu-berlin.de/items/6998b4c9-02a7-4b19-ad79-bc664ec5f718
+
+12. **RFE/RL Afghan Dari News Text Corpus (2000–2026)** — 212,870 articles and about 50.47 million tokens, released through Mozilla Data Collective. Licence: CC BY-NC-SA 4.0, with extra RFE/RL attribution and integrity conditions. Sale, advertising/endorsement use, and using the content to train AI systems are prohibited. The archive requires an MDC API key and acceptance of dataset terms. It has **not** been downloaded in this session. The new extractor below only performs deterministic frequency counting; it is not an AI-training pipeline.  
+    https://mozilladatacollective.com/datasets/cmobui7g400cbmd07kmfe7oj4
+
+13. **Uppsala Persian Corpus (UPC)** — approximately 2.7 million tokens with 31 part-of-speech tags, developed by Mojgan Seraji. Its project page lists the GNU General Public License. This can support the Iranian-Persian comparison side, subject to GPL and derivative-data review.  
     https://sites.google.com/view/mojganseraji-com/home/upc
 
-12. **DariBERT v1.0 vocabulary** — the project describes 211 manually curated entries (207 unique Dari forms) in 24 categories and identifies its release as Apache-2.0. It is an experimental resource without a large independent evaluation benchmark. Treat it as a cross-checking candidate source; do not assume every mapping is a validated dialect contrast or that model quality proves dictionary quality.  
+14. **DariBERT v1.0 vocabulary** — the project describes 211 manually curated entries (207 unique Dari forms) in 24 categories and identifies its release as Apache-2.0. It is an experimental resource without a large independent evaluation benchmark. Treat it as a cross-checking candidate source; do not assume every mapping is a validated dialect contrast or that model quality proves dictionary quality.  
     https://huggingface.co/hahang/DariBERT
 
 The two CC BY-NC literary corpora are valuable for non-commercial research candidate extraction, but their restrictions are not interchangeable with CC BY, Apache-2.0 or a commercial/open-data licence. Keep their source IDs, acknowledgements and licence conditions attached to every derived candidate. Do not mix them into a freely reusable release until the project's redistribution terms have been reviewed.
@@ -167,6 +174,24 @@ python scripts/extract_dari_corpus_candidates.py \
 The CSV reports token frequency and document frequency separately. It does not create lexicon entries or infer Dari-vs-Iranian differences. Do not add its output directly to the release; first normalize, de-duplicate, identify language/register, compare senses, record provenance and obtain native-speaker review.
 
 
+
+Extract review-only candidates from a local corpus archive (ZIP, TAR/TAR.GZ, UTF-8 text, .xz/.gz or MMAX-style XML). The script compares results with the existing lexicon and the shared Persian/Dari Wiktionary control list; it outputs only token and document frequencies, never raw article text:
+
+```bash
+python scripts/extract_dari_archive_candidates.py \\
+  --input DariCoref.zip \\
+  --output daricoref_candidates.csv \\
+  --source-id SRC-DARICOREF-2020 \\
+  --minimum-frequency 3 \\
+  --minimum-document-frequency 2 \\
+  --max-ngram 3 \\
+  --existing-lexicon-csv data/processed/languages/dari_iranian_persian_lexicon.csv \\
+  --shared-reference-csv data/raw/languages/wiktionary_persian_dari_lemmas.csv \\
+  --shared-column lemma
+```
+
+For the RFE/RL archive, first obtain authorised access through Mozilla Data Collective, accept the dataset terms, and store the API key only in a local environment variable. Do not use the corpus for model training. The frequency-only extraction command is the same; set `--source-id SRC-RFERL-AFGHAN-DARI-NEWS-2026` and retain the licence restrictions with the output.
+
 Aggregate lexical candidates from an approved local research export (CSV columns: `platform`, `created_at`, `text`):
 
 ```bash
@@ -194,3 +219,10 @@ The 63 new records were referenced to the CeLCAR Dari Phrasebook and Cambridge's
 ## Release 0.6.0 candidate expansion
 
 This release imports 146 previously absent forms from the DariBERT v1.0 vocabulary list. The source list has inconsistencies and some overly broad or doubtful mappings; each imported row therefore includes a caveat and remains `editorial_seed_pending_native_review`. Normalized duplicates were excluded. A candidate's presence in a manually curated ML training list does not establish regional exclusivity, frequency, or an exact Iranian equivalent.
+
+
+## Release 0.7.0: separate ASJP inventory and archive extraction
+
+The release includes `data/processed/languages/darwazi_asjp_candidates.csv` and a matching copy under `docs/data/`. It contains 92 non-missing ASJP forms from a 100-concept Dari wordlist; 8 concepts have no recorded form. Each row preserves the source's ASJP notation, leaves Persian-script spelling and Iranian equivalent blank, and is flagged for transcription and native-speaker review. This inventory is not counted in the 441 main lexicon entries.
+
+The new `scripts/extract_dari_archive_candidates.py` supports local ZIP/TAR/TAR.GZ archives, directories, UTF-8 text, .xz/.gz and MMAX-style XML. It flags exact matches to the main lexicon and to a shared Persian/Dari reference list. It does not generate translations, train models, or store source article text. Candidate outputs must be reviewed before any merge into the published lexicon.

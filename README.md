@@ -132,12 +132,14 @@ The **Dari–Iranian Persian Lexicon** is a searchable, bilingual starter resour
 
 - [Open the lexicon explorer](https://sadat113.github.io/awesome-afghanistan-datasets/dari-lexicon.html)
 - [CSV data](data/processed/languages/dari_iranian_persian_lexicon.csv)
+- [Separate ASJP Dari candidate inventory (92 transcribed forms)](data/processed/languages/darwazi_asjp_candidates.csv)
+
 - [Methodology, provenance and 50,000-entry expansion plan](docs/dari-lexicon-methodology.md)
 
-Release 0.6.0 contains **441 entries**: 75 source-documented entries and 366 candidates pending native-speaker review. This release adds 146 previously absent forms from the DariBERT v1.0 vocabulary list. The source is experimental and has limited independent evaluation; these are attributed candidates, not verified Dari–Iranian contrasts. The dataset remains a seed lexicon, not a completed 50,000-entry dictionary. Social-media data may be processed only through approved research access and subject to platform, legal and ethics conditions; raw posts and personal identifiers are not redistributed.
+Release 0.7.0 contains **441 main lexicon entries**: 75 source-documented entries and 366 candidates pending native-speaker review. It also publishes a separate **92-form ASJP candidate inventory** from a 100-concept Dari wordlist (8 concepts have no recorded form). The ASJP transcriptions are preserved as-is and are not counted as main lexicon entries because they need Persian-script transcription and regional review. The corpus archive extractor can process local ZIP/TAR.GZ, UTF-8, .xz/.gz and MMAX XML files without exporting raw source text. The dataset remains a seed lexicon, not a completed 50,000-entry dictionary.
 
 
 
 ### Topic sections
 
-Release 0.6.0 retains 18 topic sections and organizes all entries into **18 topic sections**, including food and drinks, daily conversations, family, home, clothing, transport, education, health, government and law, work and money, media and technology, geography, culture and leisure, social customs, time, descriptions, verbs and general vocabulary. The explorer shows each section's count and supports topic filtering while retaining the finer semantic `domain` filter.
+Release 0.7.0 retains 18 topic sections and organizes all entries into **18 topic sections**, including food and drinks, daily conversations, family, home, clothing, transport, education, health, government and law, work and money, media and technology, geography, culture and leisure, social customs, time, descriptions, verbs and general vocabulary. The explorer shows each section's count and supports topic filtering while retaining the finer semantic `domain` filter.

@@ -1,11 +1,11 @@
 {
   "dataset_id": "AFG-04-DARI-IRANIAN-PERSIAN-LEXICON",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "generated_at": "2026-12-24",
   "entry_count": 441,
   "status": "seed_lexicon",
-  "note_fa": "نسخهٔ 0.6.0 شامل نامزدهای تازه‌ای از فهرست دستی DariBERT v1.0 است. این نامزدها تا زمان بازبینی گویشوران، مدخل قطعی یا تفاوت تأییدشدهٔ دری و فارسی ایران محسوب نمی‌شوند.",
-  "note_en": "Release 0.6.0 adds candidate items from the manually curated DariBERT v1 vocabulary. These remain unverified candidates pending native-speaker review and are not confirmed Dari–Iranian contrasts.",
+  "note_fa": "نسخهٔ ۰.۷.۰ همچنان ۴۴۱ مدخل اصلی دارد. در کنار آن، ۹۲ صورت خام ASJP از یک فهرست ۱۰۰مفهومی مرتبط با گونهٔ داروازی در فهرستی جداگانه منتشر شده‌اند؛ این صورت‌ها هنوز به خط فارسی تبدیل نشده و مدخل اصلی محسوب نمی‌شوند.",
+  "note_en": "Release 0.7.0 retains 441 main lexicon entries. A separate inventory contains 92 raw ASJP forms from a 100-concept list linked to the Darwazi variety; these forms have not been converted to Persian script and are not main lexicon entries.",
   "sources": [
     {
       "source_id": "SRC-IRANICA-KABOLI",
@@ -97,6 +97,34 @@
       "publisher": "Hamid Ahang, Hugging Face model repository hahang/DariBERT",
       "url": "https://huggingface.co/hahang/DariBERT",
       "license_note": "The model repository declares Apache-2.0 and publishes a 211-row training vocabulary (207 unique Dari forms). The model card describes the project as experimental and not independently evaluated on a large held-out Dari set. This lexicon uses concise candidate mappings with attribution; verify dataset-specific rights and the base ParsBERT terms before redistribution. Entries remain pending native-speaker review."
+    },
+    {
+      "source_id": "SRC-ASJP-DARI-2025",
+      "title": "The ASJP Database v21 (2025): Dari wordlist",
+      "publisher": "Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.); ASJP wordlist compiled by Robin Steinke",
+      "url": "https://asjp.clld.org/languages/DARI",
+      "license_note": "CC BY 4.0. The DARI doculect page publishes a 100-concept list; 92 concepts have forms and 8 are missing. Forms are in ASJP transcription, not Persian script. The page cites Beck & Beyer (2013) on the Darwazi speech variety. Attribution is required."
+    },
+    {
+      "source_id": "SRC-BECK-BEYER-DARWAZI-2013",
+      "title": "A Sociolinguistic Assessment of the Darwazi Speech Variety in Afghanistan",
+      "publisher": "Beck and Beyer, Linguistic Discovery 11(1), 2013",
+      "url": "https://asjp.clld.org/languages/DARI",
+      "license_note": "Underlying source cited by the ASJP Dari wordlist. Use as regional evidence for Darwazi only; do not generalize to all Afghan Dari."
+    },
+    {
+      "source_id": "SRC-DARICOREF-2020",
+      "title": "Dari Dataset for Coreference Resolution (DariCoref)",
+      "publisher": "Ghezal Ahmad Jan Zia and Fazel Amini; Technical University of Berlin, DepositOnce, 2020",
+      "url": "https://depositonce.tu-berlin.de/items/6998b4c9-02a7-4b19-ad79-bc664ec5f718",
+      "license_note": "DepositOnce metadata records GNU GPL-3.0 and a 7.27 MB archive of Dari VOA/Azadi Radio documents with coreference annotation. Underlying article-text rights should be reviewed before redistribution or derivative publication. The archive was not downloaded in this release."
+    },
+    {
+      "source_id": "SRC-RFERL-AFGHAN-DARI-NEWS-2026",
+      "title": "RFE/RL Afghan Dari News Text Corpus (2000–2026)",
+      "publisher": "Radio Free Europe/Radio Liberty, via Mozilla Data Collective",
+      "url": "https://mozilladatacollective.com/datasets/cmobui7g400cbmd07kmfe7oj4",
+      "license_note": "CC BY-NC-SA 4.0 with additional RFE/RL attribution/integrity restrictions. Sale, advertising/endorsement use, and use of corpus content to train AI systems are prohibited. Full corpus access requires an MDC API key and acceptance of dataset terms. Not downloaded or processed in this release."
     }
   ],
   "fields": [
@@ -8969,6 +8997,11 @@
       "version": "0.6.0",
       "date": "2026-12-24",
       "summary": "Imported 146 previously absent candidate forms from the DariBERT v1.0 vocabulary list; all are attributed to the model card and marked pending native-speaker review. Removed normalized duplicates; ambiguous source glosses remain caveated."
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12-24",
+      "summary": "Added a separate 92-form ASJP candidate inventory from a 100-concept Dari/Darwazi list (8 missing forms), preserving raw ASJP notation and keeping it outside the 441 main entries. Added an archive-aware deterministic corpus candidate extractor and documented DariCoref/RFE-RL access and rights constraints."
     }
   ],
   "categories": [
@@ -9097,6 +9130,25 @@
       "category_en": "General & Function Words",
       "description_fa": "اسم‌ها و واژه‌های عمومی یا دستوری.",
       "count": 16
+    }
+  ],
+  "candidate_inventories": [
+    {
+      "inventory_id": "INV-ASJP-DARI-100",
+      "title_fa": "فهرست مستقل صورت‌های ASJP دری/داروازی",
+      "title_en": "Separate ASJP Dari/Darwazi candidate inventory",
+      "record_count": 92,
+      "concept_count": 100,
+      "missing_form_count": 8,
+      "path_csv": "data/processed/languages/darwazi_asjp_candidates.csv",
+      "docs_path_csv": "docs/data/darwazi_asjp_candidates.csv",
+      "source_ids": [
+        "SRC-ASJP-DARI-2025",
+        "SRC-BECK-BEYER-DARWAZI-2013"
+      ],
+      "status": "separate_candidate_inventory",
+      "note_fa": "آوانویسی ASJP عیناً حفظ شده است. صورت خط فارسی و معادل ایرانی خالی‌اند؛ تا زمان تبدیل و بازبینی بومی، این ۹۲ ردیف جزو ۴۴۱ مدخل اصلی نیستند. منبع پیوندخورده به گونهٔ داروازی است و نمایندهٔ تمام گونه‌های دری افغانستان نیست.",
+      "note_en": "ASJP transcriptions are preserved verbatim. Persian-script forms and Iranian equivalents are blank until expert transcription/review. These 92 rows are not counted among the 441 main entries. The source is linked to Darwazi and is not representative of all Afghan Dari."
     }
   ]
 }
