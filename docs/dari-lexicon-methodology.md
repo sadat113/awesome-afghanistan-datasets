@@ -1,8 +1,8 @@
 # Dari–Iranian Persian Lexicon: methodology and data status
 
 **Dataset ID:** `AFG-04-DARI-IRANIAN-PERSIAN-LEXICON`  
-**Release:** `0.1.0` · **Snapshot date:** 2026-12-23  
-**Current seed size:** 72 entries (not 50,000)
+**Release:** `0.2.0` · **Snapshot date:** 2026-12-23  
+**Current seed size:** 141 entries (not 50,000)
 
 ## Scope and linguistic policy
 
@@ -19,8 +19,11 @@ The seed lexicon currently carries `REVIEW-REQUIRED` as its dataset-level redist
 - `data/processed/languages/dari_iranian_persian_lexicon.csv`: research and data-science format.
 - `docs/data/dari_iranian_persian_lexicon.json`: web explorer payload.
 - `docs/dari-lexicon.html`: bilingual searchable browser.
+- Release 0.2.0 adds 69 new lexical entries, including everyday verbs, semantic shifts, greetings, kinship, food, transport, education, administrative and borrowed terms.
 - `24` entries are tagged `source_documented` and grounded in the Encyclopaedia Iranica article on Kāboli.
 - `48` entries are editorial seed candidates and explicitly await review by native speakers and regional language specialists.
+
+Additional source for release 0.2.0: Persian Language Online's educational article on Afghan Persian vocabulary and expressions (https://persianlanguageonline.com/introduction-to-afghan-persian-dari-part-2-vocabulary-and-expressions/). Community-maintained Wikibooks entries are kept as candidates pending native-speaker review (https://fa.wikibooks.org/wiki/ویکی‌کتاب:فارسی_افغانستان). Neither source is treated as an exhaustive or uniform description of all Dari speakers.
 
 The current repository also contains a Wiktionary-derived list of Persian lemmas. That list is useful for shared Persian vocabulary and spelling coverage, but it is **not** treated as an Afghan-Dari-only dictionary. The existing Afghanistan-scoped Persian Wikipedia corpus is likewise labelled as mixed Dari/Iranian Persian provenance; it must not be used as if every text were written by an Afghan Dari speaker.
 

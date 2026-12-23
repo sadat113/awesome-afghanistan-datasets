@@ -134,5 +134,5 @@ The **Dari–Iranian Persian Lexicon** is a searchable, bilingual starter resour
 - [CSV data](data/processed/languages/dari_iranian_persian_lexicon.csv)
 - [Methodology, provenance and 50,000-entry expansion plan](docs/dari-lexicon-methodology.md)
 
-Release 0.1.0 contains 72 seed entries. Source-documented items are separated from editorial candidates that still require native-speaker review. This is **not** claimed to be a completed 50,000-word dictionary. Social-media data may be processed only through approved research access and subject to platform, legal and ethics conditions; raw posts and personal identifiers are not redistributed.
+Release 0.2.0 contains 141 entries, including 69 new additions. Source-documented items are separated from editorial candidates awaiting native-speaker review. Source-documented items are separated from editorial candidates that still require native-speaker review. This is **not** claimed to be a completed 50,000-word dictionary. Social-media data may be processed only through approved research access and subject to platform, legal and ethics conditions; raw posts and personal identifiers are not redistributed.
 
