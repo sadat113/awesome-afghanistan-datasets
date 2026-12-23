@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import csv
 import json
+import hashlib
+import lzma
 import subprocess
 import sys
 import tempfile
@@ -168,6 +170,36 @@ class DariLexiconTests(unittest.TestCase):
             self.assertEqual(records["سرک"]["token_frequency"], "3")
             self.assertEqual(records["سرک"]["document_frequency"], "2")
             self.assertEqual(records["سرک"]["source_id"], "TEST-CORPUS")
+
+
+    def test_voa_pipeline_creates_review_only_candidates_and_provenance_stats(self) -> None:
+        script = ROOT / "scripts" / "run_dari_voa_candidate_pipeline.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            source = tmp_path / "voa_dari_2011.txt.xz"
+            output = tmp_path / "candidates.csv"
+            stats = tmp_path / "stats.json"
+            corpus = "موتر کچالو\n\nموتر سرک\n\nکچالو موتر\n"
+            source.write_bytes(lzma.compress(corpus.encode("utf-8")))
+            result = subprocess.run(
+                [sys.executable, str(script), "--input", str(source),
+                 "--output", str(output), "--stats-output", str(stats),
+                 "--minimum-frequency", "2", "--minimum-document-frequency", "2"],
+                cwd=ROOT, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            with stats.open("r", encoding="utf-8") as handle:
+                metadata = json.load(handle)
+            with output.open("r", encoding="utf-8-sig", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertTrue(rows)
+            self.assertEqual(metadata["source_id"], "SRC-VOA-DARI-CORPUS")
+            self.assertEqual(metadata["analysis_unit"], "blank_line_delimited_paragraph")
+            self.assertEqual(metadata["analysis_unit_count"], 3)
+            self.assertEqual(metadata["source_sha256"], hashlib.sha256(source.read_bytes()).hexdigest())
+            self.assertFalse(metadata["raw_text_written"])
+            self.assertFalse(metadata["model_training_performed"])
+            self.assertTrue(all(row["source_id"] == "SRC-VOA-DARI-CORPUS" for row in rows))
 
 
 if __name__ == "__main__":

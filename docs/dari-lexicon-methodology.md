@@ -226,3 +226,22 @@ This release imports 146 previously absent forms from the DariBERT v1.0 vocabula
 The release includes `data/processed/languages/darwazi_asjp_candidates.csv` and a matching copy under `docs/data/`. It contains 92 non-missing ASJP forms from a 100-concept Dari wordlist; 8 concepts have no recorded form. Each row preserves the source's ASJP notation, leaves Persian-script spelling and Iranian equivalent blank, and is flagged for transcription and native-speaker review. This inventory is not counted in the 441 main lexicon entries.
 
 The new `scripts/extract_dari_archive_candidates.py` supports local ZIP/TAR/TAR.GZ archives, directories, UTF-8 text, .xz/.gz and MMAX-style XML. It flags exact matches to the main lexicon and to a shared Persian/Dari reference list. It does not generate translations, train models, or store source article text. Candidate outputs must be reviewed before any merge into the published lexicon.
+
+
+## 2026-12-24: first reproducible public-domain corpus pipeline
+
+The next acquisition stage uses the **VOA Dari corpus (2011)** listed by Jon Dehdari as an approximately 82,000-word public-domain corpus. The landing page links the compressed source file directly:
+https://jon.dehdari.org/corpora/voa_dari_2011.txt.xz
+
+The repository now provides the script **scripts/run_dari_voa_candidate_pipeline.py** and the GitHub Actions workflow **Dari VOA public-domain corpus candidates**. The workflow downloads the source on a GitHub-hosted runner, verifies XZ integrity, selects paragraph/line/file analysis units from the text structure, and runs the archive-aware extractor against:
+- the published Dari–Iranian Persian lexicon (exact normalized-form control);
+- the shared Persian/Dari Wiktionary lemma list (shared-vocabulary control).
+
+Only the review-only candidate CSV and a provenance/statistics JSON are uploaded as a workflow artifact. The raw corpus is not committed, displayed in logs, or included in the artifact. The candidate bank is not merged into the 441-entry main lexicon. Its frequency counts show usage in this particular 2011 corpus, not lexical validity, Afghan-wide frequency, or a Dari-vs-Iranian contrast. The corpus page's public-domain statement is recorded as source metadata; downstream redistribution should still preserve attribution and check applicable jurisdictional requirements.
+
+To reproduce locally:
+
+    curl -L --fail https://jon.dehdari.org/corpora/voa_dari_2011.txt.xz -o voa_dari_2011.txt.xz
+    python scripts/run_dari_voa_candidate_pipeline.py --input voa_dari_2011.txt.xz --output dari_voa_2011_candidates.csv --stats-output dari_voa_2011_stats.json
+
+The same pipeline can be started from the repository's Actions tab. Its artifact is a research candidate bank only; require normalization, duplicate/sense review, comparison with Iranian Persian, regional tagging, source checking, and native-speaker review before promoting any record.

@@ -1,0 +1,96 @@
+name: Dari VOA public-domain corpus candidates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/dari_voa_candidate_pipeline.yml"
+      - "scripts/extract_dari_archive_candidates.py"
+      - "scripts/run_dari_voa_candidate_pipeline.py"
+      - "data/processed/languages/dari_iranian_persian_lexicon.csv"
+      - "data/raw/languages/wiktionary_persian_dari_lemmas.csv"
+      - "tests/test_dari_lexicon.py"
+      - "docs/dari-corpus-pipeline.md"
+      - "docs/dari-lexicon-methodology.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dari-voa-candidates-${ github.ref }
+  cancel-in-progress: true
+
+jobs:
+  extract-review-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download the source corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dari-voa-2011"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            --connect-timeout 20 --max-time 120 \
+            "https://jon.dehdari.org/corpora/voa_dari_2011.txt.xz" \
+            --output "$RUNNER_TEMP/voa_dari_2011.txt.xz"
+          xz --test "$RUNNER_TEMP/voa_dari_2011.txt.xz"
+          sha256sum "$RUNNER_TEMP/voa_dari_2011.txt.xz" \
+            > "$RUNNER_TEMP/dari-voa-2011/source-sha256.txt"
+
+      - name: Extract and classify review-only candidates
+        run: |
+          python scripts/run_dari_voa_candidate_pipeline.py \
+            --input "$RUNNER_TEMP/voa_dari_2011.txt.xz" \
+            --output "$RUNNER_TEMP/dari-voa-2011/dari_voa_2011_candidates.csv" \
+            --stats-output "$RUNNER_TEMP/dari-voa-2011/dari_voa_2011_stats.json" \
+            --minimum-frequency 3 \
+            --minimum-document-frequency 2 \
+            --max-ngram 3
+
+      - name: Write workflow summary
+        env:
+          STATS_PATH: ${ runner.temp }/dari-voa-2011/dari_voa_2011_stats.json
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          stats = json.loads(Path(os.environ["STATS_PATH"]).read_text(encoding="utf-8"))
+          summary = [
+              "## Dari VOA 2011 candidate extraction",
+              "",
+              f"- Source ID: {stats['source_id']}",
+              f"- Source SHA-256: {stats['source_sha256']}",
+              f"- Analysis unit: {stats['analysis_unit']} ({stats['analysis_unit_count']})",
+              f"- Candidate rows: {stats['candidate_rows_verified']}",
+              f"- New unreviewed candidates: {stats['new_candidates']}",
+              f"- Shared Persian reference matches: {stats['shared_reference_matches']}",
+              f"- Already in main lexicon: {stats['already_in_lexicon']}",
+              "- Raw source text retained or uploaded: No",
+              "- Main lexicon modified: No",
+              "",
+              "This artifact is a frequency-ranked candidate bank, not a validated dictionary."
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write("\n".join(summary) + "\n")
+          PY
+
+      - name: Upload candidate bank and provenance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dari-voa-2011-review-candidates
+          path: |
+            ${ runner.temp }/dari-voa-2011/dari_voa_2011_candidates.csv
+            ${ runner.temp }/dari-voa-2011/dari_voa_2011_stats.json
+            ${ runner.temp }/dari-voa-2011/source-sha256.txt
+          if-no-files-found: error
+          retention-days: 30

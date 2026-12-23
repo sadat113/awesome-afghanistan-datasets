@@ -318,7 +318,7 @@ def main() -> int:
             "input": str(args.input),
             "files_read": files_read,
             "documents_analyzed": documents_analyzed,
-            "token_character_count": token_total,
+            "token_characters_processed": token_total,
             "candidate_rows": len(output_rows),
             "new_candidates": status_counts["new_candidate_unreviewed"],
             "shared_reference_matches": status_counts["shared_persian_reference"],
