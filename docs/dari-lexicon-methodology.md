@@ -1,8 +1,8 @@
 # Dari–Iranian Persian Lexicon: methodology and data status
 
 **Dataset ID:** `AFG-04-DARI-IRANIAN-PERSIAN-LEXICON`  
-**Release:** `0.4.0` · **Snapshot date:** 2026-12-23  
-**Current seed size:** 232 entries (not 50,000)
+**Release:** `0.5.0` · **Snapshot date:** 2026-12-23  
+**Current seed size:** 295 entries (not 50,000)
 
 ## Scope and linguistic policy
 
@@ -20,9 +20,9 @@ The seed lexicon currently carries `REVIEW-REQUIRED` as its dataset-level redist
 - `docs/data/dari_iranian_persian_lexicon.json`: web explorer payload.
 - `docs/dari-lexicon.html`: bilingual searchable browser.
 - Release 0.2.0 added 69 entries from an educational language source and a community-maintained reference.
-- Release 0.3.0 adds 91 AI-assisted model-curated candidates. Every one is marked pending native-speaker review and is not presented as independently sourced or verified.
-- `24` entries are tagged `source_documented` and grounded in the Encyclopaedia Iranica article on Kāboli.
-- `48` entries are editorial seed candidates and explicitly await review by native speakers and regional language specialists.
+- Release 0.3.0 adds 91 AI-assisted model-curated candidates; all remain pending native-speaker review.
+- Release 0.5.0 adds 63 source-attributed candidates from the CeLCAR Dari Phrasebook and Cambridge's glossary for Afghan Persian. Their comparative mappings and regional scope still require native-speaker review.
+- Current status: 75 `source_documented` entries (24 grounded in Encyclopaedia Iranica and 51 in Persian Language Online) and 220 candidates pending native-speaker review (48 editorial seed, 18 Wikibooks, 91 model-curated, and 63 new phrasebook/glossary candidates).
 
 Additional source for release 0.2.0: Persian Language Online's educational article on Afghan Persian vocabulary and expressions (https://persianlanguageonline.com/introduction-to-afghan-persian-dari-part-2-vocabulary-and-expressions/). Community-maintained Wikibooks entries are kept as candidates pending native-speaker review (https://fa.wikibooks.org/wiki/ویکی‌کتاب:فارسی_افغانستان). Neither source is treated as an exhaustive or uniform description of all Dari speakers.
 
@@ -54,7 +54,7 @@ A candidate becomes a validated lexicon entry only after a human reviewer confir
 
 2. **VOA Dari corpus (2011)**  
    https://jon.dehdari.org/corpora/  
-   The corpus page describes a public-domain Dari corpus of approximately 82,000 words. It is a useful seed for frequency and candidate extraction, but it is not itself an annotated 82,000-entry dictionary. Frequency candidates still need normalization, lemmatization and review.
+   The corpus page describes a public-domain Dari corpus of approximately 82,000 words (2011). It is a text corpus, not an 82,000-entry dictionary. Candidate frequency extraction is planned through `scripts/extract_dari_corpus_candidates.py`; generated candidates still need normalization, lemmatization, Iranian-Persian comparison and native-speaker review.
 
 3. **Wiktionary Persian/Dari-related lemmas**  
    The repository's existing `wiktionary_persian_dari_lemmas.csv` is a shared Persian lemma inventory with CC BY-SA 4.0 provenance. It must remain labelled as shared vocabulary and must not be relabelled wholesale as distinct Dari vocabulary.
@@ -62,6 +62,18 @@ A candidate becomes a validated lexicon entry only after a human reviewer confir
 4. **Glottolog — Dari (prs)**  
    https://glottolog.org/resource/languoid/id/dari1249  
    Useful for language identifiers and reference metadata. Use `prs` for Dari in compatible language metadata; distinguish it from generic Persian `fa` where a source provides that distinction.
+
+5. **CeLCAR — Dari Phrasebook for Refugee Assistance (2021)**  
+   https://celcar.indiana.edu/materials/phrasebooks2/dari_phrasebook_5x7.pdf  
+   A 57-page themed phrasebook covering greetings, family, occupations, time, directions, health, food and daily activities. It is copyrighted by the Trustees of Indiana University; this project references short lexical facts and does not republish the phrasebook. Redistribution rights remain under review.
+
+6. **Cambridge University Press — glossary of standard Persian/Farsi used in Afghanistan**  
+   https://www.cambridge.org/core/services/aop-cambridge-core/content/view/24B77F1A734DC95BCB3BB0E846D02B8E/9781108838313gsy_xiii-xvii.pdf/glossary.pdf  
+   A scholarly glossary with Afghan cultural, culinary, kinship, administrative and social vocabulary. The source is copyrighted; bulk reproduction is not assumed.
+
+7. **International Assistance Mission (IAM) Dari materials**  
+   https://www.iam-afghanistan.org/lcp/online-resources/  
+   The organization states that its language-learning resources are licensed CC BY-NC-SA 4.0. Useful for future non-commercial research batches, subject to attribution, share-alike and compatibility review.
 
 ### Facebook / Meta and TikTok
 
@@ -128,3 +140,8 @@ The candidate output is **not** an approved dictionary. Review and enrich it bef
 Every entry now carries `category_id`, `category_fa` and `category_en` alongside the finer semantic `domain`. All records are assigned to one of 18 primary reader-facing sections: food and drinks; daily conversation and feelings; family and kinship; home and household; clothing and personal items; transport and travel; education and study; health and medicine; government, law and documents; work, business and money; media and technology; places and geography; culture, arts and leisure; social relations and customs; time and calendar; descriptions, adjectives and adverbs; verbs and actions; and general/function words.
 
 The explorer displays clickable category cards and live entry counts. Category, semantic-domain, search and review-status filters work together. The original `domain` is preserved as the more precise linguistic subcategory. Counts are computed from records rather than hard-coded.
+
+
+## Release 0.5.0 candidate expansion
+
+The 63 new records were referenced to the CeLCAR Dari Phrasebook and Cambridge's Afghan-Persian glossary. They cover kinship, education, occupations, municipal administration, places and services, health, household and food vocabulary, colloquial expressions, time, and all 12 Afghan Solar Hijri month names. All 63 are marked `editorial_seed_pending_native_review`; inclusion in a reference does not by itself prove a form is exclusive to Afghanistan or that the proposed Iranian equivalent is exact. The dataset remains `REVIEW-REQUIRED` for redistribution/licensing.
