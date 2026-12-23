@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dari-voa-candidates-${ github.ref }
+  group: dari-voa-candidates-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -59,7 +59,7 @@ jobs:
 
       - name: Write workflow summary
         env:
-          STATS_PATH: ${ runner.temp }/dari-voa-2011/dari_voa_2011_stats.json
+          STATS_PATH: ${{ runner.temp }}/dari-voa-2011/dari_voa_2011_stats.json
         run: |
           python - <<'PY'
           import json, os
@@ -89,8 +89,8 @@ jobs:
         with:
           name: dari-voa-2011-review-candidates
           path: |
-            ${ runner.temp }/dari-voa-2011/dari_voa_2011_candidates.csv
-            ${ runner.temp }/dari-voa-2011/dari_voa_2011_stats.json
-            ${ runner.temp }/dari-voa-2011/source-sha256.txt
+            ${{ runner.temp }}/dari-voa-2011/dari_voa_2011_candidates.csv
+            ${{ runner.temp }}/dari-voa-2011/dari_voa_2011_stats.json
+            ${{ runner.temp }}/dari-voa-2011/source-sha256.txt
           if-no-files-found: error
           retention-days: 30
