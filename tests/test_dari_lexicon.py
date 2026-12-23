@@ -34,7 +34,7 @@ class DariLexiconTests(unittest.TestCase):
         self.assertTrue(all(row["category_fa"] and row["category_en"] for row in rows))
         self.assertGreaterEqual(len({row["category_id"] for row in rows}), 10)
 
-    def test_social_aggregator_separates_token_and_document_frequency(self) -> None
+    def test_social_aggregator_separates_token_and_document_frequency(self) -> None:
         script = ROOT / "scripts" / "aggregate_social_lexicon_candidates.py"
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "approved_export.csv"
