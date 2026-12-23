@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import subprocess
 import sys
 import tempfile
@@ -56,6 +57,42 @@ class DariLexiconTests(unittest.TestCase):
             self.assertEqual(records["موتر"]["document_frequency"], "2")
             self.assertEqual(records["موتر"]["first_month"], "2026-02")
             self.assertEqual(records["موتر"]["last_month"], "2026-03")
+
+    def test_json_and_csv_lexicon_snapshots_are_synchronized(self) -> None:
+        csv_path = ROOT / "data" / "processed" / "languages" / "dari_iranian_persian_lexicon.csv"
+        json_path = ROOT / "docs" / "data" / "dari_iranian_persian_lexicon.json"
+        with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
+            csv_rows = list(csv.DictReader(handle))
+        with json_path.open("r", encoding="utf-8") as handle:
+            payload = json.load(handle)
+        self.assertEqual(payload["version"], "0.5.0")
+        self.assertEqual(payload["entry_count"], len(csv_rows))
+        self.assertEqual({row["entry_id"] for row in csv_rows},
+                         {row["entry_id"] for row in payload["entries"]})
+        self.assertEqual(len(csv_rows), 295)
+
+    def test_corpus_candidate_extractor_counts_tokens_and_documents(self) -> None:
+        script = ROOT / "scripts" / "extract_dari_corpus_candidates.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "corpus.txt"
+            target = Path(tmp) / "candidates.csv"
+            source.write_text(
+                "موتر موتر کچالو\\nموتر کچالو\\n\\nموتر در کابل\\nموتر کچالو\\n",
+                encoding="utf-8",
+            )
+            result = subprocess.run(
+                [sys.executable, str(script), "--input", str(source),
+                 "--output", str(target), "--minimum-frequency", "2",
+                 "--minimum-document-frequency", "2", "--max-ngram", "2"],
+                cwd=ROOT, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            with target.open("r", encoding="utf-8-sig", newline="") as handle:
+                records = {row["candidate_term"]: row for row in csv.DictReader(handle)}
+            self.assertEqual(records["موتر"]["token_frequency"], "5")
+            self.assertEqual(records["موتر"]["document_frequency"], "2")
+            self.assertEqual(records["موتر کچالو"]["token_frequency"], "3")
+            self.assertEqual(records["موتر کچالو"]["document_frequency"], "2")
 
 
 if __name__ == "__main__":
