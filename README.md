@@ -136,3 +136,8 @@ The **Dari–Iranian Persian Lexicon** is a searchable, bilingual starter resour
 
 Release 0.3.0 contains 232 entries, including 91 AI-assisted model-curated candidates added in this release. These candidates are clearly marked pending native-speaker review and are not represented as independently sourced facts. Source-documented items are separated from editorial candidates awaiting native-speaker review. Source-documented items are separated from editorial candidates that still require native-speaker review. This is **not** claimed to be a completed 50,000-word dictionary. Social-media data may be processed only through approved research access and subject to platform, legal and ethics conditions; raw posts and personal identifiers are not redistributed.
 
+
+
+### Topic sections
+
+Release 0.4.0 organizes all entries into **18 topic sections**, including food and drinks, daily conversations, family, home, clothing, transport, education, health, government and law, work and money, media and technology, geography, culture and leisure, social customs, time, descriptions, verbs and general vocabulary. The explorer shows each section's count and supports topic filtering while retaining the finer semantic `domain` filter.
