@@ -1,0 +1,53 @@
+/* Dari interface refinements: right-to-left layout without reversing code or technical identifiers. */
+html[dir="rtl"] body {
+  font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+}
+html[dir="rtl"] #sidebar-nav .nav-item,
+html[dir="rtl"] #mobile-nav .mob-btn {
+  text-align: right;
+}
+html[dir="rtl"] .leaflet-control,
+html[dir="rtl"] .leaflet-control-attribution,
+html[dir="rtl"] .leaflet-control-zoom {
+  direction: ltr;
+}
+html[dir="rtl"] .leaflet-popup-content {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Vazirmatn', sans-serif;
+}
+html[dir="rtl"] code,
+html[dir="rtl"] pre,
+html[dir="rtl"] .font-mono,
+html[dir="rtl"] #sql-input,
+html[dir="rtl"] #api-preview-box {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+html[dir="rtl"] #tab-sql .sql-preset,
+html[dir="rtl"] #tab-dev pre {
+  text-align: left;
+}
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  font-family: 'Vazirmatn', 'Inter', sans-serif;
+}
+html[dir="rtl"] .nav-item {
+  justify-content: flex-start;
+}
+html[dir="rtl"] #sidebar-nav .nav-item .ms-auto {
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+}
+html[dir="rtl"] .tab-panel table,
+html[dir="rtl"] .tab-panel th,
+html[dir="rtl"] .tab-panel td {
+  text-align: start;
+}
+@media (max-width: 1023px) {
+  html[dir="rtl"] .flex.min-h-screen {
+    flex-direction: column;
+  }
+}

@@ -106,7 +106,7 @@
       el.addEventListener('input',()=>{page=1;enhanceRows()});
       el.addEventListener('change',()=>{page=1;enhanceRows()});
     });
-    window.addEventListener('afg:data-ready',()=>{page=1;enhanceRows()});
+    window.addEventListener('afg:data-ready',()=>{page=1;enhanceRows();refreshChartLocale()});
   }
   function refreshChartLocale(){
     if(typeof DATA==='undefined'||!DATA||typeof charts==='undefined')return;

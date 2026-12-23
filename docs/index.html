@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="dark">
+<html lang="fa" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -198,6 +198,7 @@
     ::-webkit-scrollbar-thumb { background: #262e3d; border-radius: 99px; }
   </style>
   <link rel="stylesheet" href="assets/experience.css" />
+  <link rel="stylesheet" href="assets/dari-localization.css" />
 </head>
 <body class="bg-mesh min-h-screen pt-1">
   <div class="tricolor-ribbon"></div>
@@ -729,7 +730,7 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       }
     };
 
-    let lang = 'en';
+    let lang = 'fa';
     let DATA = null;
     let charts = {};
     let mapInstance = null;
@@ -1527,8 +1528,10 @@ curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"<
       a.click();
     });
 
+    applyLang();
     init();
   </script>
   <script src="assets/experience.js" defer></script>
+  <script src="assets/dari-localization.js" defer></script>
 </body>
 </html>
