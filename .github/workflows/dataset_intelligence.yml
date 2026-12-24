@@ -27,16 +27,42 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build static Tailwind CSS
+        run: |
+          npx --yes tailwindcss@3.4.17 -c tailwind.config.cjs -i tailwind.input.css -o docs/assets/tailwind.generated.css --minify
+
+      - name: Download self-hosted browser libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/assets/vendor/leaflet/images docs/assets/vendor/sql.js
+          curl --fail --location --retry 3 https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js -o docs/assets/vendor/chart.umd.min.js
+          curl --fail --location --retry 3 https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js -o docs/assets/vendor/leaflet/leaflet.js
+          curl --fail --location --retry 3 https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css -o docs/assets/vendor/leaflet/leaflet.css
+          for image in layers.png layers-2x.png marker-icon.png marker-icon-2x.png marker-shadow.png; do
+            curl --fail --location --retry 3 "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/$image" -o "docs/assets/vendor/leaflet/images/$image"
+          done
+          curl --fail --location --retry 3 https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js -o docs/assets/vendor/sql.js/sql-wasm.js
+          curl --fail --location --retry 3 https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.wasm -o docs/assets/vendor/sql.js/sql-wasm.wasm
+
       - name: Synchronize with the latest main branch
         run: git pull --rebase origin main
 
       - name: Validate browser JavaScript syntax
         run: |
-          node --check docs/assets/dataset-intelligence.js
+          node --check docs/assets/homepage.js
           node --check docs/assets/experience.js
+          node --check docs/assets/dari-localization.js
+          node --check docs/assets/dataset-intelligence.js
 
-      - name: Generate expanded static API and dataset profiles
+      - name: Generate split dashboard data, static API and dataset profiles
         run: |
+          python scripts/export_dashboard_data.py
           python scripts/build_static_api.py
           python scripts/export_dataset_intelligence.py
 
@@ -63,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A docs/api/v1 docs/data/dataset_intelligence.json checksums/SHA256SUMS.txt
+          git add -A docs/api/v1 docs/data docs/assets/tailwind.generated.css docs/assets/vendor checksums/SHA256SUMS.txt
           if git diff --cached --quiet; then
             echo "Generated API and intelligence assets are already current."
             exit 0
