@@ -50,6 +50,81 @@
     let lastSqlResult = null;
     let activeCultureSub = 'heritage';
 
+    let baseDataPromise = null;
+    let catalogueInitPromise = null;
+    let cultureInitPromise = null;
+    const dataChunkRequests = new Map();
+    const dataChunkFiles = {
+      macro: 'macro_data.json',
+      climate: 'climate_data.json',
+      map: 'map_data.json',
+      culture: 'culture_data.json',
+      catalogue: 'catalogue_data.json'
+    };
+
+    async function ensureBaseData() {
+      if (DATA) return DATA;
+      if (!baseDataPromise) {
+        baseDataPromise = (async () => {
+          const response = await fetch('data/dashboard_data.json', { cache: 'force-cache' });
+          if (!response.ok) throw new Error('Dashboard summary request failed (' + response.status + ').');
+          const payload = await response.json();
+          if (!payload || !payload.kpis || !Array.isArray(payload.provinces) || !payload.catalogue_summary) {
+            throw new Error('Dashboard summary payload is incomplete.');
+          }
+          DATA = payload;
+          return DATA;
+        })().catch(error => {
+          baseDataPromise = null;
+          throw error;
+        });
+      }
+      return baseDataPromise;
+    }
+
+    async function loadDataChunk(name) {
+      await ensureBaseData();
+      const filename = dataChunkFiles[name];
+      if (!filename) throw new Error('Unknown dashboard data section: ' + name);
+      if (DATA.__loadedChunks && DATA.__loadedChunks.has(name)) return DATA;
+      if (!dataChunkRequests.has(name)) {
+        const request = (async () => {
+          const response = await fetch('data/' + filename, { cache: 'force-cache' });
+          if (!response.ok) throw new Error(filename + ' request failed (' + response.status + ').');
+          const payload = await response.json();
+          if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new Error(filename + ' has an invalid JSON shape.');
+          Object.assign(DATA, payload);
+          if (!DATA.__loadedChunks) Object.defineProperty(DATA, '__loadedChunks', { value: new Set(), configurable: true });
+          DATA.__loadedChunks.add(name);
+          return DATA;
+        })().catch(error => {
+          dataChunkRequests.delete(name);
+          throw error;
+        });
+        dataChunkRequests.set(name, request);
+      }
+      return dataChunkRequests.get(name);
+    }
+
+    function showTabLoadError(tabName, error) {
+      const panel = document.getElementById('tab-' + tabName);
+      if (!panel) return;
+      let notice = panel.querySelector('[data-tab-load-error]');
+      if (!notice) {
+        notice = document.createElement('p');
+        notice.dataset.tabLoadError = 'true';
+        notice.setAttribute('role', 'alert');
+        notice.className = 'tab-load-error';
+        panel.prepend(notice);
+      }
+      notice.textContent = (lang === 'fa' ? 'بارگذاری این بخش ناموفق بود. اتصال را بررسی کرده و دوباره این بخش را باز کنید. ' : 'This section could not be loaded. Check your connection and reopen the section. ') + (error && error.message ? error.message : '');
+    }
+
+    function clearTabLoadError(tabName) {
+      const notice = document.querySelector('#tab-' + tabName + ' [data-tab-load-error]');
+      if (notice) notice.remove();
+    }
+
     let macroInitPromise = null;
     let climateInitPromise = null;
     let cultureInitialized = false;
@@ -83,7 +158,7 @@
     }
 
     async function ensureChartJs() {
-      await loadScriptOnce('https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js', 'Chart');
+      await loadScriptOnce('assets/vendor/chart.umd.min.js', 'Chart');
       Chart.defaults.color = '#94a3b8';
       Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
       Chart.defaults.locale = lang === 'fa' ? 'fa-IR' : 'en-US';
@@ -96,7 +171,7 @@
           const link = document.createElement('link');
           link.id = 'leaflet-runtime-css';
           link.rel = 'stylesheet';
-          link.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+          link.href = 'assets/vendor/leaflet/leaflet.css';
           link.onload = resolve;
           link.onerror = () => {
             leafletCssPromise = null;
@@ -107,7 +182,7 @@
       }
       await Promise.all([
         leafletCssPromise,
-        loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', 'L')
+        loadScriptOnce('assets/vendor/leaflet/leaflet.js', 'L')
       ]);
       return L;
     }
@@ -170,25 +245,19 @@
 
     async function init() {
       try {
-        const res = await fetch('data/dashboard_data.json');
-        if (!res.ok) throw new Error('Dashboard data request failed: ' + res.status);
-        DATA = await res.json();
-        if (!DATA || !DATA.kpis || !Array.isArray(DATA.catalogue) || !Array.isArray(DATA.obs_status)) {
-          throw new Error('Dashboard data payload is missing required catalogue or observation fields.');
-        }
+        await ensureBaseData();
         document.getElementById('badge-cat').textContent = DATA.kpis.total_datasets;
         renderKPIs();
         renderResearchIntegrity();
         scheduleOverviewCharts();
         renderProvinceMatrix();
         selectProvince(DATA.provinces.find(p => (p.province_en || '').toLowerCase() === 'kabul') || DATA.provinces[0]);
-        // The progressive-enhancement bundle owns catalogue rendering and pagination.
         window.dispatchEvent(new Event('afg:data-ready'));
         initDevHub();
       } catch (error) {
         console.error('Afghanistan research data platform failed to initialize:', error);
         const grid = document.getElementById('kpi-grid');
-        if (grid) grid.textContent = lang === 'fa' ? 'بارگذاری داده‌های داشبورد ناموفق بود. لطفاً صفحه را تازه‌سازی کنید.' : 'Dashboard data could not be loaded. Please refresh the page.';
+        if (grid) grid.textContent = (lang === 'fa' ? 'بارگذاری داده‌های اصلی داشبورد ناموفق بود. ' : 'The dashboard summary failed to load. ') + (error && error.message ? error.message : '');
       }
     }
 
@@ -239,11 +308,11 @@
 
     function renderKPIs() {
       const k = DATA.kpis || {};
-      const catalogue = Array.isArray(DATA.catalogue) ? DATA.catalogue : [];
-      const recordsWithLocalFiles = catalogue.filter(d => Number(d.raw_file_available) === 1 || Number(d.processed_file_available) === 1).length;
-      const rawCount = catalogue.filter(d => Number(d.raw_file_available) === 1).length;
-      const processedCount = catalogue.filter(d => Number(d.processed_file_available) === 1).length;
-      const bothCount = catalogue.filter(d => Number(d.raw_file_available) === 1 && Number(d.processed_file_available) === 1).length;
+      const summary = DATA.catalogue_summary || {};
+      const recordsWithLocalFiles = Number(summary.local || 0);
+      const rawCount = Number(summary.raw || 0);
+      const processedCount = Number(summary.processed || 0);
+      const bothCount = Number(summary.both || 0);
       const fmt = value => Number(value || 0).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US');
       const items = [
         {label: lang === 'fa' ? 'رکوردهای کاتالوگ' : 'Catalogue records', value:k.total_datasets, detail:lang === 'fa' ? 'در شش حوزه منبع' : 'Across six source domains', tab:'catalogue'},
@@ -277,14 +346,14 @@
     }
 
     function renderResearchIntegrity() {
-      const catalogue = Array.isArray(DATA.catalogue) ? DATA.catalogue : [];
-      const total = catalogue.length;
-      const raw = catalogue.filter(d => Number(d.raw_file_available) === 1).length;
-      const processed = catalogue.filter(d => Number(d.processed_file_available) === 1).length;
-      const both = catalogue.filter(d => Number(d.raw_file_available) === 1 && Number(d.processed_file_available) === 1).length;
-      const local = catalogue.filter(d => Number(d.raw_file_available) === 1 || Number(d.processed_file_available) === 1).length;
-      const referenceOnly = total - local;
-      const grades = ['A','B','C','X'].map(grade => ({grade,count:catalogue.filter(d => d.verification_status === grade).length}));
+      const summary = DATA.catalogue_summary || {};
+      const total = Number(summary.total || 0);
+      const raw = Number(summary.raw || 0);
+      const processed = Number(summary.processed || 0);
+      const both = Number(summary.both || 0);
+      const local = Number(summary.local || 0);
+      const referenceOnly = Number(summary.reference_only ?? (total - local));
+      const grades = ['A','B','C','X'].map(grade => ({grade,count:Number(summary.grade_counts?.[grade] || 0)}));
       const statuses = Array.isArray(DATA.obs_status) ? DATA.obs_status : [];
       const observationTotal = statuses.reduce((sum,row) => sum + Number(row.count || 0),0);
       const fmt = value => Number(value || 0).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US');
@@ -491,10 +560,7 @@
       mapReadyPromise = (async () => {
         try {
           await ensureLeaflet();
-          if (!DATA) {
-            const r = await fetch('data/dashboard_data.json');
-            DATA = await r.json();
-          }
+          await loadDataChunk('map');
 
           // Populate province jump dropdown
           const jumpSel = document.getElementById('map-province-jump');
@@ -531,7 +597,9 @@
             if (activeBaseLayer) activeBaseLayer.addTo(mapInstance);
           });
 
-          const gj = await (await fetch('data/afg_adm1.geojson')).json();
+          const geoResponse = await fetch('data/afg_adm1.geojson', { cache: 'force-cache' });
+          if (!geoResponse.ok) throw new Error('Province boundary data request failed (' + geoResponse.status + ').');
+          const gj = await geoResponse.json();
           const provMap = Object.fromEntries(DATA.provinces.map(p => [(p.province_en || '').toLowerCase(), p]));
 
           const styleFeature = (f) => {
@@ -871,20 +939,45 @@
       document.getElementById('tab-' + tabName).classList.remove('hidden');
       if (tabName === 'geo') initMap();
       if (tabName === 'macro' && !macroInitPromise) {
-        macroInitPromise = initMacroTab().catch(error => {
+        macroInitPromise = loadDataChunk('macro').then(() => {
+          clearTabLoadError('macro');
+          return initMacroTab();
+        }).catch(error => {
           macroInitPromise = null;
+          showTabLoadError('macro', error);
           console.error('Macro tab initialization failed:', error);
         });
       }
       if (tabName === 'climate' && !climateInitPromise) {
-        climateInitPromise = initClimateTab().catch(error => {
+        climateInitPromise = loadDataChunk('climate').then(() => {
+          clearTabLoadError('climate');
+          return initClimateTab();
+        }).catch(error => {
           climateInitPromise = null;
+          showTabLoadError('climate', error);
           console.error('Climate tab initialization failed:', error);
         });
       }
-      if (tabName === 'culture' && !cultureInitialized) {
-        renderCultureTable();
-        cultureInitialized = true;
+      if (tabName === 'culture' && !cultureInitPromise) {
+        cultureInitPromise = loadDataChunk('culture').then(() => {
+          clearTabLoadError('culture');
+          renderCultureTable();
+          cultureInitialized = true;
+        }).catch(error => {
+          cultureInitPromise = null;
+          showTabLoadError('culture', error);
+          console.error('Culture tab initialization failed:', error);
+        });
+      }
+      if (tabName === 'catalogue' && !catalogueInitPromise) {
+        catalogueInitPromise = loadDataChunk('catalogue').then(() => {
+          clearTabLoadError('catalogue');
+          window.dispatchEvent(new Event('afg:catalogue-ready'));
+        }).catch(error => {
+          catalogueInitPromise = null;
+          showTabLoadError('catalogue', error);
+          console.error('Catalogue loading failed:', error);
+        });
       }
     }
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -895,8 +988,8 @@
       const status = document.getElementById('sql-status');
       status.textContent = 'Loading afghanistan_datasets.sqlite (v5.0.0) into browser WebAssembly...';
       try {
-        await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js', 'initSqlJs');
-        const SQL = await initSqlJs({ locateFile: f => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${f}` });
+        await loadScriptOnce('assets/vendor/sql.js/sql-wasm.js', 'initSqlJs');
+        const SQL = await initSqlJs({ locateFile: f => 'assets/vendor/sql.js/' + f });
         const dbUrl = 'https://raw.githubusercontent.com/sadat113/awesome-afghanistan-datasets/main/database/afghanistan_datasets.sqlite';
         const buf = await (await fetch(dbUrl)).arrayBuffer();
         sqlDb = new SQL.Database(new Uint8Array(buf));
