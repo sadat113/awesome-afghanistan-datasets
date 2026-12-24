@@ -19,6 +19,7 @@ class HomepageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids: Counter[str] = Counter()
         self.inline_scripts: list[str] = []
+        self.external_scripts: list[str] = []
         self._script_parts: list[str] | None = None
         self._script_is_jsonld = False
 
@@ -30,6 +31,8 @@ class HomepageParser(HTMLParser):
         if tag.lower() == "script":
             src = values.get("src")
             script_type = (values.get("type") or "").lower()
+            if src:
+                self.external_scripts.append(src)
             if not src and script_type != "application/ld+json":
                 self._script_parts = []
                 self._script_is_jsonld = False
@@ -87,9 +90,10 @@ def main() -> None:
     records = api_catalogue.get("data")
     if not isinstance(records, list):
         raise AssertionError("Static datasets.json must expose a data array.")
-    dashboard_records = dashboard.get("catalogue")
+    catalogue_payload = load_json(DOCS / "data" / "catalogue_data.json")
+    dashboard_records = catalogue_payload.get("catalogue")
     if not isinstance(dashboard_records, list):
-        raise AssertionError("dashboard_data.json must expose a catalogue array.")
+        raise AssertionError("catalogue_data.json must expose a catalogue array.")
 
     ids = [row.get("dataset_id") for row in records]
     if not all(ids):
@@ -115,6 +119,22 @@ def main() -> None:
     )
     reference_count = total - local_count
     grades = Counter(str(row.get("verification_status") or "") for row in records)
+    summary = dashboard.get("catalogue_summary") or {}
+    expected_summary = {
+        "total": total,
+        "raw": raw_count,
+        "processed": processed_count,
+        "both": both_count,
+        "local": local_count,
+        "reference_only": reference_count,
+    }
+    for key, expected in expected_summary.items():
+        actual = int(summary.get(key, reference_count if key == "reference_only" else -1))
+        if actual != expected:
+            raise AssertionError(f"dashboard_data.catalogue_summary.{key}={actual}, expected {expected}.")
+    expected_grades = {grade: grades.get(grade, 0) for grade in ("A", "B", "C", "X")}
+    if summary.get("grade_counts") != expected_grades:
+        raise AssertionError("Dashboard grade summary does not match the public catalogue.")
     valid_grades = {"A", "B", "C", "X"}
     if set(grades) - valid_grades:
         raise AssertionError(f"Unknown verification labels: {sorted(set(grades)-valid_grades)}")
@@ -138,6 +158,24 @@ def main() -> None:
         raise AssertionError("Observation status rows do not sum to the dashboard KPI.")
     if len(dashboard.get("domains", [])) != 6:
         raise AssertionError("Expected six source domains in the dashboard payload.")
+    if "catalogue" in dashboard:
+        raise AssertionError("First-paint dashboard payload must not include the full catalogue.")
+    if dashboard_path.stat().st_size > 64 * 1024:
+        raise AssertionError("First-paint dashboard payload exceeded the 64 KB budget.")
+    section_contracts = {
+        "macro_data.json": {"wpp", "imf", "fx_rates"},
+        "climate_data.json": {"climate", "wfp"},
+        "map_data.json": {"airports", "major_earthquakes", "health_points", "heritage"},
+        "culture_data.json": {"heritage", "timeline", "notables", "brown_pubs", "afghan_bios", "news_pulse", "nlp"},
+        "catalogue_data.json": {"catalogue"},
+    }
+    for filename, required_keys in section_contracts.items():
+        section = load_json(DOCS / "data" / filename)
+        missing_keys = required_keys - set(section)
+        if missing_keys:
+            raise AssertionError(f"{filename} is missing required fields: {sorted(missing_keys)}")
+    if len(dashboard_records) != total:
+        raise AssertionError("Lazy catalogue payload does not match the published API catalogue.")
 
     endpoints = manifest.get("endpoints")
     if not isinstance(endpoints, list):
@@ -159,6 +197,19 @@ def main() -> None:
     parser = HomepageParser()
     parser.feed(source)
     parser.close()
+    expected_external_scripts = [
+        "assets/homepage.js",
+        "assets/experience.js",
+        "assets/dari-localization.js",
+    ]
+    if parser.external_scripts != expected_external_scripts:
+        raise AssertionError(f"Unexpected homepage script order or duplication: {parser.external_scripts}")
+    if source.count("<script") != source.lower().count("</script>"):
+        raise AssertionError("Homepage has an unmatched script tag.")
+    if not source.strip().endswith("</html>") or "L.createObjectURL(new Blob" in source:
+        raise AssertionError("Homepage tail is malformed or contains an escaped JavaScript fragment.")
+    if "cdn.tailwindcss.com" in source:
+        raise AssertionError("Runtime Tailwind CDN must not be used by the production homepage.")
     critical_ids = [
         "home-title", "kpi-grid", "research-integrity",
         "integrity-availability", "integrity-verification",
@@ -183,9 +234,21 @@ def main() -> None:
         DOCS / "assets" / "experience.css",
         DOCS / "assets" / "homepage.js",
         DOCS / "assets" / "experience.js",
+        DOCS / "assets" / "dari-localization.js",
+        DOCS / "assets" / "tailwind.generated.css",
+        DOCS / "assets" / "vendor" / "chart.umd.min.js",
+        DOCS / "assets" / "vendor" / "leaflet" / "leaflet.js",
+        DOCS / "assets" / "vendor" / "leaflet" / "leaflet.css",
+        DOCS / "assets" / "vendor" / "sql.js" / "sql-wasm.js",
+        DOCS / "assets" / "vendor" / "sql.js" / "sql-wasm.wasm",
         DOCS / "assets" / "kabul-skyline-snow.jpg",
         DOCS / "research.html",
         DOCS / "data" / "dashboard_data.json",
+        DOCS / "data" / "macro_data.json",
+        DOCS / "data" / "climate_data.json",
+        DOCS / "data" / "map_data.json",
+        DOCS / "data" / "culture_data.json",
+        DOCS / "data" / "catalogue_data.json",
         DOCS / "api" / "v1" / "datasets.json",
         DOCS / "api" / "v1" / "index.json",
     ]
