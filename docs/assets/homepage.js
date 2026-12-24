@@ -182,8 +182,7 @@
         scheduleOverviewCharts();
         renderProvinceMatrix();
         selectProvince(DATA.provinces.find(p => (p.province_en || '').toLowerCase() === 'kabul') || DATA.provinces[0]);
-        // Heavy visualizations and culture tables initialize only when the user opens them.
-        renderCatalogue();
+        // The progressive-enhancement bundle owns catalogue rendering and pagination.
         window.dispatchEvent(new Event('afg:data-ready'));
         initDevHub();
       } catch (error) {
@@ -861,33 +860,6 @@
     }));
     document.getElementById('cul-search').addEventListener('input', renderCultureTable);
 
-    function renderCatalogue() {
-      const q = document.getElementById('cat-search').value.trim().toLowerCase();
-      const dom = document.getElementById('cat-domain').value;
-      const rawOnly = document.getElementById('cat-raw-only').checked;
-      const filtered = DATA.catalogue.filter(d => {
-        if (dom !== 'ALL' && d.section_id !== dom) return false;
-        if (rawOnly && !d.raw_file_available) return false;
-        if (q && !(d.title || '').toLowerCase().includes(q) && !(d.publisher || '').toLowerCase().includes(q) && !(d.category || '').toLowerCase().includes(q) && !(d.dataset_id || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
-      document.getElementById('cat-count').textContent = `${filtered.length} / ${DATA.catalogue.length} datasets`;
-      const rows = filtered.map(d => `
-        <tr class="border-t border-white/[0.06] hover:bg-white/[0.03]">
-          <td class="p-3 font-mono text-xs text-[#f3d46b] whitespace-nowrap">${d.dataset_id}</td>
-          <td class="p-3 text-xs text-slate-300">${d.section_id}</td>
-          <td class="p-3 font-medium text-white">${d.source_url ? `<a href="${d.source_url}" target="_blank" class="hover:text-emerald-400">${d.title}</a>` : d.title}</td>
-          <td class="p-3 text-slate-300 text-xs">${d.publisher}</td>
-          <td class="p-3 text-slate-400 text-xs">${d.license || 'Review'}</td>
-          <td class="p-3 whitespace-nowrap">${d.raw_file_available ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Raw + DB</span>' : (d.processed_file_available ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#d92626]/15 text-red-300 border border-[#d92626]/30">Processed</span>' : '<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/5 text-slate-400">Catalogue</span>')}</td>
-          <td class="p-3 whitespace-nowrap">${d.source_url ? `<a href="${d.source_url}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-white/10 hover:bg-emerald-500/25 text-emerald-300 text-xs font-mono">Source ↗</a>` : '—'}</td>
-        </tr>`).join('');
-      document.getElementById('cat-table').innerHTML = `<thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Dataset ID</th><th class="p-3">Domain</th><th class="p-3">Title</th><th class="p-3">Publisher</th><th class="p-3">License</th><th class="p-3">Status</th><th class="p-3">Link</th></tr></thead><tbody>${rows}</tbody>`;
-    }
-    ['cat-search', 'cat-domain', 'cat-raw-only'].forEach(id => {
-      document.getElementById(id).addEventListener('input', renderCatalogue);
-      document.getElementById(id).addEventListener('change', renderCatalogue);
-    });
 
     function switchTab(tabName) {
       document.querySelectorAll('#sidebar-nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
