@@ -181,6 +181,7 @@ def main() -> None:
 
     required_files = [
         DOCS / "assets" / "experience.css",
+        DOCS / "assets" / "homepage.js",
         DOCS / "assets" / "experience.js",
         DOCS / "assets" / "kabul-skyline-snow.jpg",
         DOCS / "research.html",
@@ -192,11 +193,11 @@ def main() -> None:
     if missing:
         raise AssertionError("Required homepage assets are missing: " + ", ".join(missing))
 
-    if not parser.inline_scripts:
-        raise AssertionError("No inline homepage JavaScript was found to syntax-check.")
     for index, script in enumerate(parser.inline_scripts, start=1):
         run_node_check(script, f"docs/index.html inline script #{index}")
+    run_node_check((DOCS / "assets" / "homepage.js").read_text(encoding="utf-8"), "docs/assets/homepage.js")
     run_node_check((DOCS / "assets" / "experience.js").read_text(encoding="utf-8"), "docs/assets/experience.js")
+    run_node_check((DOCS / "assets" / "dari-localization.js").read_text(encoding="utf-8"), "docs/assets/dari-localization.js")
 
     print(
         "Homepage validation passed: "
