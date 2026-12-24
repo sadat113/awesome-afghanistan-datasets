@@ -2,7 +2,7 @@
   "name": "Awesome Afghanistan Datasets Static REST API",
   "api_version": "1.0.0",
   "database_version": "5.0.0",
-  "generated_at_utc": "2026-12-24T17:28:48Z",
+  "generated_at_utc": "2026-12-24T17:29:08Z",
   "base_url": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1",
   "license": "MIT (API/Schema) + Upstream Open Data Licenses",
   "openapi_spec": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/openapi.json",
@@ -14,7 +14,7 @@
       "description": "All 34 Afghanistan provinces with EN/Dari/Pashto names, P-codes, facilities, earthquakes & climate warming",
       "record_count": 34,
       "size_kb": 11.57,
-      "sha256": "fe7d7477bfcf7ad65e06edc5bd7f89ed40baf1c946a922a5aabe5b69999b47a6"
+      "sha256": "7ae41d7876a5f9d53de3a47c175d5f96ee499942e4b5afc6323ed95f302a99e8"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/districts.json",
@@ -22,7 +22,7 @@
       "description": "All 398 Afghanistan districts (ADM2) with geoBoundaries P-codes",
       "record_count": 398,
       "size_kb": 40.3,
-      "sha256": "22896e0bea96fec96afe4a47de7f3f6d5afa2f327f83c78425e8da80438b9424"
+      "sha256": "5fcc55e797ee989de36d81199e63ba13fb1eda6bf0629d83f43e384ae0885470"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/airports.json",
@@ -30,7 +30,7 @@
       "description": "All 81 Afghanistan airports & airfields with coordinates, elevation & province join",
       "record_count": 81,
       "size_kb": 19.43,
-      "sha256": "9094b804289c30e0f8cea0d4d2d07f37b3282ed9a1c1328d1a9dfca3ebcaef86"
+      "sha256": "1c57f0a620e047241989026aab40949f17b41aebfe3ee854d8e00d823e9a0223"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/health_facilities.json",
@@ -38,7 +38,7 @@
       "description": "All 641 HOTOSM/OSM Afghanistan health facilities with coordinates & province join",
       "record_count": 641,
       "size_kb": 129.94,
-      "sha256": "10323acbfc8de4fc1befb9884e31c8adce7ae8400436c1373452f61333bca0c5"
+      "sha256": "e078dc2fad50f383d683cf9f4cba6ff83146abd3051f838c38becdffbbb99e89"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/education_facilities.json",
@@ -46,7 +46,7 @@
       "description": "All 3,456 HOTOSM/OSM Afghanistan schools & universities with coordinates & province join",
       "record_count": 3456,
       "size_kb": 580.2,
-      "sha256": "82e4e07bf8cc1786004e5a00549ce57d37fb3088b9f8b201662e4babc60008d2"
+      "sha256": "27fd78a097a022eccc995e5f4d001f1ea3fe6df8217067205af5e4ea9f49dde7"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/earthquakes_major.json",
@@ -54,7 +54,7 @@
       "description": "All USGS historical Afghanistan earthquakes with magnitude >= 5.0 (1900-2026)",
       "record_count": 1148,
       "size_kb": 361.47,
-      "sha256": "9784e3b33f2eb81f81b184c5c7f071cc38092a6bbbcc0cba39faf40049f07848"
+      "sha256": "95f93c3b40c34c641b6b27a667be2acfe39ebd762cdbabe5897ddc31e7093241"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/macro_latest.json",
@@ -62,7 +62,7 @@
       "description": "Latest actual/estimate macroeconomic & demographic indicators (IMF WEO, World Bank WDI, UN WPP 2024)",
       "record_count": 41,
       "size_kb": 9.22,
-      "sha256": "4e786b003a8e00959f14885320e1c9546d402a2639bd3ea02ce16be3fa4bcac3"
+      "sha256": "327232a98a72c02d4cd2d2631aca5f85b510403f0b680893d35ba96c7e91e243"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/climate_warming.json",
@@ -70,7 +70,7 @@
       "description": "45-year NASA POWER temperature warming delta (1981-1995 vs 2011-2025) across all 34 provinces",
       "record_count": 34,
       "size_kb": 3.33,
-      "sha256": "e2269022223c9715835753960db12e5db2003dd1c3e326ab46c3a4ed0d5a1fd8"
+      "sha256": "6aa631a6c7f770285efef67e678617554f89867e319ddfc9f3b35e421e1eb05e"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/food_prices_trends.json",
@@ -78,7 +78,7 @@
       "description": "WFP annual Afghanistan market food price trends (AFN)",
       "record_count": 206,
       "size_kb": 34.17,
-      "sha256": "53973e8d64590c36817e0f38f8c3f428cfe8c2d5a6a34658e0eb20b7fe0f09af"
+      "sha256": "33d530320979377048a4c51344144e3d5cbae8fe200f5904d9bc317ae0228072"
     },
     {
       "endpoint": "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/datasets.json",
@@ -86,7 +86,7 @@
       "description": "Complete 191-dataset metadata catalogue with licensing & verification statuses",
       "record_count": 191,
       "size_kb": 346.45,
-      "sha256": "c4d876075040179942d45504c7031d07a9f9275224a92723d83f76dd6d29ad5c"
+      "sha256": "19a475d08e983ff79c98769afa5abe146ad3078381f9184425ed80966177812a"
     }
   ]
 }
