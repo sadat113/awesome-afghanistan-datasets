@@ -15,7 +15,7 @@ concurrency:
 jobs:
   export:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -59,6 +59,7 @@ jobs:
           node --check docs/assets/experience.js
           node --check docs/assets/dari-localization.js
           node --check docs/assets/dataset-intelligence.js
+          node --check scripts/smoke_test_homepage.cjs
 
       - name: Generate split dashboard data, static API and dataset profiles
         run: |
@@ -79,6 +80,23 @@ jobs:
           assert all("quality_check" in x and "provenance" in x for x in data["profiles"])
           print(f"Validated {data['dataset_count']} unique dataset profiles.")
           PY
+
+      - name: Smoke-test real browser navigation and lazy loading
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/afg-browser-smoke playwright
+          /tmp/afg-browser-smoke/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --directory docs > /tmp/afg-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          NODE_PATH=/tmp/afg-browser-smoke/node_modules node scripts/smoke_test_homepage.cjs
 
       - name: Refresh and verify repository checksums
         run: |
