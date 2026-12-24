@@ -289,7 +289,7 @@ def main() -> None:
         shutil.copy2(adm1_src, DOCS_DATA / "afg_adm1.geojson")
 
     conn.close()
-    print(f"Exported v5.0.0 {out_json.name} ({out_json.stat().st_size / 1024:.1f} KB)")
+    print("Dashboard summary and all lazy-loaded section payloads exported successfully.")
 
 
 if __name__ == "__main__":
