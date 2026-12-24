@@ -253,32 +253,37 @@ def main() -> None:
         """).fetchall()
     ]
 
-    payload = {
+    summary = {
+        "total": len(catalogue),
+        "raw": sum(int(row.get("raw_file_available") or 0) == 1 for row in catalogue),
+        "processed": sum(int(row.get("processed_file_available") or 0) == 1 for row in catalogue),
+        "both": sum(int(row.get("raw_file_available") or 0) == 1 and int(row.get("processed_file_available") or 0) == 1 for row in catalogue),
+        "local": sum(int(row.get("raw_file_available") or 0) == 1 or int(row.get("processed_file_available") or 0) == 1 for row in catalogue),
+        "grade_counts": {grade: sum(row.get("verification_status") == grade for row in catalogue) for grade in ("A", "B", "C", "X")},
+    }
+
+    # Keep the first-paint payload small. Large feature collections are loaded by tab.
+    dashboard = {
         "kpis": kpis,
         "domains": domains,
         "obs_status": obs_status,
         "provinces": provinces,
-        "wpp": wpp,
-        "imf": imf,
-        "climate": climate,
-        "wfp": wfp,
-        "spatial": spatial,
-        "airports": airports,
-        "major_earthquakes": major_earthquakes,
-        "health_points": health_points,
-        "heritage": heritage_sample,
-        "timeline": timeline_rows,
-        "notables": notables_sample,
-        "brown_pubs": brown_pubs,
-        "afghan_bios": afghan_bios,
-        "fx_rates": fx_rates,
-        "news_pulse": news_pulse,
-        "nlp": nlp_sample,
-        "catalogue": catalogue,
+        "catalogue_summary": summary,
     }
-    out_json = DOCS_DATA / "dashboard_data.json"
-    out_json.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-
+    chunks = {
+        "macro_data.json": {"wpp": wpp, "imf": imf, "fx_rates": fx_rates},
+        "climate_data.json": {"climate": climate, "wfp": wfp},
+        "map_data.json": {"spatial": spatial, "airports": airports, "major_earthquakes": major_earthquakes, "health_points": health_points, "heritage": heritage_sample},
+        "culture_data.json": {"heritage": heritage_sample, "timeline": timeline_rows, "notables": notables_sample, "brown_pubs": brown_pubs, "afghan_bios": afghan_bios, "news_pulse": news_pulse, "nlp": nlp_sample},
+        "catalogue_data.json": {"catalogue": catalogue},
+    }
+    written = []
+    for filename, document in {"dashboard_data.json": dashboard, **chunks}.items():
+        output_path = DOCS_DATA / filename
+        output_path.write_text(json.dumps(document, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        written.append((filename, output_path.stat().st_size))
+    for filename, size in written:
+        print(f"Exported {filename} ({size / 1024:.1f} KB)")
     adm1_src = ROOT / "data" / "raw" / "geography" / "geoboundaries_AFG_ADM1_simplified.geojson"
     if adm1_src.exists():
         shutil.copy2(adm1_src, DOCS_DATA / "afg_adm1.geojson")
