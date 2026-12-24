@@ -22,6 +22,9 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Synchronize with the latest main branch
+        run: git pull --ff-only origin main
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -49,9 +52,6 @@ jobs:
           done
           curl --fail --location --retry 3 https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js -o docs/assets/vendor/sql.js/sql-wasm.js
           curl --fail --location --retry 3 https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.wasm -o docs/assets/vendor/sql.js/sql-wasm.wasm
-
-      - name: Synchronize with the latest main branch
-        run: git pull --rebase origin main
 
       - name: Validate browser JavaScript syntax
         run: |
