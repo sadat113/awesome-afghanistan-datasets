@@ -9,8 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SUMS_FILE = ROOT / "checksums" / "SHA256SUMS.txt"
 
 TEXT_EXTS = {
-    ".csv", ".json", ".geojson", ".md", ".py", ".sql", ".yml", ".yaml",
-    ".txt", ".html", ".ts", ".ipynb", ".cff", ".toml", ".gitignore", ".gitattributes",
+    ".csv", ".json", ".geojson", ".md", ".py", ".js", ".mjs", ".cjs", ".css",
+    ".sql", ".yml", ".yaml", ".txt", ".html", ".ts", ".ipynb", ".cff", ".toml",
+    ".gitignore", ".gitattributes",
 }
 
 
