@@ -101,3 +101,19 @@ button,a,input,select,textarea{transition:color .18s ease,background-color .18s 
   color: #fecaca;
   font-size: .82rem;
 }
+
+/* Avoid expensive fixed-background repainting on mobile GPUs. */
+@media (max-width: 767px) {
+  .bg-mesh,
+  .hero-kabul {
+    background-attachment: scroll !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
