@@ -53,6 +53,7 @@
     let baseDataPromise = null;
     let catalogueInitPromise = null;
     let cultureInitPromise = null;
+    let devInitPromise = null;
     const dataChunkRequests = new Map();
     const dataChunkFiles = {
       macro: 'macro_data.json',
@@ -253,7 +254,7 @@
         renderProvinceMatrix();
         selectProvince(DATA.provinces.find(p => (p.province_en || '').toLowerCase() === 'kabul') || DATA.provinces[0]);
         window.dispatchEvent(new Event('afg:data-ready'));
-        initDevHub();
+        // API endpoint metadata is fetched only when the developer tab is opened.
       } catch (error) {
         console.error('Afghanistan research data platform failed to initialize:', error);
         const grid = document.getElementById('kpi-grid');
@@ -978,6 +979,9 @@
           showTabLoadError('catalogue', error);
           console.error('Catalogue loading failed:', error);
         });
+      }
+      if (tabName === 'dev' && !devInitPromise) {
+        devInitPromise = initDevHub();
       }
     }
     document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
