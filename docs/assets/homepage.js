@@ -346,14 +346,14 @@
     }
 
     function renderResearchIntegrity() {
-      const summary = DATA.catalogue_summary || {};
-      const total = Number(summary.total || 0);
-      const raw = Number(summary.raw || 0);
-      const processed = Number(summary.processed || 0);
-      const both = Number(summary.both || 0);
-      const local = Number(summary.local || 0);
-      const referenceOnly = Number(summary.reference_only ?? (total - local));
-      const grades = ['A','B','C','X'].map(grade => ({grade,count:Number(summary.grade_counts?.[grade] || 0)}));
+      const catalogueSummary = DATA.catalogue_summary || {};
+      const total = Number(catalogueSummary.total || 0);
+      const raw = Number(catalogueSummary.raw || 0);
+      const processed = Number(catalogueSummary.processed || 0);
+      const both = Number(catalogueSummary.both || 0);
+      const local = Number(catalogueSummary.local || 0);
+      const referenceOnly = Number(catalogueSummary.reference_only ?? (total - local));
+      const grades = ['A','B','C','X'].map(grade => ({grade,count:Number(catalogueSummary.grade_counts?.[grade] || 0)}));
       const statuses = Array.isArray(DATA.obs_status) ? DATA.obs_status : [];
       const observationTotal = statuses.reduce((sum,row) => sum + Number(row.count || 0),0);
       const fmt = value => Number(value || 0).toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US');
