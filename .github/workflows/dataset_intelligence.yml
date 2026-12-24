@@ -113,4 +113,9 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): publish dataset intelligence profiles"
-          git push
+          if ! git push; then
+            echo "main advanced during export; rebasing generated assets on the latest main commit."
+            git fetch origin main
+            git rebase origin/main
+            git push
+          fi
