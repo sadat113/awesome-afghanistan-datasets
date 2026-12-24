@@ -347,36 +347,73 @@
     renderedMap[attr] = next;
   }
 
-  function apply(rootNode = document) {
+  function setDocumentTitle() {
     const isDari = root.lang === 'fa' || root.lang === 'fa-AF' || root.lang === 'prs';
-    if (rootNode.nodeType === Node.TEXT_NODE) processText(rootNode, isDari);
-    else {
-      const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) processText(node, isDari);
-      if (rootNode.nodeType === Node.ELEMENT_NODE) {
-        attrs.forEach(attr => processAttribute(rootNode, attr, isDari));
-      }
-      if (rootNode.querySelectorAll) {
-        rootNode.querySelectorAll('*').forEach(el => attrs.forEach(attr => processAttribute(el, attr, isDari)));
-      }
-    }
     document.title = isDari
       ? 'پلتفرم پژوهش و داده افغانستان | مجموعه‌داده‌های افغانستان'
       : 'Afghanistan Research Data Platform | Awesome Afghanistan Datasets';
   }
 
+  function apply(rootNode = document) {
+    const isDari = root.lang === 'fa' || root.lang === 'fa-AF' || root.lang === 'prs';
+    if (rootNode.nodeType === Node.TEXT_NODE) {
+      processText(rootNode, isDari);
+      return;
+    }
+    const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) processText(node, isDari);
+    const selector = '[placeholder], [title], [aria-label], [alt]';
+    if (rootNode.nodeType === Node.ELEMENT_NODE && rootNode.matches(selector)) {
+      attrs.forEach(attr => processAttribute(rootNode, attr, isDari));
+    }
+    if (rootNode.querySelectorAll) {
+      rootNode.querySelectorAll(selector).forEach(el => attrs.forEach(attr => processAttribute(el, attr, isDari)));
+    }
+  }
+
+  // Batch inserted DOM nodes into one animation-frame pass and skip nested roots.
+  const pendingNodes = new Set();
+  let flushScheduled = false;
+  const scheduleFrame = window.requestAnimationFrame
+    ? callback => window.requestAnimationFrame(callback)
+    : callback => window.setTimeout(callback, 16);
+
+  function queueAddedNode(node) {
+    if (node && (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE)) {
+      pendingNodes.add(node);
+    }
+    if (flushScheduled || pendingNodes.size === 0) return;
+    flushScheduled = true;
+    scheduleFrame(() => {
+      const candidates = [...pendingNodes];
+      pendingNodes.clear();
+      flushScheduled = false;
+      const roots = candidates.filter(candidate => !candidates.some(other =>
+        other !== candidate && other.nodeType === Node.ELEMENT_NODE && other.contains(candidate)
+      ));
+      roots.forEach(rootNode => {
+        if (rootNode.isConnected) apply(rootNode);
+      });
+      setDocumentTitle();
+    });
+  }
+
   const observer = new MutationObserver(records => {
     const isDari = root.lang === 'fa' || root.lang === 'fa-AF' || root.lang === 'prs';
     for (const record of records) {
-      if (record.type === 'characterData') processText(record.target, isDari);
-      else if (record.type === 'childList') record.addedNodes.forEach(node => apply(node));
-      else if (record.type === 'attributes') processAttribute(record.target, record.attributeName, isDari);
+      if (record.type === 'characterData') {
+        processText(record.target, isDari);
+      } else if (record.type === 'childList') {
+        record.addedNodes.forEach(queueAddedNode);
+      } else if (record.type === 'attributes') {
+        processAttribute(record.target, record.attributeName, isDari);
+      }
     }
   });
-
   function start() {
     apply(document);
+    setDocumentTitle();
     observer.observe(document.documentElement, {
       subtree: true,
       childList: true,
@@ -386,9 +423,19 @@
     });
     ['lang-toggle', 'lang-toggle-mob'].forEach(id => {
       const button = document.getElementById(id);
-      if (button) button.addEventListener('click', () => setTimeout(() => apply(document), 0));
+      if (button) button.addEventListener('click', () => {
+        apply(document);
+        setDocumentTitle();
+      });
     });
-    window.addEventListener('afg:data-ready', () => apply(document));
+    // The main dashboard may finish before DOMContentLoaded; translate only its changed regions.
+    window.addEventListener('afg:data-ready', () => {
+      ['kpi-grid', 'integrity-availability', 'integrity-verification', 'integrity-observations'].forEach(id => {
+        const node = document.getElementById(id);
+        if (node) apply(node);
+      });
+      setDocumentTitle();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
