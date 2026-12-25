@@ -21,8 +21,9 @@ class HomepageParser(HTMLParser):
         self.ids: Counter[str] = Counter()
         self.inline_scripts: list[str] = []
         self.external_scripts: list[str] = []
+        self.jsonld_scripts: list[str] = []
         self._script_parts: list[str] | None = None
-        self._script_is_jsonld = False
+        self._jsonld_parts: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -34,22 +35,29 @@ class HomepageParser(HTMLParser):
             script_type = (values.get("type") or "").lower()
             if src:
                 self.external_scripts.append(src)
-            if not src and script_type != "application/ld+json":
-                self._script_parts = []
-                self._script_is_jsonld = False
-            else:
                 self._script_parts = None
-                self._script_is_jsonld = script_type == "application/ld+json"
+                self._jsonld_parts = None
+            elif script_type == "application/ld+json":
+                self._script_parts = None
+                self._jsonld_parts = []
+            else:
+                self._script_parts = []
+                self._jsonld_parts = None
 
     def handle_data(self, data: str) -> None:
         if self._script_parts is not None:
             self._script_parts.append(data)
+        if self._jsonld_parts is not None:
+            self._jsonld_parts.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "script" and self._script_parts is not None:
-            self.inline_scripts.append("".join(self._script_parts))
+        if tag.lower() == "script":
+            if self._script_parts is not None:
+                self.inline_scripts.append("".join(self._script_parts))
+            if self._jsonld_parts is not None:
+                self.jsonld_scripts.append("".join(self._jsonld_parts))
             self._script_parts = None
-            self._script_is_jsonld = False
+            self._jsonld_parts = None
 
 
 def load_json(path: Path) -> dict:
@@ -199,6 +207,54 @@ def main() -> None:
     parser.feed(source)
     parser.close()
 
+    if len(parser.jsonld_scripts) != 1:
+        raise AssertionError(
+            "Homepage must contain exactly one application/ld+json Dataset block; "
+            f"found {len(parser.jsonld_scripts)}."
+        )
+    try:
+        dataset_jsonld = json.loads(parser.jsonld_scripts[0])
+    except json.JSONDecodeError as error:
+        raise AssertionError(f"Homepage Dataset JSON-LD is invalid JSON: {error}") from error
+
+    dataset_type = dataset_jsonld.get("@type")
+    if dataset_type != "Dataset" and not (
+        isinstance(dataset_type, list) and "Dataset" in dataset_type
+    ):
+        raise AssertionError("Homepage JSON-LD must describe a schema.org Dataset.")
+    if not str(dataset_jsonld.get("name") or "").strip():
+        raise AssertionError("Homepage Dataset JSON-LD is missing its name.")
+    description = str(dataset_jsonld.get("description") or "").strip()
+    if not 50 <= len(description) <= 5000:
+        raise AssertionError("Homepage Dataset JSON-LD description must contain 50–5000 characters.")
+
+    license_info = dataset_jsonld.get("license")
+    if not isinstance(license_info, dict):
+        raise AssertionError(
+            "Homepage Dataset JSON-LD must explain source-specific licensing as a CreativeWork; "
+            "do not assign one blanket licence to all datasets."
+        )
+    license_name = str(license_info.get("name") or "").strip().lower()
+    license_url = str(license_info.get("url") or "").strip()
+    expected_license_url = (
+        "https://sadat113.github.io/awesome-afghanistan-datasets/licensing.html"
+    )
+    if license_info.get("@type") != "CreativeWork" or not license_name:
+        raise AssertionError("Homepage Dataset JSON-LD has an incomplete license CreativeWork.")
+    if "source-specific" not in license_name or "no blanket data licence" not in license_name:
+        raise AssertionError(
+            "Homepage Dataset JSON-LD must state that licensing is source-specific "
+            "and that no blanket data licence applies."
+        )
+    if license_url != expected_license_url:
+        raise AssertionError(
+            "Homepage Dataset JSON-LD license.url must point to the canonical licensing policy page."
+        )
+    if dataset_jsonld.get("usageInfo") != expected_license_url:
+        raise AssertionError(
+            "Homepage Dataset JSON-LD usageInfo must point to the same licensing policy page."
+        )
+
     page_definitions = {
         "overview": (homepage_path, "overview"),
         "geo": (DOCS / "geography" / "index.html", "geo"),
@@ -299,6 +355,7 @@ def main() -> None:
         DOCS / "assets" / "vendor" / "sql.js" / "sql-wasm.wasm",
         DOCS / "assets" / "kabul-skyline-snow.jpg",
         DOCS / "research.html",
+        DOCS / "licensing.html",
         DOCS / "data" / "dashboard_data.json",
         DOCS / "data" / "macro_data.json",
         DOCS / "data" / "climate_data.json",
@@ -325,7 +382,7 @@ def main() -> None:
         f"{both_count} with both asset types, "
         f"grades A/B/C/X={grades.get('A',0)}/{grades.get('B',0)}/{grades.get('C',0)}/{grades.get('X',0)}, "
         f"{observation_total} observation rows, six domains, "
-        f"{len(endpoints)} API endpoints, and inline/external JavaScript syntax valid."
+        f"{len(endpoints)} API endpoints, Dataset JSON-LD license metadata valid, and inline/external JavaScript syntax valid."
     )
 
 
