@@ -341,7 +341,7 @@ def main() -> None:
         en_parser = HomepageParser()
         en_parser.feed(en_source)
         en_parser.close()
-        if not re.search(r'<html\\b[^>]*lang="en"[^>]*dir="ltr"', en_source):
+        if not re.search(r'<html\b[^>]*lang="en"[^>]*dir="ltr"', en_source):
             raise AssertionError(f"English page has incorrect language/direction metadata: {en_page_path.relative_to(ROOT)}.")
         if f'data-page="{page_key}"' not in en_source:
             raise AssertionError(f"Wrong data-page key in {en_page_path.relative_to(ROOT)}.")
