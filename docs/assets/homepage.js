@@ -1467,6 +1467,7 @@
         } else if (page === 'culture') {
           await loadDataChunk('culture');
           cultureInitialized = true;
+          window.__AFG_CULTURE_INTERACTED = true;
           renderCultureTable();
         } else if (page === 'catalogue') {
           await loadDataChunk('catalogue');
