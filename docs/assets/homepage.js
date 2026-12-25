@@ -64,6 +64,7 @@
     let lastSqlResult = null;
     let activeCultureSub = 'notables';
     let activeFigureCategory = 'poets';
+    let activeFigureGeography = 'all';
 
     let baseDataPromise = null;
     let catalogueInitPromise = null;
@@ -990,15 +991,20 @@
       const matches = f => !query || [
         f.name_en, f.name_fa, f.name_ps, f.role_en, f.role_fa,
         f.place_en, f.place_fa, f.summary_en, f.summary_fa,
-        f.sport_en, f.sport_fa
+        f.sport_en, f.sport_fa, f.birthplace_city_en, f.birthplace_city_fa,
+        f.birthplace_province_en, f.birthplace_province_fa,
+        f.birthplace_country_en, f.birthplace_country_fa, f.geographical_scope
       ].some(v => String(v || '').toLocaleLowerCase().includes(query));
-      const shown = categoryFigures.filter(matches);
+      const searchableFigures = categoryFigures.filter(matches);
+      const shown = searchableFigures.filter(f =>
+        activeFigureGeography === 'all' || f.geographical_scope === activeFigureGeography
+      );
       const knownIds = new Set(curated.map(f => normalized(f.wikidata_uri)).filter(Boolean));
       const knownNames = new Set(curated.flatMap(f => [f.name_en, f.name_fa, f.name_ps].map(normalized)).filter(Boolean));
       const legacyCategory = selected.id === 'poets' ? 'writer_poet' :
         selected.id === 'athletes' ? 'athlete' :
         selected.id === 'scholars' || selected.id === 'historians' ? 'scholar_historical' : null;
-      const legacy = legacyCategory ? (DATA.notables || []).filter(n => {
+      const legacy = activeFigureGeography === 'all' && legacyCategory ? (DATA.notables || []).filter(n => {
         if (n.role_category !== legacyCategory) return false;
         const occupation = String(n.occupation_or_sport || '').toLowerCase();
         if (selected.id === 'scholars' && !/(scholar|scientist|physician|mathematic|astronom|philosoph|research|astronaut|engineer)/.test(occupation)) return false;
@@ -1014,6 +1020,23 @@
         artists: text('Music, performance and the arts', 'موسیقی، اجرا و هنر'),
         historians: text('Historians, archivists and public cultural figures', 'تاریخ‌نگاران، پژوهشگران اسناد و چهره‌های فرهنگی')
       };
+      const geoLabels = {
+        modern_afghanistan: text('Born in modern Afghanistan','زادگاه در افغانستان امروزی'),
+        historical_khorasan: text('Born in historic Khorasan','زادگاه در خراسان تاریخی'),
+        disputed: text('Disputed birthplace','زادگاه مورد اختلاف'),
+        regional_link: text('Regional link, not birthplace','پیوند منطقه‌ای، نه محل تولد'),
+        unspecified: text('Birthplace not verified','زادگاه هنوز تأیید نشده')
+      };
+      const geoOptions = [
+        { id: 'all', fa: 'همهٔ محدوده‌ها', en: 'All regions' },
+        { id: 'modern_afghanistan', fa: 'افغانستان امروزی', en: 'Modern Afghanistan' },
+        { id: 'historical_khorasan', fa: 'خراسان تاریخی', en: 'Historic Khorasan' },
+        { id: 'disputed', fa: 'زادگاه مورد اختلاف', en: 'Disputed birthplace' }
+      ];
+      const geographyTabs = '<div class="figure-category-tabs figure-geography-tabs" role="group" aria-label="' +
+        text('Birthplace region filter','فیلتر جغرافیای زادگاه') + '">' +
+        geoOptions.map(g => '<button type="button" class="figure-category-tab ' + (g.id === activeFigureGeography ? 'is-active' : '') +
+          '" data-figure-geography="' + g.id + '">' + (fa ? g.fa : g.en) + '</button>').join('') + '</div>';
       const tabs = '<div class="figure-category-tabs" role="tablist" aria-label="' + text('People categories','دسته‌بندی چهره‌ها') + '">' +
         categories.map(c => '<button type="button" class="figure-category-tab ' + (c.id === selected.id ? 'is-active' : '') +
           '" data-figure-category="' + c.id + '" role="tab" aria-selected="' + (c.id === selected.id ? 'true' : 'false') + '">' +
@@ -1052,7 +1075,15 @@
           ? '<a class="figure-image-source" href="' + escapeHtml(imageSource) + '" target="_blank" rel="noopener noreferrer">' +
             text('Image source & license','منبع و مجوز تصویر') + ' ↗</a>'
           : '';
-        const locationLabel = sport ? (sport + ' · ' + (place || '')) : (place || '');
+        const birthplaceParts = fa
+          ? [f.birthplace_city_fa, f.birthplace_province_fa, f.birthplace_country_fa]
+          : [f.birthplace_city_en, f.birthplace_province_en, f.birthplace_country_en];
+        const birthplaceLabel = [...new Set(birthplaceParts.filter(Boolean))].join(fa ? '، ' : ', ');
+        const locationLabel = sport ? (sport + ' · ' + (birthplaceLabel || place || '')) : (birthplaceLabel || place || '');
+        const geographyBadge = geoLabels[f.geographical_scope]
+          ? '<span class="figure-sport-tag">' + escapeHtml(geoLabels[f.geographical_scope]) + '</span>'
+          : '';
+        const birthplaceNote = fa ? (f.birthplace_note_fa || '') : (f.birthplace_note_en || '');
         return '<article class="figure-card"><div class="figure-card-image">' + imageBlock + '</div>' +
           '<div class="figure-card-body" dir="' + (fa ? 'rtl' : 'ltr') + '">' +
           '<div class="figure-card-meta"><span>' + escapeHtml(f.years || '') + '</span>' +
@@ -1060,7 +1091,9 @@
           '<h3 class="figure-card-title">' + escapeHtml(name) + '</h3>' +
           (secondary ? '<div class="figure-card-secondary">' + escapeHtml(secondary) + '</div>' : '') +
           '<div class="figure-card-role">' + escapeHtml(role || '') + '</div>' +
+          (geographyBadge ? '<div class="figure-card-meta">' + geographyBadge + '</div>' : '') +
           (locationLabel ? '<div class="figure-card-place">' + escapeHtml(locationLabel) + '</div>' : '') +
+          (birthplaceNote ? '<p class="figure-card-summary">' + escapeHtml(birthplaceNote) + '</p>' : '') +
           (summary ? '<p class="figure-card-summary">' + escapeHtml(summary) + '</p>' : '') +
           imgCaption + '<div class="figure-card-footer">' + sourceCaption + credit + '</div></div></article>';
       }).join('');
@@ -1081,12 +1114,18 @@
         text('CULTURE · PEOPLE · BIOGRAPHIES','فرهنگ · چهره‌ها · زندگی‌نامه‌ها') + '</div><h3>' +
         (fa ? selected.fa : selected.en) + '</h3><p>' + descriptions[selected.id] + '</p></div><div class="figure-gallery-count">' +
         (fa ? new Intl.NumberFormat('fa').format(shown.length) : shown.length) + ' ' + text('featured profiles','چهرهٔ منتخب') + '</div></section>' +
-        tabs + (shown.length ? '<div class="figure-gallery-grid">' + cards + '</div>' : empty) +
+        tabs + geographyTabs + (shown.length ? '<div class="figure-gallery-grid">' + cards + '</div>' : empty) +
+        '<p class="figure-gallery-note">' + text('Filters distinguish current borders from historic Khurasan; unverified and disputed birthplaces are labelled separately.',
+          'فیلترها مرزهای سیاسی امروز را از خراسان تاریخی جدا می‌کنند و زادگاه‌های تأییدنشده یا مورد اختلاف را جداگانه نشان می‌دهند.') + '</p>' +
         legacyTable + '<p class="figure-gallery-note">' +
         text('Images are shown only when a source and reuse terms are available. Historical illustrations are labelled; missing portraits are not replaced with invented faces.',
           'تصویر فقط هنگامی نمایش داده می‌شود که منبع و شرایط استفاده روشن باشد. بازنمایی‌های هنری تاریخی با برچسب مشخص شده‌اند و برای چهره‌های بدون تصویر، چهرهٔ ساختگی جایگزین نشده است.') + '</p>';
       box.querySelectorAll('[data-figure-category]').forEach(button => button.addEventListener('click', () => {
         activeFigureCategory = button.dataset.figureCategory;
+        renderCultureTable();
+      }));
+      box.querySelectorAll('[data-figure-geography]').forEach(button => button.addEventListener('click', () => {
+        activeFigureGeography = button.dataset.figureGeography;
         renderCultureTable();
       }));
     }
