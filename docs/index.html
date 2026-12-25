@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/awesome-afghanistan-datasets/" />
   <title>Afghanistan Research Data Platform | Awesome Afghanistan Datasets</title>
-  <meta name="description" content="Explore 191 Afghanistan dataset catalogue records across six domains. Review 58 records with locally bundled raw or processed assets and 133 external references, inspect 64,839 typed observation rows and 34-province indicators, and use documented SQL tools and a public static JSON API. Source-specific licences and limitations apply." />
+  <meta name="description" content="A bilingual Afghanistan open research data platform with documented datasets, national indicators, methods and reproducible research tools." />
   <meta name="keywords" content="Afghanistan dataset, Afghanistan open data, Afghanistan SQLite database, Afghanistan DuckDB, Afghanistan provinces GeoJSON, Afghanistan API, Dari Pashto NLP corpus, UN WPP 2024 Afghanistan, IMF WEO Afghanistan, USGS Afghanistan earthquakes, دیتاست افغانستان, پایگاه داده افغانستان, نقشه ۳۴ ولایت افغانستان, د افغانستان ډیټابیس" />
   <meta name="author" content="Syed Hadi Mosavi" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -14,7 +15,7 @@
   <!-- OpenGraph (LinkedIn, Facebook, Telegram, Discord, WhatsApp rich preview) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Awesome Afghanistan Datasets" />
-  <meta property="og:title" content="Afghanistan Research Data Platform — Dataset Catalogue, GeoData &amp; Public API" />
+  <meta property="og:title" content="Afghanistan Research Data Platform | Awesome Afghanistan Datasets" />
   <meta property="og:description" content="A bilingual research data platform with 191 catalogue records, 58 records with local raw or processed assets, 133 external references, 64,839 typed observation rows, a 34-province explorer and reproducible SQL/API tools." />
   <meta property="og:url" content="https://sadat113.github.io/awesome-afghanistan-datasets/" />
   <meta property="og:image" content="https://sadat113.github.io/awesome-afghanistan-datasets/assets/kabul-skyline-snow.jpg" />
@@ -210,7 +211,7 @@
   <link rel="stylesheet" href="assets/dari-localization.css" />
   <link rel="preload" href="data/dashboard_data.json" as="fetch" crossorigin />
 </head>
-<body class="bg-mesh min-h-screen pt-1">
+<body class="bg-mesh min-h-screen pt-1" data-page="overview">
   <div class="tricolor-ribbon"></div>
 
   <div class="flex min-h-screen">
@@ -233,39 +234,39 @@
         </div>
 
         <nav class="space-y-1" id="sidebar-nav">
-          <button class="nav-item active" data-tab="overview">
+          <a href="./" class="nav-item active" aria-current="page">
             <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
             <span data-i18n="nav_overview">Executive Overview</span>
-          </button>
-          <button class="nav-item" data-tab="geo">
+          </a>
+          <a href="geography/" class="nav-item">
             <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
             <span data-i18n="nav_geo">34-Province Map &amp; Risk</span>
-          </button>
-          <button class="nav-item" data-tab="macro">
+          </a>
+          <a href="economy/" class="nav-item">
             <svg class="w-4 h-4 text-[#ef4444] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 5-6"/></svg>
             <span data-i18n="nav_macro">Demographics &amp; Macro</span>
-          </button>
-          <button class="nav-item" data-tab="climate">
+          </a>
+          <a href="climate/" class="nav-item">
             <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
             <span data-i18n="nav_climate">34-Province Climate &amp; WFP</span>
-          </button>
-          <button class="nav-item" data-tab="culture">
+          </a>
+          <a href="culture/" class="nav-item">
             <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             <span data-i18n="nav_culture">Culture, Heritage &amp; NLP</span>
-          </button>
-          <button class="nav-item" data-tab="catalogue">
+          </a>
+          <a href="catalogue/" class="nav-item">
             <svg class="w-4 h-4 text-[#ef4444] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
             <span data-i18n="nav_catalogue">Dataset Catalogue</span>
             <span class="ms-auto text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200 tabular" id="badge-cat">191</span>
-          </button>
-          <button class="nav-item" data-tab="sql">
+          </a>
+          <a href="sql/" class="nav-item">
             <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
             <span data-i18n="nav_sql">SQLite WASM Playground</span>
-          </button>
-          <button class="nav-item" data-tab="dev">
+          </a>
+          <a href="developers/" class="nav-item">
             <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
             <span data-i18n="nav_dev">Developers &amp; API Hub</span>
-          </button>
+          </a>
           <a class="nav-item" href="research.html" style="border-color:rgba(16,185,129,.3);color:#6ee7b7">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h7m-7 4h16"/></svg>
             <span>Interdisciplinary Research Hub</span>
@@ -307,20 +308,20 @@
           <button id="lang-toggle-mob" class="px-2.5 py-1 rounded-lg bg-white/5 border border-[#d4af37]/40 text-xs text-[#f3d46b]">دری / فا</button>
         </div>
         <div class="flex gap-1.5 overflow-x-auto pt-3 pb-1" id="mobile-nav">
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-tab="overview" data-i18n="nav_overview">Overview</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="geo" data-i18n="nav_geo_short">34-Prov Map</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="macro" data-i18n="nav_macro_short">Macro</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="climate" data-i18n="nav_climate_short">Climate</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="culture" data-i18n="nav_culture_short">Culture &amp; NLP</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="catalogue" data-i18n="nav_catalogue">Catalogue</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="sql" data-i18n="nav_sql_short">SQL</button>
-          <button class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-tab="dev" data-i18n="nav_dev_short">API &amp; SDK</button>
+          <a href="./" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-i18n="nav_overview">Overview</a>
+          <a href="geography/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_geo_short">34-Prov Map</a>
+          <a href="economy/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_macro_short">Macro</a>
+          <a href="climate/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_climate_short">Climate</a>
+          <a href="culture/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_culture_short">Culture &amp; NLP</a>
+          <a href="catalogue/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_catalogue">Catalogue</a>
+          <a href="sql/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_sql_short">SQL</a>
+          <a href="developers/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_dev_short">API &amp; SDK</a>
           <a href="research.html" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Research Hub</a>
         </div>
       </header>
 
       <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6">
-        <!-- Academic research platform hero -->
+<!-- Academic research platform hero -->
         <section class="hero-kabul research-home-hero rounded-2xl p-6 md:p-9 relative overflow-hidden" aria-labelledby="home-title">
           <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#059669]/10 blur-3xl pointer-events-none"></div>
           <div class="absolute -left-24 -bottom-24 w-72 h-72 rounded-full bg-[#d4af37]/10 blur-3xl pointer-events-none"></div>
@@ -381,8 +382,8 @@
           <p class="integrity-disclaimer" data-i18n="integrity_note">Verification labels are project-level discovery metadata, not universal scientific certification. File-availability counts can overlap: a record may contain both raw and processed assets. Community-mapped facilities do not establish current operation, capacity or service quality.</p>
         </section>
 
-        <!-- TAB 1: Overview --><!-- TAB 1: Overview -->
-        <section id="tab-overview" class="tab-panel panel-anim space-y-6">
+        
+<section id="tab-overview" class="tab-panel panel-anim space-y-6">
           <div class="grid lg:grid-cols-5 gap-6">
             <div class="card rounded-2xl p-6 lg:col-span-3">
               <div class="flex items-center justify-between mb-4">
@@ -417,287 +418,12 @@
             </div>
           </div>
         </section>
-
-        <!-- TAB 2: Interactive 34-Province Map + Drawer -->
-        <section id="tab-geo" class="tab-panel panel-anim hidden space-y-6">
-          <div class="grid lg:grid-cols-3 gap-6">
-            <div class="card rounded-2xl p-5 lg:col-span-2 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 class="font-display text-lg font-bold text-white" data-i18n="map_title">34-Province Interactive Intelligence Map</h2>
-                  <p class="text-xs text-slate-400" data-i18n="map_sub">Click any province to inspect full Dari/Pashto profile, facilities, seismic risk &amp; climate warming</p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                  <select id="map-basemap" class="bg-[#080a0f] border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-xs text-[#f3d46b]">
-                    <option value="carto">Base: Dark Matter</option>
-                    <option value="satellite">Base: Satellite Imagery</option>
-                    <option value="osm">Base: OpenStreetMap</option>
-                    <option value="vector">Base: Pure Vector Dark (Zero-Tile)</option>
-                  </select>
-                  <select id="choropleth-metric" class="bg-[#080a0f] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white">
-                    <option value="education_facilities">Color: Schools &amp; Universities</option>
-                    <option value="health_facilities">Color: Health Facilities</option>
-                    <option value="earthquakes_total">Color: Earthquakes (1900-2026)</option>
-                    <option value="warming_delta_c">Color: Temperature change (1981–2025) (°C)</option>
-                  </select>
-                  <select id="map-province-jump" class="bg-[#080a0f] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-emerald-300">
-                    <option value="">Fly to Province...</option>
-                  </select>
-                </div>
-              </div>
-              <div class="flex flex-wrap gap-2.5 text-xs">
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-eq" checked class="accent-[#ef4444]" /> Earthquakes M≥5.5</label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-heritage" checked class="accent-[#d4af37]" /> UNESCO &amp; Heritage</label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-airports" checked class="accent-[#38bdf8]" /> 81 Airports</label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 cursor-pointer"><input type="checkbox" id="toggle-health" class="accent-[#10b981]" /> 641 Health Facilities</label>
-                <button onclick="resetMapView()" class="ms-auto px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition">Reset View</button>
-              </div>
-              <div class="relative">
-                <div id="map"></div>
-                <div id="map-legend" class="absolute bottom-3 start-3 z-[400] px-3 py-2 rounded-xl bg-[#07080b]/90 border border-white/15 text-[11px] text-slate-200 backdrop-blur pointer-events-none"></div>
-              </div>
-            </div>
-
-            <!-- Province Profile Side Panel -->
-            <div class="card rounded-2xl p-6 flex flex-col justify-between" id="province-drawer">
-              <div class="space-y-4">
-                <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                  <div>
-                    <div class="text-[11px] uppercase tracking-wider text-[#d4af37] font-semibold" data-i18n="prov_profile">Province Profile</div>
-                    <h3 class="font-display text-2xl font-extrabold text-white mt-0.5" id="pd-en">Kabul</h3>
-                    <div class="text-sm text-emerald-400 font-medium mt-0.5" id="pd-local">کابل · کابل</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-slate-300" id="pd-pcode">AF-KAB</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3" id="pd-stats"></div>
-
-                <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
-                  <div class="text-xs font-semibold text-[#f3d46b]">Temperature comparison (NASA POWER)</div>
-                  <div class="flex items-baseline justify-between">
-                    <span class="text-xs text-slate-400">1981–1995 Mean:</span>
-                    <span class="font-mono text-sm text-white" id="pd-t1">--</span>
-                  </div>
-                  <div class="flex items-baseline justify-between">
-                    <span class="text-xs text-slate-400">2011–2025 Mean:</span>
-                    <span class="font-mono text-sm text-white" id="pd-t2">--</span>
-                  </div>
-                  <div class="flex items-baseline justify-between pt-1 border-t border-white/10">
-                    <span class="text-xs text-slate-300 font-medium">Temperature delta:</span>
-                    <span class="font-mono text-base font-bold text-[#ef4444]" id="pd-delta">--</span>
-                  </div>
-                </div>
-              </div>
-              <div class="pt-4 mt-4 border-t border-white/10 text-[11px] text-slate-400">
-                Computed via pure-Python Point-in-Polygon spatial join against geoBoundaries ADM1 polygons.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 3: Demographics & Macro -->
-        <section id="tab-macro" class="tab-panel panel-anim hidden space-y-6">
-          <div class="card rounded-2xl p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 class="font-display text-base font-bold text-white" data-i18n="fx_title">Latest published Afghan Afghani (AFN) exchange-rate snapshot</h2>
-                <div class="text-xs text-slate-400"><span data-i18n="fx_subtitle">Published snapshot only; not a live trading quote. Source date and retrieval time are shown below.</span> · <a href="api/v1/exchange_rates_afn.json" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-mono">JSON source ↗</a></div>
-              </div>
-              <span id="fx-date" class="text-xs font-mono text-[#f3d46b]"></span>
-            </div>
-            <div id="fx-strip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
-          </div>
-          <div class="card rounded-2xl p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 class="font-display text-lg font-bold text-white">UN DESA World Population Prospects 2024 (1950–2100)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Emerald solid = Historical Estimates (1950–2023) · Crimson dashed = Medium Projections (2024–2100)</p>
-              </div>
-              <span class="text-xs px-3 py-1 rounded-full bg-[#059669]/15 text-emerald-300 border border-[#059669]/30 font-mono">AFG-06-WPP24-001</span>
-            </div>
-            <canvas id="chart-wpp" height="105"></canvas>
-          </div>
-          <div class="card rounded-2xl p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 class="font-display text-lg font-bold text-white">IMF World Economic Outlook (WEO) Explorer</h2>
-                <p class="text-xs text-slate-400 mt-0.5" id="imf-subtitle"></p>
-              </div>
-              <select id="imf-select" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-xs md:text-sm text-white"></select>
-            </div>
-            <canvas id="chart-imf" height="105"></canvas>
-          </div>
-        </section>
-
-        <!-- TAB 4: Climate & Food Prices -->
-        <section id="tab-climate" class="tab-panel panel-anim hidden space-y-6">
-          <div class="card rounded-2xl p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 class="font-display text-lg font-bold text-white">NASA POWER point reanalysis at 34 provincial-capital locations (1981–2025)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Annual modelled point values at provincial-capital locations; these are not province-wide spatial averages.</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <select id="clim-city" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white"></select>
-                <select id="clim-param" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white">
-                  <option value="T2M">Temperature (°C)</option>
-                  <option value="PRECTOTCORR">Precipitation (mm/day)</option>
-                </select>
-              </div>
-            </div>
-            <canvas id="chart-climate" height="105"></canvas>
-          </div>
-          <div class="card rounded-2xl p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 class="font-display text-lg font-bold text-white">WFP Market Food Prices (Annual Average, AFN)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Aggregated from 46,209 real World Food Programme market price records</p>
-              </div>
-              <select id="wfp-select" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white"></select>
-            </div>
-            <canvas id="chart-wfp" height="105"></canvas>
-          </div>
-        </section>
-
-        <!-- TAB 5: Culture, Heritage, History & NLP -->
-        <section id="tab-culture" class="tab-panel panel-anim hidden space-y-5">
-          <div class="culture-banner rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xl">
-            <div class="space-y-1">
-              <div class="text-[11px] uppercase tracking-wider text-[#f3d46b] font-semibold">Civilization · Heritage · Literature · NLP</div>
-              <h2 class="font-display text-xl md:text-2xl font-extrabold text-white" style="text-shadow:0 2px 10px rgba(0,0,0,0.75)">Afghanistan Cultural Heritage, 5,000-Year History &amp; Languages</h2>
-            </div>
-            <div class="flex flex-wrap gap-2 items-center w-full lg:w-auto">
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary" data-sub="heritage">UNESCO &amp; Heritage</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="timeline">5,000-Year Timeline</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="notables">Poets &amp; Athletes</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="brown">Brown Univ. (1,715)</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="bios">Afghan Bios (200)</button>
-              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="nlp">Dari/Pashto NLP</button>
-              <input id="cul-search" type="text" placeholder="Search landmarks, eras, papers, bios..." class="bg-black/65 border border-white/25 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-300 min-w-[210px] backdrop-blur" />
-            </div>
-          </div>
-          <div id="culture-rich-view" class="space-y-4"></div>
-        </section>
-
-        <!-- TAB 6: Catalogue -->
-        <section id="tab-catalogue" class="tab-panel panel-anim hidden space-y-4">
-          <div class="card rounded-2xl p-4 flex flex-wrap gap-3 items-center">
-            <input id="cat-search" type="text" placeholder="Search 191 datasets by title, publisher, category, or ID..." class="flex-1 min-w-[240px] bg-[#080a0f] border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500" />
-            <select id="cat-domain" class="bg-[#080a0f] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white">
-              <option value="ALL">All 6 Domains</option>
-              <option value="AFG-01">AFG-01 Geography &amp; Hazards</option>
-              <option value="AFG-02">AFG-02 Health &amp; Education</option>
-              <option value="AFG-03">AFG-03 Agriculture &amp; Climate</option>
-              <option value="AFG-04">AFG-04 Languages &amp; AI</option>
-              <option value="AFG-05">AFG-05 Culture &amp; Sports</option>
-              <option value="AFG-06">AFG-06 Economy &amp; Demographics</option>
-            </select>
-            <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 cursor-pointer">
-              <input type="checkbox" id="cat-raw-only" class="accent-[#10b981]" />
-              Bundled raw only
-            </label>
-            <span id="cat-count" class="text-xs font-mono text-[#d4af37] ms-auto"></span>
-          </div>
-          <div class="card rounded-2xl overflow-x-auto max-h-[600px]">
-            <table class="w-full text-start text-xs md:text-sm" id="cat-table"></table>
-          </div>
-        </section>
-
-        <!-- TAB 7: SQLite WASM Playground -->
-        <section id="tab-sql" class="tab-panel panel-anim hidden space-y-4">
-          <div class="card rounded-2xl p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 class="font-display text-lg font-bold text-white">In-Browser SQLite v5.0.0 Playground (WebAssembly)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">Query all 36 user tables &amp; 6 SQL views directly in your browser — zero server required</p>
-              </div>
-              <button id="btn-load-db" class="px-4 py-2.5 rounded-xl btn-primary text-sm">Load SQLite v5.0.0 DB</button>
-            </div>
-            <div id="sql-status" class="text-xs px-3.5 py-2 rounded-lg bg-[#d4af37]/10 border border-[#d4af37]/25 text-[#f3d46b]">
-              Click "Load SQLite v5.0.0 DB" to initialize the WebAssembly SQLite engine.
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" data-q="SELECT province_en, province_fa, health_facilities, education_facilities, airports_count, earthquakes_total, max_earthquake_mag FROM v_province_profile ORDER BY education_facilities DESC;">34-Province Profile View</button>
-              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" data-q="SELECT * FROM v_climate_warming_by_province LIMIT 20;">Fastest Warming Provinces</button>
-              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" data-q="SELECT * FROM v_earthquake_summary_by_province LIMIT 15;">Seismic Risk by Province</button>
-              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" data-q="SELECT year, magnitude, depth_km, province_en, place FROM earthquakes WHERE magnitude >= 6.5 ORDER BY magnitude DESC LIMIT 20;">Strongest Earthquakes (M>=6.5)</button>
-              <button class="sql-preset px-3 py-1.5 text-xs rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" data-q="SELECT name, occupation_or_sport, birth_date FROM afghan_notables WHERE role_category='writer_poet' AND name NOT LIKE 'Q%' LIMIT 25;">Afghan Poets &amp; Writers</button>
-            </div>
-            <textarea id="sql-input" rows="4" class="w-full bg-[#06070a] border border-white/15 rounded-xl p-4 font-mono text-xs text-emerald-300" dir="ltr">SELECT province_en, province_fa, health_facilities, education_facilities, airports_count, earthquakes_total, max_earthquake_mag FROM v_province_profile ORDER BY education_facilities DESC;</textarea>
-            <div class="flex flex-wrap items-center gap-3">
-              <button id="btn-run-sql" disabled class="px-4 py-2 rounded-xl btn-crimson disabled:opacity-40 text-sm">Run SQL Query</button>
-              <button id="btn-export-csv" disabled class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 disabled:opacity-40 border border-white/15 text-xs text-slate-200">Export CSV</button>
-              <span id="sql-rowcount" class="text-xs text-slate-400 font-mono"></span>
-            </div>
-            <div class="overflow-x-auto max-h-[380px] rounded-xl border border-white/10">
-              <table id="sql-results" class="w-full text-start text-xs"></table>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 8: Developers & API Hub -->
-        <section id="tab-dev" class="tab-panel panel-anim hidden space-y-6">
-          <div class="grid lg:grid-cols-2 gap-6">
-            <div class="card rounded-2xl p-6 space-y-4">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h2 class="font-display text-lg font-bold text-white">Public Static REST JSON API (v1)</h2>
-                  <p class="text-xs text-slate-400 mt-0.5">Public, read-only JSON files hosted on GitHub Pages; no API key is required. Dataset licences still apply to the underlying records.</p>
-                </div>
-                <a href="api/v1/openapi.json" target="_blank" class="px-2.5 py-1 rounded-lg bg-[#d4af37]/15 border border-[#d4af37]/30 text-[#f3d46b] text-xs font-mono">OpenAPI 3.1</a>
-              </div>
-              <div class="space-y-2 max-h-[360px] overflow-y-auto" id="api-endpoints-list"></div>
-              <div class="flex gap-2 pt-2 border-t border-white/10 text-xs">
-                <a href="api/v1/index.json" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-300 font-mono">index.json</a>
-                <a href="api/v1/afgdata.d.ts" target="_blank" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sky-300 font-mono">afgdata.d.ts (TypeScript)</a>
-              </div>
-            </div>
-
-            <div class="card rounded-2xl p-6 space-y-3 flex flex-col">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display text-base font-bold text-white">Published API response preview</h3>
-                <span id="api-preview-meta" class="text-xs font-mono text-emerald-400">Select an endpoint</span>
-              </div>
-              <pre id="api-preview-box" dir="ltr" class="flex-1 bg-[#06070a] border border-white/10 rounded-xl p-4 font-mono text-[11px] text-emerald-300 overflow-auto max-h-[380px]">// Click "Test" on any endpoint to inspect the live JSON response envelope.</pre>
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-3 gap-4">
-            <div class="card rounded-2xl p-5 space-y-2.5">
-              <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Python SDK &amp; CLI (afgdata)</div>
-              <pre dir="ltr" class="bg-[#06070a] border border-white/10 rounded-xl p-3 font-mono text-[11px] text-slate-200 overflow-x-auto">pip install git+https://github.com/sadat113/awesome-afghanistan-datasets.git
-
-from afgdata import AFGDatabase
-with AFGDatabase() as db:
-    print(db.provinces(search="کابل"))
-    print(db.nearest_facilities(34.55, 69.20, "health", 5))</pre>
-            </div>
-            <div class="card rounded-2xl p-5 space-y-2.5">
-              <div class="text-xs font-semibold text-[#f3d46b] uppercase tracking-wider">JavaScript / React / Flutter</div>
-              <pre dir="ltr" class="bg-[#06070a] border border-white/10 rounded-xl p-3 font-mono text-[11px] text-slate-200 overflow-x-auto">const res = await fetch(
-  "https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/provinces.json"
-);
-const { count, data } = await res.json();
-console.log(count, data[0].province_fa);</pre>
-            </div>
-            <div class="card rounded-2xl p-5 space-y-2.5">
-              <div class="text-xs font-semibold text-red-400 uppercase tracking-wider">Enterprise FastAPI + Docker</div>
-              <pre dir="ltr" class="bg-[#06070a] border border-white/10 rounded-xl p-3 font-mono text-[11px] text-slate-200 overflow-x-auto">docker build -t afgdata-api .
-docker run -p 8000:8000 afgdata-api
-
-# Swagger UI: http://localhost:8000/docs
-# Nearest hospitals:
-curl "http://localhost:8000/v1/nearest?lat=34.55&amp;lon=69.20&amp;kind=health"</pre>
-            </div>
-          </div>
-        </section>
-
-        <footer class="pt-6 pb-4 text-center text-xs text-slate-500 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+<footer class="pt-6 pb-4 text-center text-xs text-slate-500 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <span>Awesome Afghanistan Datasets v5.0.0 · Engineered by <strong class="text-slate-300">Syed Hadi Mosavi</strong></span>
           <span data-i18n="footer_license">MIT applies to project code and API schema; underlying datasets retain source-specific licences.</span>
           <a href="licensing.html" class="text-emerald-400 hover:text-white transition-colors">Dataset licensing &amp; reuse</a>
         </footer>
-      </main>
+</main>
     </div>
   </div>
 

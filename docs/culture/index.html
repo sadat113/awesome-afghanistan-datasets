@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/awesome-afghanistan-datasets/" />
+  <title>Afghanistan Culture, Heritage & NLP | Awesome Afghanistan Datasets</title>
+  <meta name="description" content="Explore cultural heritage, historical timeline, academic publications, biographies references, sports and language resources." />
+  <meta name="keywords" content="Afghanistan dataset, Afghanistan open data, Afghanistan SQLite database, Afghanistan DuckDB, Afghanistan provinces GeoJSON, Afghanistan API, Dari Pashto NLP corpus, UN WPP 2024 Afghanistan, IMF WEO Afghanistan, USGS Afghanistan earthquakes, دیتاست افغانستان, پایگاه داده افغانستان, نقشه ۳۴ ولایت افغانستان, د افغانستان ډیټابیس" />
+  <meta name="author" content="Syed Hadi Mosavi" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="google-site-verification" content="b0fd4d7b3a508967" />
+  <link rel="canonical" href="https://sadat113.github.io/awesome-afghanistan-datasets/culture/" />
+
+  <!-- OpenGraph (LinkedIn, Facebook, Telegram, Discord, WhatsApp rich preview) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Awesome Afghanistan Datasets" />
+  <meta property="og:title" content="Afghanistan Culture, Heritage & NLP | Awesome Afghanistan Datasets" />
+  <meta property="og:description" content="A bilingual research data platform with 191 catalogue records, 58 records with local raw or processed assets, 133 external references, 64,839 typed observation rows, a 34-province explorer and reproducible SQL/API tools." />
+  <meta property="og:url" content="https://sadat113.github.io/awesome-afghanistan-datasets/culture/" />
+  <meta property="og:image" content="https://sadat113.github.io/awesome-afghanistan-datasets/assets/kabul-skyline-snow.jpg" />
+  <meta property="og:image:alt" content="Kabul skyline and Hindu Kush mountains — Awesome Afghanistan Datasets Open Data Platform" />
+
+  <!-- Twitter / X Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Afghanistan Culture, Heritage & NLP | Awesome Afghanistan Datasets" />
+  <meta name="twitter:description" content="Discover 191 catalogue records, 58 records with locally bundled files, 64,839 typed observation rows, 34-province indicators and research tools. Dataset licences and availability are documented separately." />
+  <meta name="twitter:image" content="https://sadat113.github.io/awesome-afghanistan-datasets/assets/kabul-skyline-snow.jpg" />
+
+  <!-- Google Dataset Search Structured Data (schema.org/Dataset) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" as="style" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="assets/tailwind.generated.css" />
+
+
+
+
+  <style>
+    :root {
+      --afg-black: #07080b;
+      --afg-red: #d92626;
+      --afg-green: #059669;
+      --afg-green-bright: #10b981;
+      --afg-gold: #d4af37;
+      --afg-border: rgba(255, 255, 255, 0.085);
+    }
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--afg-black);
+      color: #f1f5f9;
+      font-family: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body { font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Vazirmatn', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .tricolor-ribbon {
+      height: 4px; width: 100%;
+      background: linear-gradient(90deg, #111318 0%, #1a1e26 30%, #d92626 33.33%, #ef4444 63%, #d4af37 66.66%, #059669 68%, #10b981 100%);
+      position: fixed; top: 0; left: 0; z-index: 60;
+      box-shadow: 0 0 24px rgba(217,38,38,0.35), 0 0 24px rgba(16,185,129,0.35);
+    }
+    .bg-mesh {
+      background-image:
+        linear-gradient(180deg, rgba(7, 8, 12, 0.84) 0%, rgba(8, 10, 16, 0.88) 55%, rgba(7, 8, 12, 0.94) 100%),
+        url('assets/kabul-panorama.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+    }
+    .hero-kabul {
+      background-image:
+        linear-gradient(110deg, rgba(7, 8, 12, 0.86) 0%, rgba(16, 12, 16, 0.68) 52%, rgba(5, 38, 28, 0.72) 100%),
+        url('assets/kabul-skyline-snow.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.8);
+    }
+    .hero-kabul h1, .hero-kabul p {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+    }
+    .culture-banner {
+      background-image:
+        linear-gradient(95deg, rgba(7, 8, 12, 0.88) 0%, rgba(12, 15, 22, 0.72) 55%, rgba(6, 35, 25, 0.78) 100%),
+        url('assets/kabul-spring-towers.jpg');
+      background-size: cover;
+      background-position: center 45%;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(13, 17, 25, 0.86) 0%, rgba(9, 11, 17, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { border-color: rgba(212, 175, 55, 0.32); box-shadow: 0 16px 40px -12px rgba(0,0,0,0.75); }
+    .text-slate-400 { color: #cbd5e1 !important; }
+    .text-slate-300 { color: #e2e8f0 !important; }
+    .kpi-card { position: relative; overflow: hidden; }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent, #10b981); }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 0.7rem; width: 100%;
+      padding: 0.65rem 0.9rem; border-radius: 0.75rem; font-size: 0.85rem; font-weight: 500;
+      color: #94a3b8; border: 1px solid transparent; transition: all 0.18s ease; text-align: start;
+    }
+    .nav-item:hover { color: #f8fafc; background: rgba(255,255,255,0.045); }
+    .nav-item.active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(217,38,38,0.18) 0%, rgba(16,185,129,0.15) 100%);
+      border-color: rgba(212,175,55,0.38);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    }
+    .btn-primary { background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: #021a12; font-weight: 600; box-shadow: 0 4px 16px rgba(16,185,129,0.28); transition: all 0.2s ease; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-crimson { background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%); color: #ffffff; font-weight: 600; box-shadow: 0 4px 16px rgba(217,38,38,0.28); transition: all 0.2s ease; }
+    .btn-crimson:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    #map { height: 540px; border-radius: 0.9rem; z-index: 1; border: 1px solid var(--afg-border); }
+    .leaflet-container { background: #07080b; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .panel-anim { animation: fadeInUp 0.26s ease-out; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #07080b; }
+    ::-webkit-scrollbar-thumb { background: #262e3d; border-radius: 99px; }
+  </style>
+  <link rel="stylesheet" href="assets/experience.css" />
+  <link rel="stylesheet" href="assets/dari-localization.css" />
+</head>
+<body class="bg-mesh min-h-screen pt-1" data-page="culture">
+  <div class="tricolor-ribbon"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col w-72 shrink-0 border-e border-white/10 bg-[#080a0f]/95 backdrop-blur-xl sticky top-1 h-[calc(100vh-4px)] p-5 justify-between">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl overflow-hidden border border-[#d4af37]/50 shadow-lg flex shrink-0">
+              <div class="w-1/3 h-full bg-[#090a0d]"></div>
+              <div class="w-1/3 h-full bg-[#d92626] flex items-center justify-center"><div class="w-2 h-2 rounded-full bg-[#d4af37]"></div></div>
+              <div class="w-1/3 h-full bg-[#059669]"></div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-white text-sm leading-tight" data-i18n="brand">Afghanistan Research Data</div>
+              <div class="text-[11px] text-[#d4af37] font-semibold tracking-wide uppercase mt-0.5">Platform v5.0.0</div>
+            </div>
+          </div>
+          <button id="lang-toggle" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-[#d4af37]/40 text-xs font-semibold text-[#f3d46b] transition">دری / فا</button>
+        </div>
+
+        <nav class="space-y-1" id="sidebar-nav">
+          <a href="./" class="nav-item">
+            <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            <span data-i18n="nav_overview">Executive Overview</span>
+          </a>
+          <a href="geography/" class="nav-item">
+            <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            <span data-i18n="nav_geo">34-Province Map &amp; Risk</span>
+          </a>
+          <a href="economy/" class="nav-item">
+            <svg class="w-4 h-4 text-[#ef4444] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 5-6"/></svg>
+            <span data-i18n="nav_macro">Demographics &amp; Macro</span>
+          </a>
+          <a href="climate/" class="nav-item">
+            <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
+            <span data-i18n="nav_climate">34-Province Climate &amp; WFP</span>
+          </a>
+          <a href="culture/" class="nav-item active" aria-current="page">
+            <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span data-i18n="nav_culture">Culture, Heritage &amp; NLP</span>
+          </a>
+          <a href="catalogue/" class="nav-item">
+            <svg class="w-4 h-4 text-[#ef4444] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span data-i18n="nav_catalogue">Dataset Catalogue</span>
+            <span class="ms-auto text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200 tabular" id="badge-cat">191</span>
+          </a>
+          <a href="sql/" class="nav-item">
+            <svg class="w-4 h-4 text-[#10b981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            <span data-i18n="nav_sql">SQLite WASM Playground</span>
+          </a>
+          <a href="developers/" class="nav-item">
+            <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+            <span data-i18n="nav_dev">Developers &amp; API Hub</span>
+          </a>
+          <a class="nav-item" href="research.html" style="border-color:rgba(16,185,129,.3);color:#6ee7b7">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h7m-7 4h16"/></svg>
+            <span>Interdisciplinary Research Hub</span>
+          </a>
+          <a class="nav-item" href="dari-lexicon.html" style="border-color:rgba(16,185,129,.3);color:#6ee7b7">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/></svg>
+            <span>واژه‌نامهٔ دری ↔ فارسی ایران</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="space-y-3 pt-4 border-t border-white/10">
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-1">
+          <div class="flex items-center gap-2 text-xs font-medium text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="status_ok">36 Tables + 6 SQL Views</span>
+          </div>
+          <div class="text-[11px] text-slate-400">SQLite + DuckDB 2.0 · 0 FK Errors</div>
+          <div class="text-[11px] text-slate-400">191 Datasets · 64,839 Obs</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="https://github.com/sadat113/awesome-afghanistan-datasets" target="_blank" class="text-center py-2 text-xs font-medium rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">GitHub</a>
+          <a href="https://github.com/sadat113/awesome-afghanistan-datasets/releases" target="_blank" class="text-center py-2 text-xs font-semibold rounded-lg btn-crimson">Releases</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Mobile Header -->
+      <header class="lg:hidden sticky top-1 z-30 bg-[#080a0f]/95 backdrop-blur-xl border-b border-white/10 px-4 py-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg overflow-hidden border border-[#d4af37]/50 flex">
+              <div class="w-1/3 bg-[#090a0d]"></div><div class="w-1/3 bg-[#d92626]"></div><div class="w-1/3 bg-[#059669]"></div>
+            </div>
+            <div class="font-display font-bold text-sm text-white"><span data-i18n="brand">Afghanistan Research Data</span> <span class="text-[#d4af37]">v5.0.0</span></div>
+          </div>
+          <button id="lang-toggle-mob" class="px-2.5 py-1 rounded-lg bg-white/5 border border-[#d4af37]/40 text-xs text-[#f3d46b]">دری / فا</button>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto pt-3 pb-1" id="mobile-nav">
+          <a href="./" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_overview">Overview</a>
+          <a href="geography/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_geo_short">34-Prov Map</a>
+          <a href="economy/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_macro_short">Macro</a>
+          <a href="climate/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_climate_short">Climate</a>
+          <a href="culture/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white" data-i18n="nav_culture_short">Culture &amp; NLP</a>
+          <a href="catalogue/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_catalogue">Catalogue</a>
+          <a href="sql/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_sql_short">SQL</a>
+          <a href="developers/" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-slate-300" data-i18n="nav_dev_short">API &amp; SDK</a>
+          <a href="research.html" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Research Hub</a>
+        </div>
+      </header>
+
+      <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6">
+
+        <section class="card rounded-2xl p-4 md:p-5 flex flex-wrap items-center justify-between gap-3" aria-label="Section introduction">
+          <div class="space-y-1">
+            <div class="text-[11px] uppercase tracking-wider text-[#d4af37] font-semibold">AFGHANISTAN · RESEARCH DATA</div>
+            <h1 class="font-display text-xl md:text-2xl font-bold text-white" data-i18n="nav_culture">Culture, Heritage & NLP</h1>
+          </div>
+          <a href="./" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200" data-i18n="nav_overview">Executive Overview</a>
+        </section>
+
+<section id="tab-culture" class="tab-panel panel-anim space-y-5">
+          <div class="culture-banner rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+            <div class="space-y-1">
+              <div class="text-[11px] uppercase tracking-wider text-[#f3d46b] font-semibold">Civilization · Heritage · Literature · NLP</div>
+              <h2 class="font-display text-xl md:text-2xl font-extrabold text-white" style="text-shadow:0 2px 10px rgba(0,0,0,0.75)">Afghanistan Cultural Heritage, 5,000-Year History &amp; Languages</h2>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center w-full lg:w-auto">
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary" data-sub="heritage">UNESCO &amp; Heritage</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="timeline">5,000-Year Timeline</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="notables">Poets &amp; Athletes</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="brown">Brown Univ. (1,715)</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="bios">Afghan Bios (200)</button>
+              <button class="cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur" data-sub="nlp">Dari/Pashto NLP</button>
+              <input id="cul-search" type="text" placeholder="Search landmarks, eras, papers, bios..." class="bg-black/65 border border-white/25 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-300 min-w-[210px] backdrop-blur" />
+            </div>
+          </div>
+          <div id="culture-rich-view" class="space-y-4"></div>
+        </section>
+<footer class="pt-6 pb-4 text-center text-xs text-slate-500 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <span>Awesome Afghanistan Datasets v5.0.0 · Engineered by <strong class="text-slate-300">Syed Hadi Mosavi</strong></span>
+          <span data-i18n="footer_license">MIT applies to project code and API schema; underlying datasets retain source-specific licences.</span>
+          <a href="licensing.html" class="text-emerald-400 hover:text-white transition-colors">Dataset licensing &amp; reuse</a>
+        </footer>
+</main>
+    </div>
+  </div>
+
+  <script src="assets/homepage.js" defer></script>
+  <script src="assets/experience.js" defer></script>
+  <script src="assets/dari-localization.js" defer></script>
+</body>
+</html>
