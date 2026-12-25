@@ -41,6 +41,7 @@ jobs:
 
       - name: Validate homepage, metadata, data counts and inline JavaScript
         run: python scripts/validate_homepage.py
+          python scripts/validate_seo.py
 
       - name: Run SQLite & DuckDB integrity and acceptance checks
         run: python scripts/validate.py

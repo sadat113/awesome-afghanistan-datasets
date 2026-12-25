@@ -1095,6 +1095,7 @@
       const q = document.getElementById('cul-search').value.trim().toLowerCase();
       const box = document.getElementById('culture-rich-view');
       if (!box || !DATA) return;
+      if (box.querySelector('[data-ssr-culture="true"]') && !window.__AFG_CULTURE_INTERACTED) return;
 
       if (activeCultureSub === 'heritage') {
         const items = (DATA.heritage || []).filter(h => !q || (h.name || '').toLowerCase().includes(q) || (h.name_fa || '').includes(q) || (h.province_en || '').toLowerCase().includes(q) || (h.historical_era || '').toLowerCase().includes(q));
@@ -1188,6 +1189,7 @@
     }
 
     document.querySelectorAll('.cul-sub').forEach(b => b.addEventListener('click', () => {
+      window.__AFG_CULTURE_INTERACTED = true;
       activeCultureSub = b.dataset.sub;
       document.querySelectorAll('.cul-sub').forEach(x => {
         x.className = x.dataset.sub === activeCultureSub ? 'cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary' : 'cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur';
@@ -1195,7 +1197,10 @@
       renderCultureTable();
     }));
     const cultureSearch = document.getElementById('cul-search');
-    if (cultureSearch) cultureSearch.addEventListener('input', renderCultureTable);
+    if (cultureSearch) cultureSearch.addEventListener('input', () => {
+      window.__AFG_CULTURE_INTERACTED = true;
+      renderCultureTable();
+    });
 
 
     const dashboardRoutePrefix = DASHBOARD_EN_PATH ? 'en/' : '';

@@ -15,6 +15,12 @@ A production-ready, normalized, multi-domain open-data platform and relational d
 
 ---
 
+## Explore the live Afghanistan data catalogue
+
+- [Awesome Afghanistan Datasets — the bilingual open research data catalogue](https://sadat113.github.io/awesome-afghanistan-datasets/)
+- [Afghanistan culture, history, poets, scholars and cultural heritage datasets](https://sadat113.github.io/awesome-afghanistan-datasets/culture/)
+- [English culture, history and heritage research hub](https://sadat113.github.io/awesome-afghanistan-datasets/en/culture/)
+
 ## Verified v5.0.0 Database Snapshot
 
 | Metric | Verified Count |

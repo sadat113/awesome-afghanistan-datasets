@@ -5,6 +5,7 @@ import re
 import json
 import copy
 import datetime as dt
+import csv
 import html
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -16,8 +17,8 @@ BASE_HREF = "/awesome-afghanistan-datasets/"
 BASE_URL = "https://sadat113.github.io/awesome-afghanistan-datasets/"
 
 PAGES = {
-    "overview": ("", "overview", "overview", "Afghanistan Datasets & Open Data | Research Data Portal",
-                 "Explore Afghanistan open data and research datasets: provincial statistics, geospatial maps, climate, economy, culture, Dari and Pashto language resources, and a public API."),
+    "overview": ("", "overview", "overview", "Awesome Afghanistan Datasets | Afghanistan Open Data & Research Catalogue",
+                 "Explore the Awesome Afghanistan Datasets catalogue: documented Afghanistan open data, 191 dataset records, research sources, provincial indicators, cultural heritage, Dari and Pashto language resources, and public data tools."),
     "geo": ("geography", "geo", "geo", "Afghanistan Map & 34 Provinces | Geographic Data",
             "Explore an interactive map of Afghanistan's 34 provinces, district boundaries, health and education facilities, airports, earthquakes and climate indicators."),
     "macro": ("economy", "macro", "macro", "Afghanistan Economy & Population Data | Open Data",
@@ -58,9 +59,9 @@ NAV = {
 
 PERSIAN_SEO = {
     "overview": {
-        "title": "دیتاست افغانستان و داده‌های باز | آمار، نقشه و پژوهش",
-        "description": "مرجع داده‌های باز افغانستان برای پژوهش؛ جست‌وجوی دیتاست‌های مستند، آمار ملی، داده‌های ۳۴ ولایت، نقشه، اقلیم، اقتصاد، فرهنگ، زبان‌های دری و پشتو و API عمومی.",
-        "heading": "پلتفرم پژوهش و داده‌های افغانستان",
+        "title": "Awesome Afghanistan Datasets | دیتاست‌های افغانستان و داده‌های باز",
+        "description": "در Awesome Afghanistan Datasets، دیتاست‌های مستند افغانستان، آمار ملی و ولایتی، نقشه، اقلیم، اقتصاد، تاریخ و میراث فرهنگی، منابع دری و پشتو و ابزارهای پژوهشی را جست‌وجو کنید.",
+        "heading": "Awesome Afghanistan Datasets",
         "intro": "مجموعه‌داده‌ها و معلومات افغانستان را در یک مرجع پژوهشی بیابید؛ آمار ملی و ولایتی، نقشه ۳۴ ولایت، داده‌های جغرافیایی، اقتصادی و اقلیمی، منابع فرهنگی و ابزارهای تحلیل را بررسی کنید.",
         "keywords": [
             "داده‌های افغانستان", "دیتاست افغانستان", "دیتاست‌های افغانستان", "مجموعه‌داده افغانستان",
@@ -328,13 +329,19 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
         document, count=1, flags=re.I
     )
 
+    if key == "overview" and not is_fa:
+        document = _replace_i18n_text(document, "hero_title", "Awesome Afghanistan Datasets")
+
+    if key == "culture":
+        document = localize_culture_controls(document, is_fa)
+
     # Make the first visible hero content genuinely Persian/Dari in the source HTML,
     # rather than depending only on client-side language switching.
     if is_fa and key == "overview":
         hero_translation = {
             "home_eyebrow": "افغانستان · داده‌های پژوهشی · تحلیل بازتولیدپذیر",
             "hero_badge": "کشف داده‌های افغانستان · ابزارهای پژوهش دوزبانه",
-            "hero_title": "پلتفرم پژوهش و داده‌های افغانستان",
+            "hero_title": "Awesome Afghanistan Datasets",
             "hero_desc": fa_page["intro"],
             "hero_meta": "پایگاه داده نسخهٔ ۵٫۰٫۰ · رابط دری و انگلیسی",
             "cta_catalogue": "مرور مجموعه‌داده‌ها",
@@ -399,7 +406,7 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
             "@type": "WebSite",
             "@id": BASE_URL + "#website",
             "url": BASE_URL,
-            "name": "Afghanistan Research Data Platform",
+            "name": "Awesome Afghanistan Datasets",
             "alternateName": [
                 "Awesome Afghanistan Datasets",
                 "داده‌های باز افغانستان",
@@ -420,6 +427,38 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
             website_schema, ensure_ascii=False, indent=2
         ) + '\n</script>'
         document = document.replace("</head>", website_script + "\n</head>", 1)
+        catalog_schema = build_data_catalog_schema()
+        catalog_script = '<script type="application/ld+json">\n' + json.dumps(
+            catalog_schema, ensure_ascii=False, indent=2
+        ) + '\n</script>'
+        software_schema = {
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            "name": "Awesome Afghanistan Datasets — source code",
+            "codeRepository": "https://github.com/sadat113/awesome-afghanistan-datasets",
+            "license": "https://opensource.org/licenses/MIT",
+            "description": "MIT applies to the project's source code and API schema only. Underlying datasets retain their own source-specific licences and reuse terms."
+        }
+        software_script = '<script type="application/ld+json">\n' + json.dumps(
+            software_schema, ensure_ascii=False, indent=2
+        ) + '\n</script>'
+        document = document.replace("</head>", catalog_script + "\n" + software_script + "\n</head>", 1)
+
+    if key == "culture":
+        culture_dataset_schema = build_culture_dataset_schema(locale)
+        culture_breadcrumb = build_breadcrumb_schema(
+            canonical,
+            title,
+            [
+                (BASE_URL + ("en/" if not is_fa else ""), "Home" if not is_fa else "خانه"),
+                (canonical, "Culture & Heritage" if not is_fa else "فرهنگ و میراث")
+            ]
+        )
+        for extra_schema in (culture_dataset_schema, culture_breadcrumb):
+            extra_script = '<script type="application/ld+json">\\n' + json.dumps(
+                extra_schema, ensure_ascii=False, indent=2
+            ) + '\\n</script>'
+            document = document.replace("</head>", extra_script + "\\n</head>", 1)
 
     if '<base href="' not in document:
         viewport = re.search(r'<meta name="viewport"[^>]*>', document)
@@ -445,61 +484,604 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
     return document
 
 
+
+def _read_json(path: Path):
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def _catalogue_context():
+    datasets = _read_json(ROOT / "catalogue" / "datasets.json")
+    translations = _read_json(DOCS / "data" / "dataset_translations.json").get("datasets", {})
+    with (ROOT / "catalogue" / "licenses.csv").open("r", encoding="utf-8-sig", newline="") as handle:
+        licences = {row["license_id"]: row for row in csv.DictReader(handle)}
+    with (ROOT / "catalogue" / "files.csv").open("r", encoding="utf-8-sig", newline="") as handle:
+        files = {row["relative_path"]: row for row in csv.DictReader(handle)}
+    return datasets, translations, licences, files
+
+
+def _dataset_slug(dataset_id: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", dataset_id.lower()).strip("-")
+
+
+def _dataset_paths(record: dict, file_index: dict) -> list[str]:
+    candidates = []
+    for field in ("processed_file_paths", "raw_file_paths"):
+        value = record.get(field) or ""
+        candidates.extend(part.strip() for part in str(value).split(";") if part.strip())
+    output = []
+    for relative in candidates:
+        if relative in file_index and (ROOT / relative).is_file() and relative not in output:
+            output.append(relative)
+    return output
+
+
+def _eligible_dataset_records():
+    datasets, translations, licences, files = _catalogue_context()
+    eligible = []
+    for record in datasets:
+        licence_id = str(record.get("license_id") or "")
+        licence = licences.get(licence_id) or {}
+        try:
+            redistributable = int(record.get("redistribution_allowed") or 0) == 1
+        except (TypeError, ValueError):
+            redistributable = False
+        if not redistributable or licence.get("license_status") != "open_redistributable":
+            continue
+        if not (licence.get("license_url") or "").startswith("https://"):
+            continue
+        paths = _dataset_paths(record, files)
+        if not paths:
+            continue
+        eligible.append((record, licence, paths, translations.get(record.get("dataset_id"), {})))
+    return eligible
+
+
+def _distribution_objects(paths: list[str], file_index: dict) -> list[dict]:
+    formats = {
+        ".csv": "text/csv", ".geojson": "application/geo+json",
+        ".json": "application/json", ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ".zip": "application/zip", ".txt": "text/plain", ".parquet": "application/vnd.apache.parquet",
+    }
+    distributions = []
+    for relative in paths:
+        extension = Path(relative).suffix.lower()
+        distributions.append({
+            "@type": "DataDownload",
+            "name": Path(relative).name,
+            "encodingFormat": formats.get(extension, "application/octet-stream"),
+            "contentUrl": "https://raw.githubusercontent.com/sadat113/awesome-afghanistan-datasets/main/" + relative
+        })
+    return distributions
+
+
+def _make_dataset_schema(record: dict, licence: dict, paths: list[str], page_url: str,
+                         locale: str, translated: dict | None = None) -> dict:
+    translated = translated or {}
+    is_fa = locale == "fa"
+    name = translated.get("title_fa") if is_fa else None
+    description = translated.get("description_fa") if is_fa else None
+    name = name or record.get("title") or record.get("dataset_id")
+    description = description or record.get("description") or (
+        "Afghanistan research dataset with source metadata and verified local distribution files."
+    )
+    keywords = [
+        "Afghanistan", "Afghanistan open data", str(record.get("category") or ""),
+        str(record.get("subcategory") or ""), str(record.get("section_name") or "")
+    ]
+    keywords = list(dict.fromkeys(item for item in keywords if item))
+    publisher = str(record.get("publisher") or "Source publisher")
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": name,
+        "description": description,
+        "url": page_url,
+        "license": licence["license_url"],
+        "creator": {"@type": "Organization", "name": publisher},
+        "publisher": {"@type": "Organization", "name": publisher},
+        "keywords": keywords,
+        "spatialCoverage": "Afghanistan",
+        "distribution": _distribution_objects(paths, _catalogue_context()[3]),
+        "isAccessibleForFree": True,
+        "inLanguage": "fa-AF" if is_fa else "en",
+        "version": "5.0.0"
+    }
+    if record.get("temporal_coverage_start"):
+        start = str(record["temporal_coverage_start"])
+        end = str(record.get("temporal_coverage_end") or start)
+        schema["temporalCoverage"] = start + "/" + end
+    return schema
+
+
+def build_breadcrumb_schema(page_url: str, page_name: str, crumbs: list[tuple[str, str]]) -> dict:
+    elements = []
+    for position, (url, name) in enumerate(crumbs, start=1):
+        elements.append({
+            "@type": "ListItem",
+            "position": position,
+            "name": name,
+            "item": url
+        })
+    elements.append({
+        "@type": "ListItem",
+        "position": len(elements) + 1,
+        "name": page_name,
+        "item": page_url
+    })
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": elements
+    }
+
+
+_FA_DATASET_OVERRIDES = {
+    "AFG05-KG-015": {
+        "title_fa": "استخراج‌های ویکی‌داده درباره افغانستان: افراد، نویسندگان و مکان‌ها",
+        "description_fa": "مجموعه‌ای از برش‌های داده‌ای استخراج‌شده از ویکی‌داده درباره افراد مرتبط با افغانستان، نویسندگان، شاعران و مکان‌های فرهنگی. این رکورد یک مجموعهٔ ثابت و نهایی نیست؛ روش و تاریخ هر استخراج باید جداگانه ثبت شود."
+    }
+}
+
+
+def _safe_external_url(value: str | None) -> str:
+    value = str(value or "").strip()
+    if value.startswith("https://") or value.startswith("http://"):
+        return html.escape(value, quote=True)
+    return ""
+
+
+def render_dataset_page(record: dict, licence: dict, paths: list[str], translated: dict,
+                        locale: str, canonical: str, alternate_fa: str | None = None,
+                        alternate_en: str | None = None) -> str:
+    is_fa = locale == "fa"
+    translated = {**translated, **_FA_DATASET_OVERRIDES.get(record.get("dataset_id"), {})}
+    name = (translated.get("title_fa") if is_fa else None) or record.get("title") or record["dataset_id"]
+    description = (translated.get("description_fa") if is_fa else None) or record.get("description") or name
+    title = (name + " | دیتاست افغانستان") if is_fa else (name + " | Afghanistan Dataset")
+    meta_description = re.sub(r"\s+", " ", str(description)).strip()
+    if len(meta_description) > 280:
+        meta_description = meta_description[:277].rsplit(" ", 1)[0] + "..."
+    lang_code = "fa-AF" if is_fa else "en"
+    locale_code = "fa_AF" if is_fa else "en_US"
+    home_url = BASE_URL if is_fa else BASE_URL + "en/"
+    catalogue_url = BASE_URL + ("catalogue/" if is_fa else "en/catalogue/")
+    cultural_url = BASE_URL + ("culture/" if is_fa else "en/culture/")
+    licence_name = licence.get("license_name") or record.get("license_id")
+    distributions = _distribution_objects(paths, _catalogue_context()[3])
+    dataset_schema = _make_dataset_schema(record, licence, paths, canonical, locale, translated)
+    breadcrumb = build_breadcrumb_schema(
+        canonical, name,
+        [(home_url, "خانه" if is_fa else "Home"),
+         (catalogue_url, "کاتالوگ دیتاست‌ها" if is_fa else "Dataset catalogue")]
+    )
+    alternates = []
+    if alternate_fa and alternate_en:
+        alternates = [
+            '<link rel="alternate" hreflang="fa-AF" href="' + html.escape(alternate_fa, quote=True) + '" />',
+            '<link rel="alternate" hreflang="fa" href="' + html.escape(alternate_fa, quote=True) + '" />',
+            '<link rel="alternate" hreflang="en" href="' + html.escape(alternate_en, quote=True) + '" />',
+            '<link rel="alternate" hreflang="x-default" href="' + html.escape(alternate_en, quote=True) + '" />'
+        ]
+    distribution_links = "".join(
+        '<li><a href="' + html.escape(item["contentUrl"], quote=True) + '">' +
+        html.escape(item["name"]) + " (" + html.escape(item["encodingFormat"]) + ")</a></li>"
+        for item in distributions
+    )
+    source_url = _safe_external_url(record.get("source_url"))
+    source_link = (
+        '<a href="' + source_url + '" rel="noopener noreferrer"> ' +
+        ("مشاهدهٔ ناشر اصلی" if is_fa else "Visit source publisher") + "</a>"
+    ) if source_url else ""
+    licence_url = _safe_external_url(licence.get("license_url"))
+    code_note = (
+        "مجوز MIT مخزن فقط به کد پروژه مربوط است؛ مجوز این داده طبق فرادادهٔ منبع جداگانه مشخص شده است."
+        if is_fa else
+        "The repository's MIT licence applies to project code only; this dataset uses the source-specific licence shown above."
+    )
+    direction_label = "rtl" if is_fa else "ltr"
+    back_label = "بازگشت به فرهنگ و میراث" if is_fa else "Back to culture and heritage"
+    schema_blocks = [dataset_schema, breadcrumb]
+    schema_html = "".join(
+        '<script type="application/ld+json">\n' +
+        json.dumps(item, ensure_ascii=False, indent=2) +
+        '\n</script>\n' for item in schema_blocks
+    )
+    return f"""<!doctype html>
+<html lang="{lang_code}" dir="{direction_label}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(meta_description, quote=True)}" />
+<meta name="author" content="Syed Hadi Mosavi" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="{html.escape(canonical, quote=True)}" />
+{chr(10).join(alternates)}
+<meta property="og:type" content="article" />
+<meta property="og:title" content="{html.escape(title, quote=True)}" />
+<meta property="og:description" content="{html.escape(meta_description, quote=True)}" />
+<meta property="og:url" content="{html.escape(canonical, quote=True)}" />
+<meta property="og:locale" content="{locale_code}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{html.escape(title, quote=True)}" />
+<meta name="twitter:description" content="{html.escape(meta_description, quote=True)}" />
+{schema_html}
+<style>
+:root{{color-scheme:dark;font-family:Inter,Vazirmatn,system-ui,sans-serif;background:#080b12;color:#e5e7eb}}
+*{{box-sizing:border-box}}body{{margin:0;line-height:1.75}}header,main,footer{{width:min(980px,calc(100% - 32px));margin:auto}}
+header{{padding:22px 0;border-bottom:1px solid #293242}}nav{{display:flex;gap:18px;flex-wrap:wrap}}a{{color:#6ee7b7;text-decoration:none}}a:hover{{text-decoration:underline}}
+main{{padding:42px 0}}article,section{{background:#111827;border:1px solid #293242;border-radius:16px;padding:22px;margin:18px 0}}
+h1{{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.3;color:#fff}}h2{{font-size:1.15rem;color:#f3d46b}}p,li{{color:#d1d5db}}footer{{padding:24px 0;color:#9ca3af;border-top:1px solid #293242}}
+code{{overflow-wrap:anywhere}}[dir=rtl]{{font-family:Vazirmatn,Inter,system-ui,sans-serif}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Primary">
+<a href="{html.escape(home_url, quote=True)}">{'خانه' if is_fa else 'Home'}</a>
+<a href="{html.escape(catalogue_url, quote=True)}">{'کاتالوگ دیتاست‌ها' if is_fa else 'Dataset catalogue'}</a>
+<a href="{html.escape(cultural_url, quote=True)}">{'فرهنگ و میراث' if is_fa else 'Culture & heritage'}</a>
+<a href="https://github.com/sadat113/awesome-afghanistan-datasets">GitHub</a>
+</nav></header>
+<main><article>
+<p>{'دیتاست افغانستان · نسخهٔ ۵٫۰٫۰' if is_fa else 'AFGHANISTAN DATASET · VERSION 5.0.0'}</p>
+<h1>{html.escape(name)}</h1>
+<p>{html.escape(meta_description)}</p>
+<p><strong>{'ناشر / فراهم‌کننده:' if is_fa else 'Publisher / provider:'}</strong> {html.escape(str(record.get("publisher") or "—"))}</p>
+<p><strong>{'شناسهٔ دیتاست:' if is_fa else 'Dataset ID:'}</strong> <code>{html.escape(str(record.get("dataset_id") or ""))}</code></p>
+<p><strong>{'مجوز داده:' if is_fa else 'Dataset licence:'}</strong>
+<a href="{licence_url}">{html.escape(str(licence_name))}</a></p>
+<p>{html.escape(code_note)}</p>
+</article>
+<section><h2>{'فایل‌های توزیع' if is_fa else 'Available distributions'}</h2>
+<p>{'فقط فایل‌هایی فهرست شده‌اند که در مخزن موجود و در کاتالوگ فایل‌ها ثبت شده‌اند.' if is_fa else 'Only files present in the repository and registered in the file catalogue are listed.'}</p>
+<ul>{distribution_links}</ul>
+</section>
+<section><h2>{'منبع و مستندات' if is_fa else 'Source and documentation'}</h2>
+<p>{source_link}</p>
+<p>{html.escape(str(record.get("limitations") or ""))}</p>
+</section>
+<p><a href="{html.escape(cultural_url, quote=True)}">{back_label}</a></p>
+</main>
+<footer>Awesome Afghanistan Datasets v5.0.0 · Syed Hadi Mosavi · {html.escape(str(licence_name))}</footer>
+</body></html>
+"""
+
+
+def build_dataset_pages() -> list[tuple[str, str]]:
+    eligible = _eligible_dataset_records()
+    for record, licence, paths, translated in eligible:
+        slug = _dataset_slug(str(record.get("dataset_id") or "dataset"))
+        en_url = BASE_URL + "en/datasets/" + slug + "/"
+        en_path = DOCS / "en" / "datasets" / slug / "index.html"
+        en_path.parent.mkdir(parents=True, exist_ok=True)
+        en_path.write_text(
+            render_dataset_page(record, licence, paths, translated, "en", en_url),
+            encoding="utf-8", newline="\n"
+        )
+        fa_title = translated.get("title_fa") or _FA_DATASET_OVERRIDES.get(record.get("dataset_id"), {}).get("title_fa")
+        if fa_title:
+            fa_url = BASE_URL + "datasets/" + slug + "/"
+            fa_path = DOCS / "datasets" / slug / "index.html"
+            fa_path.parent.mkdir(parents=True, exist_ok=True)
+            fa_path.write_text(
+                render_dataset_page(record, licence, paths, translated, "fa", fa_url, fa_url, en_url),
+                encoding="utf-8", newline="\n"
+            )
+    print(f"Built {len(eligible)} individual Dataset pages with verified licence and distribution metadata.")
+    return []
+
+
+def build_data_catalog_schema() -> dict:
+    records = _eligible_dataset_records()
+    by_id = {record.get("dataset_id"): (record, licence, paths, translated)
+             for record, licence, paths, translated in records}
+    featured_ids = [
+        "AFG05-KG-015", "AFG05-SPT-001", "AFG-05-BROWN-IMPACT-DB",
+        "AFG-01-GEOBOUNDARIES-ADM1", "AFG-01-GEOBOUNDARIES-ADM2"
+    ]
+    featured = []
+    for dataset_id in featured_ids:
+        if dataset_id not in by_id:
+            continue
+        record, licence, paths, translated = by_id[dataset_id]
+        slug = _dataset_slug(dataset_id)
+        use_fa = bool(translated.get("title_fa") or _FA_DATASET_OVERRIDES.get(dataset_id, {}).get("title_fa"))
+        page_url = BASE_URL + ("" if use_fa else "en/") + "datasets/" + slug + "/"
+        featured.append({
+            "@type": "Dataset",
+            "name": (translated.get("title_fa") or _FA_DATASET_OVERRIDES.get(dataset_id, {}).get("title_fa"))
+                    if use_fa else record.get("title"),
+            "description": (translated.get("description_fa") or _FA_DATASET_OVERRIDES.get(dataset_id, {}).get("description_fa"))
+                           if use_fa else record.get("description"),
+            "url": page_url,
+            "license": licence.get("license_url"),
+            "creator": {"@type": "Organization", "name": record.get("publisher") or "Source publisher"},
+            "distribution": _distribution_objects(paths, _catalogue_context()[3])
+        })
+    return {
+        "@context": "https://schema.org",
+        "@type": "DataCatalog",
+        "name": "Awesome Afghanistan Datasets",
+        "url": BASE_URL,
+        "description": "Version 5.0.0 open research data catalogue for Afghanistan with 191 documented dataset records. The MIT licence covers project code and API schema only; each underlying dataset retains its own source-specific licence.",
+        "version": "5.0.0",
+        "creator": {"@type": "Person", "name": "Syed Hadi Mosavi", "url": "https://github.com/sadat113"},
+        "dataset": featured
+    }
+
+
+def build_culture_dataset_schema(locale: str) -> dict:
+    lookup = {record.get("dataset_id"): (record, licence, paths, translated)
+              for record, licence, paths, translated in _eligible_dataset_records()}
+    selected = lookup.get("AFG05-KG-015")
+    if not selected:
+        raise RuntimeError("The cultural Wikidata extract is missing an approved licence or local distribution.")
+    record, licence, paths, translated = selected
+    translated = {**translated, **_FA_DATASET_OVERRIDES.get(record.get("dataset_id"), {})}
+    page_url = BASE_URL + ("culture/" if locale == "fa" else "en/culture/")
+    return _make_dataset_schema(record, licence, paths, page_url, locale, translated)
+
+
+def _safe_link(url: str, label: str) -> str:
+    safe = _safe_external_url(url)
+    return ('<a href="' + safe + '" rel="noopener noreferrer">' + html.escape(label) + "</a>") if safe else ""
+
+
+def _render_figure_card(item: dict, locale: str) -> str:
+    fa = locale == "fa"
+    name = (item.get("name_fa") if fa else item.get("name_en")) or item.get("name_en") or item.get("name_fa") or ""
+    role = item.get("role_fa") if fa else item.get("role_en")
+    summary = item.get("summary_fa") if fa else item.get("summary_en")
+    place = item.get("place_fa") if fa else item.get("place_en")
+    link = _safe_link(item.get("source_url") or item.get("wikidata_uri") or "", "منبع" if fa else "Source")
+    return (
+        '<li><strong>' + html.escape(str(name)) + "</strong>" +
+        ((" · " + html.escape(str(item.get("years") or ""))) if item.get("years") else "") +
+        (("<p>" + html.escape(str(role)) + "</p>") if role else "") +
+        (("<p>" + html.escape(str(place)) + "</p>") if place else "") +
+        (("<p>" + html.escape(str(summary)) + "</p>") if summary else "") +
+        ((" " + link) if link else "") + "</li>"
+    )
+
+
+def build_culture_static_markup(locale: str) -> str:
+    data = _read_json(DOCS / "data" / "culture_data.json")
+    lexicon = _read_json(DOCS / "data" / "dari_iranian_persian_lexicon.json")
+    bios_index = _read_json(DOCS / "api" / "v1" / "afghan_bios_index.json")
+    fa = locale == "fa"
+    label = lambda en, fa_text: fa_text if fa else en
+    heritage = data.get("heritage") or []
+    timeline = data.get("timeline") or []
+    figures = data.get("figures") or []
+    notables = data.get("notables") or []
+    nlp = data.get("nlp") or []
+    lex_entries = lexicon.get("entries") or []
+
+    people = "".join(_render_figure_card(item, locale) for item in figures)
+    notable_items = "".join(
+        "<li><strong>" + html.escape(str((x.get("name_fa") if fa else x.get("name")) or "")) +
+        "</strong> · " + html.escape(str(x.get("occupation_or_sport") or x.get("role_category") or "")) +
+        ((" · " + html.escape(str(x.get("birthplace") or ""))) if x.get("birthplace") else "") + "</li>"
+        for x in notables[:16]
+    )
+    heritage_items = "".join(
+        "<li><strong>" + html.escape(str((x.get("name_fa") if fa else x.get("name")) or "")) +
+        "</strong> · " + html.escape(str(x.get("unesco_status") or "")) +
+        ((" · " + html.escape(str(x.get("province_en") or ""))) if x.get("province_en") else "") +
+        (("<p>" + html.escape(str((x.get("description_fa") if fa else x.get("description_en")) or "")) + "</p>")
+         if (x.get("description_fa") if fa else x.get("description_en")) else "") + "</li>"
+        for x in heritage
+    )
+    timeline_items = "".join(
+        "<li><strong>" + html.escape(str((x.get("era_name_fa") if fa else x.get("era_name_en")) or "")) +
+        "</strong> · " + html.escape(str(x.get("year_start"))) + "–" +
+        html.escape(str(x.get("year_end"))) +
+        ((" · " + html.escape(str(x.get("capital_or_center") or ""))) if x.get("capital_or_center") else "") +
+        "<p>" + html.escape(str((x.get("significance_fa") if fa else x.get("significance_en")) or "")) + "</p>" +
+        ((" " + _safe_link(x.get("reference_url"), label("Historical reference", "منبع تاریخی"))) if x.get("reference_url") else "") +
+        "</li>"
+        for x in timeline
+    )
+
+    brown_path = ROOT / "data" / "processed" / "culture" / "brown_impact_afghanistan_publications.csv"
+    if not brown_path.is_file():
+        raise FileNotFoundError("The verified 1,715-row Brown University CSV is missing.")
+    with brown_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        brown_rows = list(csv.DictReader(handle))
+    brown_count = len(brown_rows)
+    brown_preview = "".join(
+        "<tr><td>" + html.escape(str(row.get("title") or "")) +
+        "</td><td>" + html.escape(str(row.get("author") or "")) +
+        "</td><td>" + html.escape(str(row.get("date_of_pub") or "")) +
+        "</td></tr>"
+        for row in brown_rows[:12]
+    )
+    brown_download = "https://raw.githubusercontent.com/sadat113/awesome-afghanistan-datasets/main/data/processed/culture/brown_impact_afghanistan_publications.csv"
+    brown_html = (
+        "<section><h3>" + label("Brown University — Impact Afghanistan", "دانشگاه براون — پروژه Impact Afghanistan") +
+        " (" + f"{brown_count:,}" + ")</h3><p>" +
+        label("The repository contains the complete catalogue CSV. The table below is a short HTML preview; it is not the full 1,715-row table.",
+              "فایل CSV کامل در مخزن موجود است. جدول زیر پیش‌نمایش کوتاه HTML است و جایگزین همهٔ " + f"{brown_count:,}" + " رکورد نیست.") +
+        "</p><p><a href=\"" + brown_download + "\">" + label("Download the verified CSV", "دریافت فایل CSV ثبت‌شده") +
+        "</a> · " + _safe_link("https://impactafghanistan.brown.edu/database", label("Brown University source", "منبع دانشگاه براون")) +
+        "</p><table><thead><tr><th>" + label("Title", "عنوان") + "</th><th>" +
+        label("Author", "نویسنده") + "</th><th>" + label("Date", "تاریخ") +
+        "</th></tr></thead><tbody>" + brown_preview + "</tbody></table></section>"
+    )
+
+    bios_count = int(bios_index.get("count") or 0)
+    bios_url = _safe_external_url(bios_index.get("official_url"))
+    bios_html = (
+        "<section><h3>" + label("Afghan Biographies — reference only", "افغان بایوگرافیز — فقط ارجاع به منبع اصلی") +
+        "</h3><p>" +
+        label("No biographical rows are redistributed by this repository. The current public index contains " +
+              str(bios_count) + " local records; consult the publisher directly.",
+              "هیچ رکورد زندگی‌نامه‌ای از این منبع در مخزن بازنشر نمی‌شود. نمایهٔ عمومی فعلی " +
+              str(bios_count) + " رکورد محلی دارد؛ برای مشاهدهٔ معلومات به ناشر اصلی مراجعه کنید.") +
+        "</p><p><a href=\"" + bios_url + "\" rel=\"noopener noreferrer\">" +
+        label("Visit the official Afghan Biographies directory", "ورود به فهرست رسمی Afghan Biographies") +
+        "</a></p></section>"
+    )
+
+    nlp_items = "".join(
+        "<li><strong>" + html.escape(str(x.get("title_or_lemma") or "")) +
+        "</strong> · " + html.escape(str(x.get("language") or "")) +
+        "<p>" + html.escape(str(x.get("dialect_provenance") or "")) + "</p>" +
+        ((" " + _safe_link(x.get("source_url"), label("Source", "منبع"))) if x.get("source_url") else "") +
+        "</li>"
+        for x in nlp[:12]
+    )
+    lexicon_items = "".join(
+        "<li><strong>" + html.escape(str(x.get("dari_term") or "")) +
+        "</strong> — " + html.escape(str(x.get("iranian_persian_equivalent") or "")) +
+        "<p>" + html.escape(str(x.get("meaning_fa") or x.get("meaning_en") or "")) + "</p></li>"
+        for x in lex_entries[:12]
+    )
+    rights_note = lexicon.get("rights_note_fa" if fa else "rights_note_en", "")
+    lexicon_csv = "https://raw.githubusercontent.com/sadat113/awesome-afghanistan-datasets/main/data/processed/languages/dari_iranian_persian_lexicon.csv"
+    asjp_items = lexicon.get("candidate_inventories") or []
+    asjp_count = int(asjp_items[0].get("record_count") or 0) if asjp_items else 0
+    return f"""
+<div data-ssr-culture="true">
+<section><h3>{label("People, poets and scholars", "چهره‌ها، شاعران و دانشمندان")}</h3>
+<p>{label(str(len(figures)) + " curated bilingual biographical profiles are available in the culture feed; the broader notables register contains " + str(len(notables)) + " records. These are separate collections and are not added together.",
+          "در خوراک فرهنگی " + str(len(figures)) + " نمایهٔ دوزبانهٔ گزیده وجود دارد؛ فهرست گسترده‌تر چهره‌ها " + str(len(notables)) + " رکورد دارد. این دو مجموعه جدا هستند و شمارشان با هم جمع زده نمی‌شود.")}</p>
+<ul>{people}</ul>
+<h4>{label("Additional notable people (sample)", "نمونه‌ای از دیگر چهره‌های ثبت‌شده")}</h4>
+<ul>{notable_items}</ul></section>
+<section><h3>{label("UNESCO and Afghanistan's cultural heritage", "یونسکو و میراث فرهنگی افغانستان")}</h3>
+<p>{label(str(len(heritage)) + " heritage records are included. UNESCO World Heritage, Tentative List entries and national monuments are labelled separately.",
+          str(len(heritage)) + " رکورد میراث فرهنگی درج شده است. آثار ثبت‌شده در میراث جهانی یونسکو، فهرست موقت و آثار ملی از هم تفکیک شده‌اند.")}</p>
+<ul>{heritage_items}</ul></section>
+<section><h3>{label("Five-thousand-year historical timeline", "گاه‌شمار تاریخی پنج‌هزارساله")}</h3>
+<p>{label("The timeline contains " + str(len(timeline)) + " dated or period-based entries. BCE years are negative in the source data.",
+          "این گاه‌شمار " + str(len(timeline)) + " دوره یا رویداد تاریخی دارد. سال‌های پیش از میلاد در دادهٔ اصلی با عدد منفی ثبت شده‌اند.")}</p>
+<ol>{timeline_items}</ol></section>
+{brown_html}
+{bios_html}
+<section><h3>{label("Dari, Pashto and Persian NLP resources", "منابع پردازش زبان طبیعی دری، پشتو و فارسی")}</h3>
+<p>{label(str(len(nlp)) + " NLP records are included in the currently published culture feed. The separate Dari–Iranian Persian lexicon contains " + str(len(lex_entries)) + " main entries; " + str(asjp_count) + " ASJP candidates are maintained separately and are not counted among those entries.",
+          "در خوراک فرهنگی منتشرشده " + str(len(nlp)) + " رکورد NLP وجود دارد. واژه‌نامهٔ جداگانهٔ دری–فارسی ایران " + str(len(lex_entries)) + " مدخل اصلی دارد؛ " + str(asjp_count) + " نامزد ASJP جدا نگهداری می‌شوند و جزو آن مدخل‌ها نیستند.")}</p>
+<h4>{label("NLP source sample and dialect provenance", "نمونهٔ منابع NLP و خاستگاه گویشی")}</h4><ul>{nlp_items}</ul>
+<h4>{label("Dari–Iranian Persian lexicon sample", "نمونهٔ واژه‌نامهٔ دری–فارسی ایران")}</h4><ul>{lexicon_items}</ul>
+<p><a href="{BASE_URL}dari-lexicon.html">{label("Open the lexicon explorer", "گشودن واژه‌نامه")}</a> ·
+<a href="{lexicon_csv}">{label("Download the CSV", "دریافت CSV")}</a></p>
+<p>{html.escape(str(rights_note))}</p></section>
+</div>
+"""
+
+
+def localize_culture_controls(document: str, is_fa: bool) -> str:
+    replacements = {
+        "Civilization · Heritage · Literature · NLP":
+            "تمدن · میراث · ادبیات · زبان" if is_fa else "Civilization · Heritage · Literature · NLP",
+        "Afghanistan Cultural Heritage, 5,000-Year History &amp; Languages":
+            "فرهنگ و میراث افغانستان؛ تاریخ پنج‌هزارساله و زبان‌ها" if is_fa else "Afghanistan Cultural Heritage, 5,000-Year History &amp; Languages",
+        "People &amp; Biographies":
+            "چهره‌ها و زندگی‌نامه‌ها" if is_fa else "People &amp; Biographies",
+        "UNESCO &amp; Heritage":
+            "یونسکو و میراث فرهنگی" if is_fa else "UNESCO &amp; Heritage",
+        "5,000-Year Timeline":
+            "گاه‌شمار پنج‌هزارساله" if is_fa else "5,000-Year Timeline",
+        "Brown Univ. (1,715)":
+            "پژوهش‌های دانشگاه براون (۱٬۷۱۵)" if is_fa else "Brown University Publications (1,715)",
+        "Afghan Bios (200)":
+            "افغان بایوگرافیز (ارجاع به منبع اصلی)" if is_fa else "Afghan Biographies (Reference only)",
+        "Dari/Pashto NLP":
+            "پردازش زبان دری و پشتو" if is_fa else "Dari/Pashto NLP",
+        "Search people, landmarks, eras, papers...":
+            "جست‌وجوی افراد، مکان‌های تاریخی، دوره‌ها و پژوهش‌ها..." if is_fa else "Search people, landmarks, eras, papers..."
+    }
+    for old, new in replacements.items():
+        document = document.replace(old, new)
+    return document
+
+
+def inject_footer_navigation(document: str, locale: str) -> str:
+    en = locale == "en"
+    hrefs = {
+        "home": "en/" if en else "./",
+        "culture": "en/culture/" if en else "culture/",
+        "catalogue": "en/catalogue/" if en else "catalogue/",
+        "lexicon": "dari-lexicon.html"
+    }
+    labels = (
+        ("Home", "Culture, history & heritage", "Dataset catalogue", "Dari lexicon")
+        if en else
+        ("خانه", "فرهنگ، تاریخ و میراث", "کاتالوگ دیتاست‌ها", "واژه‌نامهٔ دری")
+    )
+    links = " · ".join(
+        '<a href="' + hrefs[key] + '">' + html.escape(label) + "</a>"
+        for key, label in zip(("home", "culture", "catalogue", "lexicon"), labels)
+    )
+    nav = '<nav aria-label="Related pages" class="w-full text-center pt-2">' + links + "</nav>"
+    if "</footer>" not in document:
+        raise RuntimeError("Shared footer is missing from generated page.")
+    return document.replace("</footer>", nav + "\n</footer>", 1)
+
+
 def build_multilingual_sitemap() -> None:
-    sitemap_path = DOCS / "sitemap.xml"
-    if not sitemap_path.is_file():
-        raise FileNotFoundError("docs/sitemap.xml is required to add multilingual alternates.")
     sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     xhtml_ns = "http://www.w3.org/1999/xhtml"
     ET.register_namespace("", sitemap_ns)
     ET.register_namespace("xhtml", xhtml_ns)
-    tree = ET.parse(sitemap_path)
-    root = tree.getroot()
-    if root.tag != "{" + sitemap_ns + "}urlset":
-        raise RuntimeError("The sitemap root element is not a sitemap urlset.")
-
-    def get_loc(entry: ET.Element) -> str:
-        loc = entry.find("{" + sitemap_ns + "}loc")
-        return (loc.text or "").strip() if loc is not None else ""
-
-    by_url = {get_loc(entry): entry for entry in root.findall("{" + sitemap_ns + "}url")}
+    root = ET.Element("{" + sitemap_ns + "}urlset")
     today = dt.date.today().isoformat()
+    canonical_by_url = {}
+    for page in sorted(DOCS.rglob("*.html")):
+        try:
+            source = page.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        match = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', source, re.I)
+        if not match:
+            continue
+        canonical = html.unescape(match.group(1).strip())
+        if not canonical.startswith(BASE_URL):
+            continue
+        canonical_by_url[canonical] = page
+
+    pairs = {}
     for key, (folder, _section, _nav, _title, _description) in PAGES.items():
         relative = folder + "/" if folder else ""
         fa_url = BASE_URL + relative
         en_url = BASE_URL + "en/" + relative
-        fa_entry = by_url.get(fa_url)
-        if fa_entry is None:
-            fa_entry = ET.SubElement(root, "{" + sitemap_ns + "}url")
-            ET.SubElement(fa_entry, "{" + sitemap_ns + "}loc").text = fa_url
-            by_url[fa_url] = fa_entry
-        en_entry = by_url.get(en_url)
-        if en_entry is None:
-            en_entry = copy.deepcopy(fa_entry)
-            for child in list(en_entry):
-                if child.tag == "{" + sitemap_ns + "}loc" or child.tag == "{" + xhtml_ns + "}link":
-                    en_entry.remove(child)
-            loc = ET.Element("{" + sitemap_ns + "}loc")
-            loc.text = en_url
-            en_entry.insert(0, loc)
-            root.append(en_entry)
-            by_url[en_url] = en_entry
+        if fa_url in canonical_by_url and en_url in canonical_by_url:
+            pairs[fa_url] = {"fa-AF": fa_url, "fa": fa_url, "en": en_url, "x-default": fa_url}
+            pairs[en_url] = pairs[fa_url]
+    fa_datasets = DOCS / "datasets"
+    en_datasets = DOCS / "en" / "datasets"
+    if fa_datasets.is_dir() and en_datasets.is_dir():
+        for fa_page in fa_datasets.glob("*/index.html"):
+            slug = fa_page.parent.name
+            en_page = en_datasets / slug / "index.html"
+            if not en_page.is_file():
+                continue
+            fa_url = BASE_URL + "datasets/" + slug + "/"
+            en_url = BASE_URL + "en/datasets/" + slug + "/"
+            if fa_url in canonical_by_url and en_url in canonical_by_url:
+                pairs[fa_url] = {"fa-AF": fa_url, "fa": fa_url, "en": en_url, "x-default": en_url}
+                pairs[en_url] = pairs[fa_url]
 
-        for entry in (fa_entry, en_entry):
-            for child in list(entry):
-                if child.tag == "{" + xhtml_ns + "}link":
-                    entry.remove(child)
-            lastmod = entry.find("{" + sitemap_ns + "}lastmod")
-            if lastmod is None:
-                lastmod = ET.SubElement(entry, "{" + sitemap_ns + "}lastmod")
-            lastmod.text = today
-            for language, href in (("fa-AF", fa_url), ("fa", fa_url), ("en", en_url), ("x-default", fa_url)):
-                ET.SubElement(entry, "{" + xhtml_ns + "}link", {
+    for canonical, page in sorted(canonical_by_url.items()):
+        node = ET.SubElement(root, "{" + sitemap_ns + "}url")
+        ET.SubElement(node, "{" + sitemap_ns + "}loc").text = canonical
+        ET.SubElement(node, "{" + sitemap_ns + "}lastmod").text = today
+        alternatives = pairs.get(canonical)
+        if alternatives:
+            for language, href in alternatives.items():
+                ET.SubElement(node, "{" + xhtml_ns + "}link", {
                     "rel": "alternate", "hreflang": language, "href": href
                 })
-
-    ET.indent(tree, space="  ")
-    tree.write(sitemap_path, encoding="utf-8", xml_declaration=True)
+    sitemap_path = DOCS / "sitemap.xml"
+    ET.indent(root, space="  ")
+    ET.ElementTree(root).write(sitemap_path, encoding="utf-8", xml_declaration=True)
+    (DOCS / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: " + BASE_URL + "sitemap.xml\n",
+        encoding="utf-8", newline="\n"
+    )
+    print(f"Generated sitemap.xml with {len(canonical_by_url)} canonical HTML URLs and the production robots.txt.")
 
 
 def main() -> None:
@@ -530,6 +1112,17 @@ def main() -> None:
             document = prefix + "\n" + body + "\n" + suffix
             document = convert_navigation(document, key, locale)
             document = set_metadata(document, key, locale)
+            document = inject_footer_navigation(document, locale)
+            if key == "culture":
+                static_culture = build_culture_static_markup(locale)
+                container = '<div id="culture-rich-view" class="space-y-4"></div>'
+                if container not in document:
+                    raise RuntimeError("Culture page is missing its pre-render target.")
+                document = document.replace(
+                    container,
+                    '<div id="culture-rich-view" class="space-y-4">' + static_culture + '</div>',
+                    1
+                )
             if locale == "fa":
                 target = DOCS / folder / "index.html" if folder else DOCS / "index.html"
             else:
@@ -538,8 +1131,9 @@ def main() -> None:
             target.write_text(document, encoding="utf-8", newline="\n")
             print(f"Built {target.relative_to(ROOT)} ({target.stat().st_size:,} bytes)")
 
+    build_dataset_pages()
     build_multilingual_sitemap()
-    print("Built 8 Persian/Dari pages and 8 English pages, with reciprocal hreflang metadata and sitemap alternates.")
+    print("Built bilingual dashboard pages, culture HTML pre-rendering, Dataset detail pages, JSON-LD and sitemap.")
 
 
 if __name__ == "__main__":
