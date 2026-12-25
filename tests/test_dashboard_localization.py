@@ -55,6 +55,17 @@ class DashboardLocalizationTests(unittest.TestCase):
         self.assertTrue(any(x["id"] == "ibnsina" for x in figures))
         self.assertTrue(any(x["category"] == "athletes" and x.get("sport_en") == "Taekwondo" for x in figures))
         self.assertTrue(all(x.get("source_url", "").startswith("https://") for x in figures))
+        self.assertEqual(len({x["id"] for x in figures}), len(figures))
+        self.assertEqual({x["category"] for x in figures}, {"poets", "scholars", "athletes", "artists", "historians"})
+        image_records = [x for x in figures if x.get("image_url")]
+        self.assertGreaterEqual(len(image_records), 4)
+        self.assertTrue(all(
+            x.get("image_source_url", "").startswith("https://")
+            and x.get("image_credit")
+            and x.get("image_license")
+            and x.get("image_license_url", "").startswith("https://")
+            for x in image_records
+        ))
         html = (ROOT / "templates/dashboard-shell.html").read_text(encoding="utf-8")
         self.assertLess(html.index('data-sub="notables"'), html.index('data-sub="heritage"'))
         script = (ROOT / "docs/assets/homepage.js").read_text(encoding="utf-8")

@@ -77,7 +77,26 @@ async function main() {
     await waitForResource(page, 'culture_data.json');
     resources = await resourceNames(page);
     assertNotRequested(resources, ['dashboard_data.json','macro_data.json','climate_data.json','map_data.json','catalogue_data.json','leaflet.js','sql-wasm.js'], 'culture');
-    await page.waitForFunction(() => document.querySelector('#culture-rich-view')?.children.length > 0, null, { timeout });
+    await page.waitForFunction(() =>
+      document.querySelectorAll('#culture-rich-view .figure-card').length === 10 &&
+      document.querySelector('#culture-rich-view [data-figure-category="poets"]')?.getAttribute('aria-selected') === 'true',
+      null, { timeout });
+    assert.equal(await page.locator('#culture-rich-view [data-figure-category]').count(), 5,
+      'Culture must expose five separate people categories.');
+    const categoryChecks = [
+      ['scholars', 3],
+      ['athletes', 14],
+      ['artists', 3],
+      ['historians', 4],
+      ['poets', 10]
+    ];
+    for (const [category, expectedCount] of categoryChecks) {
+      await page.locator('#culture-rich-view [data-figure-category="' + category + '"]').click();
+      await page.waitForFunction(({ category, expectedCount }) =>
+        document.querySelector('#culture-rich-view [data-figure-category="' + category + '"]')?.getAttribute('aria-selected') === 'true' &&
+        document.querySelectorAll('#culture-rich-view .figure-card').length === expectedCount,
+        { category, expectedCount }, { timeout });
+    }
 
     await page.locator('#sidebar-nav a[href="catalogue/"]').click();
     await page.waitForURL('**/catalogue/');
@@ -155,6 +174,7 @@ async function main() {
         'economy page loads macro data only',
         'climate page loads climate data only',
         'culture page loads culture data only',
+        'culture biography gallery separates five categories and renders the expected selected profiles',
         'catalogue page loads catalogue data only',
         'geography page renders all 34 province polygons in offline-first vector mode',
         'Leaflet-blocked fallback renders all 34 provinces and keeps province selection interactive',

@@ -41,7 +41,8 @@
       "image_credit": "Abdulwali Es-haqzai",
       "image_license": "CC BY-SA 4.0",
       "image_note_fa": "بازنمایی هنری معاصر است؛ پرترهٔ مستند از دوران زندگی مولانا نیست.",
-      "image_note_en": "A contemporary artistic representation, not a historically verified likeness."
+      "image_note_en": "A contemporary artistic representation, not a historically verified likeness.",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "id": "sanai",
@@ -83,7 +84,8 @@
       "image_credit": "Michel Bakni",
       "image_license": "CC BY-SA 4.0",
       "image_note_fa": "تصویر خیالی/هنری برگرفته از تمبر؛ شباهت تاریخی آن تأیید نشده است.",
-      "image_note_en": "An imaginary artistic portrait based on a stamp; not a verified historical likeness."
+      "image_note_en": "An imaginary artistic portrait based on a stamp; not a verified historical likeness.",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "id": "rabia_balkhi",
@@ -215,7 +217,8 @@
       "image_credit": "Muntadher Saleh",
       "image_license": "CC BY 4.0",
       "image_note_fa": "بازنمایی هنری معاصر است و چهرهٔ مستند تاریخی به‌شمار نمی‌رود.",
-      "image_note_en": "A modern artistic depiction, not a verified historical likeness."
+      "image_note_en": "A modern artistic depiction, not a verified historical likeness.",
+      "image_license_url": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "ibnsina",
@@ -239,7 +242,8 @@
       "image_credit": "Unknown; portrait reproduced from Tajik banknote",
       "image_license": "CC0 / Public Domain",
       "image_note_fa": "تصویر روی اسکناس تاجیکستان است؛ شباهت تاریخی چهره تأیید نشده است.",
-      "image_note_en": "Portrait reproduced from a Tajik banknote; not a verified historical likeness."
+      "image_note_en": "Portrait reproduced from a Tajik banknote; not a verified historical likeness.",
+      "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "abdul_ahad_mohmand",
@@ -335,7 +339,8 @@
       "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rashid_Khan.jpg",
       "image_source_url": "https://commons.wikimedia.org/wiki/File:Rashid_Khan.jpg",
       "image_credit": "Afghanistan Cricket Board",
-      "image_license": "CC BY 3.0"
+      "image_license": "CC BY 3.0",
+      "image_license_url": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
       "id": "mohammad_nabi",
@@ -479,7 +484,8 @@
       "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Zohib_islam_amiri.jpg",
       "image_source_url": "https://commons.wikimedia.org/wiki/File:Zohib_islam_amiri.jpg",
       "image_credit": "Guitarist0407",
-      "image_license": "CC BY-SA 3.0"
+      "image_license": "CC BY-SA 3.0",
+      "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "id": "ghulam_dastagir",

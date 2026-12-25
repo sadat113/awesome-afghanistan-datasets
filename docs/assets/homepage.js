@@ -1023,9 +1023,17 @@
           ? '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" />'
           : '<div class="figure-image-placeholder" aria-hidden="true"><span>' + escapeHtml(initials) + '</span><small>' + text('Portrait not available','تصویر آزاد در دسترس نیست') + '</small></div>';
         const imageNote = f.image_note_fa || f.image_note_en || '';
-        const imgCaption = imageNote
+        const licenseUrl = safeHref(f.image_license_url);
+        const imageAttribution = f.image_license
+          ? '<div class="figure-image-note">' + text('Image credit','اعتبار تصویر') + ': ' +
+            escapeHtml(f.image_credit || text('Not specified','ثبت نشده')) + ' · ' +
+            (licenseUrl ? '<a href="' + escapeHtml(licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(f.image_license) + '</a>' : escapeHtml(f.image_license)) +
+            '</div>'
+          : '';
+        const imageContext = imageNote
           ? '<div class="figure-image-note">' + escapeHtml(fa ? (f.image_note_fa || f.image_note_en) : (f.image_note_en || f.image_note_fa)) + '</div>'
-          : (f.image_license ? '<div class="figure-image-note">' + text('Image license','مجوز تصویر') + ': ' + escapeHtml(f.image_license) + ' · ' + escapeHtml(f.image_credit || '') + '</div>' : '');
+          : '';
+        const imgCaption = imageAttribution + imageContext;
         const sourceCaption = source
           ? '<a class="figure-source-link" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' +
             escapeHtml(fa ? (f.source_label_fa || 'منبع و زندگی‌نامه') : (f.source_label_en || 'Biography & source')) + ' ↗</a>'
