@@ -208,15 +208,50 @@ def main() -> None:
     parser.feed(source)
     parser.close()
 
-    if len(parser.jsonld_scripts) != 1:
-        raise AssertionError(
-            "Homepage must contain exactly one application/ld+json Dataset block; "
-            f"found {len(parser.jsonld_scripts)}."
+    jsonld_documents: list[dict] = []
+    for index, raw_jsonld in enumerate(parser.jsonld_scripts, start=1):
+        try:
+            parsed_jsonld = json.loads(raw_jsonld)
+        except json.JSONDecodeError as error:
+            raise AssertionError(
+                f"Homepage JSON-LD block #{index} is invalid JSON: {error}"
+            ) from error
+        if not isinstance(parsed_jsonld, dict):
+            raise AssertionError(f"Homepage JSON-LD block #{index} must be a JSON object.")
+        jsonld_documents.append(parsed_jsonld)
+
+    def has_schema_type(document: dict, expected: str) -> bool:
+        schema_type = document.get("@type")
+        return schema_type == expected or (
+            isinstance(schema_type, list) and expected in schema_type
         )
-    try:
-        dataset_jsonld = json.loads(parser.jsonld_scripts[0])
-    except json.JSONDecodeError as error:
-        raise AssertionError(f"Homepage Dataset JSON-LD is invalid JSON: {error}") from error
+
+    dataset_blocks = [
+        document for document in jsonld_documents
+        if has_schema_type(document, "Dataset")
+    ]
+    if len(dataset_blocks) != 1:
+        raise AssertionError(
+            "Homepage must contain exactly one schema.org Dataset JSON-LD block; "
+            f"found {len(dataset_blocks)}."
+        )
+    dataset_jsonld = dataset_blocks[0]
+
+    website_blocks = [
+        document for document in jsonld_documents
+        if has_schema_type(document, "WebSite")
+    ]
+    if len(website_blocks) != 1:
+        raise AssertionError(
+            "Homepage must contain exactly one schema.org WebSite JSON-LD block; "
+            f"found {len(website_blocks)}."
+        )
+    website_jsonld = website_blocks[0]
+    expected_website_id = "https://sadat113.github.io/awesome-afghanistan-datasets/#website"
+    if website_jsonld.get("@id") != expected_website_id:
+        raise AssertionError("Homepage WebSite JSON-LD has an incorrect @id.")
+    if website_jsonld.get("url") != "https://sadat113.github.io/awesome-afghanistan-datasets/":
+        raise AssertionError("Homepage WebSite JSON-LD has an incorrect canonical URL.")
 
     dataset_type = dataset_jsonld.get("@type")
     if dataset_type != "Dataset" and not (
