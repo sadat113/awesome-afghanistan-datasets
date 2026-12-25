@@ -455,10 +455,10 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
             ]
         )
         for extra_schema in (culture_dataset_schema, culture_breadcrumb):
-            extra_script = '<script type="application/ld+json">\\n' + json.dumps(
+            extra_script = '<script type="application/ld+json">\n' + json.dumps(
                 extra_schema, ensure_ascii=False, indent=2
-            ) + '\\n</script>'
-            document = document.replace("</head>", extra_script + "\\n</head>", 1)
+            ) + '\n</script>'
+            document = document.replace("</head>", extra_script + "\n</head>", 1)
 
     if '<base href="' not in document:
         viewport = re.search(r'<meta name="viewport"[^>]*>', document)
@@ -753,15 +753,15 @@ def build_dataset_pages() -> list[tuple[str, str]]:
     for record, licence, paths, translated in eligible:
         slug = _dataset_slug(str(record.get("dataset_id") or "dataset"))
         en_url = BASE_URL + "en/datasets/" + slug + "/"
+        fa_title = translated.get("title_fa") or _FA_DATASET_OVERRIDES.get(record.get("dataset_id"), {}).get("title_fa")
+        fa_url = BASE_URL + "datasets/" + slug + "/" if fa_title else None
         en_path = DOCS / "en" / "datasets" / slug / "index.html"
         en_path.parent.mkdir(parents=True, exist_ok=True)
         en_path.write_text(
-            render_dataset_page(record, licence, paths, translated, "en", en_url),
+            render_dataset_page(record, licence, paths, translated, "en", en_url, fa_url, en_url),
             encoding="utf-8", newline="\n"
         )
-        fa_title = translated.get("title_fa") or _FA_DATASET_OVERRIDES.get(record.get("dataset_id"), {}).get("title_fa")
-        if fa_title:
-            fa_url = BASE_URL + "datasets/" + slug + "/"
+        if fa_url:
             fa_path = DOCS / "datasets" / slug / "index.html"
             fa_path.parent.mkdir(parents=True, exist_ok=True)
             fa_path.write_text(
