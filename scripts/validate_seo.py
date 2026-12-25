@@ -225,6 +225,7 @@ def main():
     for url in (BASE, BASE + "culture/", BASE + "en/culture/"):
         if url not in readme:
             raise AssertionError(f"README is missing an explicit link to {url}.")
+    homepage_source, _ = parse_page(homepage)
     for path in (homepage, DOCS / "culture" / "index.html", DOCS / "en" / "culture" / "index.html"):
         source, page = parse_page(path)
         if not any("culture/" in href for href in page.links):
@@ -236,10 +237,25 @@ def main():
         "github-traffic-status"
     ]
     for element_id in required_traffic_ids:
-        if f'id="{element_id}"' not in source:
+        if f'id="{element_id}"' not in homepage_source:
             raise AssertionError(f"Homepage is missing the GitHub traffic element {element_id}.")
-    if "graphs/traffic" not in source:
+    if "graphs/traffic" not in homepage_source:
         raise AssertionError("Homepage traffic panel must link to the official GitHub traffic graph.")
+    required_site_traffic_ids = [
+        "site-traffic-panel", "site-traffic-total", "site-traffic-month", "site-traffic-status"
+    ]
+    for element_id in required_site_traffic_ids:
+        if f'id="{element_id}"' not in homepage_source:
+            raise AssertionError(f"Homepage is missing the website traffic element {element_id}.")
+    site_analytics_file = DOCS / "data" / "site_analytics.json"
+    if not site_analytics_file.is_file():
+        raise AssertionError("The public website analytics configuration is missing.")
+    site_analytics = json.loads(site_analytics_file.read_text(encoding="utf-8"))
+    if site_analytics.get("provider") != "goatcounter":
+        raise AssertionError("Website analytics provider must be GoatCounter.")
+    site_code = site_analytics.get("site_code", "")
+    if site_code and not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", site_code):
+        raise AssertionError("The public GoatCounter site code has an invalid format.")
     traffic_file = DOCS / "data" / "github_traffic.json"
     if not traffic_file.is_file():
         raise AssertionError("The public GitHub traffic snapshot JSON is missing.")
