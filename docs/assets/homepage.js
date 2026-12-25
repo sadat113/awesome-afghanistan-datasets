@@ -37,10 +37,20 @@
       }
     };
 
-    let lang = (() => {
-      try { return localStorage.getItem('afg-language') === 'en' ? 'en' : 'fa'; }
-      catch (_) { return 'fa'; }
-    })();
+    const DASHBOARD_EN_PATH = window.location.pathname.includes('/awesome-afghanistan-datasets/en/') || window.location.pathname.endsWith('/awesome-afghanistan-datasets/en');
+    let lang = DASHBOARD_EN_PATH ? 'en' : 'fa';
+
+    function localizedDashboardUrl(nextLanguage) {
+      const marker = '/awesome-afghanistan-datasets/';
+      const path = window.location.pathname;
+      const markerIndex = path.indexOf(marker);
+      const siteBase = markerIndex >= 0 ? path.slice(0, markerIndex + marker.length) : '/';
+      let relative = markerIndex >= 0 ? path.slice(markerIndex + marker.length) : path.startsWith('/') ? path.slice(1) : path;
+      if (relative.startsWith('en/')) relative = relative.slice(3);
+      if (relative === 'en') relative = '';
+      const destination = nextLanguage === 'en' ? 'en/' + relative : relative;
+      return siteBase + destination + window.location.search + window.location.hash;
+    }
     let DATA = {};
     let baseDataLoaded = false;
     let charts = {};
@@ -224,7 +234,7 @@
 
 
     function applyLang() {
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang === 'fa' ? 'fa-AF' : 'en';
       document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
       if (window.Chart) Chart.defaults.locale = lang === 'fa' ? 'fa-IR' : 'en-US';
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -250,10 +260,10 @@
 
     ['lang-toggle', 'lang-toggle-mob'].forEach(id => {
       const button = document.getElementById(id);
-      if (button) button.addEventListener('click', () => {
-        lang = lang === 'en' ? 'fa' : 'en';
-        try { localStorage.setItem('afg-language', lang); } catch (_) {}
-        applyLang();
+      if (button) button.addEventListener('click', event => {
+        if (event && typeof event.preventDefault === 'function') event.preventDefault();
+        const nextLanguage = lang === 'en' ? 'fa' : 'en';
+        window.location.assign(localizedDashboardUrl(nextLanguage));
       });
     });
 
@@ -1188,15 +1198,16 @@
     if (cultureSearch) cultureSearch.addEventListener('input', renderCultureTable);
 
 
+    const dashboardRoutePrefix = DASHBOARD_EN_PATH ? 'en/' : '';
     const PAGE_LINKS = Object.freeze({
-      overview: './',
-      geo: 'geography/',
-      macro: 'economy/',
-      climate: 'climate/',
-      culture: 'culture/',
-      catalogue: 'catalogue/',
-      sql: 'sql/',
-      dev: 'developers/'
+      overview: DASHBOARD_EN_PATH ? 'en/' : './',
+      geo: dashboardRoutePrefix + 'geography/',
+      macro: dashboardRoutePrefix + 'economy/',
+      climate: dashboardRoutePrefix + 'climate/',
+      culture: dashboardRoutePrefix + 'culture/',
+      catalogue: dashboardRoutePrefix + 'catalogue/',
+      sql: dashboardRoutePrefix + 'sql/',
+      dev: dashboardRoutePrefix + 'developers/'
     });
 
     function switchTab(tabName) {

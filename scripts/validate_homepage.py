@@ -7,6 +7,7 @@ import json
 import re
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -310,6 +311,74 @@ def main() -> None:
             for element_id in ("home-title", "kpi-grid", "research-integrity"):
                 if page_parser.ids[element_id] != 1:
                     raise AssertionError(f"Overview must contain exactly one {element_id}.")
+
+    # Every dashboard route has a separate, crawlable English counterpart.
+    folder_by_key = {
+        "overview": "",
+        "geo": "geography/",
+        "macro": "economy/",
+        "climate": "climate/",
+        "culture": "culture/",
+        "catalogue": "catalogue/",
+        "sql": "sql/",
+        "dev": "developers/",
+    }
+    site_base = "https://sadat113.github.io/awesome-afghanistan-datasets/"
+    expected_alternates = {
+        "fa-AF": None,
+        "fa": None,
+        "en": None,
+        "x-default": None,
+    }
+    for page_key, (fa_page_path, section_key) in page_definitions.items():
+        relative = folder_by_key[page_key]
+        fa_url = site_base + relative
+        en_url = site_base + "en/" + relative
+        en_page_path = DOCS / "en" / (Path(relative) / "index.html" if relative else Path("index.html"))
+        if not en_page_path.is_file():
+            raise AssertionError(f"English dashboard page is missing: {en_page_path.relative_to(ROOT)}.")
+        en_source = en_page_path.read_text(encoding="utf-8")
+        en_parser = HomepageParser()
+        en_parser.feed(en_source)
+        en_parser.close()
+        if not re.search(r'<html\\b[^>]*lang="en"[^>]*dir="ltr"', en_source):
+            raise AssertionError(f"English page has incorrect language/direction metadata: {en_page_path.relative_to(ROOT)}.")
+        if f'data-page="{page_key}"' not in en_source:
+            raise AssertionError(f"Wrong data-page key in {en_page_path.relative_to(ROOT)}.")
+        if '<base href="/awesome-afghanistan-datasets/"' not in en_source:
+            raise AssertionError(f"English page must resolve shared assets from the project root: {en_page_path.relative_to(ROOT)}.")
+        if en_parser.ids["tab-" + section_key] != 1:
+            raise AssertionError(f"English page is missing its expected section: {en_page_path.relative_to(ROOT)}.")
+        if en_parser.external_scripts != expected_external_scripts:
+            raise AssertionError(f"Unexpected script order in {en_page_path.relative_to(ROOT)}.")
+        for source, expected_canonical in ((fa_page_path.read_text(encoding="utf-8"), fa_url), (en_source, en_url)):
+            canonical_match = re.search(r'<link rel="canonical" href="([^"]+)"', source)
+            if not canonical_match or canonical_match.group(1) != expected_canonical:
+                raise AssertionError(f"Incorrect canonical URL for {page_key}: expected {expected_canonical}.")
+            alternates = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', source))
+            expected = {"fa-AF": fa_url, "fa": fa_url, "en": en_url, "x-default": fa_url}
+            if alternates != expected:
+                raise AssertionError(f"Incorrect or non-reciprocal hreflang declarations for {page_key}: {alternates}.")
+    sitemap_path = DOCS / "sitemap.xml"
+    sitemap_root = ET.parse(sitemap_path).getroot()
+    sitemap_ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
+    sitemap_urls = {
+        (node.findtext("sm:loc", default="", namespaces=sitemap_ns) or "").strip(): node
+        for node in sitemap_root.findall("sm:url", sitemap_ns)
+    }
+    for page_key, relative in folder_by_key.items():
+        fa_url = site_base + relative
+        en_url = site_base + "en/" + relative
+        for target in (fa_url, en_url):
+            node = sitemap_urls.get(target)
+            if node is None:
+                raise AssertionError(f"Multilingual sitemap is missing {target}.")
+            alternate_hrefs = {
+                link.attrib.get("hreflang"): link.attrib.get("href")
+                for link in node.findall("xhtml:link", sitemap_ns)
+            }
+            if alternate_hrefs != {"fa-AF": fa_url, "fa": fa_url, "en": en_url, "x-default": fa_url}:
+                raise AssertionError(f"Sitemap hreflang alternates are incomplete for {target}.")
 
     expected_external_scripts = [
         "assets/homepage.js",
