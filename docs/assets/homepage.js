@@ -621,6 +621,7 @@
           };
 
           adm1GeoLayer = L.geoJSON(gj, {
+            renderer: L.svg({ padding: 0.5 }),
             style: styleFeature,
             onEachFeature: (f, layer) => {
               const name = f.properties?.shapeName || 'Province';
