@@ -117,3 +117,176 @@ button,a,input,select,textarea{transition:color .18s ease,background-color .18s 
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Unified accessible dark theme — shared by every generated dashboard page.
+   New accent: cool cyan/blue, balancing the existing Afghan green and gold. */
+:root {
+  color-scheme: dark;
+  --afg-bg: #080e17;
+  --afg-panel: #101a28;
+  --afg-panel-raised: #152338;
+  --afg-control: #111d2d;
+  --afg-control-hover: #192b40;
+  --afg-line-strong: rgba(125, 211, 252, .32);
+  --afg-cyan: #38bdf8;
+  --afg-cyan-bright: #67e8f9;
+  --afg-cyan-soft: rgba(56, 189, 248, .13);
+  --afg-text: #edf5ff;
+  --afg-placeholder: #91a4ba;
+}
+
+/* Native form widgets: dark popup menus, readable options, consistent states. */
+:where(input, select, textarea, button) {
+  color-scheme: dark;
+}
+select,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+textarea {
+  color: var(--afg-text);
+  background-color: var(--afg-control);
+  border-color: rgba(148, 183, 211, .28);
+}
+select {
+  color-scheme: dark;
+  accent-color: var(--afg-cyan);
+}
+select option,
+select optgroup {
+  color: var(--afg-text);
+  background-color: #111d2d;
+}
+select option:checked {
+  color: #f0fbff;
+  background: #075985;
+}
+select option:disabled {
+  color: #71849a;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--afg-placeholder);
+  opacity: 1;
+}
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--afg-cyan);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(1.8);
+}
+
+/* Clear focus and hover affordances without removing existing component styling. */
+:where(input, select, textarea, button, a, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--afg-cyan-bright) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, .12);
+}
+select:hover:not(:disabled),
+input:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, .58);
+}
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: var(--afg-cyan) !important;
+}
+a:hover {
+  text-decoration-color: var(--afg-cyan);
+}
+button:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, .4);
+}
+
+/* Bring cards, data panels, tables and chart surfaces into one visual system. */
+.card,
+#dataset-detail,
+#tab-catalogue .catalogue-tools,
+#tab-catalogue table th {
+  border-color: rgba(125, 211, 252, .18);
+}
+.card:hover,
+#dataset-detail .detail-cell:hover {
+  border-color: rgba(56, 189, 248, .4);
+}
+#tab-catalogue table th {
+  background: #101d2c;
+  color: #dceeff;
+}
+#tab-catalogue table tbody tr:nth-child(even) {
+  background: rgba(56, 189, 248, .025);
+}
+#tab-catalogue table tbody tr:hover {
+  background: rgba(56, 189, 248, .085);
+}
+#tab-catalogue .catalogue-pagination button[aria-current="page"] {
+  background: #075985;
+  border-color: #38bdf8;
+  color: #f0fbff;
+}
+#tab-catalogue .catalogue-detail-btn {
+  border-color: rgba(56, 189, 248, .42);
+  background: rgba(56, 189, 248, .11);
+  color: #7dd3fc;
+}
+#tab-catalogue .catalogue-detail-btn:hover {
+  background: rgba(56, 189, 248, .2);
+}
+#dataset-detail .detail-cell {
+  background: rgba(56, 189, 248, .035);
+  border-color: rgba(125, 211, 252, .14);
+}
+#dataset-detail .detail-label {
+  color: #9dc5df;
+}
+#dataset-detail .detail-value {
+  color: #f0f8ff;
+}
+#dataset-detail-backdrop {
+  background: rgba(2, 8, 18, .78);
+}
+#afg-scroll-progress {
+  background: linear-gradient(90deg, #d92626 0%, #d4af37 38%, #10b981 68%, #38bdf8 100%);
+}
+#afg-back-top {
+  border-color: rgba(56, 189, 248, .48);
+  color: #7dd3fc;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #080e17;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid #080e17;
+  border-radius: 999px;
+  background: #29445f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+::selection {
+  color: #f0fbff;
+  background: rgba(56, 189, 248, .32);
+}
+@media (forced-colors: active) {
+  select, input, textarea, button {
+    forced-color-adjust: auto;
+  }
+}
