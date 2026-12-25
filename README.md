@@ -21,6 +21,18 @@ A production-ready, normalized, multi-domain open-data platform and relational d
 - [Afghanistan culture, history, poets, scholars and cultural heritage datasets](https://sadat113.github.io/awesome-afghanistan-datasets/culture/)
 - [English culture, history and heritage research hub](https://sadat113.github.io/awesome-afghanistan-datasets/en/culture/)
 
+## GitHub repository traffic panel
+
+The homepage includes a 14-day repository traffic panel for GitHub **repository views, unique visitors, clones and unique cloners**. These metrics describe visits and clones of the GitHub repository, not visits to the published GitHub Pages website.
+
+To enable the official figures:
+
+1. Create a fine-grained personal access token restricted to this repository, with **Administration: Read-only** permission. The token owner must have write access to the repository.
+2. In **Settings → Secrets and variables → Actions**, add the secret REPO_TRAFFIC_TOKEN and paste the token value.
+3. Open **Actions → Repository Traffic Metrics → Run workflow** once. The workflow refreshes the 14-day snapshot daily afterwards.
+
+The token is used only inside GitHub Actions. It is never committed, placed in the generated HTML, or sent to site visitors. If the secret is not configured, the homepage displays a setup notice instead of fabricated counts.
+
 ## Verified v5.0.0 Database Snapshot
 
 | Metric | Verified Count |

@@ -1276,9 +1276,98 @@
       a.download = 'afghanistan_v4_query.csv';
       a.click();
     });
+
+    async function loadGitHubTrafficPanel() {
+      const panel = document.getElementById('github-traffic-panel');
+      if (!panel) return;
+      const statusNode = document.getElementById('github-traffic-status');
+      const chart = document.getElementById('github-traffic-chart');
+      const formatNumber = value => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(Number(value) || 0);
+      const setStatus = message => { if (statusNode) statusNode.textContent = message; };
+      try {
+        const response = await fetch('data/github_traffic.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const snapshot = await response.json();
+        if (snapshot.status !== 'ready') {
+          const message = snapshot.status === 'permission_required'
+            ? (lang === 'fa'
+                ? 'توکن آمار مخزن مجوز لازم را ندارد. مجوز Administration: read-only و Secret با نام REPO_TRAFFIC_TOKEN را بررسی کنید.'
+                : 'The traffic token lacks permission. Check Administration: read-only access and the REPO_TRAFFIC_TOKEN secret.')
+            : (lang === 'fa'
+                ? 'برای فعال‌سازی آمار، Secret با نام REPO_TRAFFIC_TOKEN را در Settings → Secrets and variables → Actions اضافه کنید و گردش‌کار Repository Traffic Metrics را اجرا کنید.'
+                : 'To enable metrics, add the REPO_TRAFFIC_TOKEN secret under Settings → Secrets and variables → Actions, then run the Repository Traffic Metrics workflow.');
+          setStatus(message);
+          if (chart) {
+            chart.replaceChildren();
+            const note = document.createElement('p');
+            note.className = 'text-xs text-slate-500 text-center';
+            note.style.gridColumn = '1 / -1';
+            note.textContent = lang === 'fa' ? 'هنوز دادهٔ تأییدشده‌ای دریافت نشده است.' : 'No verified traffic snapshot has been received yet.';
+            chart.appendChild(note);
+          }
+          return;
+        }
+        [
+          ['github-traffic-views', snapshot.views?.count],
+          ['github-traffic-visitors', snapshot.views?.uniques],
+          ['github-traffic-clones', snapshot.clones?.count],
+          ['github-traffic-cloners', snapshot.clones?.uniques]
+        ].forEach(([id, value]) => {
+          const node = document.getElementById(id);
+          if (node) node.textContent = formatNumber(value);
+        });
+        const updated = document.getElementById('github-traffic-updated');
+        if (updated && snapshot.updated_at) {
+          const date = new Date(snapshot.updated_at);
+          updated.textContent = (lang === 'fa' ? 'آخرین به‌روزرسانی: ' : 'Updated: ')
+            + (Number.isNaN(date.getTime()) ? snapshot.updated_at : date.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US'));
+        }
+        if (chart) {
+          chart.replaceChildren();
+          const days = Array.isArray(snapshot.views?.daily) ? snapshot.views.daily.slice(-14) : [];
+          const maxCount = Math.max(1, ...days.map(day => Number(day.count) || 0));
+          days.forEach(day => {
+            const column = document.createElement('div');
+            Object.assign(column.style, {
+              minWidth: '0', height: '100%', display: 'flex',
+              flexDirection: 'column', justifyContent: 'end',
+              alignItems: 'center', gap: '4px'
+            });
+            const count = Number(day.count) || 0;
+            const bar = document.createElement('div');
+            Object.assign(bar.style, {
+              width: '100%',
+              height: Math.max(4, Math.round((count / maxCount) * 70)) + 'px',
+              borderRadius: '5px 5px 2px 2px',
+              background: 'linear-gradient(180deg,#34d399,#047857)'
+            });
+            bar.title = formatNumber(count) + (lang === 'fa' ? ' بازدید' : ' views');
+            bar.setAttribute('aria-label', bar.title);
+            const label = document.createElement('span');
+            label.className = 'text-[9px] text-slate-500';
+            const dayDate = new Date(day.timestamp);
+            label.textContent = Number.isNaN(dayDate.getTime())
+              ? ''
+              : dayDate.toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { day: 'numeric', month: 'numeric', timeZone: 'UTC' });
+            column.append(bar, label);
+            chart.appendChild(column);
+          });
+          chart.setAttribute('aria-label', lang === 'fa' ? 'نمودار بازدید روزانه مخزن در ۱۴ روز اخیر' : 'Daily repository views over the last 14 days');
+        }
+        setStatus(lang === 'fa'
+          ? 'منبع: آمار رسمی GitHub برای مخزن؛ این اعداد بازدید صفحات وب‌سایت نیستند.'
+          : 'Source: official GitHub repository traffic. These are not visits to the published website.');
+      } catch (error) {
+        setStatus(lang === 'fa'
+          ? 'بارگذاری آمار GitHub در حال حاضر ممکن نیست؛ لینک آمار رسمی در دسترس است.'
+          : 'GitHub traffic data is temporarily unavailable; the official traffic link is still available.');
+      }
+    }
+
     async function bootPage() {
       const page = document.body.dataset.page || 'overview';
       applyLang();
+      if (page === 'overview') loadGitHubTrafficPanel();
       try {
         if (page === 'overview') {
           await init();

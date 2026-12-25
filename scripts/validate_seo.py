@@ -229,6 +229,37 @@ def main():
         source, page = parse_page(path)
         if not any("culture/" in href for href in page.links):
             raise AssertionError(f"No crawlable culture anchor found in {path.relative_to(ROOT)}.")
+
+    required_traffic_ids = [
+        "github-traffic-panel", "github-traffic-views", "github-traffic-visitors",
+        "github-traffic-clones", "github-traffic-cloners", "github-traffic-chart",
+        "github-traffic-status"
+    ]
+    for element_id in required_traffic_ids:
+        if f'id="{element_id}"' not in source:
+            raise AssertionError(f"Homepage is missing the GitHub traffic element {element_id}.")
+    if "graphs/traffic" not in source:
+        raise AssertionError("Homepage traffic panel must link to the official GitHub traffic graph.")
+    traffic_file = DOCS / "data" / "github_traffic.json"
+    if not traffic_file.is_file():
+        raise AssertionError("The public GitHub traffic snapshot JSON is missing.")
+    traffic = json.loads(traffic_file.read_text(encoding="utf-8"))
+    if traffic.get("schema_version") != 1 or traffic.get("metric_scope") != "repository":
+        raise AssertionError("The GitHub traffic snapshot has an unsupported schema or scope.")
+    if traffic.get("status") not in {"setup_required", "permission_required", "ready"}:
+        raise AssertionError("The GitHub traffic snapshot has an unknown status.")
+    if traffic.get("status") == "ready":
+        for section in ("views", "clones"):
+            values = traffic.get(section) or {}
+            if not isinstance(values.get("count"), int) or not isinstance(values.get("uniques"), int):
+                raise AssertionError(f"GitHub traffic {section} totals must be integers.")
+            if not isinstance(values.get("daily"), list) or len(values["daily"]) > 14:
+                raise AssertionError(f"GitHub traffic {section} daily series must contain at most 14 points.")
+            for point in values["daily"]:
+                dt.datetime.fromisoformat(point["timestamp"].replace("Z", "+00:00"))
+                if not isinstance(point.get("count"), int) or not isinstance(point.get("uniques"), int):
+                    raise AssertionError(f"Invalid daily GitHub traffic point in {section}.")
+
     print(
         "SEO validation PASS: 16 bilingual dashboard pages, "
         + str(len(dataset_pages)) + " English Dataset pages, "

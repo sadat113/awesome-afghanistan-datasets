@@ -1085,6 +1085,70 @@ def build_multilingual_sitemap() -> None:
     print(f"Generated sitemap.xml with {len(canonical_by_url)} canonical HTML URLs and the production robots.txt.")
 
 
+
+def render_github_traffic_panel(locale: str) -> str:
+    is_fa = locale == "fa"
+    labels = {
+        "title": "آمار بازدید مخزن GitHub" if is_fa else "GitHub repository traffic",
+        "subtitle": "آمار رسمی مخزن در ۱۴ روز اخیر؛ جدا از بازدید صفحات وب‌سایت." if is_fa else "Official repository metrics for the last 14 days; separate from GitHub Pages visits.",
+        "views": "بازدید مخزن" if is_fa else "Repository views",
+        "visitors": "بازدیدکنندگان یکتا" if is_fa else "Unique visitors",
+        "clones": "کلون‌ها" if is_fa else "Clones",
+        "cloners": "کلون‌کنندگان یکتا" if is_fa else "Unique cloners",
+        "window": "۱۴ روز اخیر" if is_fa else "Last 14 days",
+        "chart": "روند روزانه بازدید مخزن" if is_fa else "Daily repository views",
+        "pending": "برای نمایش آمار، Secret با نام REPO_TRAFFIC_TOKEN در تنظیمات Actions مخزن ثبت و گردش‌کار Repository Traffic Metrics اجرا شود." if is_fa else "To display metrics, add the REPO_TRAFFIC_TOKEN Actions secret in this repository, then run the Repository Traffic Metrics workflow.",
+        "source": "مشاهده آمار رسمی در GitHub" if is_fa else "View official GitHub traffic",
+        "updated": "آخرین به‌روزرسانی" if is_fa else "Last updated",
+    }
+    return f"""
+<section id="github-traffic-panel" class="card rounded-2xl p-4 md:p-5 space-y-4" aria-labelledby="github-traffic-title">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <h2 id="github-traffic-title" class="font-display text-lg md:text-xl font-bold text-white">{labels["title"]}</h2>
+      <p class="text-xs text-slate-400 mt-1">{labels["subtitle"]}</p>
+    </div>
+    <span class="text-[11px] text-slate-400 rounded-full border border-white/10 px-3 py-1">{labels["window"]}</span>
+  </div>
+  <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+    <article class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+      <span class="text-xs text-slate-400">{labels["views"]}</span>
+      <strong id="github-traffic-views" class="block text-2xl md:text-3xl font-bold text-white tabular-nums mt-1">—</strong>
+      <small class="text-[11px] text-slate-500">{labels["window"]}</small>
+    </article>
+    <article class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+      <span class="text-xs text-slate-400">{labels["visitors"]}</span>
+      <strong id="github-traffic-visitors" class="block text-2xl md:text-3xl font-bold text-white tabular-nums mt-1">—</strong>
+      <small class="text-[11px] text-slate-500">{labels["window"]}</small>
+    </article>
+    <article class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+      <span class="text-xs text-slate-400">{labels["clones"]}</span>
+      <strong id="github-traffic-clones" class="block text-2xl md:text-3xl font-bold text-white tabular-nums mt-1">—</strong>
+      <small class="text-[11px] text-slate-500">{labels["window"]}</small>
+    </article>
+    <article class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+      <span class="text-xs text-slate-400">{labels["cloners"]}</span>
+      <strong id="github-traffic-cloners" class="block text-2xl md:text-3xl font-bold text-white tabular-nums mt-1">—</strong>
+      <small class="text-[11px] text-slate-500">{labels["window"]}</small>
+    </article>
+  </div>
+  <div class="rounded-xl border border-white/10 bg-black/20 p-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <h3 class="text-xs font-semibold text-slate-300">{labels["chart"]}</h3>
+      <span id="github-traffic-updated" class="text-[10px] text-slate-500">{labels["updated"]}: —</span>
+    </div>
+    <div id="github-traffic-chart" role="img" aria-label="{labels["chart"]}" class="w-full" style="height:92px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:end;gap:5px">
+      <div class="text-center text-xs text-slate-500" style="grid-column:1 / -1">{labels["pending"]}</div>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p id="github-traffic-status" class="text-xs text-slate-400" role="status" aria-live="polite">{labels["pending"]}</p>
+    <a href="https://github.com/sadat113/awesome-afghanistan-datasets/graphs/traffic" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-400 hover:text-white">{labels["source"]} ↗</a>
+  </div>
+</section>
+"""
+
+
 def main() -> None:
     if not TEMPLATE.is_file():
         raise FileNotFoundError(f"Missing preserved source template: {TEMPLATE}")
@@ -1109,7 +1173,11 @@ def main() -> None:
         content_section = visible_section(extract_section(source, "tab-" + section))
         for locale in ("fa", "en"):
             heading = page_heading(key, locale)
-            body = summary + "\n" + content_section + "\n" + footer if key == "overview" else heading + "\n" + content_section + "\n" + footer
+            body = (
+                render_github_traffic_panel(locale) + "\n" + summary + "\n" + content_section + "\n" + footer
+                if key == "overview"
+                else heading + "\n" + content_section + "\n" + footer
+            )
             document = prefix + "\n" + body + "\n" + suffix
             document = convert_navigation(document, key, locale)
             document = set_metadata(document, key, locale)
