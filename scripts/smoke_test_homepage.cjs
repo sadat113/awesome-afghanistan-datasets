@@ -94,6 +94,41 @@ async function main() {
     assertNotRequested(resources, ['macro_data.json','climate_data.json','culture_data.json','catalogue_data.json','sql-wasm.js'], 'geography');
     await page.waitForFunction(() => document.getElementById('map')?.classList.contains('leaflet-container'), null, { timeout });
     await page.waitForSelector('#map .leaflet-control-zoom', { timeout });
+    await page.waitForFunction(
+      () => document.querySelectorAll('#map .leaflet-overlay-pane svg path').length >= 34,
+      null,
+      { timeout }
+    );
+    const mapState = await page.evaluate(() => ({
+      height: document.getElementById('map').getBoundingClientRect().height,
+      polygons: document.querySelectorAll('#map .leaflet-overlay-pane svg path').length,
+      basemap: document.getElementById('map-basemap').value
+    }));
+    assert(mapState.height >= 400, 'Map container must have a visible height.');
+    assert(mapState.polygons >= 34, 'All 34 province polygons must be rendered.');
+    assert.equal(mapState.basemap, 'vector', 'Map must start in offline vector mode.');
+    resources = await resourceNames(page);
+    assertNotRequested(resources, ['basemaps.cartocdn.com','tile.openstreetmap.org','server.arcgisonline.com'], 'offline-first geography');
+
+    // Prove the SVG fallback still displays and lets the user inspect a province when Leaflet is blocked.
+    const fallbackPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    await fallbackPage.route('**/assets/vendor/leaflet/leaflet.js', route => route.abort());
+    await fallbackPage.goto(baseUrl + '/geography/', { waitUntil: 'domcontentloaded', timeout });
+    await fallbackPage.waitForFunction(
+      () => document.querySelectorAll('#map .afg-static-province-map path[data-province-name]').length >= 34,
+      null,
+      { timeout }
+    );
+    const fallbackMap = await fallbackPage.evaluate(() => ({
+      height: document.getElementById('map').getBoundingClientRect().height,
+      paths: document.querySelectorAll('#map .afg-static-province-map path[data-province-name]').length
+    }));
+    assert(fallbackMap.height >= 400, 'Offline fallback map must have a visible height.');
+    assert(fallbackMap.paths >= 34, 'Offline fallback must draw all 34 provinces.');
+    const firstProvince = await fallbackPage.locator('#map .afg-static-province-map path[data-province-name]').first().getAttribute('data-province-name');
+    await fallbackPage.locator('#map .afg-static-province-map path[data-province-name]').first().click();
+    assert.equal(await fallbackPage.locator('#pd-en').textContent(), firstProvince, 'Offline fallback province clicks must update the profile.');
+    await fallbackPage.close();
 
     await page.locator('#sidebar-nav a[href="sql/"]').click();
     await page.waitForURL('**/sql/');
@@ -121,7 +156,8 @@ async function main() {
         'climate page loads climate data only',
         'culture page loads culture data only',
         'catalogue page loads catalogue data only',
-        'geography page loads province summary, map payload and Leaflet only',
+        'geography page renders all 34 province polygons in offline-first vector mode',
+        'Leaflet-blocked fallback renders all 34 provinces and keeps province selection interactive',
         'SQL database and WebAssembly runtime remain opt-in',
         'developer page loads only the API manifest',
         'Dari/English preference persists across page navigation',

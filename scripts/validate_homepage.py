@@ -267,6 +267,17 @@ def main() -> None:
     }
     section_keys = ("overview", "geo", "macro", "climate", "culture", "catalogue", "sql", "dev")
     expected_scripts = ["assets/homepage.js", "assets/experience.js", "assets/dari-localization.js"]
+    geojson_path = DOCS / "data" / "afg_adm1.geojson"
+    try:
+        province_geojson = json.loads(geojson_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise AssertionError(f"Province GeoJSON is invalid: {error}") from error
+    if province_geojson.get("type") != "FeatureCollection" or len(province_geojson.get("features", [])) != 34:
+        raise AssertionError("The map boundary file must contain all 34 Afghanistan province features.")
+    map_shell = (ROOT / "templates" / "dashboard-shell.html").read_text(encoding="utf-8")
+    if 'value="vector" selected' not in map_shell or "#map { width: 100%; min-height: 420px;" not in map_shell:
+        raise AssertionError("The province map must default to a visible, offline-first vector viewport.")
+
     for page_key, (page_path, section_key) in page_definitions.items():
         if not page_path.is_file():
             raise AssertionError(f"Generated page is missing: {page_path.relative_to(ROOT)}")
@@ -360,6 +371,7 @@ def main() -> None:
         DOCS / "data" / "macro_data.json",
         DOCS / "data" / "climate_data.json",
         DOCS / "data" / "map_data.json",
+        DOCS / "data" / "afg_adm1.geojson",
         DOCS / "data" / "culture_data.json",
         DOCS / "data" / "catalogue_data.json",
         DOCS / "api" / "v1" / "datasets.json",

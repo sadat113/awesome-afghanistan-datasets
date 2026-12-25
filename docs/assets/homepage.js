@@ -554,11 +554,142 @@
       el.innerHTML = legends[metric] || '';
     }
 
+    // One boundary source spells Ghazni as "Ghanzi"; normalize before joining profiles.
+    function normalizeProvinceMapName(value) {
+      const key = String(value || '').trim().toLowerCase();
+      return key === 'ghanzi' ? 'ghazni' : key;
+    }
+
+    function renderStaticProvinceMap(geoJSON, reason) {
+      const host = document.getElementById('map');
+      if (!host || !geoJSON || !Array.isArray(geoJSON.features) || !geoJSON.features.length) {
+        throw new Error('Province boundary data is unavailable for the offline map fallback.');
+      }
+      const provinceRows = Array.isArray(DATA.provinces) ? DATA.provinces : [];
+      const provinceMap = Object.fromEntries(provinceRows.map(p => [normalizeProvinceMapName(p.province_en), p]));
+      const metricSelect = document.getElementById('choropleth-metric');
+      const width = 960, height = 600, padding = 28;
+      const bounds = { minLon: Infinity, maxLon: -Infinity, minLat: Infinity, maxLat: -Infinity };
+      const visit = coordinates => {
+        if (!Array.isArray(coordinates)) return;
+        if (typeof coordinates[0] === 'number' && typeof coordinates[1] === 'number') {
+          const lon = coordinates[0], lat = coordinates[1];
+          bounds.minLon = Math.min(bounds.minLon, lon); bounds.maxLon = Math.max(bounds.maxLon, lon);
+          bounds.minLat = Math.min(bounds.minLat, lat); bounds.maxLat = Math.max(bounds.maxLat, lat);
+          return;
+        }
+        coordinates.forEach(visit);
+      };
+      geoJSON.features.forEach(feature => visit(feature.geometry?.coordinates));
+      if (![bounds.minLon, bounds.maxLon, bounds.minLat, bounds.maxLat].every(Number.isFinite)
+          || bounds.maxLon <= bounds.minLon || bounds.maxLat <= bounds.minLat) {
+        throw new Error('Province boundary coordinates are invalid.');
+      }
+      const scale = Math.min((width - padding * 2) / (bounds.maxLon - bounds.minLon),
+                             (height - padding * 2) / (bounds.maxLat - bounds.minLat));
+      const drawnWidth = (bounds.maxLon - bounds.minLon) * scale;
+      const drawnHeight = (bounds.maxLat - bounds.minLat) * scale;
+      const offsetX = (width - drawnWidth) / 2, offsetY = (height - drawnHeight) / 2;
+      const project = ([lon, lat]) => [offsetX + (lon - bounds.minLon) * scale,
+                                        height - offsetY - (lat - bounds.minLat) * scale];
+      const ringPath = ring => {
+        if (!Array.isArray(ring) || ring.length < 3) return '';
+        return ring.map((point, index) => {
+          const [x, y] = project(point);
+          return (index ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2);
+        }).join(' ') + ' Z';
+      };
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'afg-static-province-map');
+      svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', lang === 'fa' ? 'نقشهٔ برداری ۳۴ ولایت افغانستان' : 'Offline vector map of Afghanistan’s 34 provinces');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      Object.assign(svg.style, { width: '100%', height: '100%', minHeight: '420px', display: 'block', background: '#080d16', borderRadius: '0.85rem' });
+      const background = document.createElementNS(ns, 'rect');
+      background.setAttribute('width', String(width)); background.setAttribute('height', String(height)); background.setAttribute('fill', '#080d16');
+      svg.appendChild(background);
+
+      const metric = metricSelect?.value || 'education_facilities';
+      const paths = [];
+      geoJSON.features.forEach(feature => {
+        const name = feature.properties?.shapeName || 'Province';
+        const province = provinceMap[normalizeProvinceMapName(name)];
+        const geometry = feature.geometry || {};
+        const polygons = geometry.type === 'Polygon' ? [geometry.coordinates]
+          : geometry.type === 'MultiPolygon' ? geometry.coordinates : [];
+        const d = polygons.map(poly => poly.map(ringPath).filter(Boolean).join(' ')).filter(Boolean).join(' ');
+        if (!d) return;
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('fill', getChoroplethColor(Number(province?.[metric]) || 0, metric));
+        path.setAttribute('fill-opacity', '0.86');
+        path.setAttribute('stroke', '#e2e8f0');
+        path.setAttribute('stroke-opacity', '0.96');
+        path.setAttribute('stroke-width', '1.8');
+        path.setAttribute('vector-effect', 'non-scaling-stroke');
+        path.setAttribute('stroke-linejoin', 'round');
+        path.setAttribute('fill-rule', 'evenodd');
+        path.dataset.provinceName = province?.province_en || name;
+        path.style.cursor = province ? 'pointer' : 'default';
+        const title = document.createElementNS(ns, 'title');
+        title.textContent = province?.province_fa ? name + ' · ' + province.province_fa : name;
+        path.appendChild(title);
+        if (province) path.addEventListener('click', () => selectProvince(province));
+        path.addEventListener('mouseenter', () => path.setAttribute('stroke-width', '3'));
+        path.addEventListener('mouseleave', () => path.setAttribute('stroke-width', '1.8'));
+        svg.appendChild(path);
+        paths.push(path);
+      });
+      if (paths.length !== 34) throw new Error('Could render only ' + paths.length + ' of 34 province boundaries.');
+
+      host.replaceChildren(svg);
+      host.dataset.mapMode = 'offline-vector';
+      const note = document.createElement('div');
+      note.className = 'map-fallback-note';
+      note.textContent = lang === 'fa'
+        ? 'نقشهٔ برداری آفلاین فعال است؛ مرزهای هر ۳۴ ولایت قابل مشاهده و انتخاب‌اند.'
+        : 'Offline vector mode is active; all 34 province boundaries remain visible and selectable.';
+      host.appendChild(note);
+
+      if (metricSelect && !metricSelect.dataset.staticMapBound) {
+        metricSelect.addEventListener('change', () => {
+          const selectedMetric = metricSelect.value;
+          paths.forEach(path => {
+            const province = provinceMap[normalizeProvinceMapName(path.dataset.provinceName)];
+            path.setAttribute('fill', getChoroplethColor(Number(province?.[selectedMetric]) || 0, selectedMetric));
+          });
+          updateMapLegend(selectedMetric);
+        });
+        metricSelect.dataset.staticMapBound = 'true';
+      }
+      const basemapSelect = document.getElementById('map-basemap');
+      if (basemapSelect) {
+        basemapSelect.value = 'vector'; basemapSelect.disabled = true;
+        basemapSelect.title = lang === 'fa' ? 'در حالت آفلاین فقط مرزهای برداری نمایش داده می‌شوند.' : 'Basemap choices are disabled in offline vector mode.';
+      }
+      ['toggle-eq', 'toggle-heritage', 'toggle-airports', 'toggle-health'].forEach(id => {
+        const control = document.getElementById(id);
+        if (control) {
+          control.disabled = true;
+          control.title = lang === 'fa' ? 'لایه‌های نقطه‌ای در حالت آفلاین در دسترس نیستند.' : 'Point overlays are unavailable in offline fallback mode.';
+        }
+      });
+      updateMapLegend(metric);
+      console.warn('Leaflet map unavailable; rendered offline province boundaries instead.', reason);
+      return paths.length;
+    }
+
     function resetMapView() {
       if (mapInstance && adm1GeoLayer) {
+        mapInstance.invalidateSize();
         mapInstance.fitBounds(adm1GeoLayer.getBounds(), { padding: [18, 18] });
       } else if (mapInstance) {
         mapInstance.setView([33.9391, 67.71], 6);
+      } else {
+        document.getElementById('map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
 
@@ -599,8 +730,9 @@
             osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }),
             vector: null,
           };
-          activeBaseLayer = baseLayers.carto;
-          activeBaseLayer.addTo(mapInstance);
+          // Render the local province vectors first. External tile providers remain optional.
+          activeBaseLayer = baseLayers.vector;
+          if (activeBaseLayer) activeBaseLayer.addTo(mapInstance);
 
           document.getElementById('map-basemap').addEventListener('change', (e) => {
             if (activeBaseLayer) mapInstance.removeLayer(activeBaseLayer);
@@ -611,27 +743,28 @@
           const geoResponse = await fetch('data/afg_adm1.geojson', { cache: 'force-cache' });
           if (!geoResponse.ok) throw new Error('Province boundary data request failed (' + geoResponse.status + ').');
           const gj = await geoResponse.json();
-          const provMap = Object.fromEntries(DATA.provinces.map(p => [(p.province_en || '').toLowerCase(), p]));
+          const provMap = Object.fromEntries(DATA.provinces.map(p => [normalizeProvinceMapName(p.province_en), p]));
 
           const styleFeature = (f) => {
             const metric = document.getElementById('choropleth-metric').value;
-            const p = provMap[(f.properties?.shapeName || '').toLowerCase()];
+            const p = provMap[normalizeProvinceMapName(f.properties?.shapeName || '')];
             const val = p ? (Number(p[metric]) || 0) : 0;
-            return { color: '#e2e8f0', weight: 1.2, opacity: 0.55, fillColor: getChoroplethColor(val, metric), fillOpacity: 0.5 };
+            return { color: '#f1f5f9', weight: 1.8, opacity: 0.92, fillColor: getChoroplethColor(val, metric), fillOpacity: 0.82, lineJoin: 'round' };
           };
 
           adm1GeoLayer = L.geoJSON(gj, {
+            renderer: L.svg({ padding: 0.5 }),
             style: styleFeature,
             onEachFeature: (f, layer) => {
               const name = f.properties?.shapeName || 'Province';
-              const p = provMap[name.toLowerCase()];
+              const p = provMap[normalizeProvinceMapName(name)];
                 const displayName = lang === 'fa' ? (p?.province_fa || name) : name;
               layer.bindTooltip(`<div style="font-family:Vazirmatn,Inter,sans-serif;font-size:12px"><b>${displayName}</b><br/>${lang === 'fa' ? 'شفاخانه‌ها' : 'Hospitals'}: <b>${p?.health_facilities ?? 0}</b> · ${lang === 'fa' ? 'مکاتب' : 'Schools'}: <b>${p?.education_facilities ?? 0}</b><br/>${lang === 'fa' ? 'زمین‌لرزه‌ها' : 'Earthquakes'}: <b>${p?.earthquakes_total ?? 0}</b> · ${lang === 'fa' ? 'گرمایش' : 'Warming'}: <b>+${p?.warming_delta_c ?? '—'}°C</b></div>`, { sticky: true });
               layer.on('click', () => {
                 if (p) selectProvince(p);
                 mapInstance.fitBounds(layer.getBounds(), { padding: [30, 30], maxZoom: 8 });
               });
-              layer.on('mouseover', () => layer.setStyle({ weight: 2.6, color: '#d4af37', fillOpacity: 0.72 }));
+              layer.on('mouseover', () => layer.setStyle({ weight: 2.8, color: '#f8fafc', fillOpacity: 0.96 }));
               layer.on('mouseout', () => adm1GeoLayer.resetStyle(layer));
             }
           }).addTo(mapInstance);
@@ -686,14 +819,29 @@
           });
 
           // Force proper layout & fit to Afghanistan borders after unhide!
-          setTimeout(() => {
-            mapInstance.invalidateSize();
-            mapInstance.fitBounds(adm1GeoLayer.getBounds(), { padding: [16, 16] });
-          }, 220);
+          const fitMapToProvinceBounds = () => {
+            if (!mapInstance || !adm1GeoLayer) return;
+            mapInstance.invalidateSize({ pan: false });
+            mapInstance.fitBounds(adm1GeoLayer.getBounds(), { padding: [22, 22], maxZoom: 7 });
+          };
+          requestAnimationFrame(() => requestAnimationFrame(fitMapToProvinceBounds));
+          setTimeout(fitMapToProvinceBounds, 500);
         } catch (err) {
           mapReadyPromise = null;
-          console.error('Map init error:', err);
-          document.getElementById('map').innerHTML = `<div class="p-6 text-center text-red-400 text-sm">${lang === 'fa' ? 'خطای نقشه' : 'Map error'}: ${err.message}</div>`;
+          console.error('Map init failed; activating offline province fallback:', err);
+          const host = document.getElementById('map');
+          try { if (mapInstance) mapInstance.remove(); } catch (_) {}
+          mapInstance = null;
+          adm1GeoLayer = null;
+          try {
+            await ensureBaseData();
+            const geoResponse = await fetch('data/afg_adm1.geojson', { cache: 'force-cache' });
+            if (!geoResponse.ok) throw new Error('Province boundary data request failed (' + geoResponse.status + ').');
+            renderStaticProvinceMap(await geoResponse.json(), err);
+          } catch (fallbackError) {
+            if (host) host.innerHTML = `<div class="p-6 text-center text-red-300 text-sm" role="alert">${lang === 'fa' ? 'بارگذاری نقشهٔ ولایت‌ها ممکن نشد' : 'Province map could not be loaded'}: ${String(fallbackError.message || fallbackError)}</div>`;
+            console.error('Offline province map fallback failed:', fallbackError);
+          }
         }
       })();
       return mapReadyPromise;
