@@ -3,110 +3,22 @@
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
   </url>
   <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/research.html</loc>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/dataset.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/dari-lexicon.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/index.json</loc>
-    <lastmod>2025-07-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/provinces.json</loc>
-    <lastmod>2025-07-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/districts.json</loc>
-    <lastmod>2025-07-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/earthquakes_major.json</loc>
-    <lastmod>2025-07-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/exchange_rates_afn.json</loc>
-    <lastmod>2025-07-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/cultural_heritage.json</loc>
-    <lastmod>2025-07-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/brown_academic_publications.json</loc>
-    <lastmod>2025-07-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/api/v1/openapi.json</loc>
-    <lastmod>2025-07-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/licensing.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/geography/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
-    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/geography/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/economy/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
-    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/economy/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/catalogue/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/climate/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/climate/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/climate/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/climate/" />
@@ -115,78 +27,166 @@
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/culture/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/culture/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/culture/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/culture/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/culture/" />
   </url>
   <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/</loc>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/dari-lexicon.html</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
-    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/catalogue/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
   </url>
   <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/sql/</loc>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/dataset.html</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
-    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/sql/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm1/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm1/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm1/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm1/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm1/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm2/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm2/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm2/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm2/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm2/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-usgs-earthquakes/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-usgs-earthquakes/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-usgs-earthquakes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-usgs-earthquakes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-usgs-earthquakes/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-02-who-gho/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-02-who-gho/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-02-who-gho/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-02-who-gho/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-02-who-gho/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-03-wfp-food-prices/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-03-wfp-food-prices/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-03-wfp-food-prices/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-03-wfp-food-prices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-03-wfp-food-prices/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-04-wiki-pashto/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-04-wiki-pashto/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-04-wiki-pashto/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-04-wiki-pashto/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-04-wiki-pashto/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-05-brown-impact-db/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-05-brown-impact-db/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-05-brown-impact-db/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-05-brown-impact-db/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-05-brown-impact-db/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wdi-001/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wdi-001/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wdi-001/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wdi-001/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wdi-001/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wpp24-001/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wpp24-001/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wpp24-001/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wpp24-001/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wpp24-001/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-geonames-country-extract/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-geonames-country-extract/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-geonames-country-extract/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-geonames-country-extract/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-geonames-country-extract/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-ourairports-country-subset/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-ourairports-country-subset/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-ourairports-country-subset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-ourairports-country-subset/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-ourairports-country-subset/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg05-kg-015/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg05-kg-015/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg05-kg-015/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg05-kg-015/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg05-kg-015/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/edu-014/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/edu-014/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/edu-014/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/edu-014/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/edu-014/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/datasets/hlt-007/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/hlt-007/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/hlt-007/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/hlt-007/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/hlt-007/" />
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/developers/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/developers/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
   </url>
   <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/</loc>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/economy/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
-    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/geography/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
-    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/geography/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
-  </url>
-  <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/economy/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/economy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
   </url>
   <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/catalogue/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/catalogue/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
+  </url>
+  <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/climate/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/climate/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/climate/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/climate/" />
@@ -195,41 +195,221 @@
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/culture/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/culture/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/culture/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/culture/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/culture/" />
   </url>
   <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/catalogue/</loc>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm1/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
-    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/catalogue/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/catalogue/" />
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm1/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm1/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm1/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm1/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm2/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm2/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-geoboundaries-adm2/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm2/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-geoboundaries-adm2/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-usgs-earthquakes/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-usgs-earthquakes/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-01-usgs-earthquakes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-usgs-earthquakes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-01-usgs-earthquakes/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-02-unhcr-pop/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-02-wb-education/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-02-wb-health-wash/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-02-who-gho/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-02-who-gho/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-02-who-gho/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-02-who-gho/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-02-who-gho/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-03-gbif-occurrences/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-03-wb-agri-env/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-03-wfp-food-prices/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-03-wfp-food-prices/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-03-wfp-food-prices/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-03-wfp-food-prices/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-03-wfp-food-prices/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-04-wiki-dari-fa/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-04-wiki-pashto/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-04-wiki-pashto/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-04-wiki-pashto/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-04-wiki-pashto/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-04-wiki-pashto/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-04-wiktionary-pashto/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-04-wiktionary-persian-dari/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-05-brown-impact-db/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-05-brown-impact-db/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-05-brown-impact-db/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-05-brown-impact-db/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-05-brown-impact-db/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wdi-001/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wdi-001/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wdi-001/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wdi-001/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wdi-001/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wpp24-001/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wpp24-001/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-06-wpp24-001/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wpp24-001/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-06-wpp24-001/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-cod-ab-2019-2025-v03-401/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-geonames-country-extract/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-geonames-country-extract/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-geonames-country-extract/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-geonames-country-extract/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-geonames-country-extract/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-ourairports-country-subset/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-ourairports-country-subset/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg-ourairports-country-subset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-ourairports-country-subset/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg-ourairports-country-subset/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg03-air-001/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg05-kg-015/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg05-kg-015/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/afg05-kg-015/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg05-kg-015/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg05-kg-015/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/afg05-spt-001/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/edu-014/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/edu-014/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/edu-014/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/edu-014/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/edu-014/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/hlt-007/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/hlt-007/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/datasets/hlt-007/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/hlt-007/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/datasets/hlt-007/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/developers/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/developers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/economy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/economy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/economy/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/geography/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/geography/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
   </url>
   <url>
     <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/sql/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
     <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/sql/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
   </url>
   <url>
-    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/en/developers/</loc>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/geography/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
-    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/developers/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/developers/" />
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/geography/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/geography/" />
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/licensing.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/research.html</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://sadat113.github.io/awesome-afghanistan-datasets/sql/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sadat113.github.io/awesome-afghanistan-datasets/en/sql/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sadat113.github.io/awesome-afghanistan-datasets/sql/" />
   </url>
 </urlset>
