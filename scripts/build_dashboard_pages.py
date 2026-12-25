@@ -386,6 +386,11 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
         if not viewport:
             raise RuntimeError("Viewport meta tag missing.")
         document = document[:viewport.end()] + '\n  <base href="' + BASE_HREF + '" />' + document[viewport.end():]
+    if key not in {"overview", "geo"}:
+        document = re.sub(
+            r'\s*<link rel="preload" href="data/dashboard_data\.json" as="fetch" crossorigin />\s*',
+            "\n", document, count=1
+        )
     document = re.sub(
         r"<body\b([^>]*)>",
         lambda m: "<body" + re.sub(r'\sdata-page="[^"]*"', "", m.group(1)) + ' data-page="' + key + '">',
