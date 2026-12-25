@@ -40,7 +40,8 @@ jobs:
         run: python scripts/build_dashboard_pages.py
 
       - name: Validate homepage, metadata, data counts and inline JavaScript
-        run: python scripts/validate_homepage.py
+        run: |
+          python scripts/validate_homepage.py
           python scripts/validate_seo.py
 
       - name: Run SQLite & DuckDB integrity and acceptance checks
