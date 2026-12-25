@@ -270,11 +270,17 @@ def main() -> None:
         "provinces": provinces,
         "catalogue_summary": summary,
     }
+    figures_source = ROOT / "data" / "processed" / "culture" / "curated_cultural_figures.json"
+    figures_document = json.loads(figures_source.read_text(encoding="utf-8"))
+    curated_figures = figures_document.get("figures")
+    if not isinstance(curated_figures, list):
+        raise ValueError(f"Invalid curated figures source: {figures_source}")
+
     chunks = {
         "macro_data.json": {"wpp": wpp, "imf": imf, "fx_rates": fx_rates},
         "climate_data.json": {"climate": climate, "wfp": wfp},
         "map_data.json": {"spatial": spatial, "airports": airports, "major_earthquakes": major_earthquakes, "health_points": health_points, "heritage": heritage_sample},
-        "culture_data.json": {"heritage": heritage_sample, "timeline": timeline_rows, "notables": notables_sample, "brown_pubs": brown_pubs, "afghan_bios": afghan_bios, "news_pulse": news_pulse, "nlp": nlp_sample},
+        "culture_data.json": {"heritage": heritage_sample, "timeline": timeline_rows, "figures": curated_figures, "notables": notables_sample, "brown_pubs": brown_pubs, "afghan_bios": afghan_bios, "news_pulse": news_pulse, "nlp": nlp_sample},
         "catalogue_data.json": {"catalogue": catalogue},
     }
     written = []

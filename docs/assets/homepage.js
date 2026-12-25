@@ -52,7 +52,8 @@
     let mapReadyPromise = null;
     let sqlDb = null;
     let lastSqlResult = null;
-    let activeCultureSub = 'heritage';
+    let activeCultureSub = 'notables';
+    let activeFigureCategory = 'poets';
 
     let baseDataPromise = null;
     let catalogueInitPromise = null;
@@ -959,6 +960,118 @@
       wsel.addEventListener('change', redrawWfp); redrawWfp();
     }
 
+    function renderNotablesGallery(box, q) {
+      const categories = [
+        { id: 'poets', fa: 'شاعران و ادیبان', en: 'Poets & Writers' },
+        { id: 'scholars', fa: 'دانشمندان و اندیشمندان', en: 'Scholars & Scientists' },
+        { id: 'athletes', fa: 'ورزشکاران', en: 'Athletes by Sport' },
+        { id: 'artists', fa: 'هنرمندان و موسیقی‌دانان', en: 'Artists & Musicians' },
+        { id: 'historians', fa: 'تاریخ‌نگاران و چهره‌های فرهنگی', en: 'Historians & Cultural Figures' }
+      ];
+      const fa = lang === 'fa';
+      const text = (en, prs) => fa ? prs : en;
+      const safeHref = value => /^https?:\/\//i.test(String(value || '')) ? String(value) : '';
+      const normalized = value => String(value || '').toLocaleLowerCase().replace(/[\s‌\-_.]/g, '');
+      const curated = Array.isArray(DATA.figures) ? DATA.figures : [];
+      const selected = categories.find(c => c.id === activeFigureCategory) || categories[0];
+      const categoryFigures = curated.filter(f => f.category === selected.id);
+      const query = String(q || '').trim().toLocaleLowerCase();
+      const matches = f => !query || [
+        f.name_en, f.name_fa, f.name_ps, f.role_en, f.role_fa,
+        f.place_en, f.place_fa, f.summary_en, f.summary_fa,
+        f.sport_en, f.sport_fa
+      ].some(v => String(v || '').toLocaleLowerCase().includes(query));
+      const shown = categoryFigures.filter(matches);
+      const knownIds = new Set(curated.map(f => normalized(f.wikidata_uri)).filter(Boolean));
+      const knownNames = new Set(curated.flatMap(f => [f.name_en, f.name_fa, f.name_ps].map(normalized)).filter(Boolean));
+      const legacyCategory = selected.id === 'poets' ? 'writer_poet' :
+        selected.id === 'athletes' ? 'athlete' :
+        selected.id === 'scholars' || selected.id === 'historians' ? 'scholar_historical' : null;
+      const legacy = legacyCategory ? (DATA.notables || []).filter(n => {
+        if (n.role_category !== legacyCategory) return false;
+        const occupation = String(n.occupation_or_sport || '').toLowerCase();
+        if (selected.id === 'scholars' && !/(scholar|scientist|physician|mathematic|astronom|philosoph|research|astronaut|engineer)/.test(occupation)) return false;
+        if (selected.id === 'historians' && !/(histor|archaeolog|writer|journalist)/.test(occupation)) return false;
+        const byId = normalized(n.wikidata_uri);
+        const byName = [n.name, n.name_fa, n.name_ps].some(x => knownNames.has(normalized(x)));
+        return !(byId && knownIds.has(byId)) && !byName && matches(n);
+      }) : [];
+      const descriptions = {
+        poets: text('Classical and contemporary Afghan and Persianate poets', 'از شاعران کلاسیک و معاصر حوزهٔ فرهنگی افغانستان و زبان فارسی'),
+        scholars: text('Scientists, physicians, astronomers and intellectuals with documented links to the region', 'دانشمندان، پزشکان، اخترشناسان و اندیشمندانی با پیوند تاریخی مستند به این حوزه'),
+        athletes: text('Profiles across cricket, taekwondo, football, athletics, wrestling and other disciplines', 'زندگی‌نامهٔ ورزشکاران رشته‌هایی چون کریکت، تکواندو، فوتبال، دوومیدانی، کشتی و رشته‌های دیگر'),
+        artists: text('Music, performance and the arts', 'موسیقی، اجرا و هنر'),
+        historians: text('Historians, archivists and public cultural figures', 'تاریخ‌نگاران، پژوهشگران اسناد و چهره‌های فرهنگی')
+      };
+      const tabs = '<div class="figure-category-tabs" role="tablist" aria-label="' + text('People categories','دسته‌بندی چهره‌ها') + '">' +
+        categories.map(c => '<button type="button" class="figure-category-tab ' + (c.id === selected.id ? 'is-active' : '') +
+          '" data-figure-category="' + c.id + '" role="tab" aria-selected="' + (c.id === selected.id ? 'true' : 'false') + '">' +
+          (fa ? c.fa : c.en) + '</button>').join('') + '</div>';
+      const cards = shown.map(f => {
+        const name = fa ? (f.name_fa || f.name_en) : (f.name_en || f.name_fa);
+        const secondary = fa ? (f.name_en || '') : (f.name_fa || f.name_ps || '');
+        const role = fa ? (f.role_fa || f.role_en) : (f.role_en || f.role_fa);
+        const place = fa ? (f.place_fa || f.place_en) : (f.place_en || f.place_fa);
+        const summary = fa ? (f.summary_fa || f.summary_en) : (f.summary_en || f.summary_fa);
+        const image = safeHref(f.image_url);
+        const source = safeHref(f.source_url || f.wikidata_uri);
+        const imageSource = safeHref(f.image_source_url);
+        const sport = f.category === 'athletes' ? (fa ? (f.sport_fa || f.sport_en) : (f.sport_en || f.sport_fa)) : '';
+        const initials = String(name || '؟').trim().split(/\s+/).slice(0, 2).map(p => p[0] || '').join('');
+        const imageBlock = image
+          ? '<img src="' + esc(image) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" />'
+          : '<div class="figure-image-placeholder" aria-hidden="true"><span>' + esc(initials) + '</span><small>' + text('Portrait not available','تصویر آزاد در دسترس نیست') + '</small></div>';
+        const imageNote = f.image_note_fa || f.image_note_en || '';
+        const imgCaption = imageNote
+          ? '<div class="figure-image-note">' + esc(fa ? (f.image_note_fa || f.image_note_en) : (f.image_note_en || f.image_note_fa)) + '</div>'
+          : (f.image_license ? '<div class="figure-image-note">' + text('Image license','مجوز تصویر') + ': ' + esc(f.image_license) + ' · ' + esc(f.image_credit || '') + '</div>' : '');
+        const sourceCaption = source
+          ? '<a class="figure-source-link" href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(fa ? (f.source_label_fa || 'منبع و زندگی‌نامه') : (f.source_label_en || 'Biography & source')) + ' ↗</a>'
+          : '';
+        const credit = imageSource
+          ? '<a class="figure-image-source" href="' + esc(imageSource) + '" target="_blank" rel="noopener noreferrer">' +
+            text('Image source & license','منبع و مجوز تصویر') + ' ↗</a>'
+          : '';
+        const locationLabel = sport ? (sport + ' · ' + (place || '')) : (place || '');
+        return '<article class="figure-card"><div class="figure-card-image">' + imageBlock + '</div>' +
+          '<div class="figure-card-body" dir="' + (fa ? 'rtl' : 'ltr') + '">' +
+          '<div class="figure-card-meta"><span>' + esc(f.years || '') + '</span>' +
+          (sport ? '<span class="figure-sport-tag">' + esc(sport) + '</span>' : '') + '</div>' +
+          '<h3 class="figure-card-title">' + esc(name) + '</h3>' +
+          (secondary ? '<div class="figure-card-secondary">' + esc(secondary) + '</div>' : '') +
+          '<div class="figure-card-role">' + esc(role || '') + '</div>' +
+          (locationLabel ? '<div class="figure-card-place">' + esc(locationLabel) + '</div>' : '') +
+          (summary ? '<p class="figure-card-summary">' + esc(summary) + '</p>' : '') +
+          imgCaption + '<div class="figure-card-footer">' + sourceCaption + credit + '</div></div></article>';
+      }).join('');
+      const legacyTitle = text('Other indexed biographies','زندگی‌نامه‌های دیگر در داده‌های پروژه');
+      const legacyTable = legacy.length ? '<details class="figure-extra-records"><summary>' + legacyTitle +
+        ' (' + (fa ? faDigits(legacy.length) : legacy.length) + ')</summary><div class="overflow-x-auto"><table class="w-full text-start text-xs"><thead><tr>' +
+        '<th>' + text('Name','نام') + '</th><th>' + text('Category','دسته') + '</th><th>' +
+        text('Occupation / sport','تخصص / رشته') + '</th><th>' + text('Period','دوره') + '</th></tr></thead><tbody>' +
+        legacy.map(n => {
+          const nName = fa ? (n.name_fa || n.name) : n.name;
+          const nHref = safeHref(n.wikidata_uri);
+          return '<tr><td>' + (nHref ? '<a href="' + esc(nHref) + '" target="_blank" rel="noopener noreferrer">' + esc(nName) + '</a>' : esc(nName)) +
+            '</td><td>' + esc(n.role_category || '—') + '</td><td>' + esc(n.occupation_or_sport || '—') +
+            '</td><td>' + esc([n.birth_date, n.death_date].filter(Boolean).join('–') || n.era_century || '—') + '</td></tr>';
+        }).join('') + '</tbody></table></div></details>' : '';
+      const empty = '<div class="figure-empty-state">' + text('No profiles match this search. Try another name or remove the search term.','برای این جست‌وجو چهره‌ای پیدا نشد. نام دیگری بنویسید یا عبارت جست‌وجو را پاک کنید.') + '</div>';
+      box.innerHTML = '<section class="figure-gallery-intro"><div><div class="figure-gallery-kicker">' +
+        text('CULTURE · PEOPLE · BIOGRAPHIES','فرهنگ · چهره‌ها · زندگی‌نامه‌ها') + '</div><h3>' +
+        (fa ? selected.fa : selected.en) + '</h3><p>' + descriptions[selected.id] + '</p></div><div class="figure-gallery-count">' +
+        (fa ? faDigits(shown.length) : shown.length) + ' ' + text('featured profiles','چهرهٔ منتخب') + '</div></section>' +
+        tabs + (shown.length ? '<div class="figure-gallery-grid">' + cards + '</div>' : empty) +
+        legacyTable + '<p class="figure-gallery-note">' +
+        text('Images are shown only when a source and reuse terms are available. Historical illustrations are labelled; missing portraits are not replaced with invented faces.',
+          'تصویر فقط هنگامی نمایش داده می‌شود که منبع و شرایط استفاده روشن باشد. بازنمایی‌های هنری تاریخی با برچسب مشخص شده‌اند و برای چهره‌های بدون تصویر، چهرهٔ ساختگی جایگزین نشده است.') + '</p>';
+      box.querySelectorAll('[data-figure-category]').forEach(button => button.addEventListener('click', () => {
+        activeFigureCategory = button.dataset.figureCategory;
+        renderCultureTable();
+      }));
+    }
+
     function renderCultureTable() {
       const q = document.getElementById('cul-search').value.trim().toLowerCase();
       const box = document.getElementById('culture-rich-view');
@@ -1043,23 +1156,7 @@
             </p>
           </div>`;
       } else if (activeCultureSub === 'notables') {
-        const items = (DATA.notables || []).filter(x => !q || (x.name || '').toLowerCase().includes(q) || (x.name_fa || '').includes(q) || (x.occupation_or_sport || '').toLowerCase().includes(q));
-        const featured = items.filter(x => x.is_featured);
-        const rest = items.filter(x => !x.is_featured);
-        const featCards = featured.length ? `<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">` + featured.map(n => `
-          <div class="card rounded-2xl p-4 space-y-1.5 border-t-2 ${n.role_category === 'athlete' ? 'border-t-[#10b981]' : 'border-t-[#d4af37]'}">
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="px-2 py-0.5 rounded-full bg-white/5 text-[#f3d46b] font-mono">${n.era_century || ''}</span>
-              <span class="text-slate-400">${n.birthplace || ''}</span>
-            </div>
-            <div class="font-display font-bold text-sm text-white"><a href="${n.wikidata_uri}" target="_blank" class="hover:text-emerald-400">${n.name}</a></div>
-            <div class="text-xs text-emerald-300 font-medium">${n.name_fa || ''}</div>
-            <div class="text-[11px] text-slate-300 leading-snug">${n.occupation_or_sport || ''}</div>
-            <div class="text-[10px] font-mono text-slate-500 pt-1">${n.birth_date || ''}${n.death_date ? ' – ' + n.death_date : ''}</div>
-          </div>`).join('') + `</div>` : '';
-        const tblHtml = `<div class="card rounded-2xl overflow-x-auto max-h-[440px]"><table class="w-full text-start text-xs md:text-sm"><thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Name</th><th class="p-3">Category</th><th class="p-3">Occupation / Sport</th><th class="p-3">Birth</th></tr></thead><tbody>` +
-          rest.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 font-medium text-white"><a href="${r.wikidata_uri}" target="_blank" class="hover:text-emerald-400">${r.name}</a></td><td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] ${r.role_category === 'writer_poet' ? 'bg-[#d4af37]/15 text-[#f3d46b]' : 'bg-emerald-500/15 text-emerald-300'}">${r.role_category}</span></td><td class="p-3 text-slate-300">${r.occupation_or_sport || '—'}</td><td class="p-3 font-mono text-slate-400">${r.birth_date || '—'}</td></tr>`).join('') + `</tbody></table></div>`;
-        box.innerHTML = featCards + tblHtml;
+        renderNotablesGallery(box, q);
       } else {
         const rows = (DATA.nlp || []).filter(x => !q || (x.title_or_lemma || '').toLowerCase().includes(q) || (x.dialect_provenance || '').toLowerCase().includes(q));
         box.innerHTML = `<div class="card rounded-2xl overflow-x-auto max-h-[540px]"><table class="w-full text-start text-xs md:text-sm"><thead class="text-slate-400 text-xs uppercase bg-[#0b0e14] sticky top-0"><tr><th class="p-3">Type</th><th class="p-3">Lang</th><th class="p-3">Title / Lemma</th><th class="p-3">Dialect Provenance</th><th class="p-3">License</th></tr></thead><tbody>` +

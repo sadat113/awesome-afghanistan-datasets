@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import re
 import unittest
@@ -42,6 +43,24 @@ class DashboardLocalizationTests(unittest.TestCase):
         html = self.read("docs/dari-lexicon.html")
         self.assertNotIn("English: A searchable seed lexicon.", html)
         self.assertIn("دامنهٔ گویشی", html)
+
+
+    def test_culture_figure_gallery_has_poets_first_and_source_metadata(self):
+        figures = json.loads(
+            (ROOT / "data/processed/culture/curated_cultural_figures.json").read_text(encoding="utf-8")
+        )["figures"]
+        self.assertEqual(figures[0]["category"], "poets")
+        self.assertTrue(any(x["id"] == "daqiqi" for x in figures))
+        self.assertTrue(any(x["id"] == "biruni" for x in figures))
+        self.assertTrue(any(x["id"] == "ibnsina" for x in figures))
+        self.assertTrue(any(x["category"] == "athletes" and x.get("sport_en") == "Taekwondo" for x in figures))
+        self.assertTrue(all(x.get("source_url", "").startswith("https://") for x in figures))
+        html = (ROOT / "templates/dashboard-shell.html").read_text(encoding="utf-8")
+        self.assertLess(html.index('data-sub="notables"'), html.index('data-sub="heritage"'))
+        script = (ROOT / "docs/assets/homepage.js").read_text(encoding="utf-8")
+        self.assertIn("function renderNotablesGallery", script)
+        self.assertIn("activeFigureCategory = 'poets'", script)
+
 
 
 if __name__ == "__main__":
