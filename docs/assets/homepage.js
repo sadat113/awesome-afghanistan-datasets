@@ -970,6 +970,7 @@
       ];
       const fa = lang === 'fa';
       const text = (en, prs) => fa ? prs : en;
+      const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
       const safeHref = value => /^https?:\/\//i.test(String(value || '')) ? String(value) : '';
       const normalized = value => String(value || '').toLocaleLowerCase().replace(/[\s‌\-_.]/g, '');
       const curated = Array.isArray(DATA.figures) ? DATA.figures : [];
@@ -1019,30 +1020,30 @@
         const sport = f.category === 'athletes' ? (fa ? (f.sport_fa || f.sport_en) : (f.sport_en || f.sport_fa)) : '';
         const initials = String(name || '؟').trim().split(/\s+/).slice(0, 2).map(p => p[0] || '').join('');
         const imageBlock = image
-          ? '<img src="' + esc(image) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" />'
-          : '<div class="figure-image-placeholder" aria-hidden="true"><span>' + esc(initials) + '</span><small>' + text('Portrait not available','تصویر آزاد در دسترس نیست') + '</small></div>';
+          ? '<img src="' + escapeHtml(image) + '" alt="' + escapeHtml(name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" />'
+          : '<div class="figure-image-placeholder" aria-hidden="true"><span>' + escapeHtml(initials) + '</span><small>' + text('Portrait not available','تصویر آزاد در دسترس نیست') + '</small></div>';
         const imageNote = f.image_note_fa || f.image_note_en || '';
         const imgCaption = imageNote
-          ? '<div class="figure-image-note">' + esc(fa ? (f.image_note_fa || f.image_note_en) : (f.image_note_en || f.image_note_fa)) + '</div>'
-          : (f.image_license ? '<div class="figure-image-note">' + text('Image license','مجوز تصویر') + ': ' + esc(f.image_license) + ' · ' + esc(f.image_credit || '') + '</div>' : '');
+          ? '<div class="figure-image-note">' + escapeHtml(fa ? (f.image_note_fa || f.image_note_en) : (f.image_note_en || f.image_note_fa)) + '</div>'
+          : (f.image_license ? '<div class="figure-image-note">' + text('Image license','مجوز تصویر') + ': ' + escapeHtml(f.image_license) + ' · ' + escapeHtml(f.image_credit || '') + '</div>' : '');
         const sourceCaption = source
-          ? '<a class="figure-source-link" href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">' +
-            esc(fa ? (f.source_label_fa || 'منبع و زندگی‌نامه') : (f.source_label_en || 'Biography & source')) + ' ↗</a>'
+          ? '<a class="figure-source-link" href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(fa ? (f.source_label_fa || 'منبع و زندگی‌نامه') : (f.source_label_en || 'Biography & source')) + ' ↗</a>'
           : '';
         const credit = imageSource
-          ? '<a class="figure-image-source" href="' + esc(imageSource) + '" target="_blank" rel="noopener noreferrer">' +
+          ? '<a class="figure-image-source" href="' + escapeHtml(imageSource) + '" target="_blank" rel="noopener noreferrer">' +
             text('Image source & license','منبع و مجوز تصویر') + ' ↗</a>'
           : '';
         const locationLabel = sport ? (sport + ' · ' + (place || '')) : (place || '');
         return '<article class="figure-card"><div class="figure-card-image">' + imageBlock + '</div>' +
           '<div class="figure-card-body" dir="' + (fa ? 'rtl' : 'ltr') + '">' +
-          '<div class="figure-card-meta"><span>' + esc(f.years || '') + '</span>' +
-          (sport ? '<span class="figure-sport-tag">' + esc(sport) + '</span>' : '') + '</div>' +
-          '<h3 class="figure-card-title">' + esc(name) + '</h3>' +
-          (secondary ? '<div class="figure-card-secondary">' + esc(secondary) + '</div>' : '') +
-          '<div class="figure-card-role">' + esc(role || '') + '</div>' +
-          (locationLabel ? '<div class="figure-card-place">' + esc(locationLabel) + '</div>' : '') +
-          (summary ? '<p class="figure-card-summary">' + esc(summary) + '</p>' : '') +
+          '<div class="figure-card-meta"><span>' + escapeHtml(f.years || '') + '</span>' +
+          (sport ? '<span class="figure-sport-tag">' + escapeHtml(sport) + '</span>' : '') + '</div>' +
+          '<h3 class="figure-card-title">' + escapeHtml(name) + '</h3>' +
+          (secondary ? '<div class="figure-card-secondary">' + escapeHtml(secondary) + '</div>' : '') +
+          '<div class="figure-card-role">' + escapeHtml(role || '') + '</div>' +
+          (locationLabel ? '<div class="figure-card-place">' + escapeHtml(locationLabel) + '</div>' : '') +
+          (summary ? '<p class="figure-card-summary">' + escapeHtml(summary) + '</p>' : '') +
           imgCaption + '<div class="figure-card-footer">' + sourceCaption + credit + '</div></div></article>';
       }).join('');
       const legacyTitle = text('Other indexed biographies','زندگی‌نامه‌های دیگر در داده‌های پروژه');
@@ -1053,9 +1054,9 @@
         legacy.map(n => {
           const nName = fa ? (n.name_fa || n.name) : n.name;
           const nHref = safeHref(n.wikidata_uri);
-          return '<tr><td>' + (nHref ? '<a href="' + esc(nHref) + '" target="_blank" rel="noopener noreferrer">' + esc(nName) + '</a>' : esc(nName)) +
-            '</td><td>' + esc(n.role_category || '—') + '</td><td>' + esc(n.occupation_or_sport || '—') +
-            '</td><td>' + esc([n.birth_date, n.death_date].filter(Boolean).join('–') || n.era_century || '—') + '</td></tr>';
+          return '<tr><td>' + (nHref ? '<a href="' + escapeHtml(nHref) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(nName) + '</a>' : escapeHtml(nName)) +
+            '</td><td>' + escapeHtml(n.role_category || '—') + '</td><td>' + escapeHtml(n.occupation_or_sport || '—') +
+            '</td><td>' + escapeHtml([n.birth_date, n.death_date].filter(Boolean).join('–') || n.era_century || '—') + '</td></tr>';
         }).join('') + '</tbody></table></div></details>' : '';
       const empty = '<div class="figure-empty-state">' + text('No profiles match this search. Try another name or remove the search term.','برای این جست‌وجو چهره‌ای پیدا نشد. نام دیگری بنویسید یا عبارت جست‌وجو را پاک کنید.') + '</div>';
       box.innerHTML = '<section class="figure-gallery-intro"><div><div class="figure-gallery-kicker">' +
