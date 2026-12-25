@@ -37,8 +37,12 @@
       }
     };
 
-    let lang = 'fa';
-    let DATA = null;
+    let lang = (() => {
+      try { return localStorage.getItem('afg-language') === 'en' ? 'en' : 'fa'; }
+      catch (_) { return 'fa'; }
+    })();
+    let DATA = {};
+    let baseDataLoaded = false;
     let charts = {};
     let mapInstance = null;
     let adm1GeoLayer = null;
@@ -64,7 +68,7 @@
     };
 
     async function ensureBaseData() {
-      if (DATA) return DATA;
+      if (baseDataLoaded) return DATA;
       if (!baseDataPromise) {
         baseDataPromise = (async () => {
           const response = await fetch('data/dashboard_data.json', { cache: 'force-cache' });
@@ -73,7 +77,8 @@
           if (!payload || !payload.kpis || !Array.isArray(payload.provinces) || !payload.catalogue_summary) {
             throw new Error('Dashboard summary payload is incomplete.');
           }
-          DATA = payload;
+          Object.assign(DATA, payload);
+          baseDataLoaded = true;
           return DATA;
         })().catch(error => {
           baseDataPromise = null;
@@ -84,7 +89,8 @@
     }
 
     async function loadDataChunk(name) {
-      await ensureBaseData();
+      // The geography view alone needs the compact province summary.
+      if (name === 'map') await ensureBaseData();
       const filename = dataChunkFiles[name];
       if (!filename) throw new Error('Unknown dashboard data section: ' + name);
       if (DATA.__loadedChunks && DATA.__loadedChunks.has(name)) return DATA;
@@ -106,6 +112,7 @@
       }
       return dataChunkRequests.get(name);
     }
+
 
     function showTabLoadError(tabName, error) {
       const panel = document.getElementById('tab-' + tabName);
@@ -224,24 +231,29 @@
         if (I18N[lang][key]) el.textContent = I18N[lang][key];
       });
       const btnText = lang === 'en' ? 'دری' : 'English';
-      document.getElementById('lang-toggle').textContent = btnText;
-      document.getElementById('lang-toggle-mob').textContent = btnText;
-      if (DATA) {
-        renderKPIs();
-        renderResearchIntegrity();
-        if (cultureInitialized) renderCultureTable();
-        refreshInlineChartLocale();
-        const jump = document.getElementById('map-province-jump');
-        if (jump && DATA.provinces) [...jump.options].forEach((option, index) => {
-          if (index === 0) return;
-          const province = DATA.provinces.find(p => p.province_en === option.value);
-          if (province) option.textContent = lang === 'fa' ? (province.province_fa || province.province_en) : province.province_en;
-        });
-      }
+      ['lang-toggle', 'lang-toggle-mob'].forEach(id => {
+        const button = document.getElementById(id);
+        if (button) button.textContent = btnText;
+      });
+      if (baseDataLoaded && document.getElementById('kpi-grid')) renderKPIs();
+      if (baseDataLoaded && document.getElementById('research-integrity')) renderResearchIntegrity();
+      if (cultureInitialized && DATA) renderCultureTable();
+      if (window.Chart) refreshInlineChartLocale();
+      const jump = document.getElementById('map-province-jump');
+      if (jump && DATA.provinces) [...jump.options].forEach((option, index) => {
+        if (index === 0) return;
+        const province = DATA.provinces.find(p => p.province_en === option.value);
+        if (province) option.textContent = lang === 'fa' ? (province.province_fa || province.province_en) : province.province_en;
+      });
     }
 
-        ['lang-toggle', 'lang-toggle-mob'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => { lang = lang === 'en' ? 'fa' : 'en'; applyLang(); });
+    ['lang-toggle', 'lang-toggle-mob'].forEach(id => {
+      const button = document.getElementById(id);
+      if (button) button.addEventListener('click', () => {
+        lang = lang === 'en' ? 'fa' : 'en';
+        try { localStorage.setItem('afg-language', lang); } catch (_) {}
+        applyLang();
+      });
     });
 
     async function init() {
@@ -252,7 +264,6 @@
         renderResearchIntegrity();
         scheduleOverviewCharts();
         renderProvinceMatrix();
-        selectProvince(DATA.provinces.find(p => (p.province_en || '').toLowerCase() === 'kabul') || DATA.provinces[0]);
         window.dispatchEvent(new Event('afg:data-ready'));
         // API endpoint metadata is fetched only when the developer tab is opened.
       } catch (error) {
@@ -496,9 +507,8 @@
     }
 
     function jumpToProvince(nameEn) {
-      const p = DATA.provinces.find(x => x.province_en === nameEn);
-      if (p) selectProvince(p);
-      switchTab('geo');
+      const params = new URLSearchParams({ province: String(nameEn || '') });
+      window.location.href = 'geography/?' + params.toString();
     }
 
     function selectProvince(p) {
@@ -908,16 +918,9 @@
           rows.map(r => `<tr class="border-t border-white/[0.06] hover:bg-white/[0.03]"><td class="p-3 text-xs text-slate-300">${r.doc_type}</td><td class="p-3 font-mono text-emerald-400">${r.language}</td><td class="p-3 font-medium text-white"><a href="${r.source_url}" target="_blank" class="hover:text-emerald-400">${r.title_or_lemma}</a></td><td class="p-3 text-xs text-slate-300">${r.dialect_provenance}</td><td class="p-3 text-xs text-[#f3d46b]">${r.license}</td></tr>`).join('') + `</tbody></table></div>`;
       }
     }
-    async function focusOnMap(lat, lon, label) {
-      switchTab('geo');
-      await initMap();
-      setTimeout(() => {
-        if (mapInstance) {
-          mapInstance.invalidateSize();
-          mapInstance.flyTo([lat, lon], 9, { duration: 0.9 });
-          L.popup().setLatLng([lat, lon]).setContent(`<b>${label}</b><br/>${lat.toFixed(4)}, ${lon.toFixed(4)}`).openOn(mapInstance);
-        }
-      }, 300);
+    function focusOnMap(lat, lon, label) {
+      const params = new URLSearchParams({ lat: String(lat), lon: String(lon), label: String(label || '') });
+      window.location.href = 'geography/?' + params.toString();
     }
 
     document.querySelectorAll('.cul-sub').forEach(b => b.addEventListener('click', () => {
@@ -927,68 +930,30 @@
       });
       renderCultureTable();
     }));
-    document.getElementById('cul-search').addEventListener('input', renderCultureTable);
+    const cultureSearch = document.getElementById('cul-search');
+    if (cultureSearch) cultureSearch.addEventListener('input', renderCultureTable);
 
+
+    const PAGE_LINKS = Object.freeze({
+      overview: './',
+      geo: 'geography/',
+      macro: 'economy/',
+      climate: 'climate/',
+      culture: 'culture/',
+      catalogue: 'catalogue/',
+      sql: 'sql/',
+      dev: 'developers/'
+    });
 
     function switchTab(tabName) {
-      document.querySelectorAll('#sidebar-nav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-      document.querySelectorAll('#mobile-nav .mob-btn').forEach(b => {
-        const active = b.dataset.tab === tabName;
-        b.className = `mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium ${active ? 'bg-emerald-600 text-white' : 'bg-white/5 text-slate-300'}`;
-      });
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
-      if (tabName === 'geo') initMap();
-      if (tabName === 'macro' && !macroInitPromise) {
-        macroInitPromise = loadDataChunk('macro').then(() => {
-          clearTabLoadError('macro');
-          return initMacroTab();
-        }).catch(error => {
-          macroInitPromise = null;
-          showTabLoadError('macro', error);
-          console.error('Macro tab initialization failed:', error);
-        });
-      }
-      if (tabName === 'climate' && !climateInitPromise) {
-        climateInitPromise = loadDataChunk('climate').then(() => {
-          clearTabLoadError('climate');
-          return initClimateTab();
-        }).catch(error => {
-          climateInitPromise = null;
-          showTabLoadError('climate', error);
-          console.error('Climate tab initialization failed:', error);
-        });
-      }
-      if (tabName === 'culture' && !cultureInitPromise) {
-        cultureInitPromise = loadDataChunk('culture').then(() => {
-          clearTabLoadError('culture');
-          renderCultureTable();
-          cultureInitialized = true;
-        }).catch(error => {
-          cultureInitPromise = null;
-          showTabLoadError('culture', error);
-          console.error('Culture tab initialization failed:', error);
-        });
-      }
-      if (tabName === 'catalogue' && !catalogueInitPromise) {
-        catalogueInitPromise = loadDataChunk('catalogue').then(() => {
-          clearTabLoadError('catalogue');
-          window.dispatchEvent(new Event('afg:catalogue-ready'));
-        }).catch(error => {
-          catalogueInitPromise = null;
-          showTabLoadError('catalogue', error);
-          console.error('Catalogue loading failed:', error);
-        });
-      }
-      if (tabName === 'dev' && !devInitPromise) {
-        devInitPromise = initDevHub();
-      }
+      const target = PAGE_LINKS[tabName];
+      if (target) window.location.href = target;
     }
-    document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
     // SQLite WASM Playground
     document.querySelectorAll('.sql-preset').forEach(b => b.addEventListener('click', () => { document.getElementById('sql-input').value = b.dataset.q; }));
-    document.getElementById('btn-load-db').addEventListener('click', async () => {
+    const loadDbButton = document.getElementById('btn-load-db');
+    if (loadDbButton) loadDbButton.addEventListener('click', async () => {
       const status = document.getElementById('sql-status');
       status.textContent = 'Loading afghanistan_datasets.sqlite (v5.0.0) into browser WebAssembly...';
       try {
@@ -1006,7 +971,8 @@
       }
     });
 
-    document.getElementById('btn-run-sql').addEventListener('click', () => {
+    const runSqlButton = document.getElementById('btn-run-sql');
+    if (runSqlButton) runSqlButton.addEventListener('click', () => {
       const q = document.getElementById('sql-input').value.trim();
       const tbl = document.getElementById('sql-results');
       const rc = document.getElementById('sql-rowcount');
@@ -1029,7 +995,8 @@
       }
     });
 
-    document.getElementById('btn-export-csv').addEventListener('click', () => {
+    const exportCsvButton = document.getElementById('btn-export-csv');
+    if (exportCsvButton) exportCsvButton.addEventListener('click', () => {
       if (!lastSqlResult) return;
       const { columns, values } = lastSqlResult;
       const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -1039,6 +1006,59 @@
       a.download = 'afghanistan_v4_query.csv';
       a.click();
     });
+    async function bootPage() {
+      const page = document.body.dataset.page || 'overview';
+      applyLang();
+      try {
+        if (page === 'overview') {
+          await init();
+        } else if (page === 'geo') {
+          await initMap();
+          if (Array.isArray(DATA.provinces) && DATA.provinces.length) {
+            const params = new URLSearchParams(window.location.search);
+            const requestedProvince = params.get('province');
+            const province = DATA.provinces.find(p => p.province_en === requestedProvince)
+              || DATA.provinces.find(p => (p.province_en || '').toLowerCase() === 'kabul')
+              || DATA.provinces[0];
+            selectProvince(province);
+            if (requestedProvince && province.centroid_lat && province.centroid_lon && mapInstance) {
+              mapInstance.flyTo([province.centroid_lat, province.centroid_lon], 8, { duration: 0.9 });
+            }
+            const lat = Number(params.get('lat'));
+            const lon = Number(params.get('lon'));
+            const place = (params.get('label') || '').replace(/[&<>"]/g, '');
+            if (Number.isFinite(lat) && Number.isFinite(lon) && mapInstance) {
+              setTimeout(() => {
+                if (!mapInstance) return;
+                mapInstance.invalidateSize();
+                mapInstance.flyTo([lat, lon], 9, { duration: 0.9 });
+                L.popup().setLatLng([lat, lon]).setContent(
+                  '<b>' + place + '</b><br/>' + lat.toFixed(4) + ', ' + lon.toFixed(4)
+                ).openOn(mapInstance);
+              }, 260);
+            }
+          }
+        } else if (page === 'macro') {
+          await loadDataChunk('macro');
+          await initMacroTab();
+        } else if (page === 'climate') {
+          await loadDataChunk('climate');
+          await initClimateTab();
+        } else if (page === 'culture') {
+          await loadDataChunk('culture');
+          cultureInitialized = true;
+          renderCultureTable();
+        } else if (page === 'catalogue') {
+          await loadDataChunk('catalogue');
+          window.dispatchEvent(new Event('afg:catalogue-ready'));
+        } else if (page === 'dev') {
+          await initDevHub();
+        }
+        // SQL page intentionally downloads neither data nor WASM until the user activates its button.
+      } catch (error) {
+        showTabLoadError(page, error);
+        console.error('Section page initialization failed:', page, error);
+      }
+    }
 
-    applyLang();
-    init();
+    bootPage();

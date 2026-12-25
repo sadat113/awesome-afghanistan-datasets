@@ -197,6 +197,52 @@ def main() -> None:
     parser = HomepageParser()
     parser.feed(source)
     parser.close()
+
+    page_definitions = {
+        "overview": (homepage_path, "overview"),
+        "geo": (DOCS / "geography" / "index.html", "geo"),
+        "macro": (DOCS / "economy" / "index.html", "macro"),
+        "climate": (DOCS / "climate" / "index.html", "climate"),
+        "culture": (DOCS / "culture" / "index.html", "culture"),
+        "catalogue": (DOCS / "catalogue" / "index.html", "catalogue"),
+        "sql": (DOCS / "sql" / "index.html", "sql"),
+        "dev": (DOCS / "developers" / "index.html", "dev"),
+    }
+    section_keys = ("overview", "geo", "macro", "climate", "culture", "catalogue", "sql", "dev")
+    expected_scripts = ["assets/homepage.js", "assets/experience.js", "assets/dari-localization.js"]
+    for page_key, (page_path, section_key) in page_definitions.items():
+        if not page_path.is_file():
+            raise AssertionError(f"Generated page is missing: {page_path.relative_to(ROOT)}")
+        page_source = page_path.read_text(encoding="utf-8")
+        page_parser = HomepageParser()
+        page_parser.feed(page_source)
+        page_parser.close()
+        if f'data-page="{page_key}"' not in page_source:
+            raise AssertionError(f"Wrong data-page key in {page_path.relative_to(ROOT)}.")
+        if '<base href="/awesome-afghanistan-datasets/"' not in page_source:
+            raise AssertionError(f"Missing GitHub Pages base URL in {page_path.relative_to(ROOT)}.")
+        expected_id = "tab-" + section_key
+        if page_parser.ids[expected_id] != 1:
+            raise AssertionError(f"{page_path.relative_to(ROOT)} must contain exactly one {expected_id}.")
+        for other in section_keys:
+            if other != section_key and page_parser.ids["tab-" + other]:
+                raise AssertionError(f"{page_path.relative_to(ROOT)} includes unrelated DOM: tab-{other}.")
+        opening = re.search(r'<section\b[^>]*id="' + re.escape(expected_id) + r'"[^>]*>', page_source, re.IGNORECASE)
+        if not opening or re.search(r'\bhidden\b', opening.group(0)):
+            raise AssertionError(f"{page_path.relative_to(ROOT)} is not visible by default.")
+        if page_parser.external_scripts != expected_scripts:
+            raise AssertionError(f"Unexpected script order in {page_path.relative_to(ROOT)}.")
+        if page_source.count("<script") != page_source.lower().count("</script>"):
+            raise AssertionError(f"Unmatched script tag in {page_path.relative_to(ROOT)}.")
+        if page_key not in {"overview", "geo"} and "data/dashboard_data.json" in page_source:
+            raise AssertionError(f"Unrelated page preloads dashboard_data.json: {page_path.relative_to(ROOT)}.")
+        if page_key != "overview" and page_parser.ids["kpi-grid"]:
+            raise AssertionError("A non-overview page embeds overview KPI DOM.")
+        if page_key == "overview":
+            for element_id in ("home-title", "kpi-grid", "research-integrity"):
+                if page_parser.ids[element_id] != 1:
+                    raise AssertionError(f"Overview must contain exactly one {element_id}.")
+
     expected_external_scripts = [
         "assets/homepage.js",
         "assets/experience.js",
@@ -231,6 +277,15 @@ def main() -> None:
             raise AssertionError(f"Outdated or misleading homepage claim remains: {phrase}")
 
     required_files = [
+        ROOT / "templates" / "dashboard-shell.html",
+        ROOT / "scripts" / "build_dashboard_pages.py",
+        DOCS / "geography" / "index.html",
+        DOCS / "economy" / "index.html",
+        DOCS / "climate" / "index.html",
+        DOCS / "culture" / "index.html",
+        DOCS / "catalogue" / "index.html",
+        DOCS / "sql" / "index.html",
+        DOCS / "developers" / "index.html",
         DOCS / "assets" / "experience.css",
         DOCS / "assets" / "homepage.js",
         DOCS / "assets" / "experience.js",
