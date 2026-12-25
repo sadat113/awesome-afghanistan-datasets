@@ -1,0 +1,54 @@
+name: Static SEO and GitHub Pages Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_dashboard_pages.py"
+      - "scripts/validate_seo.py"
+      - "templates/**"
+      - "catalogue/**"
+      - "data/**"
+      - "docs/data/**"
+      - "docs/api/**"
+      - ".github/workflows/seo_build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build bilingual static pages and SEO metadata
+        run: python scripts/build_dashboard_pages.py
+
+      - name: Validate existing page and dataset invariants
+        run: |
+          python scripts/validate_homepage.py
+          python scripts/validate_seo.py
+
+      - name: Commit generated HTML, robots.txt and sitemap.xml
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "Generated site is already up to date."
+            exit 0
+          fi
+          git commit -m "Build static SEO pages and dataset metadata [skip ci]"
+          git push

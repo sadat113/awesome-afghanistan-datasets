@@ -15,6 +15,34 @@ A production-ready, normalized, multi-domain open-data platform and relational d
 
 ---
 
+## Explore the live Afghanistan data catalogue
+
+- [Awesome Afghanistan Datasets — the bilingual open research data catalogue](https://sadat113.github.io/awesome-afghanistan-datasets/)
+- [Afghanistan culture, history, poets, scholars and cultural heritage datasets](https://sadat113.github.io/awesome-afghanistan-datasets/culture/)
+- [English culture, history and heritage research hub](https://sadat113.github.io/awesome-afghanistan-datasets/en/culture/)
+
+## GitHub repository traffic panel
+
+The homepage includes a 14-day repository traffic panel for GitHub **repository views, unique visitors, clones and unique cloners**. These metrics describe visits and clones of the GitHub repository, not visits to the published GitHub Pages website.
+
+To enable the official figures:
+
+1. Create a fine-grained personal access token restricted to this repository, with **Administration: Read-only** permission. The token owner must have write access to the repository.
+2. In **Settings → Secrets and variables → Actions**, add the secret REPO_TRAFFIC_TOKEN and paste the token value.
+3. Open **Actions → Repository Traffic Metrics → Run workflow** once. The workflow refreshes the 14-day snapshot daily afterwards.
+
+The token is used only inside GitHub Actions. It is never committed, placed in the generated HTML, or sent to site visitors. If the secret is not configured, the homepage displays a setup notice instead of fabricated counts.
+
+## GitHub Pages website visitor metrics
+
+The homepage also displays **all-time website page views** and **views in the past month**. Website traffic is collected separately from GitHub repository traffic using [GoatCounter](https://www.goatcounter.com/), a privacy-focused analytics service.
+
+1. Create a GoatCounter site for `sadat113.github.io/awesome-afghanistan-datasets/`.
+2. In the GoatCounter site settings, enable **Allow adding visitor counts on your website**. This explicitly makes the visitor counter publicly readable.
+3. Replace the empty `site_code` value in `docs/data/site_analytics.json` with the site code from your GoatCounter subdomain (for example, the code in `https://YOUR-CODE.goatcounter.com`), then commit the file to `main`.
+
+The site code is a public identifier, not an API key; no GoatCounter secret or private token is stored in this repository. The tracking script is loaded across the site's pages after the code is configured. Website counts start from the date tracking is enabled, so visits before installation cannot be reconstructed. GoatCounter documents that public counter results may be cached for up to four hours.
+
 ## Verified v5.0.0 Database Snapshot
 
 | Metric | Verified Count |

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "setup_required",
+  "repository": "sadat113/awesome-afghanistan-datasets",
+  "metric_scope": "repository",
+  "window_days": 14,
+  "updated_at": null,
+  "views": {
+    "count": null,
+    "uniques": null,
+    "daily": []
+  },
+  "clones": {
+    "count": null,
+    "uniques": null,
+    "daily": []
+  }
+}

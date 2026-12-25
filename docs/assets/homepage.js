@@ -1134,6 +1134,7 @@
       const q = document.getElementById('cul-search').value.trim().toLowerCase();
       const box = document.getElementById('culture-rich-view');
       if (!box || !DATA) return;
+      if (box.querySelector('[data-ssr-culture="true"]') && !window.__AFG_CULTURE_INTERACTED) return;
 
       if (activeCultureSub === 'heritage') {
         const items = (DATA.heritage || []).filter(h => !q || (h.name || '').toLowerCase().includes(q) || (h.name_fa || '').includes(q) || (h.province_en || '').toLowerCase().includes(q) || (h.historical_era || '').toLowerCase().includes(q));
@@ -1227,6 +1228,7 @@
     }
 
     document.querySelectorAll('.cul-sub').forEach(b => b.addEventListener('click', () => {
+      window.__AFG_CULTURE_INTERACTED = true;
       activeCultureSub = b.dataset.sub;
       document.querySelectorAll('.cul-sub').forEach(x => {
         x.className = x.dataset.sub === activeCultureSub ? 'cul-sub px-3.5 py-2 rounded-xl text-xs font-semibold btn-primary' : 'cul-sub px-3.5 py-2 rounded-xl text-xs font-medium bg-black/50 border border-white/20 text-white backdrop-blur';
@@ -1234,7 +1236,10 @@
       renderCultureTable();
     }));
     const cultureSearch = document.getElementById('cul-search');
-    if (cultureSearch) cultureSearch.addEventListener('input', renderCultureTable);
+    if (cultureSearch) cultureSearch.addEventListener('input', () => {
+      window.__AFG_CULTURE_INTERACTED = true;
+      renderCultureTable();
+    });
 
 
     const dashboardRoutePrefix = DASHBOARD_EN_PATH ? 'en/' : '';
@@ -1310,9 +1315,159 @@
       a.download = 'afghanistan_v4_query.csv';
       a.click();
     });
+
+    async function loadGitHubTrafficPanel() {
+      const panel = document.getElementById('github-traffic-panel');
+      if (!panel) return;
+      const statusNode = document.getElementById('github-traffic-status');
+      const chart = document.getElementById('github-traffic-chart');
+      const formatNumber = value => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(Number(value) || 0);
+      const setStatus = message => { if (statusNode) statusNode.textContent = message; };
+      try {
+        const response = await fetch('data/github_traffic.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const snapshot = await response.json();
+        if (snapshot.status !== 'ready') {
+          const message = snapshot.status === 'permission_required'
+            ? (lang === 'fa'
+                ? 'توکن آمار مخزن مجوز لازم را ندارد. مجوز Administration: read-only و Secret با نام REPO_TRAFFIC_TOKEN را بررسی کنید.'
+                : 'The traffic token lacks permission. Check Administration: read-only access and the REPO_TRAFFIC_TOKEN secret.')
+            : (lang === 'fa'
+                ? 'برای فعال‌سازی آمار، Secret با نام REPO_TRAFFIC_TOKEN را در Settings → Secrets and variables → Actions اضافه کنید و گردش‌کار Repository Traffic Metrics را اجرا کنید.'
+                : 'To enable metrics, add the REPO_TRAFFIC_TOKEN secret under Settings → Secrets and variables → Actions, then run the Repository Traffic Metrics workflow.');
+          setStatus(message);
+          if (chart) {
+            chart.replaceChildren();
+            const note = document.createElement('p');
+            note.className = 'text-xs text-slate-500 text-center';
+            note.style.gridColumn = '1 / -1';
+            note.textContent = lang === 'fa' ? 'هنوز دادهٔ تأییدشده‌ای دریافت نشده است.' : 'No verified traffic snapshot has been received yet.';
+            chart.appendChild(note);
+          }
+          return;
+        }
+        [
+          ['github-traffic-views', snapshot.views?.count],
+          ['github-traffic-visitors', snapshot.views?.uniques],
+          ['github-traffic-clones', snapshot.clones?.count],
+          ['github-traffic-cloners', snapshot.clones?.uniques]
+        ].forEach(([id, value]) => {
+          const node = document.getElementById(id);
+          if (node) node.textContent = formatNumber(value);
+        });
+        const updated = document.getElementById('github-traffic-updated');
+        if (updated && snapshot.updated_at) {
+          const date = new Date(snapshot.updated_at);
+          updated.textContent = (lang === 'fa' ? 'آخرین به‌روزرسانی: ' : 'Updated: ')
+            + (Number.isNaN(date.getTime()) ? snapshot.updated_at : date.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US'));
+        }
+        if (chart) {
+          chart.replaceChildren();
+          const days = Array.isArray(snapshot.views?.daily) ? snapshot.views.daily.slice(-14) : [];
+          const maxCount = Math.max(1, ...days.map(day => Number(day.count) || 0));
+          days.forEach(day => {
+            const column = document.createElement('div');
+            Object.assign(column.style, {
+              minWidth: '0', height: '100%', display: 'flex',
+              flexDirection: 'column', justifyContent: 'end',
+              alignItems: 'center', gap: '4px'
+            });
+            const count = Number(day.count) || 0;
+            const bar = document.createElement('div');
+            Object.assign(bar.style, {
+              width: '100%',
+              height: Math.max(4, Math.round((count / maxCount) * 70)) + 'px',
+              borderRadius: '5px 5px 2px 2px',
+              background: 'linear-gradient(180deg,#34d399,#047857)'
+            });
+            bar.title = formatNumber(count) + (lang === 'fa' ? ' بازدید' : ' views');
+            bar.setAttribute('aria-label', bar.title);
+            const label = document.createElement('span');
+            label.className = 'text-[9px] text-slate-500';
+            const dayDate = new Date(day.timestamp);
+            label.textContent = Number.isNaN(dayDate.getTime())
+              ? ''
+              : dayDate.toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { day: 'numeric', month: 'numeric', timeZone: 'UTC' });
+            column.append(bar, label);
+            chart.appendChild(column);
+          });
+          chart.setAttribute('aria-label', lang === 'fa' ? 'نمودار بازدید روزانه مخزن در ۱۴ روز اخیر' : 'Daily repository views over the last 14 days');
+        }
+        setStatus(lang === 'fa'
+          ? 'منبع: آمار رسمی GitHub برای مخزن؛ این اعداد بازدید صفحات وب‌سایت نیستند.'
+          : 'Source: official GitHub repository traffic. These are not visits to the published website.');
+      } catch (error) {
+        setStatus(lang === 'fa'
+          ? 'بارگذاری آمار GitHub در حال حاضر ممکن نیست؛ لینک آمار رسمی در دسترس است.'
+          : 'GitHub traffic data is temporarily unavailable; the official traffic link is still available.');
+      }
+    }
+
+    async function loadSiteAnalytics() {
+      const panel = document.getElementById('site-traffic-panel');
+      const statusNode = document.getElementById('site-traffic-status');
+      const setStatus = message => { if (statusNode) statusNode.textContent = message; };
+      const formatCount = value => {
+        const digits = String(value ?? '').replace(/[^0-9]/g, '');
+        return digits ? new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(Number(digits)) : '—';
+      };
+
+      try {
+        const configResponse = await fetch('data/site_analytics.json', { cache: 'no-store' });
+        if (!configResponse.ok) throw new Error('HTTP ' + configResponse.status);
+        const config = await configResponse.json();
+        const code = String(config.site_code || '').trim().toLowerCase();
+        if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code)) {
+          setStatus(lang === 'fa'
+            ? 'شمارنده هنوز تنظیم نشده است. راهنمای README را ببینید و کد عمومی GoatCounter را در فایل پیکربندی قرار دهید.'
+            : 'The site counter is not configured yet. Follow the README and add your public GoatCounter site code to the configuration file.');
+          return;
+        }
+
+        const origin = 'https://' + code + '.goatcounter.com';
+        if (!document.querySelector('script[data-goatcounter]')) {
+          const tracker = document.createElement('script');
+          tracker.async = true;
+          tracker.dataset.goatcounter = origin + '/count';
+          tracker.src = 'https://gc.zgo.at/count.js';
+          tracker.onerror = () => setStatus(lang === 'fa'
+            ? 'بارگذاری شمارندهٔ سایت ممکن نشد؛ اتصال به سرویس آمار را بررسی کنید.'
+            : 'The website analytics tracker could not be loaded; check the analytics service connection.');
+          document.head.appendChild(tracker);
+        }
+
+        if (!panel) return;
+        setStatus(lang === 'fa' ? 'در حال دریافت آمار بازدید سایت…' : 'Loading website traffic…');
+        const fetchCounter = async suffix => {
+          const response = await fetch(origin + '/counter/TOTAL.json' + suffix, { cache: 'no-store' });
+          if (!response.ok) throw new Error('Counter HTTP ' + response.status);
+          const payload = await response.json();
+          if (!payload || payload.count === undefined) throw new Error('Counter response is incomplete');
+          return formatCount(payload.count);
+        };
+        const [allTime, recentMonth] = await Promise.all([
+          fetchCounter(''),
+          fetchCounter('?start=month')
+        ]);
+        const totalNode = document.getElementById('site-traffic-total');
+        const monthNode = document.getElementById('site-traffic-month');
+        if (totalNode) totalNode.textContent = allTime;
+        if (monthNode) monthNode.textContent = recentMonth;
+        setStatus(lang === 'fa'
+          ? 'منبع: شمارندهٔ عمومی GoatCounter؛ مجموع همهٔ مسیرهای ثبت‌شده در سایت.'
+          : 'Source: public GoatCounter counter; total across all tracked website paths.');
+      } catch (error) {
+        setStatus(lang === 'fa'
+          ? 'آمار بازدید سایت در دسترس نیست؛ تنظیمات عمومی شمارنده یا اتصال سرویس را بررسی کنید.'
+          : 'Website traffic is unavailable; check the public counter settings or analytics service connection.');
+      }
+    }
+
     async function bootPage() {
       const page = document.body.dataset.page || 'overview';
       applyLang();
+      loadSiteAnalytics();
+      if (page === 'overview') loadGitHubTrafficPanel();
       try {
         if (page === 'overview') {
           await init();
@@ -1351,6 +1506,7 @@
         } else if (page === 'culture') {
           await loadDataChunk('culture');
           cultureInitialized = true;
+          window.__AFG_CULTURE_INTERACTED = true;
           renderCultureTable();
         } else if (page === 'catalogue') {
           await loadDataChunk('catalogue');
