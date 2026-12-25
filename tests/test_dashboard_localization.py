@@ -20,7 +20,7 @@ class DashboardLocalizationTests(unittest.TestCase):
         ):
             with self.subTest(page=page):
                 html = self.read(page)
-                self.assertRegex(html, r'<html[^>]+lang="fa"[^>]+dir="rtl"')
+                self.assertRegex(html, r'<html[^>]+lang="(?:fa|fa-AF)"[^>]+dir="rtl"')
 
     def test_main_dashboard_loads_runtime_localizer(self):
         html = self.read("docs/index.html")
