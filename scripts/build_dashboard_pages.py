@@ -16,22 +16,32 @@ BASE_HREF = "/awesome-afghanistan-datasets/"
 BASE_URL = "https://sadat113.github.io/awesome-afghanistan-datasets/"
 
 PAGES = {
-    "overview": ("", "overview", "overview", "Afghanistan Research Data Platform | Awesome Afghanistan Datasets",
-                 "A bilingual Afghanistan open research data platform with documented datasets, national indicators, methods and reproducible research tools."),
-    "geo": ("geography", "geo", "geo", "Afghanistan 34-Province Map & Risk | Awesome Afghanistan Datasets",
-            "Explore Afghanistan provincial profiles, facilities, seismic history, geographic boundaries and climate indicators."),
-    "macro": ("economy", "macro", "macro", "Afghanistan Economy & Demographics | Awesome Afghanistan Datasets",
-              "Explore Afghanistan population prospects, IMF macroeconomic indicators and published Afghan Afghani exchange-rate snapshots."),
-    "climate": ("climate", "climate", "climate", "Afghanistan Climate & Food Prices | Awesome Afghanistan Datasets",
-                "Explore NASA POWER climate series across provincial-capital locations and World Food Programme food-price summaries."),
-    "culture": ("culture", "culture", "culture", "Afghanistan Culture, Heritage & NLP | Awesome Afghanistan Datasets",
-                "Explore cultural heritage, historical timeline, academic publications, biographies references, sports and language resources."),
-    "catalogue": ("catalogue", "catalogue", "catalogue", "Afghanistan Dataset Catalogue | Awesome Afghanistan Datasets",
-                  "Search the Afghanistan dataset catalogue, inspect publishers, licences, availability and dataset-specific evidence."),
-    "sql": ("sql", "sql", "sql", "Afghanistan SQL Playground | Awesome Afghanistan Datasets",
-            "Query the Afghanistan SQLite database in your browser using the opt-in WebAssembly SQL playground."),
-    "dev": ("developers", "dev", "dev", "Afghanistan Data API & SDK | Awesome Afghanistan Datasets",
-            "Explore the public static JSON API, OpenAPI specification, Python SDK and developer integration examples."),
+    "overview": ("", "overview", "overview", "Afghanistan Datasets & Open Data | Research Data Portal",
+                 "Explore Afghanistan open data and research datasets: provincial statistics, geospatial maps, climate, economy, culture, Dari and Pashto language resources, and a public API."),
+    "geo": ("geography", "geo", "geo", "Afghanistan Map & 34 Provinces | Geographic Data",
+            "Explore an interactive map of Afghanistan's 34 provinces, district boundaries, health and education facilities, airports, earthquakes and climate indicators."),
+    "macro": ("economy", "macro", "macro", "Afghanistan Economy & Population Data | Open Data",
+              "Explore Afghanistan economic and population data, World Bank and IMF indicators, Afghan Afghani exchange-rate snapshots and demographic projections with sources."),
+    "climate": ("climate", "climate", "climate", "Afghanistan Climate & Food Price Data | Open Data",
+                "Explore Afghanistan climate data from NASA POWER and food-price trends from the World Food Programme, with provincial coverage and source documentation."),
+    "culture": ("culture", "culture", "culture", "Afghanistan Culture, Heritage & Language Data",
+                "Discover Afghanistan cultural heritage, historical records, academic publications, Dari and Pashto language resources, and linked research references."),
+    "catalogue": ("catalogue", "catalogue", "catalogue", "Afghanistan Dataset Catalogue | Search & Metadata",
+                  "Search Afghanistan research datasets and review publishers, source evidence, licences, file availability, coverage, quality checks and download links."),
+    "sql": ("sql", "sql", "sql", "Afghanistan SQL Playground | SQLite Database",
+            "Query the Afghanistan SQLite database in your browser with the WebAssembly SQL playground; explore tables, views and reproducible research examples."),
+    "dev": ("developers", "dev", "dev", "Afghanistan Data API & Python SDK | Documentation",
+            "Use the Afghanistan public JSON API and OpenAPI specification; find Python SDK setup, endpoint references and integration examples for research applications."),
+}
+ENGLISH_KEYWORDS = {
+    "overview": ["Afghanistan datasets", "Afghanistan open data", "Afghanistan research data", "Afghanistan statistics", "Afghanistan provinces", "Afghanistan geospatial data", "Afghanistan climate data", "Afghanistan economy data", "Dari language data", "Pashto language data", "Afghanistan database", "Afghanistan public API"],
+    "geo": ["Afghanistan map", "Afghanistan 34 provinces", "Afghanistan district boundaries", "Afghanistan geographic data", "Afghanistan health facilities", "Afghanistan education facilities", "Afghanistan earthquakes", "Afghanistan GIS data"],
+    "macro": ["Afghanistan economy data", "Afghanistan population data", "Afghanistan demographics", "Afghanistan GDP indicators", "Afghan Afghani exchange rate", "World Bank Afghanistan data", "IMF Afghanistan data"],
+    "climate": ["Afghanistan climate data", "Afghanistan weather research", "NASA POWER Afghanistan", "Afghanistan food prices", "WFP Afghanistan data", "Afghanistan climate trends", "Afghanistan provincial climate"],
+    "culture": ["Afghanistan cultural heritage", "Afghanistan history data", "Afghanistan historical sites", "Afghan biographies references", "Dari language data", "Pashto language data", "Afghanistan academic publications"],
+    "catalogue": ["Afghanistan dataset catalogue", "Afghanistan datasets search", "Afghanistan open data catalogue", "Afghanistan data sources", "Afghanistan dataset metadata", "Afghanistan data licences", "Afghanistan research data"],
+    "sql": ["Afghanistan SQL database", "Afghanistan SQLite", "Afghanistan DuckDB", "Afghanistan database tables", "SQL open data Afghanistan", "Afghanistan research database"],
+    "dev": ["Afghanistan data API", "Afghanistan JSON API", "Afghanistan OpenAPI", "Afghanistan Python SDK", "Afghanistan API documentation", "Afghanistan developer tools"],
 }
 ROUTES = {"overview": "./", "geo": "geography/", "macro": "economy/", "climate": "climate/",
           "culture": "culture/", "catalogue": "catalogue/", "sql": "sql/", "dev": "developers/"}
@@ -48,8 +58,8 @@ NAV = {
 
 PERSIAN_SEO = {
     "overview": {
-        "title": "داده‌های باز افغانستان | پلتفرم پژوهش و دیتاست",
-        "description": "مرجع داده‌های باز و پژوهشی افغانستان؛ جست‌وجوی دیتاست و مجموعه‌داده‌ها، آمار ۳۴ ولایت، نقشه افغانستان، اقتصاد، اقلیم، فرهنگ، زبان دری و پشتو، SQL و API.",
+        "title": "دیتاست افغانستان و داده‌های باز | آمار، نقشه و پژوهش",
+        "description": "مرجع داده‌های باز افغانستان برای پژوهش؛ جست‌وجوی دیتاست‌های مستند، آمار ملی، داده‌های ۳۴ ولایت، نقشه، اقلیم، اقتصاد، فرهنگ، زبان‌های دری و پشتو و API عمومی.",
         "heading": "پلتفرم پژوهش و داده‌های افغانستان",
         "intro": "مجموعه‌داده‌ها و معلومات افغانستان را در یک مرجع پژوهشی بیابید؛ آمار ملی و ولایتی، نقشه ۳۴ ولایت، داده‌های جغرافیایی، اقتصادی و اقلیمی، منابع فرهنگی و ابزارهای تحلیل را بررسی کنید.",
         "keywords": [
@@ -273,10 +283,7 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
     fa_page = PERSIAN_SEO[key]
     title = fa_page["title"] if is_fa else english_title
     description = fa_page["description"] if is_fa else english_description
-    keywords = ", ".join(fa_page["keywords"]) if is_fa else (
-        english_title.replace("| Awesome Afghanistan Datasets", "") +
-        ", Afghanistan open data, Afghanistan research datasets, Afghanistan database, Afghanistan API"
-    )
+    keywords = ", ".join(fa_page["keywords"] if is_fa else ENGLISH_KEYWORDS[key])
     language_code = "fa-AF" if is_fa else "en"
     direction = "rtl" if is_fa else "ltr"
     folder_path = folder + "/" if folder else ""
@@ -291,8 +298,17 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
     document = _set_meta_content(document, "property", "og:description", description)
     document = _set_meta_content(document, "property", "og:url", canonical)
     document = _set_meta_content(document, "property", "og:locale", "fa_AF" if is_fa else "en_US")
+    document = _set_meta_content(document, "property", "og:locale:alternate", "en_US" if is_fa else "fa_AF")
+    image_alt = (
+        "نمای شهر کابل و کوه‌های هندوکش؛ پلتفرم داده‌های باز و پژوهشی افغانستان"
+        if is_fa else
+        "Kabul skyline and Hindu Kush mountains — Afghanistan open research data platform"
+    )
+    document = _set_meta_content(document, "property", "og:image:alt", image_alt)
     document = _set_meta_content(document, "name", "twitter:title", title)
     document = _set_meta_content(document, "name", "twitter:description", description)
+    document = _set_meta_content(document, "name", "twitter:image:alt", image_alt)
+    document = _set_meta_content(document, "name", "robots", "index, follow, max-image-preview:large")
 
     document = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\g<1>' + canonical + r'\2', document, count=1)
     document = re.sub(r'\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+"\s*/?>', "", document, flags=re.I)
@@ -345,11 +361,8 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
         structured["description"] = description
         structured["url"] = canonical
         structured["inLanguage"] = language_code
-        structured["keywords"] = fa_page["keywords"] if is_fa else [
-            "Afghanistan open data", "Afghanistan datasets", "Afghanistan research data",
-            "Afghanistan provinces", "Afghanistan economy", "Afghanistan climate",
-            "Dari", "Pashto", "SQLite", "DuckDB", "GeoJSON", "REST API"
-        ]
+        structured["dateModified"] = dt.date.today().isoformat()
+        structured["keywords"] = fa_page["keywords"] if is_fa else ENGLISH_KEYWORDS[key]
         structured["mainEntityOfPage"] = canonical
     else:
         if jsonld_match:
@@ -361,10 +374,9 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
             "description": description,
             "url": canonical,
             "inLanguage": language_code,
+            "dateModified": dt.date.today().isoformat(),
             "isPartOf": {
-                "@type": "WebSite",
-                "name": "Afghanistan Research Data Platform",
-                "url": BASE_URL
+                "@id": BASE_URL + "#website"
             },
             "about": {
                 "@type": "Country",
@@ -379,7 +391,35 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
     if jsonld_match and key == "overview":
         document = document[:jsonld_match.start()] + structured_script + document[jsonld_match.end():]
     else:
-        document = document.replace("</head>", structured_script + "\n</head>", 1)
+        document = document.replace("</head>", structured_script + "\\n</head>", 1)
+
+    if key == "overview":
+        website_schema = {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": BASE_URL + "#website",
+            "url": BASE_URL,
+            "name": "Afghanistan Research Data Platform",
+            "alternateName": [
+                "Awesome Afghanistan Datasets",
+                "داده‌های باز افغانستان",
+                "پایگاه داده‌های باز افغانستان"
+            ],
+            "description": (
+                "A bilingual open research data platform for Afghanistan, with documented datasets, "
+                "statistics, geospatial resources and public data tools."
+            ),
+            "inLanguage": ["fa-AF", "en"],
+            "publisher": {
+                "@type": "Person",
+                "name": "Syed Hadi Mosavi",
+                "url": "https://github.com/sadat113"
+            }
+        }
+        website_script = '<script type="application/ld+json">\\n' + json.dumps(
+            website_schema, ensure_ascii=False, indent=2
+        ) + '\\n</script>'
+        document = document.replace("</head>", website_script + "\\n</head>", 1)
 
     if '<base href="' not in document:
         viewport = re.search(r'<meta name="viewport"[^>]*>', document)
