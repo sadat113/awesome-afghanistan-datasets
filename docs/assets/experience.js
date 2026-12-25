@@ -155,8 +155,13 @@
     });
   }
   function start(){
-    setupNavigation();setupDetail();observeCatalogue();observeLanguage();
-    const main=$('main');if(main){main.setAttribute('aria-label','Afghanistan open data dashboard');}
+    setupNavigation();
+    if($('#cat-table')){
+      setupDetail();
+      observeCatalogue();
+      observeLanguage();
+    }
+    const main=$('main');if(main){main.setAttribute('aria-label','Afghanistan open data section');}
     document.querySelectorAll('a[target="_blank"]').forEach(a=>{if(!a.rel.includes('noopener'))a.rel=(a.rel+' noopener noreferrer').trim()});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();

@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 'use strict';
-
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-
 const origin = process.env.SMOKE_ORIGIN || 'http://127.0.0.1:8765';
+const baseUrl = origin + '/awesome-afghanistan-datasets';
 const timeout = 25000;
 
 async function waitForResource(page, filename) {
@@ -14,13 +13,21 @@ async function waitForResource(page, filename) {
     { timeout }
   );
 }
+async function resourceNames(page) {
+  return page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name));
+}
+function assertNotRequested(resources, names, pageName) {
+  for (const name of names) {
+    assert(!resources.some(url => url.includes(name)),
+      pageName + ' unexpectedly requested unrelated resource: ' + name);
+  }
+}
 
 async function main() {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const runtimeErrors = [];
   const localHttpFailures = [];
-
   page.on('pageerror', error => runtimeErrors.push(error.stack || error.message));
   page.on('response', response => {
     try {
@@ -37,107 +44,88 @@ async function main() {
     } catch {}
   });
 
+  const otherChunks = ['dashboard_data.json','macro_data.json','climate_data.json','map_data.json','culture_data.json','catalogue_data.json'];
   try {
-    await page.goto(origin + '/', { waitUntil: 'domcontentloaded', timeout });
-    await page.waitForFunction(
-      () => document.querySelectorAll('#kpi-grid .homepage-kpi-card').length === 8,
-      null,
-      { timeout }
-    );
-
-    const initialResources = await page.evaluate(() =>
-      performance.getEntriesByType('resource').map(entry => entry.name)
-    );
-    assert(initialResources.some(url => url.includes('/data/dashboard_data.json')),
-      'The compact first-paint dashboard data was not requested.');
-    for (const name of [
-      'macro_data.json',
-      'climate_data.json',
-      'map_data.json',
-      'culture_data.json',
-      'catalogue_data.json',
-      'leaflet.js',
-      'sql-wasm.js'
-    ]) {
-      assert(!initialResources.some(url => url.includes(name)),
-        'A lazy resource loaded before its tab was opened: ' + name);
-    }
-
-    // Verify the bilingual toggle does not throw and restores the default Dari UI.
+    await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout });
+    await page.waitForFunction(() => document.querySelectorAll('#kpi-grid .homepage-kpi-card').length === 8, null, { timeout });
+    await waitForResource(page, 'dashboard_data.json');
+    let resources = await resourceNames(page);
+    assertNotRequested(resources, ['macro_data.json','climate_data.json','map_data.json','culture_data.json','catalogue_data.json','leaflet.js','sql-wasm.js'], 'overview');
+    assert.equal(await page.locator('#tab-overview').count(), 1);
+    assert.equal(await page.locator('#tab-macro').count(), 0, 'Overview must not embed economy DOM.');
     await page.locator('#lang-toggle').click();
     await page.waitForFunction(() => document.documentElement.lang === 'en', null, { timeout: 5000 });
-    await page.locator('#lang-toggle').click();
-    await page.waitForFunction(() => document.documentElement.lang === 'fa', null, { timeout: 5000 });
 
-    // Overview charts should appear only when their canvas is brought into view.
-    await page.locator('#chart-domains').scrollIntoViewIfNeeded();
-    await page.waitForFunction(
-      () => window.Chart && window.Chart.getChart(document.getElementById('chart-domains')),
-      null,
-      { timeout }
-    );
-
-    // Each heavy section must fetch its own payload and initialize its interactive UI.
-    await page.locator('#sidebar-nav [data-tab="macro"]').click();
+    await page.locator('#sidebar-nav a[href="economy/"]').click();
+    await page.waitForURL('**/economy/');
     await waitForResource(page, 'macro_data.json');
-    await page.waitForFunction(
-      () => window.Chart && window.Chart.getChart(document.getElementById('chart-wpp')),
-      null,
-      { timeout }
-    );
+    resources = await resourceNames(page);
+    assertNotRequested(resources, ['dashboard_data.json','climate_data.json','map_data.json','culture_data.json','catalogue_data.json','leaflet.js','sql-wasm.js'], 'economy');
+    assert.equal(await page.locator('body').getAttribute('data-page'), 'macro');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en', 'Language preference must persist.');
+    await page.waitForFunction(() => window.Chart && window.Chart.getChart(document.getElementById('chart-wpp')), null, { timeout });
 
-    await page.locator('#sidebar-nav [data-tab="climate"]').click();
+    await page.locator('#sidebar-nav a[href="climate/"]').click();
+    await page.waitForURL('**/climate/');
     await waitForResource(page, 'climate_data.json');
-    await page.waitForFunction(
-      () => window.Chart && window.Chart.getChart(document.getElementById('chart-climate')),
-      null,
-      { timeout }
-    );
+    resources = await resourceNames(page);
+    assertNotRequested(resources, ['dashboard_data.json','macro_data.json','map_data.json','culture_data.json','catalogue_data.json','leaflet.js','sql-wasm.js'], 'climate');
+    await page.waitForFunction(() => window.Chart && window.Chart.getChart(document.getElementById('chart-climate')), null, { timeout });
 
-    await page.locator('#sidebar-nav [data-tab="culture"]').click();
+    await page.locator('#sidebar-nav a[href="culture/"]').click();
+    await page.waitForURL('**/culture/');
     await waitForResource(page, 'culture_data.json');
-    await page.waitForFunction(
-      () => document.querySelector('#culture-rich-view')?.children.length > 0,
-      null,
-      { timeout }
-    );
+    resources = await resourceNames(page);
+    assertNotRequested(resources, ['dashboard_data.json','macro_data.json','climate_data.json','map_data.json','catalogue_data.json','leaflet.js','sql-wasm.js'], 'culture');
+    await page.waitForFunction(() => document.querySelector('#culture-rich-view')?.children.length > 0, null, { timeout });
 
-    await page.locator('#sidebar-nav [data-tab="catalogue"]').click();
+    await page.locator('#sidebar-nav a[href="catalogue/"]').click();
+    await page.waitForURL('**/catalogue/');
     await waitForResource(page, 'catalogue_data.json');
-    await page.waitForFunction(
-      () => document.querySelectorAll('#cat-table tbody tr').length > 0,
-      null,
-      { timeout }
-    );
+    resources = await resourceNames(page);
+    assertNotRequested(resources, ['dashboard_data.json','macro_data.json','climate_data.json','map_data.json','culture_data.json','leaflet.js','sql-wasm.js'], 'catalogue');
+    await page.waitForFunction(() => document.querySelectorAll('#cat-table tbody tr').length > 0, null, { timeout });
 
-    await page.locator('#sidebar-nav [data-tab="geo"]').click();
+    await page.locator('#sidebar-nav a[href="geography/"]').click();
+    await page.waitForURL('**/geography/');
+    await waitForResource(page, 'dashboard_data.json');
     await waitForResource(page, 'map_data.json');
-    await page.waitForFunction(
-      () => document.getElementById('map')?.classList.contains('leaflet-container'),
-      null,
-      { timeout }
-    );
+    resources = await resourceNames(page);
+    assertNotRequested(resources, ['macro_data.json','climate_data.json','culture_data.json','catalogue_data.json','sql-wasm.js'], 'geography');
+    await page.waitForFunction(() => document.getElementById('map')?.classList.contains('leaflet-container'), null, { timeout });
     await page.waitForSelector('#map .leaflet-control-zoom', { timeout });
 
-    await page.locator('#sidebar-nav [data-tab="dev"]').click();
+    await page.locator('#sidebar-nav a[href="sql/"]').click();
+    await page.waitForURL('**/sql/');
+    resources = await resourceNames(page);
+    assertNotRequested(resources, otherChunks.concat(['sql-wasm.js','afghanistan_datasets.sqlite']), 'SQL initial view');
+    assert.equal(await page.locator('#btn-load-db').count(), 1);
+
+    await page.locator('#sidebar-nav a[href="developers/"]').click();
+    await page.waitForURL('**/developers/');
+    await waitForResource(page, 'api/v1/index.json');
+    resources = await resourceNames(page);
+    assertNotRequested(resources, otherChunks.concat(['leaflet.js','sql-wasm.js']), 'developers');
     await page.waitForSelector('#api-endpoints-list > *', { timeout });
 
+    await page.locator('#sidebar-nav a[href="./"]').click();
+    await page.waitForURL(baseUrl + '/');
+    assert.equal(await page.locator('#kpi-grid .homepage-kpi-card').count(), 8);
     assert.deepEqual(runtimeErrors, [], 'Browser runtime exceptions were raised.');
-    assert.deepEqual(localHttpFailures, [], 'Local page assets or data returned errors.');
-
+    assert.deepEqual(localHttpFailures, [], 'Local assets or data returned errors.');
     console.log(JSON.stringify({
       result: 'PASS',
       checks: [
-        'first-paint dashboard payload',
-        'no eager loading of heavy feature data or libraries',
-        'Dari/English language toggle',
-        'overview charts',
-        'macro data and charts',
-        'climate data and charts',
-        'culture data and view',
-        'catalogue data and pagination',
-        'map data and Leaflet initialization',
-        'developer API manifest'
+        'isolated overview and compact summary',
+        'economy page loads macro data only',
+        'climate page loads climate data only',
+        'culture page loads culture data only',
+        'catalogue page loads catalogue data only',
+        'geography page loads province summary, map payload and Leaflet only',
+        'SQL database and WebAssembly runtime remain opt-in',
+        'developer page loads only the API manifest',
+        'Dari/English preference persists across page navigation',
+        'direct routes and shared navigation'
       ],
       runtimeErrors: runtimeErrors.length,
       localHttpFailures: localHttpFailures.length
@@ -146,7 +134,6 @@ async function main() {
     await browser.close();
   }
 }
-
 main().catch(error => {
   console.error(error && error.stack ? error.stack : error);
   process.exitCode = 1;
