@@ -1100,6 +1100,12 @@ def render_github_traffic_panel(locale: str) -> str:
         "pending": "برای نمایش آمار، Secret با نام REPO_TRAFFIC_TOKEN در تنظیمات Actions مخزن ثبت و گردش‌کار Repository Traffic Metrics اجرا شود." if is_fa else "To display metrics, add the REPO_TRAFFIC_TOKEN Actions secret in this repository, then run the Repository Traffic Metrics workflow.",
         "source": "مشاهده آمار رسمی در GitHub" if is_fa else "View official GitHub traffic",
         "updated": "آخرین به‌روزرسانی" if is_fa else "Last updated",
+        "site_title": "آمار بازدید وب‌سایت GitHub Pages" if is_fa else "GitHub Pages website traffic",
+        "site_subtitle": "بازدید کل صفحه‌های سایت؛ جدا از آمار مخزن GitHub." if is_fa else "Views across the published website; separate from GitHub repository traffic.",
+        "site_all_time": "مجموع بازدید سایت" if is_fa else "All-time site views",
+        "site_month": "بازدید در یک ماه اخیر" if is_fa else "Views in the past month",
+        "site_pending": "کد عمومی GoatCounter را در docs/data/site_analytics.json وارد کنید و گزینهٔ Allow adding visitor counts on your website را فعال نمایید." if is_fa else "Add your public GoatCounter site code to docs/data/site_analytics.json and enable public visitor counters in GoatCounter settings.",
+        "site_note": "شمارش از زمان فعال‌سازی آغاز می‌شود؛ بازدیدهای پیشین قابل بازیابی نیستند. آمار ممکن است تا ۴ ساعت تأخیر داشته باشد." if is_fa else "Tracking starts after setup; earlier visits cannot be recovered. Counts may be delayed by up to 4 hours.",
     }
     return f"""
 <section id="github-traffic-panel" class="card rounded-2xl p-4 md:p-5 space-y-4" aria-labelledby="github-traffic-title">
@@ -1144,6 +1150,24 @@ def render_github_traffic_panel(locale: str) -> str:
   <div class="flex flex-wrap items-center justify-between gap-2">
     <p id="github-traffic-status" class="text-xs text-slate-400" role="status" aria-live="polite">{labels["pending"]}</p>
     <a href="https://github.com/sadat113/awesome-afghanistan-datasets/graphs/traffic" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-400 hover:text-white">{labels["source"]} ↗</a>
+  </div>
+  <div id="site-traffic-panel" class="border-t border-white/10 pt-4 space-y-3" aria-labelledby="site-traffic-title">
+    <div>
+      <h3 id="site-traffic-title" class="font-display text-base font-bold text-white">{labels["site_title"]}</h3>
+      <p class="text-xs text-slate-400 mt-1">{labels["site_subtitle"]}</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <article class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+        <span class="text-xs text-slate-400">{labels["site_all_time"]}</span>
+        <strong id="site-traffic-total" class="block text-2xl md:text-3xl font-bold text-white tabular-nums mt-1">—</strong>
+      </article>
+      <article class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+        <span class="text-xs text-slate-400">{labels["site_month"]}</span>
+        <strong id="site-traffic-month" class="block text-2xl md:text-3xl font-bold text-white tabular-nums mt-1">—</strong>
+      </article>
+    </div>
+    <p id="site-traffic-status" class="text-xs text-slate-400" role="status" aria-live="polite">{labels["site_pending"]}</p>
+    <p class="text-[11px] text-slate-500">{labels["site_note"]}</p>
   </div>
 </section>
 """
