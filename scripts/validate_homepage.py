@@ -313,6 +313,7 @@ def main() -> None:
                     raise AssertionError(f"Overview must contain exactly one {element_id}.")
 
     # Every dashboard route has a separate, crawlable English counterpart.
+    expected_external_scripts = ["assets/homepage.js", "assets/experience.js", "assets/dari-localization.js"]
     folder_by_key = {
         "overview": "",
         "geo": "geography/",
