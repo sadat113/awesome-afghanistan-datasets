@@ -54,9 +54,10 @@ async function main() {
     assert.equal(await page.locator('#tab-overview').count(), 1);
     assert.equal(await page.locator('#tab-macro').count(), 0, 'Overview must not embed economy DOM.');
     await page.locator('#lang-toggle').click();
+    await page.waitForURL('**/en/');
     await page.waitForFunction(() => document.documentElement.lang === 'en', null, { timeout: 5000 });
 
-    await page.locator('#sidebar-nav a[href="economy/"]').click();
+    await page.locator('#sidebar-nav a[href="en/economy/"]').click();
     await page.waitForURL('**/economy/');
     await waitForResource(page, 'macro_data.json');
     resources = await resourceNames(page);
@@ -65,14 +66,14 @@ async function main() {
     assert.equal(await page.locator('html').getAttribute('lang'), 'en', 'Language preference must persist.');
     await page.waitForFunction(() => window.Chart && window.Chart.getChart(document.getElementById('chart-wpp')), null, { timeout });
 
-    await page.locator('#sidebar-nav a[href="climate/"]').click();
+    await page.locator('#sidebar-nav a[href="en/climate/"]').click();
     await page.waitForURL('**/climate/');
     await waitForResource(page, 'climate_data.json');
     resources = await resourceNames(page);
     assertNotRequested(resources, ['dashboard_data.json','macro_data.json','map_data.json','culture_data.json','catalogue_data.json','leaflet.js','sql-wasm.js'], 'climate');
     await page.waitForFunction(() => window.Chart && window.Chart.getChart(document.getElementById('chart-climate')), null, { timeout });
 
-    await page.locator('#sidebar-nav a[href="culture/"]').click();
+    await page.locator('#sidebar-nav a[href="en/culture/"]').click();
     await page.waitForURL('**/culture/');
     await waitForResource(page, 'culture_data.json');
     resources = await resourceNames(page);
@@ -98,14 +99,14 @@ async function main() {
         { category, expectedCount }, { timeout });
     }
 
-    await page.locator('#sidebar-nav a[href="catalogue/"]').click();
+    await page.locator('#sidebar-nav a[href="en/catalogue/"]').click();
     await page.waitForURL('**/catalogue/');
     await waitForResource(page, 'catalogue_data.json');
     resources = await resourceNames(page);
     assertNotRequested(resources, ['dashboard_data.json','macro_data.json','climate_data.json','map_data.json','culture_data.json','leaflet.js','sql-wasm.js'], 'catalogue');
     await page.waitForFunction(() => document.querySelectorAll('#cat-table tbody tr').length > 0, null, { timeout });
 
-    await page.locator('#sidebar-nav a[href="geography/"]').click();
+    await page.locator('#sidebar-nav a[href="en/geography/"]').click();
     await page.waitForURL('**/geography/');
     await waitForResource(page, 'dashboard_data.json');
     await waitForResource(page, 'map_data.json');
@@ -149,21 +150,24 @@ async function main() {
     assert.equal(await fallbackPage.locator('#pd-en').textContent(), firstProvince, 'Offline fallback province clicks must update the profile.');
     await fallbackPage.close();
 
-    await page.locator('#sidebar-nav a[href="sql/"]').click();
+    await page.locator('#sidebar-nav a[href="en/sql/"]').click();
     await page.waitForURL('**/sql/');
     resources = await resourceNames(page);
     assertNotRequested(resources, otherChunks.concat(['sql-wasm.js','afghanistan_datasets.sqlite']), 'SQL initial view');
     assert.equal(await page.locator('#btn-load-db').count(), 1);
 
-    await page.locator('#sidebar-nav a[href="developers/"]').click();
+    await page.locator('#sidebar-nav a[href="en/developers/"]').click();
     await page.waitForURL('**/developers/');
     await waitForResource(page, 'api/v1/index.json');
     resources = await resourceNames(page);
     assertNotRequested(resources, otherChunks.concat(['leaflet.js','sql-wasm.js']), 'developers');
     await page.waitForSelector('#api-endpoints-list > *', { timeout });
 
-    await page.locator('#sidebar-nav a[href="./"]').click();
+    await page.locator('#sidebar-nav a[href="en/"]').click();
+    await page.waitForURL(baseUrl + '/en/');
+    await page.locator('#lang-toggle').click();
     await page.waitForURL(baseUrl + '/');
+    await page.waitForFunction(() => document.documentElement.lang === 'fa-AF', null, { timeout: 5000 });
     assert.equal(await page.locator('#kpi-grid .homepage-kpi-card').count(), 8);
     assert.deepEqual(runtimeErrors, [], 'Browser runtime exceptions were raised.');
     assert.deepEqual(localHttpFailures, [], 'Local assets or data returned errors.');
@@ -180,7 +184,7 @@ async function main() {
         'Leaflet-blocked fallback renders all 34 provinces and keeps province selection interactive',
         'SQL database and WebAssembly runtime remain opt-in',
         'developer page loads only the API manifest',
-        'Dari/English preference persists across page navigation',
+        'Dari/English preference persists across distinct URLs and both language-switch directions',
         'direct routes and shared navigation'
       ],
       runtimeErrors: runtimeErrors.length,
