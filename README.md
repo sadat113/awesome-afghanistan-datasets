@@ -33,6 +33,16 @@ To enable the official figures:
 
 The token is used only inside GitHub Actions. It is never committed, placed in the generated HTML, or sent to site visitors. If the secret is not configured, the homepage displays a setup notice instead of fabricated counts.
 
+## GitHub Pages website visitor metrics
+
+The homepage also displays **all-time website page views** and **views in the past month**. Website traffic is collected separately from GitHub repository traffic using [GoatCounter](https://www.goatcounter.com/), a privacy-focused analytics service.
+
+1. Create a GoatCounter site for `sadat113.github.io/awesome-afghanistan-datasets/`.
+2. In the GoatCounter site settings, enable **Allow adding visitor counts on your website**. This explicitly makes the visitor counter publicly readable.
+3. Replace the empty `site_code` value in `docs/data/site_analytics.json` with the site code from your GoatCounter subdomain (for example, the code in `https://YOUR-CODE.goatcounter.com`), then commit the file to `main`.
+
+The site code is a public identifier, not an API key; no GoatCounter secret or private token is stored in this repository. The tracking script is loaded across the site's pages after the code is configured. Website counts start from the date tracking is enabled, so visits before installation cannot be reconstructed. GoatCounter documents that public counter results may be cached for up to four hours.
+
 ## Verified v5.0.0 Database Snapshot
 
 | Metric | Verified Count |
