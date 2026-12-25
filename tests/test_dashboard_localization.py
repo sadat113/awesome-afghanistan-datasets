@@ -11,8 +11,9 @@ class DashboardLocalizationTests(unittest.TestCase):
         return (ROOT / path).read_text(encoding="utf-8")
 
     def test_published_pages_default_to_dari_rtl(self):
+        dashboard = self.read("docs/index.html")
+        self.assertRegex(dashboard, r'<html[^>]+lang="fa-AF"[^>]+dir="rtl"')
         for page in (
-            "docs/index.html",
             "docs/research.html",
             "docs/dataset.html",
             "docs/dari-lexicon.html",
@@ -71,6 +72,42 @@ class DashboardLocalizationTests(unittest.TestCase):
         script = (ROOT / "docs/assets/homepage.js").read_text(encoding="utf-8")
         self.assertIn("function renderNotablesGallery", script)
         self.assertIn("activeFigureCategory = 'poets'", script)
+
+
+    def test_dashboard_has_static_dari_and_english_search_routes(self):
+        routes = {
+            "overview": ("docs/index.html", "docs/en/index.html", ""),
+            "geo": ("docs/geography/index.html", "docs/en/geography/index.html", "geography/"),
+            "macro": ("docs/economy/index.html", "docs/en/economy/index.html", "economy/"),
+            "climate": ("docs/climate/index.html", "docs/en/climate/index.html", "climate/"),
+            "culture": ("docs/culture/index.html", "docs/en/culture/index.html", "culture/"),
+            "catalogue": ("docs/catalogue/index.html", "docs/en/catalogue/index.html", "catalogue/"),
+            "sql": ("docs/sql/index.html", "docs/en/sql/index.html", "sql/"),
+            "dev": ("docs/developers/index.html", "docs/en/developers/index.html", "developers/"),
+        }
+        base = "https://sadat113.github.io/awesome-afghanistan-datasets/"
+        for key, (fa_path, en_path, suffix) in routes.items():
+            fa = self.read(fa_path)
+            en = self.read(en_path)
+            fa_url = base + suffix
+            en_url = base + "en/" + suffix
+            with self.subTest(route=key):
+                self.assertRegex(fa, r'<html[^>]+lang="fa-AF"[^>]+dir="rtl"')
+                self.assertRegex(en, r'<html[^>]+lang="en"[^>]+dir="ltr"')
+                self.assertIn(f'<link rel="canonical" href="{fa_url}"', fa)
+                self.assertIn(f'<link rel="canonical" href="{en_url}"', en)
+                for source in (fa, en):
+                    self.assertIn(f'hreflang="fa-AF" href="{fa_url}"', source)
+                    self.assertIn(f'hreflang="fa" href="{fa_url}"', source)
+                    self.assertIn(f'hreflang="en" href="{en_url}"', source)
+                    self.assertIn(f'hreflang="x-default" href="{fa_url}"', source)
+                self.assertIn('name="description"', fa)
+                self.assertIn('property="og:locale" content="fa_AF"', fa)
+                self.assertIn('property="og:locale" content="en_US"', en)
+        sitemap = self.read("docs/sitemap.xml")
+        self.assertIn('xmlns:xhtml="http://www.w3.org/1999/xhtml"', sitemap)
+        self.assertIn('hreflang="fa-AF"', sitemap)
+        self.assertIn('hreflang="en"', sitemap)
 
 
 
