@@ -1047,7 +1047,7 @@
       }).join('');
       const legacyTitle = text('Other indexed biographies','زندگی‌نامه‌های دیگر در داده‌های پروژه');
       const legacyTable = legacy.length ? '<details class="figure-extra-records"><summary>' + legacyTitle +
-        ' (' + (fa ? faDigits(legacy.length) : legacy.length) + ')</summary><div class="overflow-x-auto"><table class="w-full text-start text-xs"><thead><tr>' +
+        ' (' + (fa ? new Intl.NumberFormat('fa').format(legacy.length) : legacy.length) + ')</summary><div class="overflow-x-auto"><table class="w-full text-start text-xs"><thead><tr>' +
         '<th>' + text('Name','نام') + '</th><th>' + text('Category','دسته') + '</th><th>' +
         text('Occupation / sport','تخصص / رشته') + '</th><th>' + text('Period','دوره') + '</th></tr></thead><tbody>' +
         legacy.map(n => {
@@ -1061,7 +1061,7 @@
       box.innerHTML = '<section class="figure-gallery-intro"><div><div class="figure-gallery-kicker">' +
         text('CULTURE · PEOPLE · BIOGRAPHIES','فرهنگ · چهره‌ها · زندگی‌نامه‌ها') + '</div><h3>' +
         (fa ? selected.fa : selected.en) + '</h3><p>' + descriptions[selected.id] + '</p></div><div class="figure-gallery-count">' +
-        (fa ? faDigits(shown.length) : shown.length) + ' ' + text('featured profiles','چهرهٔ منتخب') + '</div></section>' +
+        (fa ? new Intl.NumberFormat('fa').format(shown.length) : shown.length) + ' ' + text('featured profiles','چهرهٔ منتخب') + '</div></section>' +
         tabs + (shown.length ? '<div class="figure-gallery-grid">' + cards + '</div>' : empty) +
         legacyTable + '<p class="figure-gallery-note">' +
         text('Images are shown only when a source and reuse terms are available. Historical illustrations are labelled; missing portraits are not replaced with invented faces.',
