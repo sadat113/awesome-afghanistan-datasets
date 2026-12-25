@@ -175,7 +175,7 @@ def main() -> None:
         "macro_data.json": {"wpp", "imf", "fx_rates"},
         "climate_data.json": {"climate", "wfp"},
         "map_data.json": {"airports", "major_earthquakes", "health_points", "heritage"},
-        "culture_data.json": {"heritage", "timeline", "notables", "brown_pubs", "afghan_bios", "news_pulse", "nlp"},
+        "culture_data.json": {"heritage", "timeline", "figures", "notables", "brown_pubs", "afghan_bios", "news_pulse", "nlp"},
         "catalogue_data.json": {"catalogue"},
     }
     for filename, required_keys in section_contracts.items():

@@ -3,6 +3,8 @@
 
   const root = document.documentElement;
   const phrases = {
+    "People & Biographies": "چهره‌ها و زندگی‌نامه‌ها",
+    "Search people, landmarks, eras, papers...": "جست‌وجوی چهره‌ها، مکان‌ها، دوره‌ها و مقاله‌ها",
     "Afghanistan Research Data Platform | Awesome Afghanistan Datasets": "پلتفرم پژوهش و داده افغانستان | مجموعه‌داده‌های افغانستان",
     "Afghanistan Research Data Platform": "پلتفرم پژوهش و داده افغانستان",
     "Afghanistan Research Data": "پژوهش و داده افغانستان",
