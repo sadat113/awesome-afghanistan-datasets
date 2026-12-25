@@ -276,6 +276,19 @@ def main() -> None:
     if not isinstance(curated_figures, list):
         raise ValueError(f"Invalid curated figures source: {figures_source}")
 
+    api_dir = ROOT / "docs" / "api" / "v1"
+    api_dir.mkdir(parents=True, exist_ok=True)
+    cultural_figures_api = {
+        "api_version": "1.0.0",
+        "dataset_version": figures_document.get("version", 1),
+        "count": len(curated_figures),
+        "data": curated_figures,
+    }
+    (api_dir / "cultural_figures.json").write_text(
+        json.dumps(cultural_figures_api, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
     chunks = {
         "macro_data.json": {"wpp": wpp, "imf": imf, "fx_rates": fx_rates},
         "climate_data.json": {"climate": climate, "wfp": wfp},
