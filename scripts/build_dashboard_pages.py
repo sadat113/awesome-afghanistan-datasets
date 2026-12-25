@@ -391,7 +391,7 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
     if jsonld_match and key == "overview":
         document = document[:jsonld_match.start()] + structured_script + document[jsonld_match.end():]
     else:
-        document = document.replace("</head>", structured_script + "\\n</head>", 1)
+        document = document.replace("</head>", structured_script + "\n</head>", 1)
 
     if key == "overview":
         website_schema = {
@@ -416,10 +416,10 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
                 "url": "https://github.com/sadat113"
             }
         }
-        website_script = '<script type="application/ld+json">\\n' + json.dumps(
+        website_script = '<script type="application/ld+json">\n' + json.dumps(
             website_schema, ensure_ascii=False, indent=2
-        ) + '\\n</script>'
-        document = document.replace("</head>", website_script + "\\n</head>", 1)
+        ) + '\n</script>'
+        document = document.replace("</head>", website_script + "\n</head>", 1)
 
     if '<base href="' not in document:
         viewport = re.search(r'<meta name="viewport"[^>]*>', document)
