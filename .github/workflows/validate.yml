@@ -51,6 +51,28 @@ jobs:
       - name: Verify deduplication invariants
         run: python scripts/deduplicate.py
 
+      - name: Syntax-check browser smoke test
+        run: node --check scripts/smoke_test_homepage.cjs
+
+      - name: Smoke-test the 34-province map and all section routes in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/afg-browser-smoke playwright
+          /tmp/afg-browser-smoke/node_modules/.bin/playwright install --with-deps chromium
+          mkdir -p /tmp/afg-site/awesome-afghanistan-datasets
+          cp -a docs/. /tmp/afg-site/awesome-afghanistan-datasets/
+          python -m http.server 8765 --directory /tmp/afg-site > /tmp/afg-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8765/awesome-afghanistan-datasets/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          NODE_PATH=/tmp/afg-browser-smoke/node_modules node scripts/smoke_test_homepage.cjs
+
       - name: Verify SHA-256 file checksums after profile export
         if: github.event_name != 'pull_request'
         run: python scripts/verify_checksums.py
