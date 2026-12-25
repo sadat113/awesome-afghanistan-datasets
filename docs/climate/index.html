@@ -124,7 +124,10 @@
     .btn-crimson { background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%); color: #ffffff; font-weight: 600; box-shadow: 0 4px 16px rgba(217,38,38,0.28); transition: all 0.2s ease; }
     .btn-crimson:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-    #map { height: 540px; border-radius: 0.9rem; z-index: 1; border: 1px solid var(--afg-border); }
+    #map { width: 100%; min-height: 420px; height: 540px; border-radius: 0.9rem; z-index: 1; border: 1px solid var(--afg-border); background: #080d16; overflow: hidden; }
+    #map .afg-static-province-map { width: 100%; height: 100%; min-height: 420px; display: block; }
+    #map .afg-static-province-map path { cursor: pointer; transition: fill-opacity .15s ease, stroke-width .15s ease; }
+    #map .map-fallback-note { position: absolute; z-index: 500; inset-inline-end: 10px; top: 10px; max-width: min(90%, 420px); padding: 7px 10px; border: 1px solid rgba(16,185,129,.45); border-radius: 9px; background: rgba(3,12,20,.88); color: #a7f3d0; font-size: 11px; pointer-events: none; }
     .leaflet-container { background: #07080b; }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .panel-anim { animation: fadeInUp 0.26s ease-out; }
