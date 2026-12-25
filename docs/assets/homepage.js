@@ -1364,9 +1364,70 @@
       }
     }
 
+    async function loadSiteAnalytics() {
+      const panel = document.getElementById('site-traffic-panel');
+      const statusNode = document.getElementById('site-traffic-status');
+      const setStatus = message => { if (statusNode) statusNode.textContent = message; };
+      const formatCount = value => {
+        const digits = String(value ?? '').replace(/[^0-9]/g, '');
+        return digits ? new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(Number(digits)) : '—';
+      };
+
+      try {
+        const configResponse = await fetch('data/site_analytics.json', { cache: 'no-store' });
+        if (!configResponse.ok) throw new Error('HTTP ' + configResponse.status);
+        const config = await configResponse.json();
+        const code = String(config.site_code || '').trim().toLowerCase();
+        if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code)) {
+          setStatus(lang === 'fa'
+            ? 'شمارنده هنوز تنظیم نشده است. راهنمای README را ببینید و کد عمومی GoatCounter را در فایل پیکربندی قرار دهید.'
+            : 'The site counter is not configured yet. Follow the README and add your public GoatCounter site code to the configuration file.');
+          return;
+        }
+
+        const origin = 'https://' + code + '.goatcounter.com';
+        if (!document.querySelector('script[data-goatcounter]')) {
+          const tracker = document.createElement('script');
+          tracker.async = true;
+          tracker.dataset.goatcounter = origin + '/count';
+          tracker.src = 'https://gc.zgo.at/count.js';
+          tracker.onerror = () => setStatus(lang === 'fa'
+            ? 'بارگذاری شمارندهٔ سایت ممکن نشد؛ اتصال به سرویس آمار را بررسی کنید.'
+            : 'The website analytics tracker could not be loaded; check the analytics service connection.');
+          document.head.appendChild(tracker);
+        }
+
+        if (!panel) return;
+        setStatus(lang === 'fa' ? 'در حال دریافت آمار بازدید سایت…' : 'Loading website traffic…');
+        const fetchCounter = async suffix => {
+          const response = await fetch(origin + '/counter/TOTAL.json' + suffix, { cache: 'no-store' });
+          if (!response.ok) throw new Error('Counter HTTP ' + response.status);
+          const payload = await response.json();
+          if (!payload || payload.count === undefined) throw new Error('Counter response is incomplete');
+          return formatCount(payload.count);
+        };
+        const [allTime, recentMonth] = await Promise.all([
+          fetchCounter(''),
+          fetchCounter('?start=month')
+        ]);
+        const totalNode = document.getElementById('site-traffic-total');
+        const monthNode = document.getElementById('site-traffic-month');
+        if (totalNode) totalNode.textContent = allTime;
+        if (monthNode) monthNode.textContent = recentMonth;
+        setStatus(lang === 'fa'
+          ? 'منبع: شمارندهٔ عمومی GoatCounter؛ مجموع همهٔ مسیرهای ثبت‌شده در سایت.'
+          : 'Source: public GoatCounter counter; total across all tracked website paths.');
+      } catch (error) {
+        setStatus(lang === 'fa'
+          ? 'آمار بازدید سایت در دسترس نیست؛ تنظیمات عمومی شمارنده یا اتصال سرویس را بررسی کنید.'
+          : 'Website traffic is unavailable; check the public counter settings or analytics service connection.');
+      }
+    }
+
     async function bootPage() {
       const page = document.body.dataset.page || 'overview';
       applyLang();
+      loadSiteAnalytics();
       if (page === 'overview') loadGitHubTrafficPanel();
       try {
         if (page === 'overview') {
