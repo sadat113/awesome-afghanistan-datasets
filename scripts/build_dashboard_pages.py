@@ -1090,6 +1090,8 @@ def render_github_traffic_panel(locale: str) -> str:
     is_fa = locale == "fa"
     labels = {
         "title": "آمار بازدید مخزن GitHub" if is_fa else "GitHub repository traffic",
+        "toggle_title": "آمار بازدید" if is_fa else "Traffic statistics",
+        "toggle_subtitle": "آمار سایت و مخزن گیت‌هاب" if is_fa else "Website and GitHub repository",
         "subtitle": "آمار رسمی مخزن در ۱۴ روز اخیر؛ جدا از بازدید صفحات وب‌سایت." if is_fa else "Official repository metrics for the last 14 days; separate from GitHub Pages visits.",
         "views": "بازدید مخزن" if is_fa else "Repository views",
         "visitors": "بازدیدکنندگان یکتا" if is_fa else "Unique visitors",
@@ -1108,7 +1110,13 @@ def render_github_traffic_panel(locale: str) -> str:
         "site_note": "شمارش از زمان فعال‌سازی آغاز می‌شود؛ بازدیدهای پیشین قابل بازیابی نیستند. آمار ممکن است تا ۴ ساعت تأخیر داشته باشد." if is_fa else "Tracking starts after setup; earlier visits cannot be recovered. Counts may be delayed by up to 4 hours.",
     }
     return f"""
-<section id="github-traffic-panel" class="card rounded-2xl p-4 md:p-5 space-y-4" aria-labelledby="github-traffic-title">
+<details id="traffic-details" class="traffic-details">
+  <summary class="traffic-summary" aria-controls="github-traffic-panel">
+    <span class="traffic-label">{labels["toggle_title"]}<span class="traffic-subtitle">{labels["toggle_subtitle"]}</span></span>
+    <span class="traffic-arrow" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="traffic-content">
+<section id="github-traffic-panel" class="space-y-4" aria-labelledby="github-traffic-title">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
       <h2 id="github-traffic-title" class="font-display text-lg md:text-xl font-bold text-white">{labels["title"]}</h2>
@@ -1170,6 +1178,8 @@ def render_github_traffic_panel(locale: str) -> str:
     <p class="text-[11px] text-slate-500">{labels["site_note"]}</p>
   </div>
 </section>
+  </div>
+</details>
 """
 
 
