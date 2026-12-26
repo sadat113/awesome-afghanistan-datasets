@@ -209,11 +209,50 @@
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: #07080b; }
     ::-webkit-scrollbar-thumb { background: #262e3d; border-radius: 99px; }
-    .traffic-details > summary { cursor: pointer; list-style: none; }
-    .traffic-details > summary::-webkit-details-marker { display: none; }
-    .traffic-chevron { transition: transform .2s ease; }
-    .traffic-details[open] .traffic-chevron { transform: rotate(180deg); }
-    .traffic-summary:focus-visible { outline: 2px solid rgba(16,185,129,.85); outline-offset: 5px; border-radius: .75rem; }
+    /* Compact, responsive traffic toggle: explicit dimensions avoid oversized SVG/icon fallbacks. */
+    .traffic-details {
+      margin: 0 0 1.25rem;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(16,185,129,.28);
+      border-radius: .9rem;
+      background: rgba(13,17,25,.78);
+    }
+    .traffic-summary {
+      display: flex;
+      width: 100%;
+      min-height: 46px;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: .7rem .95rem;
+      color: #a7f3d0;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      font-size: .82rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .traffic-summary::-webkit-details-marker { display: none; }
+    .traffic-summary::marker { content: ""; }
+    .traffic-summary:hover { background: rgba(16,185,129,.06); }
+    .traffic-summary:focus-visible { outline: 2px solid #10b981; outline-offset: -3px; }
+    .traffic-label { display: block; min-width: 0; }
+    .traffic-subtitle { display: block; margin-top: .12rem; color: #94a3b8; font-size: .7rem; font-weight: 400; }
+    .traffic-arrow {
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      line-height: 1;
+      transition: transform .2s ease;
+    }
+    .traffic-details[open] .traffic-arrow { transform: rotate(180deg); }
+    .traffic-content { padding: 0 .85rem .85rem; }
   </style>
   <link rel="stylesheet" href="assets/experience.css" />
   <link rel="stylesheet" href="assets/dari-localization.css" />
@@ -521,18 +560,12 @@
 
       <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6">
 
-<details id="traffic-details" class="traffic-details card rounded-2xl p-4 md:p-5">
-  <summary class="traffic-summary flex flex-wrap items-center gap-3" aria-controls="github-traffic-panel">
-    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-500/10 text-emerald-300" aria-hidden="true">
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l4-4 4 3 5-7"/></svg>
-    </span>
-    <span class="min-w-0 flex-1">
-      <span class="block font-display text-sm md:text-base font-bold text-white">Website & repository traffic</span>
-      <span class="mt-1 block text-xs text-slate-400">Open to view website visits and GitHub repository metrics.</span>
-    </span>
-    <svg class="traffic-chevron h-5 w-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+<details id="traffic-details" class="traffic-details">
+  <summary class="traffic-summary" aria-controls="github-traffic-panel">
+    <span class="traffic-label">Traffic statistics<span class="traffic-subtitle">Website and GitHub repository</span></span>
+    <span class="traffic-arrow" aria-hidden="true">⌄</span>
   </summary>
-  <div class="mt-4">
+  <div class="traffic-content">
 <section id="github-traffic-panel" class="space-y-4" aria-labelledby="github-traffic-title">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div>
