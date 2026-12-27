@@ -48,6 +48,9 @@ jobs:
       - name: Run SQLite & DuckDB integrity and acceptance checks
         run: python scripts/validate.py
 
+      - name: Verify generated data dictionary matches the SQLite snapshot
+        run: python scripts/generate_data_dictionary.py --check
+
       - name: Run afgdata Python SDK & Static REST API unit tests
         run: python -m unittest discover -s tests -v
 
