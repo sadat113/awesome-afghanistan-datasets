@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate a complete, database-backed data dictionary and catalogue."""
+"""Generate a complete, database-backed data dictionary and catalogue.
+
+The database-data-dictionary workflow publishes these outputs after verifying
+that they match the checked-in SQLite snapshot.
+"""
 from __future__ import annotations
 
 import argparse
