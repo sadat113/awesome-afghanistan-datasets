@@ -1,0 +1,65 @@
+name: Generate database data dictionary
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "database/**"
+      - "scripts/generate_data_dictionary.py"
+      - "metadata/data_dictionary.json"
+      - "metadata/database_catalog.json"
+      - "metadata/database_catalog.schema.json"
+      - "docs/data-dictionary.md"
+      - "tests/test_data_dictionary.py"
+      - ".github/workflows/database-data-dictionary.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: database-data-dictionary
+  cancel-in-progress: false
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate the dictionary from the checked-in SQLite database
+        run: python scripts/generate_data_dictionary.py
+
+      - name: Verify generated data dictionary and row counts against SQLite
+        run: |
+          python scripts/generate_data_dictionary.py --check
+          python -m unittest discover -s tests -p "test_data_dictionary.py" -v
+
+      - name: Refresh and verify SHA-256 checksums
+        run: |
+          python scripts/verify_checksums.py --update
+          python scripts/verify_checksums.py
+
+      - name: Publish generated documentation to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metadata/data_dictionary.json metadata/database_catalog.json metadata/database_catalog.schema.json docs/data-dictionary.md checksums/SHA256SUMS.txt
+          if git diff --cached --quiet; then
+            echo "Database data dictionary and checksums are already current."
+            exit 0
+          fi
+          git commit -m "docs(metadata): publish complete SQLite data dictionary"
+          git push origin main
