@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Awesome Afghanistan Datasets database catalogue",
+  "type": "object",
+  "required": [
+    "catalog_version",
+    "database_version",
+    "summary",
+    "tables",
+    "views"
+  ],
+  "properties": {
+    "catalog_version": {
+      "type": "string"
+    },
+    "database_version": {
+      "type": "string"
+    },
+    "database_engine": {
+      "type": "string"
+    },
+    "schema_fingerprint_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_schema": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "user_table_count",
+        "view_count",
+        "total_rows_across_tables"
+      ],
+      "properties": {
+        "user_table_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "view_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_rows_across_tables": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_rows_note": {
+          "type": "string"
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/table"
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    }
+  },
+  "$defs": {
+    "column": {
+      "type": "object",
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "primary_key_order": {
+          "type": "integer"
+        },
+        "default": {}
+      }
+    },
+    "foreignKey": {
+      "type": "object",
+      "required": [
+        "referenced_table",
+        "from_column",
+        "to_column"
+      ],
+      "properties": {
+        "referenced_table": {
+          "type": "string"
+        },
+        "from_column": {
+          "type": "string"
+        },
+        "to_column": {
+          "type": "string"
+        },
+        "on_update": {
+          "type": "string"
+        },
+        "on_delete": {
+          "type": "string"
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "row_count",
+        "primary_key",
+        "source",
+        "temporal_coverage",
+        "columns",
+        "foreign_keys"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "primary_key": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "temporal_coverage": {
+          "type": "object"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "foreign_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/foreignKey"
+          }
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "row_count",
+        "columns",
+        "definition"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "row_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "row_count_note": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "definition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

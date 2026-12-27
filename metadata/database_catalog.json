@@ -1,0 +1,3823 @@
+{
+  "catalog_version": "1.0.0",
+  "database_version": "5.0.0",
+  "database_engine": "SQLite (source of truth); DuckDB 2.0 mirror",
+  "schema_fingerprint_sha256": "904156c5d68bfd9d56ed9d0dd0e2a1af1b63443b00d8ceb16db334e941a3c604",
+  "source_schema": "database/schema.sql plus versioned upgrade and ingestion scripts",
+  "summary": {
+    "user_table_count": 36,
+    "view_count": 6,
+    "total_rows_across_tables": 133787,
+    "total_rows_note": "Sum of table row counts; relationally linked records are counted in each table and must not be interpreted as unique entities."
+  },
+  "tables": [
+    {
+      "name": "academic_publications_brown",
+      "description": "Academic publication metadata from the Brown University Impact Afghanistan collection.",
+      "row_count": 1715,
+      "primary_key": [
+        "pub_id"
+      ],
+      "source": "Brown University Watson Institute, Impact Afghanistan collection.",
+      "temporal_coverage": {
+        "status": "available",
+        "start": 2008,
+        "end": 2026,
+        "basis": "pub_year"
+      },
+      "columns": [
+        {
+          "name": "pub_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "author",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "date_of_pub",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "pub_year",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "country_of_publication",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "type_of_pub",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "associated_orgs",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "topics",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "doi_or_link",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "reference_source",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "reference_url",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "administrative_units",
+      "description": "Version-aware administrative units with P-codes, parent codes, multilingual names and spatial attributes.",
+      "row_count": 432,
+      "primary_key": [
+        "admin_unit_id"
+      ],
+      "source": "UN OCHA COD-AB and geoBoundaries administrative-boundary sources.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "admin_unit_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "geography_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "admin_level",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "pcode",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "parent_pcode",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_en",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_fa",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_ps",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "cod_version",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "area_sqkm",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "centroid_lat",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "centroid_lon",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "source_dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "geographies",
+          "from_column": "geography_id",
+          "to_column": "geography_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "afghan_bios_directory_index",
+      "description": "Reference-only index metadata for Afghan Biographies; the table is not a licence to redistribute profile content.",
+      "row_count": 0,
+      "primary_key": [
+        "entry_id"
+      ],
+      "source": "Afghan Biographies external directory; reference-only and no profile-content redistribution.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "entry_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "role_function",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "short_note",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "last_modified",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "profile_url",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "reference_source",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "afghan_news_pulse",
+      "description": "Publisher news/RSS reference metadata collected for the Afghanistan news pulse; consult each publisher's terms.",
+      "row_count": 103,
+      "primary_key": [
+        "item_id"
+      ],
+      "source": "External publisher RSS feeds; records are pointers/metadata, not republished article content.",
+      "temporal_coverage": {
+        "status": "record_dates_available",
+        "start": "",
+        "end": "Wed, 16 Dec 2026 22:01:01 GMT",
+        "basis": "published_at",
+        "note": "Record-date range; it is not necessarily the full temporal coverage of the underlying dataset."
+      },
+      "columns": [
+        {
+          "name": "item_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "source_name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "language",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "published_at",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "topic_tag",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "article_url",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "afghan_notables",
+      "description": "Afghan writers, poets, scholars, athletes and other notable-person reference records curated from Wikidata.",
+      "row_count": 513,
+      "primary_key": [
+        "notable_id"
+      ],
+      "source": "Wikidata/Wikimedia structured knowledge; entries are reference leads, not an authority on identity or biography.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "notable_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "wikidata_uri",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_fa",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_ps",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "role_category",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "occupation_or_sport",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "birth_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "death_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "era_century",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "birthplace",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "is_featured",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "ai_dataset_readiness",
+      "description": "Dataset suitability metadata for tabular, text, geospatial and other AI/ML use cases.",
+      "row_count": 191,
+      "primary_key": [
+        "dataset_id"
+      ],
+      "source": "Repository-maintained assessment metadata; suitability is not a licence grant.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "modality",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "training_suitable",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "evaluation_suitable",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "retrieval_suitable",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "statistical_analysis_suitable",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "not_suitable_for_ml",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "language_codes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "dialect_provenance",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "text_encoding",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "deduplication_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "contamination_risk",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "privacy_review_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "consent_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "airports",
+      "description": "Airport and airfield reference records sourced from OurAirports.",
+      "row_count": 81,
+      "primary_key": [
+        "airport_id"
+      ],
+      "source": "OurAirports; verify current operational status with the relevant aviation authority.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "airport_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "ident",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "latitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "elevation_ft",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "municipality",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "iata_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_en",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_pcode",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "biodiversity_occurrences",
+      "description": "Biodiversity occurrence records from GBIF; record-level licence terms must be retained.",
+      "row_count": 300,
+      "primary_key": [
+        "gbif_id"
+      ],
+      "source": "GBIF; licence and attribution requirements may vary by occurrence record.",
+      "temporal_coverage": {
+        "status": "available",
+        "start": 2024,
+        "end": 2026,
+        "basis": "year"
+      },
+      "columns": [
+        {
+          "name": "gbif_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "scientific_name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "kingdom",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "phylum",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "tax_class",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "tax_order",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "family",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "species",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "latitude",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "year",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "basis_of_record",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "license",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "commercial_market_indicators",
+      "description": "Database table commercial market indicators. See its columns, foreign keys and linked dataset/source records.",
+      "row_count": 337,
+      "primary_key": [
+        "indicator_code",
+        "year"
+      ],
+      "source": "No single publisher is assigned at table level; inspect this table's foreign keys and linked dataset/source records.",
+      "temporal_coverage": {
+        "status": "available",
+        "start": 1960,
+        "end": 2025,
+        "basis": "year"
+      },
+      "columns": [
+        {
+          "name": "indicator_code",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "indicator_name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "sector",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "year",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 2,
+          "default": null
+        },
+        {
+          "name": "value_numeric",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "unit",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "cultural_heritage",
+      "description": "Cultural and heritage site reference records curated from Wikidata and related heritage sources.",
+      "row_count": 36,
+      "primary_key": [
+        "heritage_id"
+      ],
+      "source": "Wikidata/Wikimedia structured knowledge; verify individual references and record terms.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "heritage_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "wikidata_uri",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_fa",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_ps",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "unesco_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "historical_era",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_en",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "latitude",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "description_en",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "description_fa",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "data_quality_checks",
+      "description": "Per-dataset quality assessment results, component scores, pass status and audit notes.",
+      "row_count": 191,
+      "primary_key": [
+        "check_id"
+      ],
+      "source": "Repository-generated validation records; scores are project checks, not external certification.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "check_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "check_timestamp_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "completeness_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "accuracy_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "consistency_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "validity_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "uniqueness_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "timeliness_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "geographic_coverage_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "temporal_coverage_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "licensing_clarity_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "provenance_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "overall_score",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "passed",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "check_notes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "dataset_files",
+      "description": "Many-to-many links between catalogue records and local files, including raw and processed roles.",
+      "row_count": 92,
+      "primary_key": [
+        "dataset_id",
+        "file_id"
+      ],
+      "source": "Relational links to the repository files inventory.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "file_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 2,
+          "default": null
+        },
+        {
+          "name": "file_role",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "is_primary",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "files",
+          "from_column": "file_id",
+          "to_column": "file_id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE"
+        },
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    {
+      "name": "dataset_sources",
+      "description": "Many-to-many links that record which upstream sources support each catalogue dataset.",
+      "row_count": 27,
+      "primary_key": [
+        "dataset_id",
+        "source_id",
+        "relationship_role"
+      ],
+      "source": "Relational links to the repository sources registry.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "source_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 2,
+          "default": null
+        },
+        {
+          "name": "relationship_role",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 3,
+          "default": "'primary_source'"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "sources",
+          "from_column": "source_id",
+          "to_column": "source_id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE"
+        },
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE"
+        }
+      ]
+    },
+    {
+      "name": "dataset_versions",
+      "description": "Version history for catalogue datasets, including release dates and change summaries.",
+      "row_count": 192,
+      "primary_key": [
+        "version_id"
+      ],
+      "source": "Repository-managed dataset release and version metadata.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "version_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "version_label",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "release_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "change_summary",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "is_current",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "1"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "datasets",
+      "description": "Master catalogue of Afghanistan dataset records, coverage, publisher, access, licence and verification metadata.",
+      "row_count": 191,
+      "primary_key": [
+        "dataset_id"
+      ],
+      "source": "Multiple upstream publishers; see publisher, source_url and dataset_sources for each record.",
+      "temporal_coverage": {
+        "status": "available",
+        "start": "",
+        "end": "Unknown",
+        "basis": "dataset-level coverage metadata; not every record has a range"
+      },
+      "columns": [
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "section_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "section_name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "category",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "subcategory",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "publisher",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "download_url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "access_method",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "file_format",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "file_size_bytes",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "record_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "column_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "language",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "country_iso3",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "'AFG'"
+        },
+        {
+          "name": "geographic_coverage",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "temporal_coverage_start",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "temporal_coverage_end",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "publication_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "last_updated",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "access_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "license_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "license",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "redistribution_allowed",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "raw_file_available",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "processed_file_available",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "source_verified",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "download_verified",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "technical_validation",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "'NOT_VALIDATED'"
+        },
+        {
+          "name": "provenance",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "extraction_method",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "sha256",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "limitations",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "quality_score",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "verification_status",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "'C'"
+        },
+        {
+          "name": "is_derived",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "parent_dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "raw_file_paths",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "processed_file_paths",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "parent_dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "licenses",
+          "from_column": "license_id",
+          "to_column": "license_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "discovered_datasets_queue",
+      "description": "Database table discovered datasets queue. See its columns, foreign keys and linked dataset/source records.",
+      "row_count": 1,
+      "primary_key": [
+        "package_id"
+      ],
+      "source": "No single publisher is assigned at table level; inspect this table's foreign keys and linked dataset/source records.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "package_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "organization",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "license_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "last_modified",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "num_resources",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "hdx_url",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "commercial_relevance",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "discovered_at_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "earthquakes",
+      "description": "Historical earthquake event records sourced from the USGS catalogue.",
+      "row_count": 10393,
+      "primary_key": [
+        "event_id"
+      ],
+      "source": "USGS earthquake catalogue; verify event-level references and terms at USGS.",
+      "temporal_coverage": {
+        "status": "available",
+        "start": 1902,
+        "end": 2026,
+        "basis": "year"
+      },
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "time_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "year",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "latitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "depth_km",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "magnitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "mag_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "place",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_en",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_pcode",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "usgs_url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "exchange_rates_afn",
+      "description": "Database table exchange rates afn. See its columns, foreign keys and linked dataset/source records.",
+      "row_count": 12,
+      "primary_key": [
+        "rate_date",
+        "currency_code"
+      ],
+      "source": "No single publisher is assigned at table level; inspect this table's foreign keys and linked dataset/source records.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "rate_date",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "currency_code",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 2,
+          "default": null
+        },
+        {
+          "name": "afn_per_unit",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "usd_per_unit",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "facilities_education",
+      "description": "Geolocated schools and education-facility records sourced from the HOTOSM/OpenStreetMap workflow.",
+      "row_count": 3456,
+      "primary_key": [
+        "facility_id"
+      ],
+      "source": "HOTOSM/OpenStreetMap; community-mapped data can be incomplete or out of date.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "facility_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "amenity",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "operator",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "latitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_en",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_pcode",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "facilities_health",
+      "description": "Geolocated health-facility records sourced from the HOTOSM/OpenStreetMap workflow.",
+      "row_count": 641,
+      "primary_key": [
+        "facility_id"
+      ],
+      "source": "HOTOSM/OpenStreetMap; community-mapped data can be incomplete or out of date.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "facility_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "amenity",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "healthcare",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "operator",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "latitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_en",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "province_pcode",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "description": "Inventory of physical repository files with format, size, checksum and file-role metadata.",
+      "row_count": 91,
+      "primary_key": [
+        "file_id"
+      ],
+      "source": "Repository file inventory; underlying data licences remain source-specific.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "file_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "relative_path",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "filename",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "file_role",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "file_format",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "file_size_bytes",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "sha256",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "record_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "column_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "encoding",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "is_derived",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "created_at_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "gazetteer_places",
+      "description": "Afghanistan gazetteer place names and geographic features sourced from GeoNames.",
+      "row_count": 47050,
+      "primary_key": [
+        "geoname_id"
+      ],
+      "source": "GeoNames; follow the GeoNames attribution and reuse terms.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "geoname_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "asciiname",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "latitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "feature_class",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "feature_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "admin1_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "population",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "elevation_m",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "dem_m",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "geographies",
+      "description": "Geographic dimension for Afghanistan and related administrative, settlement and point-level locations.",
+      "row_count": 480,
+      "primary_key": [
+        "geography_id"
+      ],
+      "source": "Administrative and gazetteer sources; see individual geography records and linked datasets.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "geography_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "geography_level",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_en",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "name_local",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "country_iso3",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "'AFG'"
+        },
+        {
+          "name": "pcode",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "parent_geography_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "latitude",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "longitude",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "crs",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": "'EPSG:4326'"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "geographies",
+          "from_column": "parent_geography_id",
+          "to_column": "geography_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "historical_timeline",
+      "description": "Historical periods and timeline entries for Afghanistan, with year bounds and multilingual descriptions where available.",
+      "row_count": 13,
+      "primary_key": [
+        "era_id"
+      ],
+      "source": "Repository-curated historical timeline with Wikidata and other cited reference sources.",
+      "temporal_coverage": {
+        "status": "available",
+        "start": -3000,
+        "end": 2026,
+        "basis": "year_start/year_end"
+      },
+      "columns": [
+        {
+          "name": "era_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "year_start",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "year_end",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "era_name_en",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "era_name_fa",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "capital_or_center",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "significance_en",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "indicators",
+      "description": "Dimension table describing statistical indicators, codes, domains, units and definitions.",
+      "row_count": 363,
+      "primary_key": [
+        "indicator_id"
+      ],
+      "source": "Multiple statistical publishers; inspect indicator definition and linked dataset/source records.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "indicator_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "indicator_code",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "indicator_name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "domain",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "category",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "unit",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "methodology_note",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_definition_url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "licenses",
+      "description": "Registry of licence identifiers, redistribution permissions, attribution rules and licence notes.",
+      "row_count": 10,
+      "primary_key": [
+        "license_id"
+      ],
+      "source": "Repository-maintained licence registry; each dataset retains its own upstream terms.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "license_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "license_name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "spdx_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "license_status",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "redistribution_allowed",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "attribution_required",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "1"
+        },
+        {
+          "name": "share_alike",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "commercial_use_allowed",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "license_url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "meta_provincial_wealth_index",
+      "description": "Provincial relative-wealth-index indicators from the Meta/HDX publication workflow.",
+      "row_count": 0,
+      "primary_key": [
+        "province_en"
+      ],
+      "source": "Meta Relative Wealth Index published through the Humanitarian Data Exchange (HDX).",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "province_en",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "province_fa",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "grid_tiles_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "mean_rwi",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "median_rwi",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "min_rwi",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "max_rwi",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "mean_error",
+          "type": "REAL",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "wealth_rank",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_license",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "nlp_corpus_documents",
+      "description": "Dari/Persian and Pashto corpus and lexicon document records with language and dialect provenance.",
+      "row_count": 1036,
+      "primary_key": [
+        "doc_id"
+      ],
+      "source": "Mixed Dari/Persian and Pashto resources; check each record's source_url and licence.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "doc_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "doc_type",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "language",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "dialect_provenance",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "title_or_lemma",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "text_content",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "char_count",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "license",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "observations",
+      "description": "Unified typed statistical observations linked to datasets, sources, indicators, geographies and time periods.",
+      "row_count": 64839,
+      "primary_key": [
+        "observation_id"
+      ],
+      "source": "Multiple publishers, including WHO, World Bank, IMF, UN, WFP and NASA POWER.",
+      "temporal_coverage": {
+        "status": "available",
+        "start": 1950,
+        "end": 2100,
+        "basis": "time_dimensions.year joined through observations.time_id"
+      },
+      "columns": [
+        {
+          "name": "observation_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "indicator_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "geography_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "time_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "disaggregation_dimension",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "disaggregation_value",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "value_numeric",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "value_text",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "unit",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "observation_status",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "'reported'"
+        },
+        {
+          "name": "is_derived",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "source_table",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_page",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "time_dimensions",
+          "from_column": "time_id",
+          "to_column": "time_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "geographies",
+          "from_column": "geography_id",
+          "to_column": "geography_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "indicators",
+          "from_column": "indicator_id",
+          "to_column": "indicator_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "sources",
+          "from_column": "source_id",
+          "to_column": "source_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "orphan_audit_log",
+      "description": "Audit trail for legacy orphan records and their resolution actions.",
+      "row_count": 49,
+      "primary_key": [
+        "audit_id"
+      ],
+      "source": "Repository remediation audit log.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "audit_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "entity_type",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "legacy_orphan_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_table",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "resolution_action",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "resolved_parent_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "processing_runs",
+      "description": "ETL and data-processing run log with timestamps, stage, status and processed-record counts.",
+      "row_count": 3,
+      "primary_key": [
+        "run_id"
+      ],
+      "source": "Repository ETL pipeline audit log.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "run_timestamp_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "pipeline_stage",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "records_processed",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "files_processed",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "notes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "provenance",
+      "description": "Dataset lineage records describing retrieval, extraction methods, transformations and parent datasets.",
+      "row_count": 191,
+      "primary_key": [
+        "provenance_id"
+      ],
+      "source": "Repository-generated lineage linked to upstream source records.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "provenance_id",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "extraction_method",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "retrieval_url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "transformation_notes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "lineage_parent_dataset_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "lineage_parent_dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "sources",
+          "from_column": "source_id",
+          "to_column": "source_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "description": "Registry of upstream publishers, source URLs, reference periods, extraction status and redistribution notes.",
+      "row_count": 29,
+      "primary_key": [
+        "source_id"
+      ],
+      "source": "Multiple upstream publishers; see source rows and dataset_sources relationships.",
+      "temporal_coverage": {
+        "status": "record_dates_available",
+        "start": "2020 survey; catalog record current",
+        "end": "Live portal",
+        "basis": "publication_date",
+        "note": "Record-date range; it is not necessarily the full temporal coverage of the underlying dataset."
+      },
+      "columns": [
+        {
+          "name": "source_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "publisher",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "source_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "publication_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "reference_period",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "url",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "data_extracted",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "redistribution_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "quality_note",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": []
+    },
+    {
+      "name": "spatial_layer_metadata",
+      "description": "GIS layer validation metadata including CRS, feature count, geometry type and validity metrics.",
+      "row_count": 4,
+      "primary_key": [
+        "layer_id"
+      ],
+      "source": "Repository GIS validation; underlying layers retain their upstream publishers and licences.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "layer_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "file_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "crs",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "feature_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "geometry_type",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "bbox_minx",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "bbox_miny",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "bbox_maxx",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "bbox_maxy",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "null_geometry_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "0"
+        },
+        {
+          "name": "valid_geometry_rate",
+          "type": "REAL",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "validation_notes",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "files",
+          "from_column": "file_id",
+          "to_column": "file_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        },
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "survey_metadata",
+      "description": "Survey design and microdata-access metadata, including sampling frame, method and limitations.",
+      "row_count": 6,
+      "primary_key": [
+        "survey_id"
+      ],
+      "source": "Survey-specific publishers; see dataset_id and linked source records.",
+      "temporal_coverage": {
+        "status": "not_encoded",
+        "note": "No recognised temporal coverage field is present in this table."
+      },
+      "columns": [
+        {
+          "name": "survey_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "dataset_id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "survey_name",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "survey_period",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "producer",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "geography_coverage",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "sample_size",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "sampling_frame",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "sampling_method",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "population_weight_available",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "confidence_interval_note",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "standard_error_note",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "questionnaire_version",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "microdata_access_status",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "limitations",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        }
+      ],
+      "foreign_keys": [
+        {
+          "referenced_table": "datasets",
+          "from_column": "dataset_id",
+          "to_column": "dataset_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION"
+        }
+      ]
+    },
+    {
+      "name": "time_dimensions",
+      "description": "Time dimension used to identify calendar, fiscal, monthly, quarterly and snapshot periods.",
+      "row_count": 719,
+      "primary_key": [
+        "time_id"
+      ],
+      "source": "Time periods referenced by the repository's source datasets.",
+      "temporal_coverage": {
+        "status": "available",
+        "start": 1950,
+        "end": 2101,
+        "basis": "year"
+      },
+      "columns": [
+        {
+          "name": "time_id",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 1,
+          "default": null
+        },
+        {
+          "name": "period_label",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "period_type",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "year",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "month",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "quarter",
+          "type": "INTEGER",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "start_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "end_date",
+          "type": "TEXT",
+          "nullable": true,
+          "primary_key_order": 0,
+          "default": null
+        },
+        {
+          "name": "calendar_system",
+          "type": "TEXT",
+          "nullable": false,
+          "primary_key_order": 0,
+          "default": "'Gregorian'"
+        }
+      ],
+      "foreign_keys": []
+    }
+  ],
+  "views": [
+    {
+      "name": "v_climate_warming_by_province",
+      "description": "Province-level NASA POWER climate comparison and warming indicators.",
+      "row_count": null,
+      "row_count_note": "Views are query definitions; row count depends on query execution and is not stored as a fixed snapshot.",
+      "columns": [
+        {
+          "name": "city",
+          "type": "TEXT"
+        },
+        {
+          "name": "mean_temp_1981_1995",
+          "type": ""
+        },
+        {
+          "name": "mean_temp_2011_2025",
+          "type": ""
+        },
+        {
+          "name": "warming_delta_c",
+          "type": ""
+        }
+      ],
+      "definition": "CREATE VIEW v_climate_warming_by_province AS\nWITH city_yr AS (\n    SELECT g.name_en AS city, t.year, AVG(o.value_numeric) AS avg_t2m\n    FROM observations o\n    JOIN indicators i ON o.indicator_id = i.indicator_id\n    JOIN geographies g ON o.geography_id = g.geography_id\n    JOIN time_dimensions t ON o.time_id = t.time_id\n    WHERE o.dataset_id = 'AFG03-AIR-001' AND i.indicator_code = 'T2M'\n    GROUP BY g.name_en, t.year\n)\nSELECT\n    city,\n    ROUND(AVG(CASE WHEN year BETWEEN 1981 AND 1995 THEN avg_t2m END), 2) AS mean_temp_1981_1995,\n    ROUND(AVG(CASE WHEN year BETWEEN 2011 AND 2025 THEN avg_t2m END), 2) AS mean_temp_2011_2025,\n    ROUND(\n        AVG(CASE WHEN year BETWEEN 2011 AND 2025 THEN avg_t2m END) -\n        AVG(CASE WHEN year BETWEEN 1981 AND 1995 THEN avg_t2m END),\n        2\n    ) AS warming_delta_c\nFROM city_yr\nGROUP BY city\nORDER BY warming_delta_c DESC"
+    },
+    {
+      "name": "v_earthquake_summary_by_province",
+      "description": "Aggregated historical earthquake-event counts and magnitude summaries by province.",
+      "row_count": null,
+      "row_count_note": "Views are query definitions; row count depends on query execution and is not stored as a fixed snapshot.",
+      "columns": [
+        {
+          "name": "province_en",
+          "type": ""
+        },
+        {
+          "name": "total_events",
+          "type": ""
+        },
+        {
+          "name": "events_m5_plus",
+          "type": ""
+        },
+        {
+          "name": "events_m6_plus",
+          "type": ""
+        },
+        {
+          "name": "max_magnitude",
+          "type": ""
+        },
+        {
+          "name": "avg_depth_km",
+          "type": ""
+        },
+        {
+          "name": "first_year",
+          "type": ""
+        },
+        {
+          "name": "latest_year",
+          "type": ""
+        }
+      ],
+      "definition": "CREATE VIEW v_earthquake_summary_by_province AS\nSELECT\n    COALESCE(province_en, 'Border / Surrounding') AS province_en,\n    COUNT(*) AS total_events,\n    SUM(CASE WHEN magnitude >= 5.0 THEN 1 ELSE 0 END) AS events_m5_plus,\n    SUM(CASE WHEN magnitude >= 6.0 THEN 1 ELSE 0 END) AS events_m6_plus,\n    ROUND(MAX(magnitude), 1) AS max_magnitude,\n    ROUND(AVG(depth_km), 1) AS avg_depth_km,\n    MIN(year) AS first_year,\n    MAX(year) AS latest_year\nFROM earthquakes\nGROUP BY COALESCE(province_en, 'Border / Surrounding')\nORDER BY total_events DESC"
+    },
+    {
+      "name": "v_experimental_infrastructure_coverage",
+      "description": "Experimental, unweighted infrastructure-coverage proxy; it is not an investment or commercial index.",
+      "row_count": null,
+      "row_count_note": "Views are query definitions; row count depends on query execution and is not stored as a fixed snapshot.",
+      "columns": [
+        {
+          "name": "pcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "province_en",
+          "type": "TEXT"
+        },
+        {
+          "name": "province_fa",
+          "type": "TEXT"
+        },
+        {
+          "name": "health_facilities",
+          "type": ""
+        },
+        {
+          "name": "education_facilities",
+          "type": ""
+        },
+        {
+          "name": "airports_count",
+          "type": ""
+        },
+        {
+          "name": "earthquakes_total",
+          "type": ""
+        },
+        {
+          "name": "infrastructure_score",
+          "type": ""
+        }
+      ],
+      "definition": "CREATE VIEW v_experimental_infrastructure_coverage AS\nSELECT\n    p.pcode,\n    p.province_en,\n    p.province_fa,\n    p.health_facilities,\n    p.education_facilities,\n    p.airports_count,\n    p.earthquakes_total,\n    ROUND(\n        (p.airports_count * 12.0) +\n        (p.health_facilities * 1.5) +\n        (p.education_facilities * 0.25) -\n        (CASE WHEN p.earthquakes_total > 500 THEN 15.0 WHEN p.earthquakes_total > 100 THEN 5.0 ELSE 0.0 END),\n        2\n    ) AS infrastructure_score\nFROM v_province_profile p\nORDER BY infrastructure_score DESC"
+    },
+    {
+      "name": "v_macro_latest",
+      "description": "Latest available macroeconomic and demographic indicators with observation status preserved.",
+      "row_count": null,
+      "row_count_note": "Views are query definitions; row count depends on query execution and is not stored as a fixed snapshot.",
+      "columns": [
+        {
+          "name": "dataset_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "indicator_code",
+          "type": "TEXT"
+        },
+        {
+          "name": "indicator_name",
+          "type": "TEXT"
+        },
+        {
+          "name": "latest_year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "value_numeric",
+          "type": "REAL"
+        },
+        {
+          "name": "unit",
+          "type": "TEXT"
+        },
+        {
+          "name": "observation_status",
+          "type": "TEXT"
+        }
+      ],
+      "definition": "CREATE VIEW v_macro_latest AS\nWITH ranked AS (\n    SELECT\n        o.dataset_id,\n        i.indicator_code,\n        i.indicator_name,\n        t.year AS latest_year,\n        o.value_numeric,\n        o.unit,\n        o.observation_status,\n        ROW_NUMBER() OVER (PARTITION BY o.dataset_id, i.indicator_code ORDER BY t.year DESC) AS rn\n    FROM observations o\n    JOIN indicators i ON o.indicator_id = i.indicator_id\n    JOIN time_dimensions t ON o.time_id = t.time_id\n    WHERE o.dataset_id IN ('AFG-06-IMF-WEO-OCT2026', 'AFG-06-WDI-001', 'AFG-06-WPP24-001')\n      AND o.observation_status IN ('actual', 'estimate', 'reported')\n)\nSELECT dataset_id, indicator_code, indicator_name, latest_year, value_numeric, unit, observation_status\nFROM ranked\nWHERE rn = 1\nORDER BY dataset_id, indicator_code"
+    },
+    {
+      "name": "v_province_profile",
+      "description": "Province-level profile joining administrative units with health, education, airports and earthquake summaries.",
+      "row_count": null,
+      "row_count_note": "Views are query definitions; row count depends on query execution and is not stored as a fixed snapshot.",
+      "columns": [
+        {
+          "name": "pcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "province_en",
+          "type": "TEXT"
+        },
+        {
+          "name": "province_fa",
+          "type": "TEXT"
+        },
+        {
+          "name": "province_ps",
+          "type": "TEXT"
+        },
+        {
+          "name": "centroid_lat",
+          "type": "REAL"
+        },
+        {
+          "name": "centroid_lon",
+          "type": "REAL"
+        },
+        {
+          "name": "health_facilities",
+          "type": ""
+        },
+        {
+          "name": "education_facilities",
+          "type": ""
+        },
+        {
+          "name": "airports_count",
+          "type": ""
+        },
+        {
+          "name": "earthquakes_total",
+          "type": ""
+        },
+        {
+          "name": "max_earthquake_mag",
+          "type": ""
+        }
+      ],
+      "definition": "CREATE VIEW v_province_profile AS\nSELECT\n    a.pcode,\n    a.name_en AS province_en,\n    a.name_fa AS province_fa,\n    a.name_ps AS province_ps,\n    a.centroid_lat,\n    a.centroid_lon,\n    (SELECT COUNT(*) FROM facilities_health fh WHERE fh.province_en = a.name_en) AS health_facilities,\n    (SELECT COUNT(*) FROM facilities_education fe WHERE fe.province_en = a.name_en) AS education_facilities,\n    (SELECT COUNT(*) FROM airports ap WHERE ap.province_en = a.name_en) AS airports_count,\n    (SELECT COUNT(*) FROM earthquakes eq WHERE eq.province_en = a.name_en) AS earthquakes_total,\n    (SELECT ROUND(MAX(eq.magnitude), 1) FROM earthquakes eq WHERE eq.province_en = a.name_en) AS max_earthquake_mag\nFROM administrative_units a\nWHERE a.admin_level = 1\nORDER BY a.name_en"
+    },
+    {
+      "name": "v_wfp_food_price_trends",
+      "description": "Annual Afghanistan food-price trend aggregation based on WFP source records.",
+      "row_count": null,
+      "row_count_note": "Views are query definitions; row count depends on query execution and is not stored as a fixed snapshot.",
+      "columns": [
+        {
+          "name": "commodity",
+          "type": "TEXT"
+        },
+        {
+          "name": "year",
+          "type": "INTEGER"
+        },
+        {
+          "name": "provinces_reporting",
+          "type": ""
+        },
+        {
+          "name": "avg_price_afn",
+          "type": ""
+        },
+        {
+          "name": "min_price_afn",
+          "type": ""
+        },
+        {
+          "name": "max_price_afn",
+          "type": ""
+        },
+        {
+          "name": "unit",
+          "type": ""
+        }
+      ],
+      "definition": "CREATE VIEW v_wfp_food_price_trends AS\nSELECT\n    i.indicator_name AS commodity,\n    t.year,\n    COUNT(*) AS provinces_reporting,\n    ROUND(AVG(o.value_numeric), 2) AS avg_price_afn,\n    ROUND(MIN(o.value_numeric), 2) AS min_price_afn,\n    ROUND(MAX(o.value_numeric), 2) AS max_price_afn,\n    MAX(o.unit) AS unit\nFROM observations o\nJOIN indicators i ON o.indicator_id = i.indicator_id\nJOIN time_dimensions t ON o.time_id = t.time_id\nWHERE o.dataset_id = 'AFG-03-WFP-FOOD-PRICES'\nGROUP BY i.indicator_name, t.year\nORDER BY i.indicator_name, t.year"
+    }
+  ],
+  "references": {
+    "database_sqlite": "../database/afghanistan_datasets.sqlite",
+    "database_duckdb": "../database/afghanistan_datasets.duckdb",
+    "api_manifest": "../docs/api/v1/index.json",
+    "openapi": "../docs/api/v1/openapi.json"
+  }
+}

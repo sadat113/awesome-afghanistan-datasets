@@ -1,4 +1,97 @@
 {
+  "academic_publications_brown": [
+    {
+      "table": "academic_publications_brown",
+      "column": "pub_id",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "title",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "author",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "date_of_pub",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "pub_year",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "country_of_publication",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "type_of_pub",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "associated_orgs",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "topics",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "summary",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "doi_or_link",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "reference_source",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "academic_publications_brown",
+      "column": "reference_url",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
   "administrative_units": [
     {
       "table": "administrative_units",
@@ -89,6 +182,208 @@
       "column": "source_dataset_id",
       "type": "TEXT",
       "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "afghan_bios_directory_index": [
+    {
+      "table": "afghan_bios_directory_index",
+      "column": "entry_id",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "afghan_bios_directory_index",
+      "column": "name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_bios_directory_index",
+      "column": "role_function",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_bios_directory_index",
+      "column": "short_note",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_bios_directory_index",
+      "column": "last_modified",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_bios_directory_index",
+      "column": "profile_url",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_bios_directory_index",
+      "column": "reference_source",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_bios_directory_index",
+      "column": "retrieved_at_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
+  "afghan_news_pulse": [
+    {
+      "table": "afghan_news_pulse",
+      "column": "item_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "afghan_news_pulse",
+      "column": "source_name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_news_pulse",
+      "column": "language",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_news_pulse",
+      "column": "title",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_news_pulse",
+      "column": "published_at",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_news_pulse",
+      "column": "topic_tag",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_news_pulse",
+      "column": "article_url",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_news_pulse",
+      "column": "retrieved_at_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
+  "afghan_notables": [
+    {
+      "table": "afghan_notables",
+      "column": "notable_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "afghan_notables",
+      "column": "wikidata_uri",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "name_fa",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "name_ps",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "role_category",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "occupation_or_sport",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "birth_date",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "death_date",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "era_century",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "birthplace",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "afghan_notables",
+      "column": "is_featured",
+      "type": "INTEGER",
+      "not_null": 1,
       "primary_key": 0
     }
   ],
@@ -194,6 +489,322 @@
     {
       "table": "ai_dataset_readiness",
       "column": "notes",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "airports": [
+    {
+      "table": "airports",
+      "column": "airport_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "airports",
+      "column": "ident",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "type",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "latitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "longitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "elevation_ft",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "municipality",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "iata_code",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "province_en",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "province_pcode",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "airports",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "biodiversity_occurrences": [
+    {
+      "table": "biodiversity_occurrences",
+      "column": "gbif_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "scientific_name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "kingdom",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "phylum",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "tax_class",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "tax_order",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "family",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "species",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "latitude",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "longitude",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "year",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "basis_of_record",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "biodiversity_occurrences",
+      "column": "license",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "commercial_market_indicators": [
+    {
+      "table": "commercial_market_indicators",
+      "column": "indicator_code",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 1
+    },
+    {
+      "table": "commercial_market_indicators",
+      "column": "indicator_name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "commercial_market_indicators",
+      "column": "sector",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "commercial_market_indicators",
+      "column": "year",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 2
+    },
+    {
+      "table": "commercial_market_indicators",
+      "column": "value_numeric",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "commercial_market_indicators",
+      "column": "unit",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "commercial_market_indicators",
+      "column": "source_url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "cultural_heritage": [
+    {
+      "table": "cultural_heritage",
+      "column": "heritage_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "wikidata_uri",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "name_fa",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "name_ps",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "unesco_status",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "historical_era",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "province_en",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "latitude",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "longitude",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "description_en",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "cultural_heritage",
+      "column": "description_fa",
       "type": "TEXT",
       "not_null": 0,
       "primary_key": 0
@@ -699,6 +1310,345 @@
       "primary_key": 0
     }
   ],
+  "discovered_datasets_queue": [
+    {
+      "table": "discovered_datasets_queue",
+      "column": "package_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "discovered_datasets_queue",
+      "column": "title",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "discovered_datasets_queue",
+      "column": "organization",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "discovered_datasets_queue",
+      "column": "license_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "discovered_datasets_queue",
+      "column": "last_modified",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "discovered_datasets_queue",
+      "column": "num_resources",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "discovered_datasets_queue",
+      "column": "hdx_url",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "discovered_datasets_queue",
+      "column": "commercial_relevance",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "discovered_datasets_queue",
+      "column": "discovered_at_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
+  "earthquakes": [
+    {
+      "table": "earthquakes",
+      "column": "event_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "earthquakes",
+      "column": "time_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "year",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "latitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "longitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "depth_km",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "magnitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "mag_type",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "place",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "province_en",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "province_pcode",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "status",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "earthquakes",
+      "column": "usgs_url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "exchange_rates_afn": [
+    {
+      "table": "exchange_rates_afn",
+      "column": "rate_date",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 1
+    },
+    {
+      "table": "exchange_rates_afn",
+      "column": "currency_code",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 2
+    },
+    {
+      "table": "exchange_rates_afn",
+      "column": "afn_per_unit",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "exchange_rates_afn",
+      "column": "usd_per_unit",
+      "type": "REAL",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "exchange_rates_afn",
+      "column": "source_name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "exchange_rates_afn",
+      "column": "retrieved_at_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
+  "facilities_education": [
+    {
+      "table": "facilities_education",
+      "column": "facility_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "facilities_education",
+      "column": "name",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_education",
+      "column": "amenity",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_education",
+      "column": "operator",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_education",
+      "column": "latitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_education",
+      "column": "longitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_education",
+      "column": "province_en",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_education",
+      "column": "province_pcode",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_education",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "facilities_health": [
+    {
+      "table": "facilities_health",
+      "column": "facility_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "facilities_health",
+      "column": "name",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_health",
+      "column": "amenity",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_health",
+      "column": "healthcare",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_health",
+      "column": "operator",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_health",
+      "column": "latitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_health",
+      "column": "longitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_health",
+      "column": "province_en",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_health",
+      "column": "province_pcode",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "facilities_health",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
   "files": [
     {
       "table": "files",
@@ -785,6 +1735,85 @@
       "primary_key": 0
     }
   ],
+  "gazetteer_places": [
+    {
+      "table": "gazetteer_places",
+      "column": "geoname_id",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "name",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "asciiname",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "latitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "longitude",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "feature_class",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "feature_code",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "admin1_code",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "population",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "elevation_m",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "gazetteer_places",
+      "column": "dem_m",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    }
+  ],
   "geographies": [
     {
       "table": "geographies",
@@ -854,6 +1883,57 @@
       "column": "crs",
       "type": "TEXT",
       "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "historical_timeline": [
+    {
+      "table": "historical_timeline",
+      "column": "era_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "historical_timeline",
+      "column": "year_start",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "historical_timeline",
+      "column": "year_end",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "historical_timeline",
+      "column": "era_name_en",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "historical_timeline",
+      "column": "era_name_fa",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "historical_timeline",
+      "column": "capital_or_center",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "historical_timeline",
+      "column": "significance_en",
+      "type": "TEXT",
+      "not_null": 1,
       "primary_key": 0
     }
   ],
@@ -984,6 +2064,157 @@
       "column": "notes",
       "type": "TEXT",
       "not_null": 0,
+      "primary_key": 0
+    }
+  ],
+  "meta_provincial_wealth_index": [
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "province_en",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "province_fa",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "grid_tiles_count",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "mean_rwi",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "median_rwi",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "min_rwi",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "max_rwi",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "mean_error",
+      "type": "REAL",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "wealth_rank",
+      "type": "INTEGER",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "source_license",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "meta_provincial_wealth_index",
+      "column": "retrieved_at_utc",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    }
+  ],
+  "nlp_corpus_documents": [
+    {
+      "table": "nlp_corpus_documents",
+      "column": "doc_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 1
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "dataset_id",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "doc_type",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "language",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "dialect_provenance",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "title_or_lemma",
+      "type": "TEXT",
+      "not_null": 1,
+      "primary_key": 0
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "text_content",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "char_count",
+      "type": "INTEGER",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "source_url",
+      "type": "TEXT",
+      "not_null": 0,
+      "primary_key": 0
+    },
+    {
+      "table": "nlp_corpus_documents",
+      "column": "license",
+      "type": "TEXT",
+      "not_null": 1,
       "primary_key": 0
     }
   ],
