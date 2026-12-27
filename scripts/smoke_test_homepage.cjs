@@ -64,7 +64,33 @@ async function main() {
     assertNotRequested(resources, ['dashboard_data.json','climate_data.json','map_data.json','culture_data.json','catalogue_data.json','leaflet.js','sql-wasm.js'], 'economy');
     assert.equal(await page.locator('body').getAttribute('data-page'), 'macro');
     assert.equal(await page.locator('html').getAttribute('lang'), 'en', 'Language preference must persist.');
-    await page.waitForFunction(() => window.Chart && window.Chart.getChart(document.getElementById('chart-wpp')), null, { timeout });
+    try {
+      await page.waitForFunction(
+        () => window.Chart && window.Chart.getChart(document.getElementById('chart-wpp')),
+        null,
+        { timeout }
+      );
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        page: document.body.dataset.page,
+        language: document.documentElement.lang,
+        chartLibraryLoaded: Boolean(window.Chart),
+        chartLookupAvailable: Boolean(window.Chart && window.Chart.getChart),
+        wppCanvasPresent: Boolean(document.getElementById('chart-wpp')),
+        wppCanvasSize: (() => {
+          const canvas = document.getElementById('chart-wpp');
+          return canvas ? { width: canvas.width, height: canvas.height } : null;
+        })(),
+        loadError: document.querySelector('[data-tab-load-error]')?.textContent || null,
+        loadedScripts: Array.from(document.scripts).map(script => script.src).filter(Boolean)
+      }));
+      throw new Error(
+        'Economy WPP chart did not initialize. ' + error.message +
+        '\\nBrowser state: ' + JSON.stringify(state) +
+        '\\nRuntime errors: ' + JSON.stringify(runtimeErrors) +
+        '\\nLocal HTTP failures: ' + JSON.stringify(localHttpFailures)
+      );
+    }
 
     await page.locator('#sidebar-nav a[href="en/climate/"]').click();
     await page.waitForURL('**/climate/');
