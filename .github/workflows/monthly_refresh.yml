@@ -59,6 +59,9 @@ jobs:
           python scripts/build_static_api.py
           python scripts/export_dataset_intelligence.py
 
+      - name: Generate complete database data dictionary and schema catalogue
+        run: python scripts/generate_data_dictionary.py
+
       - name: Update SHA-256 checksums
         run: python scripts/verify_checksums.py --update
 
