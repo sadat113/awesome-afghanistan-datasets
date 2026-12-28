@@ -130,38 +130,70 @@ Release 0.7.0 contains **441 main lexicon entries**: 75 source-documented entrie
 
 Release 0.7.0 retains 18 topic sections and organizes all entries into **18 topic sections**, including food and drinks, daily conversations, family, home, clothing, transport, education, health, government and law, work and money, media and technology, geography, culture and leisure, social customs, time, descriptions, verbs and general vocabulary. The explorer shows each section's count and supports topic filtering while retaining the finer semantic `domain` filter.
 
-## Repository topics and discovery keywords | کلیدواژه‌های مرتبط با مخزن
+## Search keywords and repository topics | کلیدواژه‌های جست‌وجو و موضوعات مخزن
 
-This section lists only subjects represented in the Afghanistan data catalogue and technologies or formats used by the repository. It is not a claim that every topic has a separate downloadable dataset. Check each catalogue record for its source, coverage, availability and licence.
+These search phrases describe the Afghanistan database, its documented dataset catalogue, Afghanistan-focused data domains, and the language resources actually included in the repository. They are intentionally written as meaningful search phrases rather than a list of unrelated software names. A catalogue entry does not necessarily mean that the underlying source file is hosted in this repository; check its availability, provenance and licence.
 
-این بخش تنها حوزه‌هایی را نام می‌برد که در فهرست داده‌های افغانستان بازتاب دارند و فناوری‌ها یا قالب‌هایی را که در خود مخزن به‌کار رفته‌اند. درج یک موضوع به معنای موجودبودن یک فایل جداگانه و قابل‌دانلود برای آن نیست. برای آگاهی از منبع، پوشش، دسترسی و مجوز، صفحهٔ هر مجموعه‌داده را جداگانه بررسی کنید.
+این عبارت‌ها برای معرفی و جست‌وجوی دیتابیس افغانستان، فهرست مجموعه‌داده‌های مستند، حوزه‌های اطلاعاتی مربوط به افغانستان و منابع زبانی موجود در مخزن نوشته شده‌اند. عبارت‌ها عمداً به شکل کلیدواژه‌های معنادار و چندواژه‌ای آمده‌اند، نه فهرستی از نام ابزارهای نامرتبط. ثبت یک منبع در فهرست لزوماً به معنای میزبانی فایل اصلی آن در همین مخزن نیست؛ وضعیت دسترسی، منبع و مجوز هر مورد را جداگانه بررسی کنید.
 
-| English topic / technology | دری |
+| English search phrase | عبارت جست‌وجو به زبان دری |
 |---|---|
-| `afghanistan` | افغانستان |
-| `climate-data` | داده‌های اقلیمی افغانستان |
-| `dari` | زبان دری |
-| `datasets` | مجموعه‌داده‌ها |
-| `duckdb` | پایگاه داده DuckDB |
-| `earthquakes` | داده‌های زمین‌لرزه |
-| `fastapi` | چارچوب FastAPI برای API پروژه |
-| `geojson` | قالب دادهٔ جغرافیایی GeoJSON |
-| `geospatial` | داده‌های مکانی و جغرافیایی |
-| `macroeconomics` | داده‌های اقتصاد کلان |
-| `nlp` | پردازش زبان طبیعی |
-| `open-data` | داده‌های باز |
-| `pashto` | زبان پشتو |
-| `python-sdk` | کیت توسعهٔ پایتون پروژه |
-| `rest-api` | رابط برنامه‌نویسی REST |
-| `sqlite` | پایگاه داده SQLite |
-| `wasm` | فناوری WebAssembly برای محیط SQL مرورگر |
+| Afghanistan database | دیتابیس افغانستان |
+| Comprehensive Afghanistan data catalogue | کاتالوگ جامع داده‌های افغانستان |
+| Afghanistan datasets | دیتاست‌های افغانستان |
+| Afghanistan open data | داده‌های باز افغانستان |
+| Afghanistan statistics datasets | مجموعه‌داده‌های آماری افغانستان |
+| Afghanistan 34 provinces data | داده‌های ۳۴ ولایت افغانستان |
+| Afghanistan geospatial data | داده‌های مکانی و جغرافیایی افغانستان |
+| Afghanistan GIS datasets | دیتاست‌های GIS افغانستان |
+| Afghanistan climate data | داده‌های اقلیمی افغانستان |
+| Afghanistan earthquake data | داده‌های زمین‌لرزه افغانستان |
+| Afghanistan macroeconomic data | داده‌های اقتصاد کلان افغانستان |
+| Afghanistan health datasets | مجموعه‌داده‌های صحت افغانستان |
+| Afghanistan education datasets | مجموعه‌داده‌های آموزشی افغانستان |
+| Afghanistan culture and history data | داده‌های فرهنگ و تاریخ افغانستان |
+| Afghanistan Dari language dataset | دیتاست زبان دری افغانستان |
+| Dari–Iranian Persian lexicon | واژه‌نامه دری و فارسی ایران |
+| Pashto language resources | منابع زبان پشتو |
+| Dari NLP language data | داده‌های زبان دری برای پردازش زبان طبیعی |
+| Afghanistan data API | رابط برنامه‌نویسی داده‌های افغانستان |
+| Afghanistan SQLite and DuckDB database | دیتابیس افغانستان بر پایه SQLite و DuckDB |
 
-### English discovery description
+### English description for search
 
-Afghanistan open datasets and database; climate and earthquake data; macroeconomic and geospatial data; GeoJSON; Dari and Pashto language resources; natural language processing; open data; SQLite and DuckDB; and the repository's Python SDK, REST API, FastAPI service and WebAssembly SQL playground.
+Afghanistan database and data catalogue; Afghanistan datasets and open data; statistics for Afghanistan's 34 provinces; Afghanistan GIS and geospatial data; climate, earthquake and macroeconomic data; health, education, culture and history data; Dari language dataset and Dari–Iranian Persian lexicon; Pashto language resources; Dari NLP language data; and the Afghanistan data API with SQLite and DuckDB support.
 
-### توضیح معرفی و جست‌وجو به زبان دری
+### توضیحات دری برای جست‌وجو
 
-مجموعه‌داده‌ها و پایگاه دادهٔ افغانستان؛ داده‌های اقلیمی و زمین‌لرزه؛ داده‌های اقتصاد کلان و جغرافیایی؛ قالب GeoJSON؛ منابع زبان‌های دری و پشتو؛ پردازش زبان طبیعی؛ داده‌های باز؛ پایگاه‌های دادهٔ SQLite و DuckDB؛ و ابزارهای واقعی همین مخزن شامل کیت توسعهٔ پایتون، رابط برنامه‌نویسی REST، سرویس FastAPI و محیط اجرای SQL مبتنی بر WebAssembly.
+دیتابیس و کاتالوگ داده‌های افغانستان؛ دیتاست‌ها و داده‌های باز افغانستان؛ آمار و اطلاعات ۳۴ ولایت؛ داده‌های GIS و جغرافیایی؛ داده‌های اقلیمی، زمین‌لرزه و اقتصاد کلان؛ داده‌های صحت، آموزش، فرهنگ و تاریخ؛ دیتاست زبان دری و واژه‌نامه دری و فارسی ایران؛ منابع زبان پشتو؛ داده‌های زبان دری برای پردازش زبان طبیعی؛ و رابط برنامه‌نویسی داده‌های افغانستان با پشتیبانی SQLite و DuckDB.
 
-> **Scope note / یادداشت دامنه:** The removed labels `ai-datasets`, `awesome-list` and `data-engineering` were too broad to describe the repository's documented data coverage. This section intentionally avoids those claims. / برچسب‌های `ai-datasets`، `awesome-list` و `data-engineering` به دلیل گستردگی یا نبود ارتباط روشن با پوشش مستند داده‌ها حذف شدند و در این معرفی به‌کار نمی‌روند.
+### GitHub topic slugs | شکل قابل ثبت در Topics گیت‌هاب
+
+GitHub Topics must use lowercase English letters, numbers and hyphens, contain no more than 50 characters each, and a repository can have at most 20 topics. Persian/Dari phrases are documented above for readers and search engines; the GitHub Topics field itself requires URL-safe slugs.
+
+موضوعات GitHub باید با حروف کوچک انگلیسی، اعداد و خط تیره نوشته شوند؛ هر موضوع حداکثر ۵۰ نویسه دارد و برای هر مخزن حداکثر ۲۰ موضوع می‌توان ثبت کرد. عبارت‌های دری برای خوانندگان و جست‌وجوی محتوای مخزن در بالا آمده‌اند؛ بخش Topics گیت‌هاب به شکل لاتینِ قابل استفاده در نشانی نیاز دارد.
+
+```text
+afghanistan-database
+afghanistan-data-catalog
+afghanistan-datasets
+afghanistan-open-data
+afghanistan-statistics
+afghanistan-provinces-data
+afghanistan-geospatial-data
+afghanistan-gis-data
+afghanistan-climate-data
+afghanistan-earthquake-data
+afghanistan-macroeconomic-data
+afghanistan-health-data
+afghanistan-education-data
+afghanistan-culture-data
+afghanistan-history-data
+dari-language-dataset
+dari-persian-lexicon
+pashto-language-data
+dari-nlp-data
+afghanistan-data-api
+```
+
+> **Accuracy note / یادداشت دقت:** The project contains Dari language and NLP-related resources, but this repository should not be described as a complete, verified training corpus for every AI model. The wording above refers to Dari NLP resources and research use, not a guarantee of model-training readiness. / این پروژه منابع زبانی دری و داده‌های مرتبط با پردازش زبان طبیعی دارد؛ اما نباید آن را پیکرهٔ کامل و تأییدشده برای آموزش هر نوع مدل هوش مصنوعی معرفی کرد. عبارت‌های بالا به منابع دری برای پژوهش و پردازش زبان طبیعی اشاره دارند، نه تضمین آمادگی برای آموزش مدل.
