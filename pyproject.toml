@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 authors = [
   { name = "Syed Hadi Mosavi" }
 ]
-keywords = ["afghanistan", "open-data", "sqlite", "duckdb", "geospatial", "gis", "macroeconomics", "nlp"]
+keywords = ["Afghanistan database", "Afghanistan datasets", "Afghanistan open data", "Afghanistan data catalogue", "Afghanistan statistics", "Afghanistan GIS data", "Afghanistan climate data", "Afghanistan earthquake data", "Afghanistan macroeconomic data", "Afghanistan SQLite database", "Afghanistan DuckDB database", "Dari language dataset", "Dari Persian lexicon", "Pashto language resources", "Dari NLP data", "Afghanistan data API"]
 dependencies = []
 
 [project.optional-dependencies]
