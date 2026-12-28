@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a lossless multi-page GitHub Pages frontend from the preserved dashboard shell."""
+# Homepage SEO titles, descriptions and keywords must describe Afghanistan datasets and verified data domains.
 from __future__ import annotations
 import re
 import json

@@ -112,6 +112,15 @@ The bilingual [Interdisciplinary Research Hub](https://sadat113.github.io/awesom
 The bilingual Research Hub links selected sources for law and justice (Ministry of Justice, FAOLEX, ILO NATLEX), political science (World Bank WGI 2026 and V-Dem v16), education (UNESCO UIS), labour statistics (ILOSTAT) and geospatial land-cover research (ICIMOD NLCMS). These are external sources, not locally mirrored datasets. Review document-level rights, source methodology and access requirements before reuse.
 
 
+## Afghanistan culture and history datasets | دیتاست‌های فرهنگ و تاریخ افغانستان
+
+Explore the catalogue's Afghanistan-related culture, history, literature and heritage resources. The culture page presents people, historical references and heritage records; it should be read alongside the source and licence details for each record.
+
+برای دیدن منابع مرتبط با فرهنگ، تاریخ، ادبیات و میراث افغانستان، صفحهٔ فرهنگ را ببینید. این صفحه چهره‌ها، منابع تاریخی و رکوردهای میراث فرهنگی را گردآوری می‌کند؛ منبع و مجوز هر رکورد باید جداگانه بررسی شود.
+
+- [Dari culture and history data page | صفحهٔ دری داده‌های فرهنگ و تاریخ](https://sadat113.github.io/awesome-afghanistan-datasets/culture/)
+- [English culture and history data page](https://sadat113.github.io/awesome-afghanistan-datasets/en/culture/)
+
 ## Dari–Iranian Persian Lexicon
 
 The **Dari–Iranian Persian Lexicon** is a searchable, bilingual starter resource for documented vocabulary and semantic differences between Afghan Dari/Persian varieties and common Iranian Persian equivalents.
