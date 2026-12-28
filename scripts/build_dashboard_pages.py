@@ -17,8 +17,8 @@ BASE_HREF = "/awesome-afghanistan-datasets/"
 BASE_URL = "https://sadat113.github.io/awesome-afghanistan-datasets/"
 
 PAGES = {
-    "overview": ("", "overview", "overview", "Awesome Afghanistan Datasets | Afghanistan Open Data & Research Catalogue",
-                 "Explore the Awesome Afghanistan Datasets catalogue: documented Afghanistan open data, 191 dataset records, research sources, provincial indicators, cultural heritage, Dari and Pashto language resources, and public data tools."),
+    "overview": ("", "overview", "overview", "Awesome Afghanistan Datasets | Afghanistan Database & Dataset Catalogue",
+                 "Afghanistan database and dataset catalogue for provincial statistics, population, economy, geography, GIS, climate, earthquakes, health, education, agriculture, history, culture, and Dari and Pashto language data."),
     "geo": ("geography", "geo", "geo", "Afghanistan Map & 34 Provinces | Geographic Data",
             "Explore an interactive map of Afghanistan's 34 provinces, district boundaries, health and education facilities, airports, earthquakes and climate indicators."),
     "macro": ("economy", "macro", "macro", "Afghanistan Economy & Population Data | Open Data",
@@ -35,7 +35,7 @@ PAGES = {
             "Use the Afghanistan public JSON API and OpenAPI specification; find Python SDK setup, endpoint references and integration examples for research applications."),
 }
 ENGLISH_KEYWORDS = {
-    "overview": ["Afghanistan datasets", "Afghanistan open data", "Afghanistan research data", "Afghanistan statistics", "Afghanistan provinces", "Afghanistan geospatial data", "Afghanistan climate data", "Afghanistan economy data", "Dari language data", "Pashto language data", "Afghanistan database", "Afghanistan public API"],
+    "overview": ["Afghanistan database","Afghanistan datasets","Afghanistan dataset catalogue","Afghanistan open data","Afghanistan statistics datasets","Afghanistan provincial data","Afghanistan population data","Afghanistan economy datasets","Afghanistan geospatial data","Afghanistan GIS datasets","Afghanistan climate data","Afghanistan earthquake datasets","Afghanistan health datasets","Afghanistan education datasets","Afghanistan agriculture datasets","Afghanistan environment datasets","Afghanistan natural resources datasets","Afghanistan history datasets","Afghanistan culture datasets","Afghanistan cultural heritage data","Afghanistan literature datasets","Afghanistan tourism datasets","Afghanistan sports datasets","Dari language datasets Afghanistan","Pashto language datasets Afghanistan","Dari NLP datasets Afghanistan"],
     "geo": ["Afghanistan map", "Afghanistan 34 provinces", "Afghanistan district boundaries", "Afghanistan geographic data", "Afghanistan health facilities", "Afghanistan education facilities", "Afghanistan earthquakes", "Afghanistan GIS data"],
     "macro": ["Afghanistan economy data", "Afghanistan population data", "Afghanistan demographics", "Afghanistan GDP indicators", "Afghan Afghani exchange rate", "World Bank Afghanistan data", "IMF Afghanistan data"],
     "climate": ["Afghanistan climate data", "Afghanistan weather research", "NASA POWER Afghanistan", "Afghanistan food prices", "WFP Afghanistan data", "Afghanistan climate trends", "Afghanistan provincial climate"],
@@ -59,17 +59,41 @@ NAV = {
 
 PERSIAN_SEO = {
     "overview": {
-        "title": "Awesome Afghanistan Datasets | دیتاست‌های افغانستان و داده‌های باز",
-        "description": "در Awesome Afghanistan Datasets، دیتاست‌های مستند افغانستان، آمار ملی و ولایتی، نقشه، اقلیم، اقتصاد، تاریخ و میراث فرهنگی، منابع دری و پشتو و ابزارهای پژوهشی را جست‌وجو کنید.",
+        "title": "Awesome Afghanistan Datasets | دیتابیس و دیتاست‌های افغانستان | کاتالوگ داده‌های باز",
+        "description": "دیتابیس و کاتالوگ دیتاست‌های افغانستان؛ شامل آمار ولایتی، جمعیت، اقتصاد، جغرافیا و GIS، اقلیم، زمین‌لرزه، صحت، آموزش، زراعت، تاریخ، میراث فرهنگی، ادبیات، گردشگری، ورزش و داده‌های زبان دری و پشتو.",
         "heading": "Awesome Afghanistan Datasets",
-        "intro": "مجموعه‌داده‌ها و معلومات افغانستان را در یک مرجع پژوهشی بیابید؛ آمار ملی و ولایتی، نقشه ۳۴ ولایت، داده‌های جغرافیایی، اقتصادی و اقلیمی، منابع فرهنگی و ابزارهای تحلیل را بررسی کنید.",
+        "intro": "دیتابیس و کاتالوگ دیتاست‌های افغانستان را برای یافتن آمار ولایتی، جمعیت، اقتصاد، جغرافیا و GIS، اقلیم، زمین‌لرزه، صحت، آموزش، زراعت، تاریخ، میراث فرهنگی، ادبیات، گردشگری، ورزش و منابع زبان‌های دری و پشتو بررسی کنید. منبع، وضعیت دسترسی و مجوز هر رکورد جداگانه مشخص شده است.",
         "keywords": [
-            "داده‌های افغانستان", "دیتاست افغانستان", "دیتاست‌های افغانستان", "مجموعه‌داده افغانستان",
-            "داده باز افغانستان", "اطلاعات افغانستان", "معلومات افغانستان", "آمار افغانستان",
-            "آمار ۳۴ ولایت افغانستان", "نقشه افغانستان", "اقتصاد افغانستان", "اقلیم افغانستان",
-            "آب و هوای افغانستان", "فرهنگ و تاریخ افغانستان", "زبان دری", "فارسی افغانستان",
-            "داده‌های پشتو", "پایگاه داده افغانستان", "افغانستان پژوهش"
-        ]
+          "دیتابیس افغانستان",
+          "پایگاه داده افغانستان",
+          "دیتاست افغانستان",
+          "دیتاست‌های افغانستان",
+          "کاتالوگ دیتاست‌های افغانستان",
+          "مجموعه‌داده‌های افغانستان",
+          "داده‌های باز افغانستان",
+          "داده‌های آماری افغانستان",
+          "دیتاست آمار ولایات افغانستان",
+          "داده‌های جمعیت افغانستان",
+          "داده‌های اقتصاد افغانستان",
+          "دیتاست جغرافیایی افغانستان",
+          "دیتاست GIS افغانستان",
+          "داده‌های اقلیمی افغانستان",
+          "دیتاست زمین‌لرزه افغانستان",
+          "دیتاست صحت افغانستان",
+          "دیتاست آموزش افغانستان",
+          "دیتاست زراعت افغانستان",
+          "دیتاست محیط زیست افغانستان",
+          "دیتاست منابع طبیعی افغانستان",
+          "دیتاست تاریخ افغانستان",
+          "دیتاست فرهنگ افغانستان",
+          "داده‌های میراث فرهنگی افغانستان",
+          "دیتاست ادبیات افغانستان",
+          "داده‌های گردشگری افغانستان",
+          "داده‌های ورزش افغانستان",
+          "دیتاست زبان دری افغانستان",
+          "دیتاست زبان پشتو افغانستان",
+          "داده‌های پردازش زبان طبیعی دری"
+]
     },
     "geo": {
         "title": "نقشه افغانستان و ۳۴ ولایت | داده‌های جغرافیایی",
@@ -339,8 +363,8 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
     # rather than depending only on client-side language switching.
     if is_fa and key == "overview":
         hero_translation = {
-            "home_eyebrow": "افغانستان · داده‌های پژوهشی · تحلیل بازتولیدپذیر",
-            "hero_badge": "کشف داده‌های افغانستان · ابزارهای پژوهش دوزبانه",
+            "home_eyebrow": "افغانستان · دیتاست‌ها و پایگاه داده · پژوهش",
+            "hero_badge": "کاتالوگ دیتاست‌های افغانستان · جست‌وجوی دوزبانه",
             "hero_title": "Awesome Afghanistan Datasets",
             "hero_desc": fa_page["intro"],
             "hero_meta": "پایگاه داده نسخهٔ ۵٫۰٫۰ · رابط دری و انگلیسی",
@@ -361,9 +385,10 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
             raise RuntimeError("The dashboard Dataset JSON-LD is invalid.") from error
         structured["name"] = title
         structured["alternateName"] = [
-            "پلتفرم پژوهش و داده‌های افغانستان",
-            "Afghanistan Research Data Platform",
-            "پایگاه داده‌های باز افغانستان",
+            "دیتابیس افغانستان",
+            "کاتالوگ دیتاست‌های افغانستان",
+            "Afghanistan Database",
+            "Afghanistan Dataset Catalogue",
         ]
         structured["description"] = description
         structured["url"] = canonical
@@ -408,14 +433,17 @@ def set_metadata(document: str, key: str, locale: str = "fa") -> str:
             "url": BASE_URL,
             "name": "Awesome Afghanistan Datasets",
             "alternateName": [
-                "Awesome Afghanistan Datasets",
-                "داده‌های باز افغانستان",
-                "پایگاه داده‌های باز افغانستان"
+                "Afghanistan Database",
+                "Afghanistan Dataset Catalogue",
+                "دیتابیس افغانستان",
+                "کاتالوگ دیتاست‌های افغانستان"
             ],
             "description": (
-                "A bilingual open research data platform for Afghanistan, with documented datasets, "
-                "statistics, geospatial resources and public data tools."
+                "Bilingual Afghanistan database and dataset catalogue for provincial statistics, population, "
+                "economy, geography, GIS, climate, earthquakes, health, education, agriculture, history, "
+                "cultural heritage, literature, tourism, sports, and Dari and Pashto language data."
             ),
+            "keywords": ENGLISH_KEYWORDS["overview"] + PERSIAN_SEO["overview"]["keywords"],
             "inLanguage": ["fa-AF", "en"],
             "publisher": {
                 "@type": "Person",
@@ -805,7 +833,8 @@ def build_data_catalog_schema() -> dict:
         "@type": "DataCatalog",
         "name": "Awesome Afghanistan Datasets",
         "url": BASE_URL,
-        "description": "Version 5.0.0 open research data catalogue for Afghanistan with 191 documented dataset records. The MIT licence covers project code and API schema only; each underlying dataset retains its own source-specific licence.",
+        "description": "Version 5.0.0 Afghanistan dataset catalogue with 191 documented records across geography, education, health, humanitarian, agriculture, environment, climate, natural resources, language, culture, history, literature, media, sports, tourism and economy. The MIT licence covers project code and API schema only; each underlying dataset retains its own source-specific licence and access conditions.",
+        "keywords": ENGLISH_KEYWORDS["overview"] + PERSIAN_SEO["overview"]["keywords"],
         "version": "5.0.0",
         "creator": {"@type": "Person", "name": "Syed Hadi Mosavi", "url": "https://github.com/sadat113"},
         "dataset": featured
