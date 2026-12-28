@@ -130,39 +130,38 @@ Release 0.7.0 contains **441 main lexicon entries**: 75 source-documented entrie
 
 Release 0.7.0 retains 18 topic sections and organizes all entries into **18 topic sections**, including food and drinks, daily conversations, family, home, clothing, transport, education, health, government and law, work and money, media and technology, geography, culture and leisure, social customs, time, descriptions, verbs and general vocabulary. The explorer shows each section's count and supports topic filtering while retaining the finer semantic `domain` filter.
 
-## Repository topics and discovery keywords | کلیدواژه‌های مخزن و جست‌وجو
+## Repository topics and discovery keywords | کلیدواژه‌های مرتبط با مخزن
 
-The following topics describe the repository's scope, technologies, data formats and research domains. They are provided in English for standard repository tagging and in Dari for readers and search discovery. These keywords describe the project; they do not imply that every listed technology or subject has a separate dataset.
+This section lists only subjects represented in the Afghanistan data catalogue and technologies or formats used by the repository. It is not a claim that every topic has a separate downloadable dataset. Check each catalogue record for its source, coverage, availability and licence.
 
-| English keyword / topic | دری |
+این بخش تنها حوزه‌هایی را نام می‌برد که در فهرست داده‌های افغانستان بازتاب دارند و فناوری‌ها یا قالب‌هایی را که در خود مخزن به‌کار رفته‌اند. درج یک موضوع به معنای موجودبودن یک فایل جداگانه و قابل‌دانلود برای آن نیست. برای آگاهی از منبع، پوشش، دسترسی و مجوز، صفحهٔ هر مجموعه‌داده را جداگانه بررسی کنید.
+
+| English topic / technology | دری |
 |---|---|
 | `afghanistan` | افغانستان |
-| `ai-datasets` | مجموعه‌داده‌های هوش مصنوعی |
-| `awesome-list` | فهرست منابع برگزیده |
-| `climate-data` | داده‌های اقلیمی |
+| `climate-data` | داده‌های اقلیمی افغانستان |
 | `dari` | زبان دری |
-| `data-engineering` | مهندسی داده |
 | `datasets` | مجموعه‌داده‌ها |
 | `duckdb` | پایگاه داده DuckDB |
-| `earthquakes` | زمین‌لرزه‌ها |
-| `fastapi` | چارچوب FastAPI |
-| `geojson` | قالب جغرافیایی GeoJSON |
+| `earthquakes` | داده‌های زمین‌لرزه |
+| `fastapi` | چارچوب FastAPI برای API پروژه |
+| `geojson` | قالب دادهٔ جغرافیایی GeoJSON |
 | `geospatial` | داده‌های مکانی و جغرافیایی |
-| `macroeconomics` | اقتصاد کلان |
+| `macroeconomics` | داده‌های اقتصاد کلان |
 | `nlp` | پردازش زبان طبیعی |
 | `open-data` | داده‌های باز |
 | `pashto` | زبان پشتو |
-| `python-sdk` | کیت توسعه نرم‌افزار پایتون |
+| `python-sdk` | کیت توسعهٔ پایتون پروژه |
 | `rest-api` | رابط برنامه‌نویسی REST |
 | `sqlite` | پایگاه داده SQLite |
-| `wasm` | WebAssembly (وب‌اسمبلی) |
+| `wasm` | فناوری WebAssembly برای محیط SQL مرورگر |
 
 ### English discovery description
 
-Afghanistan open datasets, AI datasets, climate data, earthquake data, macroeconomic data, geospatial data, GeoJSON, open data, Dari and Pashto language resources, natural language processing (NLP), data engineering, SQLite, DuckDB, Python SDK, FastAPI, REST API, WebAssembly (WASM), and curated awesome-list resources.
+Afghanistan open datasets and database; climate and earthquake data; macroeconomic and geospatial data; GeoJSON; Dari and Pashto language resources; natural language processing; open data; SQLite and DuckDB; and the repository's Python SDK, REST API, FastAPI service and WebAssembly SQL playground.
 
-### توضیح برای جست‌وجو به زبان دری
+### توضیح معرفی و جست‌وجو به زبان دری
 
-مجموعه‌داده‌های باز افغانستان، داده‌های هوش مصنوعی، داده‌های اقلیمی، اطلاعات زمین‌لرزه‌ها، داده‌های اقتصاد کلان، داده‌های مکانی و جغرافیایی، قالب GeoJSON، منابع زبان‌های دری و پشتو، پردازش زبان طبیعی، مهندسی داده، پایگاه‌های داده SQLite و DuckDB، کیت توسعه پایتون، چارچوب FastAPI، رابط برنامه‌نویسی REST، فناوری WebAssembly و فهرست منابع برگزیده.
+مجموعه‌داده‌ها و پایگاه دادهٔ افغانستان؛ داده‌های اقلیمی و زمین‌لرزه؛ داده‌های اقتصاد کلان و جغرافیایی؛ قالب GeoJSON؛ منابع زبان‌های دری و پشتو؛ پردازش زبان طبیعی؛ داده‌های باز؛ پایگاه‌های دادهٔ SQLite و DuckDB؛ و ابزارهای واقعی همین مخزن شامل کیت توسعهٔ پایتون، رابط برنامه‌نویسی REST، سرویس FastAPI و محیط اجرای SQL مبتنی بر WebAssembly.
 
-> **یادداشت:** کلیدواژه‌های انگلیسی با قالب رایج موضوعات GitHub نوشته شده‌اند. ترجمه‌های دری برای مستندسازی و جست‌وجوی محتوای مخزن هستند؛ GitHub موضوعات مخزن را به شکل برچسب‌های لاتین نگه می‌دارد. این کلیدواژه‌ها به‌تنهایی تضمین‌کنندهٔ رتبهٔ جست‌وجو نیستند و باید با محتوای واقعی و ساختار صفحات مرتبط باشند.
+> **Scope note / یادداشت دامنه:** The removed labels `ai-datasets`, `awesome-list` and `data-engineering` were too broad to describe the repository's documented data coverage. This section intentionally avoids those claims. / برچسب‌های `ai-datasets`، `awesome-list` و `data-engineering` به دلیل گستردگی یا نبود ارتباط روشن با پوشش مستند داده‌ها حذف شدند و در این معرفی به‌کار نمی‌روند.
