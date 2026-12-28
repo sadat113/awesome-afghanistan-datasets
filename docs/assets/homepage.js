@@ -1,6 +1,6 @@
     const I18N = {
       en: {
-        brand: "Afghanistan Research Data", nav_geo_short: "Province map", nav_macro_short: "Macro", nav_climate_short: "Climate", nav_culture_short: "Culture & NLP", nav_sql_short: "SQL", nav_dev_short: "API & SDK", nav_overview: "Executive Overview", nav_geo: "34-Province Map & Risk",
+        brand: "Afghanistan Database", nav_geo_short: "Province map", nav_macro_short: "Macro", nav_climate_short: "Climate", nav_culture_short: "Culture & NLP", nav_sql_short: "SQL", nav_dev_short: "API & SDK", nav_overview: "Executive Overview", nav_geo: "34-Province Map & Risk",
         nav_macro: "Demographics & Macro", nav_climate: "34-Province Climate & WFP", nav_culture: "Culture, Heritage & NLP",
         nav_catalogue: "Dataset Catalogue", nav_sql: "SQLite WASM Playground", nav_dev: "Developers & API Hub", status_ok: "36 Tables + 6 SQL Views",
         home_eyebrow: "AFGHANISTAN DATASETS · DATABASE · RESEARCH", hero_meta: "Database schema 5.0.0 · English / فارسی interface", hero_badge: "Afghanistan dataset catalogue · bilingual data discovery",
@@ -18,7 +18,7 @@
         prov_profile: "Province Profile"
       },
       fa: {
-        brand: "پژوهش و داده افغانستان", nav_geo_short: "نقشه ولایت‌ها", nav_macro_short: "اقتصاد", nav_climate_short: "اقلیم", nav_culture_short: "فرهنگ و NLP", nav_sql_short: "SQL", nav_dev_short: "API و SDK", nav_overview: "نمای کلی", nav_geo: "نقشهٔ ۳۴ ولایت و خطرهای طبیعی",
+        brand: "دیتابیس افغانستان", nav_geo_short: "نقشه ولایت‌ها", nav_macro_short: "اقتصاد", nav_climate_short: "اقلیم", nav_culture_short: "فرهنگ و NLP", nav_sql_short: "SQL", nav_dev_short: "API و SDK", nav_overview: "نمای کلی", nav_geo: "نقشهٔ ۳۴ ولایت و خطرهای طبیعی",
         nav_macro: "جمعیت و اقتصاد", nav_climate: "اقلیم ۳۴ ولایت و بهای مواد خوراکی", nav_culture: "فرهنگ، میراث و پردازش زبان",
         nav_catalogue: "فهرست مجموعه‌داده‌ها", nav_sql: "محیط اجرای SQL در مرورگر", nav_dev: "راهنمای API و SDK", status_ok: "۳۶ جدول + ۶ ویو تحلیلی",
         home_eyebrow: "افغانستان · دیتاست‌ها و پایگاه داده · پژوهش", hero_meta: "نسخهٔ ساختار پایگاه داده ۵٫۰٫۰ · رابط دری / انگلیسی", hero_badge: "کاتالوگ دیتاست‌های افغانستان · جست‌وجوی دوزبانه",
