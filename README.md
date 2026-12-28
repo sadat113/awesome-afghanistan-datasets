@@ -129,3 +129,40 @@ Release 0.7.0 contains **441 main lexicon entries**: 75 source-documented entrie
 ### Topic sections
 
 Release 0.7.0 retains 18 topic sections and organizes all entries into **18 topic sections**, including food and drinks, daily conversations, family, home, clothing, transport, education, health, government and law, work and money, media and technology, geography, culture and leisure, social customs, time, descriptions, verbs and general vocabulary. The explorer shows each section's count and supports topic filtering while retaining the finer semantic `domain` filter.
+
+## Repository topics and discovery keywords | کلیدواژه‌های مخزن و جست‌وجو
+
+The following topics describe the repository's scope, technologies, data formats and research domains. They are provided in English for standard repository tagging and in Dari for readers and search discovery. These keywords describe the project; they do not imply that every listed technology or subject has a separate dataset.
+
+| English keyword / topic | دری |
+|---|---|
+| `afghanistan` | افغانستان |
+| `ai-datasets` | مجموعه‌داده‌های هوش مصنوعی |
+| `awesome-list` | فهرست منابع برگزیده |
+| `climate-data` | داده‌های اقلیمی |
+| `dari` | زبان دری |
+| `data-engineering` | مهندسی داده |
+| `datasets` | مجموعه‌داده‌ها |
+| `duckdb` | پایگاه داده DuckDB |
+| `earthquakes` | زمین‌لرزه‌ها |
+| `fastapi` | چارچوب FastAPI |
+| `geojson` | قالب جغرافیایی GeoJSON |
+| `geospatial` | داده‌های مکانی و جغرافیایی |
+| `macroeconomics` | اقتصاد کلان |
+| `nlp` | پردازش زبان طبیعی |
+| `open-data` | داده‌های باز |
+| `pashto` | زبان پشتو |
+| `python-sdk` | کیت توسعه نرم‌افزار پایتون |
+| `rest-api` | رابط برنامه‌نویسی REST |
+| `sqlite` | پایگاه داده SQLite |
+| `wasm` | WebAssembly (وب‌اسمبلی) |
+
+### English discovery description
+
+Afghanistan open datasets, AI datasets, climate data, earthquake data, macroeconomic data, geospatial data, GeoJSON, open data, Dari and Pashto language resources, natural language processing (NLP), data engineering, SQLite, DuckDB, Python SDK, FastAPI, REST API, WebAssembly (WASM), and curated awesome-list resources.
+
+### توضیح برای جست‌وجو به زبان دری
+
+مجموعه‌داده‌های باز افغانستان، داده‌های هوش مصنوعی، داده‌های اقلیمی، اطلاعات زمین‌لرزه‌ها، داده‌های اقتصاد کلان، داده‌های مکانی و جغرافیایی، قالب GeoJSON، منابع زبان‌های دری و پشتو، پردازش زبان طبیعی، مهندسی داده، پایگاه‌های داده SQLite و DuckDB، کیت توسعه پایتون، چارچوب FastAPI، رابط برنامه‌نویسی REST، فناوری WebAssembly و فهرست منابع برگزیده.
+
+> **یادداشت:** کلیدواژه‌های انگلیسی با قالب رایج موضوعات GitHub نوشته شده‌اند. ترجمه‌های دری برای مستندسازی و جست‌وجوی محتوای مخزن هستند؛ GitHub موضوعات مخزن را به شکل برچسب‌های لاتین نگه می‌دارد. این کلیدواژه‌ها به‌تنهایی تضمین‌کنندهٔ رتبهٔ جست‌وجو نیستند و باید با محتوای واقعی و ساختار صفحات مرتبط باشند.
