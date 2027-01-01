@@ -2,7 +2,7 @@
 
 **Database version:** 5.0.0  
 **Schema:** 36 user tables + 6 analytical views  
-**Rows across tables:** 133,787 (sum of table rows; linked entities can be counted in more than one table)  
+**Rows across tables:** 133,879 (sum of table rows; linked entities can be counted in more than one table)  
 **Schema fingerprint (SHA-256):** 904156c5d68bfd9d56ed9d0dd0e2a1af1b63443b00d8ceb16db334e941a3c604
 
 This reference is generated from the repository's SQLite database. Table names, columns, primary keys, foreign keys and row counts are read directly from the checked-in database file. Dataset sources and temporal coverage are descriptive metadata; where the table does not encode a reliable range, this document explicitly says so.
@@ -20,7 +20,7 @@ This reference is generated from the repository's SQLite database. Table names, 
 | academic_publications_brown | 1,715 | pub_id | Brown University Watson Institute, Impact Afghanistan collection. | 2008–2026 |
 | administrative_units | 432 | admin_unit_id | UN OCHA COD-AB and geoBoundaries administrative-boundary sources. | not encoded |
 | afghan_bios_directory_index | 0 | entry_id | Afghan Biographies external directory; reference-only and no profile-content redistribution. | not encoded |
-| afghan_news_pulse | 103 | item_id | External publisher RSS feeds; records are pointers/metadata, not republished article content. | record dates: –Wed, 16 Dec 2026 22:01:01 GMT |
+| afghan_news_pulse | 186 | item_id | External publisher RSS feeds; records are pointers/metadata, not republished article content. | record dates: –Wed, 30 Dec 2026 21:11:32 GMT |
 | afghan_notables | 513 | notable_id | Wikidata/Wikimedia structured knowledge; entries are reference leads, not an authority on identity or biography. | not encoded |
 | ai_dataset_readiness | 191 | dataset_id | Repository-maintained assessment metadata; suitability is not a licence grant. | not encoded |
 | airports | 81 | airport_id | OurAirports; verify current operational status with the relevant aviation authority. | not encoded |
@@ -33,7 +33,7 @@ This reference is generated from the repository's SQLite database. Table names, 
 | dataset_versions | 192 | version_id | Repository-managed dataset release and version metadata. | not encoded |
 | datasets | 191 | dataset_id | Multiple upstream publishers; see publisher, source_url and dataset_sources for each record. | –Unknown |
 | discovered_datasets_queue | 1 | package_id | No single publisher is assigned at table level; inspect this table's foreign keys and linked dataset/source records. | not encoded |
-| earthquakes | 10,393 | event_id | USGS earthquake catalogue; verify event-level references and terms at USGS. | 1902–2026 |
+| earthquakes | 10,400 | event_id | USGS earthquake catalogue; verify event-level references and terms at USGS. | 1902–2026 |
 | exchange_rates_afn | 12 | rate_date, currency_code | No single publisher is assigned at table level; inspect this table's foreign keys and linked dataset/source records. | not encoded |
 | facilities_education | 3,456 | facility_id | HOTOSM/OpenStreetMap; community-mapped data can be incomplete or out of date. | not encoded |
 | facilities_health | 641 | facility_id | HOTOSM/OpenStreetMap; community-mapped data can be incomplete or out of date. | not encoded |
@@ -47,8 +47,8 @@ This reference is generated from the repository's SQLite database. Table names, 
 | nlp_corpus_documents | 1,036 | doc_id | Mixed Dari/Persian and Pashto resources; check each record's source_url and licence. | not encoded |
 | observations | 64,839 | observation_id | Multiple publishers, including WHO, World Bank, IMF, UN, WFP and NASA POWER. | 1950–2100 |
 | orphan_audit_log | 49 | audit_id | Repository remediation audit log. | not encoded |
-| processing_runs | 3 | run_id | Repository ETL pipeline audit log. | not encoded |
-| provenance | 191 | provenance_id | Repository-generated lineage linked to upstream source records. | not encoded |
+| processing_runs | 4 | run_id | Repository ETL pipeline audit log. | not encoded |
+| provenance | 192 | provenance_id | Repository-generated lineage linked to upstream source records. | not encoded |
 | sources | 29 | source_id | Multiple upstream publishers; see source rows and dataset_sources relationships. | record dates: 2020 survey; catalog record current–Live portal |
 | spatial_layer_metadata | 4 | layer_id | Repository GIS validation; underlying layers retain their upstream publishers and licences. | not encoded |
 | survey_metadata | 6 | survey_id | Survey-specific publishers; see dataset_id and linked source records. | not encoded |
@@ -131,10 +131,10 @@ Reference-only index metadata for Afghan Biographies; the table is not a licence
 
 Publisher news/RSS reference metadata collected for the Afghanistan news pulse; consult each publisher's terms.
 
-- **Rows in this database snapshot:** 103
+- **Rows in this database snapshot:** 186
 - **Primary key:** item_id
 - **Main source:** External publisher RSS feeds; records are pointers/metadata, not republished article content.
-- **Temporal fields:** published_at (–Wed, 16 Dec 2026 22:01:01 GMT).
+- **Temporal fields:** published_at (–Wed, 30 Dec 2026 21:11:32 GMT).
 
 | Column | SQLite type | Nullable | PK order |
 |---|---|---:|---:|
@@ -452,7 +452,7 @@ Database table discovered datasets queue. See its columns, foreign keys and link
 
 Historical earthquake event records sourced from the USGS catalogue.
 
-- **Rows in this database snapshot:** 10,393
+- **Rows in this database snapshot:** 10,400
 - **Primary key:** event_id
 - **Main source:** USGS earthquake catalogue; verify event-level references and terms at USGS.
 - **Temporal fields:** year (1902–2026).
@@ -765,7 +765,7 @@ Audit trail for legacy orphan records and their resolution actions.
 
 ETL and data-processing run log with timestamps, stage, status and processed-record counts.
 
-- **Rows in this database snapshot:** 3
+- **Rows in this database snapshot:** 4
 - **Primary key:** run_id
 - **Main source:** Repository ETL pipeline audit log.
 - **Temporal coverage:** No recognised temporal coverage field is present in this table.
@@ -784,7 +784,7 @@ ETL and data-processing run log with timestamps, stage, status and processed-rec
 
 Dataset lineage records describing retrieval, extraction methods, transformations and parent datasets.
 
-- **Rows in this database snapshot:** 191
+- **Rows in this database snapshot:** 192
 - **Primary key:** provenance_id
 - **Main source:** Repository-generated lineage linked to upstream source records.
 - **Temporal coverage:** No recognised temporal coverage field is present in this table.

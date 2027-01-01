@@ -1,12 +1,19 @@
 event_id,time_utc,year,latitude,longitude,depth_km,magnitude,mag_type,place,status,usgs_url
+us7000u9da,2026-12-30T14:17:10Z,2026,37.3451,71.94,134.629,4.3,mb,"37 km ESE of Khorugh, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9da
+us7000u933,2026-12-29T00:05:24Z,2026,37.3475,71.7786,126.696,4.2,mb,"25 km SE of Khorugh, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u933
+us7000u92r,2026-12-28T21:42:14Z,2026,36.6422,71.0243,198.71,4.2,mb,"29 km SE of Jurm, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u92r
+us7000u91j,2026-12-28T17:47:07Z,2026,36.8105,71.0275,92.231,4.5,mb,"18 km ESE of Jurm, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u91j
+us7000u8wt,2026-12-27T22:11:38Z,2026,36.5095,71.2612,223.919,5,mb,"31 km SW of Ashkāsham, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8wt
+us7000u8s0,2026-12-27T05:33:36Z,2026,38.2153,74.042,162.435,4,mb,"8 km NE of Murghob, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8s0
+us7000u7k0,2026-12-21T06:35:25Z,2026,36.2748,70.8368,103.507,4.3,mb,"65 km S of Jurm, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7k0
 us7000u7ac,2026-12-19T14:13:58Z,2026,36.46,70.8944,210.61,4.5,mb,"45 km S of Jurm, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7ac
 us7000u77a,2026-12-18T23:21:32Z,2026,34.9484,69.0005,10,4.9,mb,"17 km WSW of Charikar, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u77a
 us7000u69m,2026-12-15T04:55:38Z,2026,38.4143,73.9144,142.531,4.3,mb,"27 km N of Murghob, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u69m
 us7000u5l9,2026-12-11T12:22:31Z,2026,36.2849,71.1404,91.569,4.3,mb,"56 km SW of Ashkāsham, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5l9
-us6000ugyp,2026-12-08T10:50:03Z,2026,37.5834,72.3755,189.918,4.2,mb,"70 km N of Khandūd, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugyp
+us6000ugyp,2026-12-08T10:50:03Z,2026,37.5813,72.3572,188.945,4.2,mb,"70 km N of Khandūd, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugyp
 us6000ufys,2026-12-05T18:39:44Z,2026,36.6771,71.317,161.632,4.3,mb,"19 km W of Ashkāsham, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufys
 us6000uems,2026-11-30T22:17:42Z,2026,38.4235,72.9523,106.914,4.4,mb,"93 km WNW of Murghob, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uems
-us6000uekg,2026-11-30T18:16:07Z,2026,36.4207,71.002,138.65,4.4,mb,"51 km SSE of Jurm, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uekg
+us6000uekg,2026-11-30T18:16:07Z,2026,36.4171,71.0856,134.444,4.4,mb,"49 km SW of Ashkāsham, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uekg
 us6000ue7s,2026-11-28T23:01:40Z,2026,37.4801,72.1579,193.994,4.2,mb,"53 km E of Khorugh, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue7s
 us6000uckx,2026-11-21T10:10:31Z,2026,36.5577,70.9365,154.93,4.4,mb,"35 km SSE of Jurm, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000uckx
 us7000tyss,2026-11-17T14:59:09Z,2026,37.4414,71.7682,132.562,4.3,mb,"19 km ESE of Khorugh, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyss
@@ -32,7 +39,7 @@ us6000u4va,2026-10-25T17:44:24Z,2026,36.253,71.1105,116.999,5.2,mww,"60 km SW of
 us6000u4qc,2026-10-24T23:08:09Z,2026,36.3699,71.287,106.594,4.3,mb,"41 km SSW of Ashkāsham, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4qc
 us6000u4h9,2026-10-23T22:09:55Z,2026,36.489,70.5703,213.07,4.1,mb,"47 km SSW of Jurm, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4h9
 us6000u42e,2026-10-22T10:07:41Z,2026,36.6802,71.389,174.102,4.5,mb,"12 km W of Ashkāsham, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u42e
-us6000u3d2,2026-10-19T15:35:37Z,2026,37.8644,73.1916,10,4.9,mb,"76 km WSW of Murghob, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u3d2
+us6000u3d2,2026-10-19T15:35:37Z,2026,37.8844,73.0871,10,4.7,mww,"83 km WSW of Murghob, Tajikistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u3d2
 us6000u3b0,2026-10-19T06:30:18Z,2026,37.2144,70.4197,10,4.5,mb,"17 km NW of Fayzabad, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u3b0
 us6000u2n6,2026-10-16T05:17:10Z,2026,36.777,71.1016,213.723,4.2,mb,"25 km ESE of Jurm, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2n6
 us6000u2fx,2026-10-15T09:51:29Z,2026,37.2806,70.0392,59.018,4.4,mb,"25 km NE of Rustāq, Afghanistan",reviewed,https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2fx

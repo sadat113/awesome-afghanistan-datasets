@@ -7,7 +7,7 @@
   "summary": {
     "user_table_count": 36,
     "view_count": 6,
-    "total_rows_across_tables": 133787,
+    "total_rows_across_tables": 133879,
     "total_rows_note": "Sum of table row counts; relationally linked records are counted in each table and must not be interpreted as unique entities."
   },
   "tables": [
@@ -317,7 +317,7 @@
     {
       "name": "afghan_news_pulse",
       "description": "Publisher news/RSS reference metadata collected for the Afghanistan news pulse; consult each publisher's terms.",
-      "row_count": 103,
+      "row_count": 186,
       "primary_key": [
         "item_id"
       ],
@@ -325,7 +325,7 @@
       "temporal_coverage": {
         "status": "record_dates_available",
         "start": "",
-        "end": "Wed, 16 Dec 2026 22:01:01 GMT",
+        "end": "Wed, 30 Dec 2026 21:11:32 GMT",
         "basis": "published_at",
         "note": "Record-date range; it is not necessarily the full temporal coverage of the underlying dataset."
       },
@@ -1721,7 +1721,7 @@
     {
       "name": "earthquakes",
       "description": "Historical earthquake event records sourced from the USGS catalogue.",
-      "row_count": 10393,
+      "row_count": 10400,
       "primary_key": [
         "event_id"
       ],
@@ -3000,7 +3000,7 @@
     {
       "name": "processing_runs",
       "description": "ETL and data-processing run log with timestamps, stage, status and processed-record counts.",
-      "row_count": 3,
+      "row_count": 4,
       "primary_key": [
         "run_id"
       ],
@@ -3065,7 +3065,7 @@
     {
       "name": "provenance",
       "description": "Dataset lineage records describing retrieval, extraction methods, transformations and parent datasets.",
-      "row_count": 191,
+      "row_count": 192,
       "primary_key": [
         "provenance_id"
       ],

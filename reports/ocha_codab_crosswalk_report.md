@@ -1,6 +1,6 @@
 # OCHA COD-AB (v04) Parsing & geoBoundaries Spatial Crosswalk Report
 
-- **Generated UTC:** `2026-12-21T22:06:57Z`
+- **Generated UTC:** `2027-01-01T12:13:59Z`
 - **Source Workbook:** `data/raw/geography/afg_admin_boundaries.xlsx` (parsed via stdlib `zipfile` + XML)
 - **Spatial Engine:** `Shapely 2.2.0` (`STRtree` point-in-polygon + nearest-edge tolerance)
 - **Target Polygons:** geoBoundaries ADM1 (`34` provinces) & ADM2 (`398` districts)
